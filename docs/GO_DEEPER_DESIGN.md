@@ -125,6 +125,20 @@ const GO_DEEPER = {
 
 Item types: `says`, `implies`, `silent`, `tn` (translation note), `trad`, `bg` (historical background), `q` (question). The page builds every Bible Gateway link from `refs`, so a reference is typed once and can be validated by script.
 
+## "Think it through" guides and the Comprehension Check (Era 1)
+
+Both features sit in the Seminar tab and follow the same accuracy rules as Go Deeper ([ACCURACY_STANDARD.md](ACCURACY_STANDARD.md)). Their audit trail is in [verification/era-1-log.md](verification/era-1-log.md).
+
+**Think it through.** Under each reflection question there is a collapsed toggle. Opened, it shows five parts: (1) what the text says, with NLT links; (2) the tension; (3) how traditions have approached it, each labeled and sourced like Go Deeper; (4) what the text leaves open, including any translation note; (5) a next step of one or two smaller questions. The card opens with one line of framing: the questions are for reflection, many have no single agreed answer, and the guides show what Scripture says, where it is silent, and how traditions have read it. Existing questions are audited for embedded claims (for example, that a passage calls a family "flawed" or that a text answers a question it does not) and reworded minimally; the before and after are logged. Eras other than Era 1 show a small "guides coming later" note.
+
+**Comprehension Check.** A pool of questions per era, shown two at a time. After both are answered the reader is offered "Want two more?" with a progress note ("4 of 20 answered"); at the end, a short wrap-up with a restart button. The whole pool is never shown at once. Progress uses the existing saved state (`quizAnswers` plus a small `quizBatch` index), so it survives reload, export and import. Only Era 1 uses the pool today; other eras keep their current questions.
+
+*Sizing rule.* Pool size is about one question per 5 canonical chapters in the era, plus one for each pivotal extra-canonical or cross-referenced item, with a minimum of 6 and a maximum of about 20. Era 1 has 92 canonical chapters, giving 18, plus 2 Enoch questions = 20. How the pool is split across reading blocks is a judgment recorded in the log.
+
+*Question rules.* Every question has one answer checkable against the cited text or well-established history. Correct answers and explanations cite Scripture with NLT links. Contested interpretation is never the "correct" answer. A question about a tradition's view is allowed only when sourced from that tradition's official materials. Wrong options are clearly contradicted by the text, but not silly. Each question is checked claim by claim (the correct answer and every wrong option) against BSB and WEB, and every quoted phrase in an explanation is checked against that text.
+
+*Accessibility.* Every control is a real button that works with click, Enter and Space. Toggles set `aria-expanded`. Answered options stay focusable (`aria-disabled`) so keyboard focus is not lost, and results are announced through a polite live region. Hidden panels use the `hidden` attribute with a scoped `[hidden]{display:none!important}` rule, so display rules cannot override it.
+
 ## Review and rollout across eras
 
 Because John is not reviewing content theologically, quality comes from the process in [ACCURACY_STANDARD.md](ACCURACY_STANDARD.md), not from a human sign-off:

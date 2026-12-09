@@ -9,5 +9,6 @@ These scripts build the preview page and produce the verification log. They are 
 - `select_candidates.py`, `make_log.py`, `make_tlog.py`: build the candidate list and the verification log.
 - `build_preview.py`, `gd_ui.js`, `prompt_ui.js`, `gd.css`, `sections.html`: assemble `preview/index.html` from the live page.
 - `ui_test.py`: headless browser test of the preview.
+- `content_think.py`: "Think it through" guides and the Era 1 Comprehension Check pool (single source of truth). `verify_think.py`, `quote_check.py`, `select_candidates_think.py`, `make_think_log.py`: verification and log generation for them. `think_quiz_ui.js`: their interface. `think_quiz_test.py`: headless click test (desktop and mobile) covering the toggles and the two-at-a-time quiz flow.
 
 Open texts used: BSB (bereanbible.com), WEB/KJV/ASV/YLT (ebible.org), OpenScriptures morphhb and Strong's Hebrew. Paths inside the scripts point to the working folder where they were run.

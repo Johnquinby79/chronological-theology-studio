@@ -285,3 +285,137 @@ Validation rule for every kept note: (a) Hebrew word identified with its Strong�
 | Job 38:41 | archaic KJV: meat = food in general |  |  | DROPPED: duplicate of TN-2. |
 | Job 41:11 | archaic KJV: prevent = go before / meet |  |  | KEPT (TN-9) |
 | Genesis 2:18 | archaic KJV: meet = suitable (“help meet”) — added by manual review | YLT, WEB, BSB | H5828, H5048 | KEPT (TN-4) |
+
+## Think it through (Era 1 guides)
+
+Two guides, one under each Era 1 reflection question. Source of truth: `tools/content_think.py`. Each guide has five parts: what the text says; the tension; how traditions have approached it; what the text leaves open; a next step. The card opens with the one-line framing: “These questions are for reflection. Many have no single agreed answer; the guides show what Scripture says, where it’s silent, and how traditions have read it, so you can think it through yourself.”
+
+### Summary
+
+- Questions guided: **2** (the only Era 1 reflection questions). Other eras unchanged; they show “Think-it-through guides for this era are coming later.”
+- Factual statements checked: **35** (19 scripture statements, 6 “silent” statements, 7 tradition statements, 3 translation notes). Plus 4 next-step questions (questions, not claims).
+- Supported/confirmed as first drafted: **28**
+- Rewritten more narrowly after the blind check, then rechecked: **7**
+- Cut entirely: **0** statements in the final guides. Candidate content dropped before inclusion: the Protestant tradition entries (no official source could be fetched and confirmed; see “Thin coverage”), a Genesis 12:3 reflexive/passive translation note (fails criterion (b): needs Hebrew grammar beyond lexicon data), and a Job 27:6 conscience/innocence note (no fuller lexicon).
+- Remaining with a non-supported verdict: **0**
+
+Process: (1) every reference validated against the BSB (no ref errors); (2) BSB and WEB text pulled for every cited verse; (3) a blind pass reading each statement against only the pulled text (this is a separate blind read by the same agent, not a different model or a human scholar); (4) programmatic absence/presence checks for every “the text does not say” statement; (5) a programmatic check that every phrase in quotation marks appears in the BSB or WEB text of the cited verses (65 statements checked; 4 quiz explanations were corrected, see below); (6) tradition statements checked against the fetched official source page.
+
+### Audit of the existing questions (embedded claims)
+
+| # | Original | Reworded | Why |
+|---|---|---|---|
+| 1 | Why does Genesis 12 choose one specific, flawed family (Abraham) to eventually bless "all the families on earth" rather than speaking to every nation at once? | Genesis 12:1–3 tells of God calling one man, Abram, and promising that all the families of the earth will be blessed through him. What does the text say about how that blessing is meant to reach others, and what does it leave unsaid about why it begins with one man? | Original presupposed that (1) Genesis 12 itself calls the family “flawed”, (2) God considered and rejected “speaking to every nation at once”, and (3) the text gives a reason for the choice. None of these is stated in Genesis 12:1–3. Reworded to the text’s own terms and invited the reader to look for what is said and unsaid. |
+| 2 | In Job 38–42, God never actually explains *why* Job suffered—He shows Job the grandeur of creation instead. Why is that answer satisfying to Job? | In God’s speeches in Job 38:1–41:34, God does not tell Job why he suffered; he asks Job questions, including questions about the earth’s foundations, the sea, and wild animals. How does Job respond in Job 42:1–6, and what do you make of that response? | Original presupposed that (1) “never” explains across Job 38–42, though 42:7–10 also contains divine speech; (2) creation is “instead” of an explanation, which is an interpretation; and (3) Job finds the answer “satisfying,” which the text does not say. Reworded to the checkable statement about 38:1–41:34 and asked how Job responds in his own words. |
+
+### Statements
+
+| ID | Type | Statement | Scripture | Verdict | Note |
+|---|---|---|---|---|---|
+| era-1-t0.says.1 | says | God tells Abram to leave his country, his kindred, and his father’s household for a land God will show him, and promises to make him into a great nation. | Genesis 12:1-2 | SUPPORTED |  |
+| era-1-t0.says.2 | says | God says he will bless those who bless Abram and curse those who curse him. | Genesis 12:3 | SUPPORTED |  |
+| era-1-t0.says.3 | says | God says all the families of the earth will be blessed through Abram. | Genesis 12:3 | SUPPORTED |  |
+| era-1-t0.says.4 | says | The promise of blessing for the nations is repeated to Isaac and to Jacob, where it is tied to their offspring. | Genesis 26:2-4, Genesis 28:13-14 | REWRITTEN (rechecked) | First pass PARTIAL: Genesis 26:4 and 28:14 alone do not show who is addressed. Refs widened to 26:2–4 and 28:13–14; wording unchanged. |
+| era-1-t0.says.5 | says | God says Abraham will become a great nation through whom all the nations of the earth will be blessed, and gives a purpose: that Abraham will command his children and his household after him to keep the way of the LORD by doing what is right and just. | Genesis 18:18-19 | REWRITTEN (rechecked) | First pass PARTIAL: BSB reads “chosen” but WEB reads “known” in 18:19. Narrowed to what both say (the purpose clause) and the “chosen/known” difference moved to a translation note. |
+| era-1-t0.says.6 | says | Galatians says Scripture foretold the gospel to Abraham with the words “All nations will be blessed through you.” | Galatians 3:8 | SUPPORTED |  |
+| era-1-t0.tension.1 | says | The promise reaches “all the families of the earth,” yet it is spoken to one man and tied to a great nation from him. | Genesis 12:2-3 | SUPPORTED |  |
+| era-1-t0.tension.2 | says | Abram asks Sarai to say she is his sister; she is taken into Pharaoh’s palace, and the LORD afflicts Pharaoh and his household with plagues. | Genesis 12:11-13, Genesis 12:15, Genesis 12:17 | SUPPORTED |  |
+| era-1-t0.tension.3 | says | Joshua says Terah, Abraham’s father, lived beyond the Euphrates and worshiped other gods. | Joshua 24:2 | SUPPORTED |  |
+| era-1-t0.tension.4 | says | Melchizedek, king of Salem and priest of God Most High, blesses Abram. | Genesis 14:18-20 | SUPPORTED |  |
+| era-1-t0.traditions.1 | trad | The Catechism says God calls Abram “in order to gather together scattered humanity,” and that Abraham’s descendants would be called to prepare for the day when God would gather all his children into the unity of the Church. | Genesis 12:1-3 | CONFIRMED |  |
+| era-1-t0.traditions.2 | trad | The Orthodox Church in America teaches that God made “the first promise of His salvation of all the people of the earth” to Abraham, and that the fulfillment of the promise comes in Jesus Christ. | Genesis 12:1-3 | CONFIRMED |  |
+| era-1-t0.traditions.3 | trad | Rashi gives as the plain sense of “and in you shall be blessed” that a man will say to his son, “May you become like Abraham.” | Genesis 12:3 | REWRITTEN (rechecked) | First pass PARTIAL: the quoted phrase was longer than the words Rashi comments on. Narrowed to “and in you shall be blessed.” |
+| era-1-t0.open.1 | silent | Genesis 12:1–3 does not give a reason for choosing Abram. | Genesis 12:1-3 | SUPPORTED |  |
+| era-1-t0.open.2 | tn | In Genesis 12:2 the NLT reads “you will be a blessing to others.” The Hebrew reads “be a blessing,” with no word for “others,” as KJV, ASV, YLT, WEB, and BSB render it. Genesis 12:3 then says all the families of the earth will be blessed through Abram. | Genesis 12:2, Genesis 12:3 | CONFIRMED |  |
+| era-1-t0.open.3 | tn | In Genesis 18:19 the NLT reads “I have singled him out.” The Hebrew verb is the common word for “know.” KJV reads “I know him,” and ASV, YLT, and WEB read “I have known him.” BSB reads “I have chosen him.” | Genesis 18:19 | CONFIRMED |  |
+| era-1-t0.open.4 | silent | Genesis 12:1–3 does not mention Babel, so it does not say whether the call is a response to the scattering in Genesis 11:8–9. | Genesis 12:1-3, Genesis 11:8-9 | SUPPORTED |  |
+| era-1-t0.open.5 | silent | Genesis 12:3 does not say how the blessing reaches the other families; it says only that they will be blessed “through” Abram. | Genesis 12:3 | SUPPORTED |  |
+| era-1-t1.says.1 | says | The LORD answers Job out of the whirlwind and asks, “Where were you when I laid the foundations of the earth?” | Job 38:1, Job 38:4 | SUPPORTED |  |
+| era-1-t1.says.2 | says | God’s speeches turn to the sea and its boundaries, to lions and ravens, to Behemoth, and to Leviathan. | Job 38:8-11, Job 38:39-41, Job 40:15, Job 41:1 | REWRITTEN (rechecked) | First pass PARTIAL: Behemoth (40:15) is a description, not a question. “Questions” changed to “speeches turn to.” |
+| era-1-t1.says.3 | says | Job places his hand over his mouth, and later says he knows God can do all things and that he spoke of things he did not understand. | Job 40:4, Job 42:2-3 | SUPPORTED |  |
+| era-1-t1.says.4 | says | Job says that his ears had heard of God, but now his eyes have seen him. | Job 42:5 | SUPPORTED |  |
+| era-1-t1.says.5 | says | The LORD tells Eliphaz that he and his two friends have not spoken about him accurately, as his servant Job has. | Job 42:7 | SUPPORTED |  |
+| era-1-t1.tension.1 | says | Job says he wants to speak to the Almighty and argue his case before God. | Job 13:3, Job 23:3-4 | SUPPORTED |  |
+| era-1-t1.tension.2 | says | Eliphaz says the innocent do not perish and that those who sow trouble reap it, while Job says he will maintain his integrity until he dies. | Job 4:7-8, Job 27:5-6 | SUPPORTED |  |
+| era-1-t1.tension.3 | says | In the opening scenes the LORD calls Job blameless and upright, and tells Satan that he incited the LORD against Job “to ruin him without cause.” | Job 1:8, Job 2:3 | REWRITTEN (rechecked) | First pass PARTIAL: speaker ambiguity in 2:3. Now states that the LORD tells Satan that he (Satan) incited the LORD against Job. |
+| era-1-t1.tension.4 | says | God asks Job, “Would you really annul My justice?” and later says Job has spoken about him accurately. | Job 40:8, Job 42:7 | SUPPORTED |  |
+| era-1-t1.traditions.1 | trad | The Talmud records Rabba linking Job’s complaint about a tempest with God’s answer “out of the tempest”: Job asked whether God had confused Job with an enemy, and God’s answer is read as saying that he does not confuse even hairs or drops of water. | Job 9:17, Job 38:1 | REWRITTEN (rechecked) | First pass PARTIAL: wording went beyond what the Talmud text records. Narrowed to what it records. |
+| era-1-t1.traditions.2 | trad | The same Talmud discussion records a disagreement over Job 9:24: Rava says Job sinned in his heart, and Abaye says Job was referring only to Satan. | Job 9:24 | CONFIRMED |  |
+| era-1-t1.traditions.3 | trad | John Paul II’s Salvifici Doloris says the Book of Job shows that not all suffering is a consequence of a fault, and that the book poses the question of the “why” of suffering but “does not yet give the solution to the problem.” | Job 1:8, Job 42:7 | CONFIRMED |  |
+| era-1-t1.traditions.4 | trad | The Orthodox Church in America lists Job 38:1–23 and Job 42:1–5 among the readings for Holy Thursday. The source records the reading, not an interpretation of it. | Job 38:1-23, Job 42:1-5 | CONFIRMED |  |
+| era-1-t1.open.1 | silent | In God’s speeches in Job 38:1–41:34, God does not tell Job why he suffered. | Job 38:1-41:34 | SUPPORTED |  |
+| era-1-t1.open.2 | silent | After chapter 2 the book never mentions Satan again, and God’s speeches from the whirlwind do not mention him. | Job 2:7, Job 38:1-41:34 | SUPPORTED |  |
+| era-1-t1.open.3 | silent | The text does not say whether Job ever learns of the exchange between the LORD and Satan in Job 1–2. | Job 1:6-12, Job 2:1-7 | SUPPORTED |  |
+| era-1-t1.open.4 | tn | In Job 42:6 the Hebrew verb behind “despise” or “abhor” has no stated object. KJV and ASV supply “myself” in brackets, YLT supplies “it” in brackets, and BSB and WEB read “myself.” The NLT reads “I take back everything I said.” | Job 42:6 | REWRITTEN (rechecked) | NLT wording corrected after the per-verse NLT check (“I take back everything I said”). |
+
+### Tradition sources
+
+| Tradition | Source | URL | Statements |
+|---|---|---|---|
+| Catholic | Catechism of the Catholic Church §59–60 | https://www.vatican.va/archive/ENG0015/__PG.HTM | 1 |
+| Orthodox | Orthodox Church in America, The Orthodox Faith: Abraham | https://www.oca.org/orthodoxy/the-orthodox-faith/doctrine-scripture/salvation-history/abraham | 1 |
+| Jewish | Rashi on Genesis 12:3 (Sefaria) | https://www.sefaria.org/Rashi_on_Genesis.12.3 | 1 |
+| Jewish | Babylonian Talmud, Bava Batra 16a (Sefaria) | https://www.sefaria.org/Bava_Batra.16a | 2 |
+| Catholic | John Paul II, Salvifici Doloris (1984), §§10–12 | https://www.vatican.va/content/john-paul-ii/en/apost_letters/1984/documents/hf_jp-ii_apl_11021984_salvifici-doloris.html | 1 |
+| Orthodox | Orthodox Church in America, Scripture readings for Holy Thursday | https://www.oca.org/readings/daily/2026/04/09 | 1 |
+
+**Thin coverage.** No Protestant source could be fetched and confirmed for either guide (umc.org, goarch.org and Sefaria Chinuch pages returned errors or blocks during the check, and unconfirmed claims were dropped, not paraphrased from memory). The Orthodox entry on Job is a reading record (which passages are read on Holy Thursday), not a doctrinal statement, and is labeled that way. Evangelical/Reformed and Wesleyan/Arminian voices should be added from their official materials in a later pass.
+
+### Translation-sensitivity check for the new passages
+
+Scanned 133 cited Genesis and Job verses against KJV, ASV, YLT, BSB, WEB and OSHB Hebrew with Strong’s numbers: 35 term flags, 5 archaic-word hits, and 4 manual review items (Genesis 18:19, Job 42:6, Genesis 12:3, Genesis 12:2). NLT text was fetched only for flagged verses and manual items.
+
+- **KEPT (3 notes):** Genesis 12:2 (NLT adds “to others”; no such word in the Hebrew or in KJV, ASV, YLT, WEB, BSB); Genesis 18:19 (Hebrew yada, “know”: KJV “know,” ASV/YLT/WEB “have known,” BSB “chosen,” NLT “singled out”); Job 42:6 (the verb has no stated object: bracketed “myself” in KJV/ASV, “it” in YLT, “myself” in BSB/WEB, NLT “I take back everything I said”). Each criterion check is scripted in `tools/verify_think.py` (`tn_checks`).
+- **DROPPED:** every other flag. Terms such as seed/offspring (zera), life (nephesh), meat, let, and prevent are already covered by published notes TN-1 to TN-12 in the Go Deeper layer, or are idioms where NLT and the literal versions agree in sense (for example Genesis 12:2 “name great” / “famous”, within the range of Strong’s H8034). Genesis 12:3 reflexive/passive reading: dropped (needs grammar beyond lexicon data).
+- **Disclosure:** the first candidate scan over-fetched NLT text (81 extra verses from absence-check ranges before the scan was restricted to cited verses). The local NLT cache now holds 366 verses (Genesis 205, Job 161). It is a working cache used only to compare wording; it is not committed to the repository, and the site never reproduces NLT text beyond short quoted phrases in notes.
+
+
+## Comprehension Check (Era 1 question pool)
+
+Replaces the two original Era 1 questions with a pool of **20**, shown two at a time. Source of truth: `tools/content_think.py` (`QUIZ`). Every question has one answer that can be checked against the cited Scripture. No question asks which interpretation is correct. Progress is stored in the existing state (`quizAnswers` keys `era-1-q100`–`era-1-q119`, plus `quizBatch`), so it survives reload, export and import.
+
+### Sizing rule
+
+Pool size = about one question per 5 canonical chapters in the era, plus one question for each pivotal extra-canonical or cross-referenced item, minimum 6 and maximum about 20. Era 1 has 92 canonical chapters (Genesis 50 + Job 42), giving 18, plus 2 on the Enoch material (qz07: Jude’s citation of 1 Enoch; qz08: Enoch in Genesis 5) = **20**, at the cap. Allocation by reading block (6 / 1 / 1 / 6 / 6) weights Genesis 1–11 for its pivotal events and Job for its single narrative arc; this allocation is a judgment, not a formula.
+
+### Audit of the two original questions
+
+| # | Original question | Decision | Why |
+|---|---|---|---|
+| 1 | How does Genesis 1–2 differ most sharply from Ancient Near Eastern myths like the Babylonian Enuma Elish? | CUT | Its correct answer relied on unsourced claims about another culture’s myths and an interpretive “democratizes” claim. A question about a different text cannot be checked against the cited verses. |
+| 2 | The 1 Enoch dating/vocabulary question | REPLACED by qz07 | The date range and the vocabulary links to 2 Peter and Daniel are contested or unsourced, so they were cut. qz07 keeps only the checkable part: Jude 14–15 quotes Enoch (and neither Philemon nor Titus does). |
+
+### Questions
+
+| ID | Block | Question | Correct answer | Scripture (answer) | Wrong options and refuting Scripture | Verdict |
+|---|---|---|---|---|---|---|
+| qz01 | e1-1 | On which day does Genesis 1 say God created humankind? | The sixth day | Genesis 1:26-31 | “God created humankind on the third day.” ← Genesis 1:9-13; “God created humankind on the seventh day.” ← Genesis 2:2-3 | SUPPORTED |
+| qz02 | e1-1 | Which tree does God tell the man not to eat from in Genesis 2:16–17? | The tree of the knowledge of good and evil | Genesis 2:16-17 | “God forbade the man to eat from the tree of life.” ← Genesis 2:9, Genesis 2:16-17; “God forbade the man to eat from every tree in the garden.” ← Genesis 2:16 | SUPPORTED |
+| qz03 | e1-1 | When the LORD God asks what they have done, what do the man and the woman each say (Genesis 3:11–13)? | The man points to the woman, and the woman points to the serpent. | Genesis 3:12-13 | “The man and the woman both say the serpent made them eat.” ← Genesis 3:12; “The man and the woman both deny that they ate the fruit.” ← Genesis 3:12-13 | SUPPORTED |
+| qz04 | e1-1 | When the LORD asks Cain where his brother Abel is, what does Cain answer (Genesis 4:9)? | He says he does not know and asks, “Am I my brother’s keeper?” | Genesis 4:8-9 | “Cain says Abel has gone to the land of Nod.” ← Genesis 4:9, Genesis 4:16; “Cain confesses at once and asks for mercy.” ← Genesis 4:9 | SUPPORTED |
+| qz05 | e1-1 | What does God give as the sign of his covenant with Noah and every living creature (Genesis 9)? | The rainbow | Genesis 9:12-17 | “God gave a pillar of stones as the sign of his covenant with Noah.” ← Genesis 9:12-17; “God gave circumcision as the sign of his covenant with Noah.” ← Genesis 9:12-17, Genesis 17:10-11 | SUPPORTED |
+| qz06 | e1-1 | What happens at Babel in Genesis 11? | The people propose building a city with a tower, and the LORD scatters them over the earth. | Genesis 11:3-4, Genesis 11:8-9 | “God commanded the people to build a tower to reach heaven.” ← Genesis 11:3-4; “The LORD destroyed the city of Babel with a flood.” ← Genesis 11:8-9 | SUPPORTED |
+| qz07 | e1-2 | Which New Testament letter quotes a prophecy of “Enoch, the seventh from Adam”? | Jude | Jude 1:14-15 | “Philemon quotes a prophecy of Enoch.” ← Philemon 1:1-25; “Titus quotes a prophecy of Enoch.” ← Titus 1:1-3:15 | SUPPORTED |
+| qz08 | e1-3 | Genesis 5:21–24 gives the Bible’s own account of Enoch. Which statement matches it? | Enoch lived 365 years and walked with God, and then he was no more, because God took him. | Genesis 5:21-24 | “Enoch lived 969 years.” ← Genesis 5:23, Genesis 5:27; “Enoch built the ark.” ← Genesis 6:13-22 | SUPPORTED |
+| qz09 | e1-4 | How does the LORD describe Job in Job 1:8? | A man who is blameless and upright, who fears God and shuns evil | Job 1:8 | “The LORD describes Job as a man who cares nothing about God.” ← Job 1:8; “The LORD describes Job as a man of poor character.” ← Job 1:8 | SUPPORTED |
+| qz10 | e1-4 | How do Job’s three friends first respond when they come to him (Job 2:11–13)? | They sit on the ground with him for seven days and seven nights, and no one speaks. | Job 2:11-13 | “When they first come to Job, his friends tell him his suffering is the result of his sin.” ← Job 2:13; “Job’s friends urge him to curse God and die.” ← Job 2:9, Job 2:13 | SUPPORTED |
+| qz11 | e1-4 | How does the LORD begin to answer Job in Job 38:1–4? | Out of the whirlwind, asking where Job was when he laid the foundations of the earth | Job 38:1-4 | “The LORD answers Job in a dream at night, asking why Job sinned.” ← Job 38:1-4; “The LORD answers Job through Elihu, asking whether Job still trusts him.” ← Job 38:1-4 | SUPPORTED |
+| qz12 | e1-4 | In Job 42:7, to whom does the LORD say, “My wrath is kindled against you and your two friends”? | Eliphaz the Temanite | Job 42:7 | “The LORD directs his wrath to Elihu the Buzite in Job 42:7.” ← Job 42:7; “The LORD directs his wrath to Job in Job 42:7.” ← Job 42:7 | SUPPORTED |
+| qz13 | e1-4 | According to Job 42:10, when does the LORD restore Job’s prosperity? | After Job prayed for his friends | Job 42:10 | “The LORD restored Job’s prosperity after Job cursed the day of his birth.” ← Job 42:10; “The LORD restored Job’s prosperity before he spoke to Job out of the whirlwind.” ← Job 38:1, Job 42:7, Job 42:10 | REWRITTEN (rechecked) |
+| qz14 | e1-4 | In which part of the book of Job does Satan appear? | In the heavenly scenes in chapters 1–2 | Job 1:6-12, Job 2:1-7 | “Satan appears in the friends’ speeches in Job 4–25.” ← Job 4:1-25:6; “Satan appears in God’s speeches from the whirlwind.” ← Job 38:1-41:34 | SUPPORTED |
+| qz15 | e1-5 | In Genesis 12:3, what does God say will happen through Abram? | All the families of the earth will be blessed through him. | Genesis 12:3 | “God says only Abram’s own household will be blessed.” ← Genesis 12:3; “God says those who bless Abram will be cursed.” ← Genesis 12:3 | SUPPORTED |
+| qz16 | e1-5 | In Genesis 15:6, what does the LORD credit to Abram as righteousness? | His belief in the LORD | Genesis 15:6 | “The LORD credited Abram’s circumcision to him as righteousness in Genesis 15:6.” ← Genesis 15:6; “The LORD credited Abram’s offering of Isaac to him as righteousness in Genesis 15:6.” ← Genesis 15:6 | SUPPORTED |
+| qz17 | e1-5 | What does God name as the sign of his covenant with Abraham in Genesis 17? | Circumcision | Genesis 17:10-11 | “God named the rainbow as the sign of his covenant with Abraham.” ← Genesis 17:10-11; “God named the seventh day as the sign of his covenant with Abraham.” ← Genesis 17:10-11 | SUPPORTED |
+| qz18 | e1-5 | In Genesis 22:11–13, who stops Abraham, and what does Abraham offer instead of Isaac? | The angel of the LORD calls from heaven, and Abraham offers a ram caught in a thicket. | Genesis 22:11-13 | “Sarah stops Abraham, and he offers a lamb.” ← Genesis 22:11-13; “Isaac is offered and then restored to life.” ← Genesis 22:12 | SUPPORTED |
+| qz19 | e1-5 | What new name does Jacob receive after wrestling until daybreak (Genesis 32:24–28)? | Israel | Genesis 32:24-28 | “Jacob’s new name is Abraham.” ← Genesis 32:28, Genesis 17:5; “Jacob’s new name is Isaac.” ← Genesis 32:28 | SUPPORTED |
+| qz20 | e1-5 | What does Joseph tell his brothers in Genesis 50:19–20? | That they intended harm, but God intended it for good | Genesis 50:19-20 | “Joseph tells his brothers he will repay them for what they did.” ← Genesis 50:19-21; “Joseph tells his brothers that God was not involved in what happened.” ← Genesis 50:20 | SUPPORTED |
+
+### Summary
+
+- Questions in the pool: **20** (shown 2 at a time; 10 batches).
+- Claims checked: **60** (20 correct answers + 40 wrong options, each a stated claim checked against BSB and WEB), plus 20 explanations.
+- Supported as first drafted: **59**. Rewritten and rechecked: **1** (qz13 option C). Cut: **0** of the 20 pool questions; 2 original questions were removed (see audit).
+- Explanations: all 20 phrase-checked against the BSB/WEB text. 4 quoted phrases were corrected to match the text exactly (qz04, qz16, qz17, qz20).
+- Tradition-view questions: **0** (none included, so no tradition sourcing was needed).
+- Weakest wrong options (judged acceptable because the text names a different answer explicitly): qz05 “pillar of stones,” qz17 “rainbow” and “seventh day.”
+- Extra-canonical: qz07 is labeled as a question about a New Testament citation of 1 Enoch; the Enoch quotation is attributed to the R. H. Charles (1917) translation, https://sacred-texts.com/bib/boe/boe004.htm.
