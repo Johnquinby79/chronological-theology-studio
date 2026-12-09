@@ -55,3 +55,6 @@
     .lp-status { font-size: 12px; color: #fcd34d; min-height: 1em; }
     .lp-copy { display: inline-flex; align-items: center; gap: 6px; border-radius: 8px; background: #f59e0b; color: #0c0a09; font-weight: 700; font-size: 13px; padding: 9px 16px; border: 0; cursor: pointer; min-height: 40px; }
     .lp-copy:hover { background: #fbbf24; }
+    /* Fix (Dec 9, 2026): .gd-list sets display:flex, which overrode the hidden attribute,
+       so "Go deeper" branches were always visible. Make hidden win for Go Deeper. */
+    #goDeeperSection [hidden] { display: none !important; }
