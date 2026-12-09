@@ -73,7 +73,10 @@ NAME_OF = {v: k for k, v in CODES.items()}
 def label(k): return f'{NAME_OF[k[0]]} {k[1]}:{k[2]}'
 @functools.lru_cache(None)
 def interlinear():
-    return json.load(open(DATA + 'interlinear.json', encoding='utf-8'))
+    d = json.load(open(DATA + 'interlinear.json', encoding='utf-8'))
+    # the Berean tables say 'Song of Solomon'; this library labels the book 'Song of Songs'
+    d.update({'Song of Songs' + k[len('Song of Solomon'):]: v for k, v in list(d.items()) if k.startswith('Song of Solomon ')})
+    return d
 @functools.lru_cache(None)
 def strongs(lang):
     fn = T + ('oshb/strongs-hebrew.js' if lang == 'H' else 'strongs-greek.js')
