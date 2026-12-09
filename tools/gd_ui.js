@@ -17,6 +17,17 @@
       q: { text: 'Question', cls: 'gd-b-q' },
       tn: { text: 'Translation note', cls: 'gd-b-tn' }
     };
+    // Canon / content tags. Every non-Protestant-canon or non-Scripture statement carries one of these labels.
+    const GD_TAGS = {
+      'extra-canonical': { text: 'Extra-Canonical · Not in Protestant Canon', cls: 'gd-b-extra' },
+      'deuterocanonical': { text: 'Deuterocanonical · Catholic &amp; Orthodox Canons · Not in Protestant Canon', cls: 'gd-b-deutero' },
+      'historical-background': { text: 'Historical Background · Not Scripture', cls: 'gd-b-hist' },
+      'historical-context': { text: 'Historical Background · Not Scripture', cls: 'gd-b-hist' }
+    };
+    function gdTagBadge(tag) {
+      const t = GD_TAGS[tag];
+      return t ? `<span class="gd-badge ${t.cls}">${t.text}</span>` : '';
+    }
     const REPO_ISSUES = 'https://github.com/Johnquinby79/chronological-theology-studio/issues/new';
     const gd = { eraId: 'era-1', blockId: 'e1-1', open: { observe: true }, branches: {} };
 
@@ -41,8 +52,7 @@
     function gdItemHtml(it, blockRef) {
       const meta = GD_TYPE_LABELS[it.t] || GD_TYPE_LABELS.says;
       const label = it.t === 'trad' ? `Tradition · ${gdEsc(it.tradition)}` : meta.text;
-      const tag = it.tag === 'extra-canonical'
-        ? '<span class="gd-badge gd-b-extra">Extra-Canonical · Not in Protestant Canon</span>' : '';
+      const tag = it.tag ? gdTagBadge(it.tag) : '';
       const refs = (it.refs || []).map((r) => `<a class="gd-ref" href="${bgUrl(r)}" target="_blank" rel="noopener">${gdEsc(gdRefLabel(r))}</a>`).join(' ');
       const src = it.src ? `<div class="gd-src">Source: <a href="${gdEsc(it.src.url)}" target="_blank" rel="noopener">${gdEsc(it.src.label)}</a></div>` : '';
       const tn = it.t === 'tn' ? `
@@ -52,16 +62,14 @@
         <li class="gd-item">
           <div class="gd-item-head"><span class="gd-badge ${meta.cls}">${label}</span>${tag}</div>
           <p class="gd-text">${gdEsc(it.text)}</p>
-          <div class="gd-refs">${it.t === 'q' ? 'Read: ' : 'Scripture: '}${refs}</div>
+          ${refs ? `<div class="gd-refs">${it.t === 'q' ? 'Read: ' : 'Scripture: '}${refs}</div>` : ''}
           ${src}${tn}
         </li>`;
     }
     function gdThreadsHtml(ids) {
-      if (!ids || !ids.length) return '';
-      return `<div class="gd-threads">Red Threads: ${ids.map((id) => {
-        const t = THREADS.find((x) => x.id === id);
-        return t ? `<button type="button" class="gd-thread-btn" data-thread-id="${id}">${gdEsc(t.name)} →</button>` : '';
-      }).join(' ')}</div>`;
+      const valid = (ids || []).map((id) => THREADS.find((x) => x.id === id)).filter(Boolean);
+      if (!valid.length) return '';
+      return `<div class="gd-threads">Red Threads: ${valid.map((t) => `<button type="button" class="gd-thread-btn" data-thread-id="${t.id}">${gdEsc(t.name)} →</button>`).join(' ')}</div>`;
     }
     function renderGoDeeper() {
       const eraSel = document.getElementById('gdEraSelect');
@@ -74,16 +82,16 @@
       }).join('');
       eraSel.value = gd.eraId;
       const era = ERAS.find((e) => e.id === gd.eraId) || ERAS[0];
-      blockSel.innerHTML = era.blocks.map((b) => `<option value="${b.id}">${gdEsc(b.ref)}${b.canon === 'extra-canonical' ? ' [Extra-Canonical]' : b.canon === 'deuterocanonical' ? ' [Deuterocanonical]' : ''}</option>`).join('');
+      blockSel.innerHTML = era.blocks.map((b) => `<option value="${b.id}">${gdEsc(b.ref)}${b.canon === 'extra-canonical' ? ' [Extra-Canonical]' : b.canon === 'deuterocanonical' ? ' [Deuterocanonical]' : b.canon === 'historical-context' ? ' [Historical Background]' : ''}</option>`).join('');
       if (!era.blocks.some((b) => b.id === gd.blockId)) gd.blockId = era.blocks[0].id;
       blockSel.value = gd.blockId;
       const block = era.blocks.find((b) => b.id === gd.blockId);
       const data = GO_DEEPER[gd.blockId];
       if (!data) {
-        body.innerHTML = `<div class="gd-empty">Guided seminars for ${gdEsc(era.badge)} are not written yet. This preview includes the full sample for Era 1 (Beginnings &amp; Patriarchs). Each new era is added only after it passes the same verification process.</div>`;
+        body.innerHTML = `<div class="gd-empty">The guided seminar for this reading is not written yet. Each reading is added only after it passes the same verification process.</div>`;
         return;
       }
-      const notice = data.notice ? `<div class="gd-notice"><span class="gd-badge gd-b-extra">Extra-Canonical · Not in Protestant Canon</span><p>${gdEsc(data.notice)}</p></div>` : '';
+      const notice = data.notice ? `<div class="gd-notice">${gdTagBadge(block.canon || 'extra-canonical')}<p>${gdEsc(data.notice)}</p></div>` : '';
       const levelsHtml = GD_LEVELS.map((lv, idx) => {
         const L = data.levels[lv.key];
         if (!L) return '';

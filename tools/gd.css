@@ -40,6 +40,8 @@
     .gd-b-q { background: #fef3c7; color: #78350f; border-color: #fde68a; }
     .gd-b-tn { background: #f0fdfa; color: #115e59; border-color: #99f6e4; }
     .gd-b-extra { background: #fdf4ff; color: #86198f; border-color: #f0abfc; }
+    .gd-b-deutero { background: #ffedd5; color: #7c2d12; border-color: #fb923c; }
+    .gd-b-hist { background: #f5f5f4; color: #292524; border-color: #a8a29e; border-style: dashed; }
     .gd-notice { border: 1px solid #f0abfc; background: #fdf4ff; border-radius: 12px; padding: 10px 12px; margin-top: 12px; font-size: 13px; color: #4a044e; }
     .gd-notice p { margin: 6px 0 0; }
     .gd-branch { margin-top: 10px; }
