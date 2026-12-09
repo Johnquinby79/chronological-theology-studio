@@ -58,3 +58,37 @@
     /* Fix (Dec 9, 2026): .gd-list sets display:flex, which overrode the hidden attribute,
        so "Go deeper" branches were always visible. Make hidden win for Go Deeper. */
     #goDeeperSection [hidden] { display: none !important; }
+    /* ---- Era 1: Think it through guides + Comprehension Check ---- */
+    /* [hidden] must win over the display rules below (same bug as Go Deeper, fixed here for the Seminar view too). */
+    #seminarContentContainer [hidden] { display: none !important; }
+    .ti-framing { font-size: 13px; line-height: 1.55; color: #44403c; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 10px; padding: 9px 12px; margin-top: 10px; }
+    .ti-later { font-size: 12px; color: #78716c; margin-top: 10px; }
+    .ti-wrap { margin-top: 10px; }
+    .ti-btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #d6d3d1; background: #fff; border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 600; color: #292524; cursor: pointer; min-height: 40px; }
+    .ti-btn:hover { background: #f5f5f4; }
+    .ti-btn[aria-expanded="true"] { background: #1c1917; color: #fff; border-color: #1c1917; }
+    .ti-sign { display: inline-flex; width: 18px; justify-content: center; font-weight: 700; }
+    .ti-panel { margin-top: 10px; border-top: 1px solid #e7e5e4; padding-top: 10px; display: block; }
+    .ti-intro { font-size: 12px; color: #57534e; line-height: 1.5; }
+    .ti-part { margin-top: 14px; }
+    .ti-part-h { font-size: 14px; font-weight: 700; color: #1c1917; display: flex; align-items: center; gap: 8px; }
+    .ti-n { display: inline-flex; width: 20px; height: 20px; border-radius: 999px; background: #fef3c7; color: #78350f; font-size: 11px; align-items: center; justify-content: center; }
+    .ti-part-note { font-size: 12px; color: #78716c; margin: 2px 0 6px 28px; }
+    .qp-what { font-size: 12px; color: #57534e; line-height: 1.5; margin-top: 8px; }
+    .qp-progress { font-size: 12px; font-weight: 600; color: #065f46; margin: 10px 0; }
+    .qp-q { border: 1px solid #e7e5e4; border-radius: 12px; padding: 12px; margin-bottom: 14px; background: #fafaf9; }
+    .qp-legend { font-weight: 600; font-size: 14px; color: #1c1917; line-height: 1.45; }
+    .qp-legend:focus { outline: 3px solid #f59e0b; outline-offset: 2px; }
+    .qp-opts { display: grid; gap: 8px; margin-top: 10px; }
+    .qp-opt { display: flex; gap: 10px; align-items: flex-start; text-align: left; border: 1px solid #d6d3d1; background: #fff; border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.45; color: #292524; cursor: pointer; min-height: 44px; width: 100%; }
+    .qp-opt:hover { background: #f5f5f4; }
+    .qp-opt[aria-disabled="true"] { cursor: default; }
+    .qp-letter { font-weight: 700; color: #78350f; flex: none; }
+    .qp-correct { border-color: #059669; background: #ecfdf5; }
+    .qp-wrong { border-color: #b91c1c; background: #fef2f2; }
+    .qp-tag { font-size: 12px; font-weight: 600; margin-left: 6px; }
+    .qp-feedback { margin-top: 10px; background: #f5f5f4; border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.55; color: #292524; }
+    .qp-more-row { margin-top: 6px; }
+    .qp-wrap { border: 1px solid #a7f3d0; background: #ecfdf5; border-radius: 12px; padding: 12px; font-size: 14px; line-height: 1.55; color: #064e3b; margin-top: 6px; }
+    .qp-restart { margin-top: 10px; border: 1px solid #6ee7b7; background: #fff; border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer; min-height: 40px; }
+    .qp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

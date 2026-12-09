@@ -106,6 +106,40 @@
     /* Fix (Dec 9, 2026): .gd-list sets display:flex, which overrode the hidden attribute,
        so "Go deeper" branches were always visible. Make hidden win for Go Deeper. */
     #goDeeperSection [hidden] { display: none !important; }
+    /* ---- Era 1: Think it through guides + Comprehension Check ---- */
+    /* [hidden] must win over the display rules below (same bug as Go Deeper, fixed here for the Seminar view too). */
+    #seminarContentContainer [hidden] { display: none !important; }
+    .ti-framing { font-size: 13px; line-height: 1.55; color: #44403c; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 10px; padding: 9px 12px; margin-top: 10px; }
+    .ti-later { font-size: 12px; color: #78716c; margin-top: 10px; }
+    .ti-wrap { margin-top: 10px; }
+    .ti-btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #d6d3d1; background: #fff; border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 600; color: #292524; cursor: pointer; min-height: 40px; }
+    .ti-btn:hover { background: #f5f5f4; }
+    .ti-btn[aria-expanded="true"] { background: #1c1917; color: #fff; border-color: #1c1917; }
+    .ti-sign { display: inline-flex; width: 18px; justify-content: center; font-weight: 700; }
+    .ti-panel { margin-top: 10px; border-top: 1px solid #e7e5e4; padding-top: 10px; display: block; }
+    .ti-intro { font-size: 12px; color: #57534e; line-height: 1.5; }
+    .ti-part { margin-top: 14px; }
+    .ti-part-h { font-size: 14px; font-weight: 700; color: #1c1917; display: flex; align-items: center; gap: 8px; }
+    .ti-n { display: inline-flex; width: 20px; height: 20px; border-radius: 999px; background: #fef3c7; color: #78350f; font-size: 11px; align-items: center; justify-content: center; }
+    .ti-part-note { font-size: 12px; color: #78716c; margin: 2px 0 6px 28px; }
+    .qp-what { font-size: 12px; color: #57534e; line-height: 1.5; margin-top: 8px; }
+    .qp-progress { font-size: 12px; font-weight: 600; color: #065f46; margin: 10px 0; }
+    .qp-q { border: 1px solid #e7e5e4; border-radius: 12px; padding: 12px; margin-bottom: 14px; background: #fafaf9; }
+    .qp-legend { font-weight: 600; font-size: 14px; color: #1c1917; line-height: 1.45; }
+    .qp-legend:focus { outline: 3px solid #f59e0b; outline-offset: 2px; }
+    .qp-opts { display: grid; gap: 8px; margin-top: 10px; }
+    .qp-opt { display: flex; gap: 10px; align-items: flex-start; text-align: left; border: 1px solid #d6d3d1; background: #fff; border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.45; color: #292524; cursor: pointer; min-height: 44px; width: 100%; }
+    .qp-opt:hover { background: #f5f5f4; }
+    .qp-opt[aria-disabled="true"] { cursor: default; }
+    .qp-letter { font-weight: 700; color: #78350f; flex: none; }
+    .qp-correct { border-color: #059669; background: #ecfdf5; }
+    .qp-wrong { border-color: #b91c1c; background: #fef2f2; }
+    .qp-tag { font-size: 12px; font-weight: 600; margin-left: 6px; }
+    .qp-feedback { margin-top: 10px; background: #f5f5f4; border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.55; color: #292524; }
+    .qp-more-row { margin-top: 6px; }
+    .qp-wrap { border: 1px solid #a7f3d0; background: #ecfdf5; border-radius: 12px; padding: 12px; font-size: 14px; line-height: 1.55; color: #064e3b; margin-top: 6px; }
+    .qp-restart { margin-top: 10px; border: 1px solid #6ee7b7; background: #fff; border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer; min-height: 40px; }
+    .qp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-amber-100 selection:text-amber-900">
@@ -1365,6 +1399,7 @@
         selectedTraditionIdx: 0,
         blockStatuses: buildDefaultBlockStatuses(),
         quizAnswers: {},
+        quizBatch: {},
         lastExport: null
       };
       if (!STORAGE.ok) return defaults;
@@ -1397,6 +1432,8 @@
       Object.entries(obj.quizAnswers || {}).forEach(([k, v]) => {
         if (/^[a-z0-9-]+-q\d+$/.test(k) && Number.isInteger(v) && v >= 0 && v < 10) clean.quizAnswers[k] = v;
       });
+      clean.quizBatch = {};
+      if (obj.quizBatch && Number.isInteger(obj.quizBatch['era-1']) && obj.quizBatch['era-1'] >= 0 && obj.quizBatch['era-1'] < 10) clean.quizBatch['era-1'] = obj.quizBatch['era-1'];
       clean.lastExport = typeof obj.lastExport === 'string' ? obj.lastExport.slice(0, 40) : base.lastExport;
       return clean;
     }
@@ -1950,21 +1987,14 @@
           <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm lg:col-span-5">
             <p class="text-xs font-semibold uppercase tracking-wider text-amber-700">Socratic Seminar Reflection</p>
             <h4 class="font-serif-display mt-1 text-xl font-semibold text-stone-900">Questions to Wrestle With</h4>
-            <ol class="mt-3.5 space-y-3">
-              ${mod.socraticQuestions.map((q, i) => `
-                <li class="flex gap-3 rounded-xl border border-stone-200 bg-stone-50/50 p-3.5 text-sm leading-relaxed text-stone-700">
-                  <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-100 text-xs font-bold text-amber-900">${i + 1}</span>
-                  <span>${q}</span>
-                </li>
-              `).join('')}
-            </ol>
+            ${socraticHtml(mod)}
           </div>
 
           <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm lg:col-span-7">
             <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Seminar Comprehension Check</p>
             <h4 class="font-serif-display mt-1 text-xl font-semibold text-stone-900">Test Your Historical &amp; Theological Grasp</h4>
             <div class="mt-4 space-y-5">
-              ${mod.quiz.map((item, qIdx) => {
+              ${mod.id === 'era-1' ? quizPoolHtml() : mod.quiz.map((item, qIdx) => {
                 const qKey = `${mod.id}-q${qIdx}`;
                 const chosen = state.quizAnswers[qKey];
                 const isAnswered = chosen !== undefined;
@@ -2006,6 +2036,7 @@
         });
       });
 
+      bindEra1Interactions(container);
       container.querySelectorAll('.quiz-opt').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.quizAnswers[btn.dataset.qkey] = Number(btn.dataset.oidx);
@@ -3594,6 +3625,168 @@
       renderGoDeeper();
     }
 
+    // Era 1 guides and comprehension pool: generated from build_src/content_think.py; every statement is logged in docs/verification/era-1-log.md
+    const THINK_IT = [{"id": "era-1-t0", "q": "Genesis 12:1–3 tells of God calling one man, Abram, and promising that all the families of the earth will be blessed through him. What does the text say about how that blessing is meant to reach others, and what does it leave unsaid about why it begins with one man?", "parts": {"says": [{"t": "says", "text": "God tells Abram to leave his country, his kindred, and his father’s household for a land God will show him, and promises to make him into a great nation.", "refs": ["Genesis 12:1-2"]}, {"t": "says", "text": "God says he will bless those who bless Abram and curse those who curse him.", "refs": ["Genesis 12:3"]}, {"t": "says", "text": "God says all the families of the earth will be blessed through Abram.", "refs": ["Genesis 12:3"]}, {"t": "says", "text": "The promise of blessing for the nations is repeated to Isaac and to Jacob, where it is tied to their offspring.", "refs": ["Genesis 26:2-4", "Genesis 28:13-14"]}, {"t": "says", "text": "God says Abraham will become a great nation through whom all the nations of the earth will be blessed, and gives a purpose: that Abraham will command his children and his household after him to keep the way of the LORD by doing what is right and just.", "refs": ["Genesis 18:18-19"]}, {"t": "says", "text": "Galatians says Scripture foretold the gospel to Abraham with the words “All nations will be blessed through you.”", "refs": ["Galatians 3:8"]}], "tension": [{"t": "says", "text": "The promise reaches “all the families of the earth,” yet it is spoken to one man and tied to a great nation from him.", "refs": ["Genesis 12:2-3"]}, {"t": "says", "text": "Abram asks Sarai to say she is his sister; she is taken into Pharaoh’s palace, and the LORD afflicts Pharaoh and his household with plagues.", "refs": ["Genesis 12:11-13", "Genesis 12:15", "Genesis 12:17"]}, {"t": "says", "text": "Joshua says Terah, Abraham’s father, lived beyond the Euphrates and worshiped other gods.", "refs": ["Joshua 24:2"]}, {"t": "says", "text": "Melchizedek, king of Salem and priest of God Most High, blesses Abram.", "refs": ["Genesis 14:18-20"]}], "traditions": [{"t": "trad", "text": "The Catechism says God calls Abram “in order to gather together scattered humanity,” and that Abraham’s descendants would be called to prepare for the day when God would gather all his children into the unity of the Church.", "refs": ["Genesis 12:1-3"], "tradition": "Catholic", "src": {"label": "Catechism of the Catholic Church §59–60", "url": "https://www.vatican.va/archive/ENG0015/__PG.HTM"}}, {"t": "trad", "text": "The Orthodox Church in America teaches that God made “the first promise of His salvation of all the people of the earth” to Abraham, and that the fulfillment of the promise comes in Jesus Christ.", "refs": ["Genesis 12:1-3"], "tradition": "Orthodox", "src": {"label": "Orthodox Church in America, The Orthodox Faith: Abraham", "url": "https://www.oca.org/orthodoxy/the-orthodox-faith/doctrine-scripture/salvation-history/abraham"}}, {"t": "trad", "text": "Rashi gives as the plain sense of “and in you shall be blessed” that a man will say to his son, “May you become like Abraham.”", "refs": ["Genesis 12:3"], "tradition": "Jewish", "src": {"label": "Rashi on Genesis 12:3 (Sefaria)", "url": "https://www.sefaria.org/Rashi_on_Genesis.12.3"}}], "open": [{"t": "silent", "text": "Genesis 12:1–3 does not give a reason for choosing Abram.", "refs": ["Genesis 12:1-3"]}, {"t": "tn", "text": "In Genesis 12:2 the NLT reads “you will be a blessing to others.” The Hebrew reads “be a blessing,” with no word for “others,” as KJV, ASV, YLT, WEB, and BSB render it. Genesis 12:3 then says all the families of the earth will be blessed through Abram.", "refs": ["Genesis 12:2", "Genesis 12:3"], "compare": "Genesis 12:2", "lex": "Strong’s H1293 (berakah): “benediction; by implication prosperity”"}, {"t": "tn", "text": "In Genesis 18:19 the NLT reads “I have singled him out.” The Hebrew verb is the common word for “know.” KJV reads “I know him,” and ASV, YLT, and WEB read “I have known him.” BSB reads “I have chosen him.”", "refs": ["Genesis 18:19"], "compare": "Genesis 18:19", "lex": "Strong’s H3045 (yada): “to know (properly, to ascertain by seeing); used in a great variety of senses”"}, {"t": "silent", "text": "Genesis 12:1–3 does not mention Babel, so it does not say whether the call is a response to the scattering in Genesis 11:8–9.", "refs": ["Genesis 12:1-3", "Genesis 11:8-9"]}, {"t": "silent", "text": "Genesis 12:3 does not say how the blessing reaches the other families; it says only that they will be blessed “through” Abram.", "refs": ["Genesis 12:3"]}], "next": [{"t": "q", "text": "Read Genesis 12:3 and Genesis 18:18–19 together. What does each say about the purpose of the promise, and what does each leave unsaid?", "refs": ["Genesis 12:3", "Genesis 18:18-19"]}, {"t": "q", "text": "Compare Genesis 12:3 with Genesis 28:14. What stays the same in how the promise is stated, and what is added?", "refs": ["Genesis 12:3", "Genesis 28:14"]}]}}, {"id": "era-1-t1", "q": "In God’s speeches in Job 38:1–41:34, God does not tell Job why he suffered; he asks Job questions, including questions about the earth’s foundations, the sea, and wild animals. How does Job respond in Job 42:1–6, and what do you make of that response?", "parts": {"says": [{"t": "says", "text": "The LORD answers Job out of the whirlwind and asks, “Where were you when I laid the foundations of the earth?”", "refs": ["Job 38:1", "Job 38:4"]}, {"t": "says", "text": "God’s speeches turn to the sea and its boundaries, to lions and ravens, to Behemoth, and to Leviathan.", "refs": ["Job 38:8-11", "Job 38:39-41", "Job 40:15", "Job 41:1"]}, {"t": "says", "text": "Job places his hand over his mouth, and later says he knows God can do all things and that he spoke of things he did not understand.", "refs": ["Job 40:4", "Job 42:2-3"]}, {"t": "says", "text": "Job says that his ears had heard of God, but now his eyes have seen him.", "refs": ["Job 42:5"]}, {"t": "says", "text": "The LORD tells Eliphaz that he and his two friends have not spoken about him accurately, as his servant Job has.", "refs": ["Job 42:7"]}], "tension": [{"t": "says", "text": "Job says he wants to speak to the Almighty and argue his case before God.", "refs": ["Job 13:3", "Job 23:3-4"]}, {"t": "says", "text": "Eliphaz says the innocent do not perish and that those who sow trouble reap it, while Job says he will maintain his integrity until he dies.", "refs": ["Job 4:7-8", "Job 27:5-6"]}, {"t": "says", "text": "In the opening scenes the LORD calls Job blameless and upright, and tells Satan that he incited the LORD against Job “to ruin him without cause.”", "refs": ["Job 1:8", "Job 2:3"]}, {"t": "says", "text": "God asks Job, “Would you really annul My justice?” and later says Job has spoken about him accurately.", "refs": ["Job 40:8", "Job 42:7"]}], "traditions": [{"t": "trad", "text": "The Talmud records Rabba linking Job’s complaint about a tempest with God’s answer “out of the tempest”: Job asked whether God had confused Job with an enemy, and God’s answer is read as saying that he does not confuse even hairs or drops of water.", "refs": ["Job 9:17", "Job 38:1"], "tradition": "Jewish", "src": {"label": "Babylonian Talmud, Bava Batra 16a (Sefaria)", "url": "https://www.sefaria.org/Bava_Batra.16a"}}, {"t": "trad", "text": "The same Talmud discussion records a disagreement over Job 9:24: Rava says Job sinned in his heart, and Abaye says Job was referring only to Satan.", "refs": ["Job 9:24"], "tradition": "Jewish", "src": {"label": "Babylonian Talmud, Bava Batra 16a (Sefaria)", "url": "https://www.sefaria.org/Bava_Batra.16a"}}, {"t": "trad", "text": "John Paul II’s Salvifici Doloris says the Book of Job shows that not all suffering is a consequence of a fault, and that the book poses the question of the “why” of suffering but “does not yet give the solution to the problem.”", "refs": ["Job 1:8", "Job 42:7"], "tradition": "Catholic", "src": {"label": "John Paul II, Salvifici Doloris (1984), §§10–12", "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1984/documents/hf_jp-ii_apl_11021984_salvifici-doloris.html"}}, {"t": "trad", "text": "The Orthodox Church in America lists Job 38:1–23 and Job 42:1–5 among the readings for Holy Thursday. The source records the reading, not an interpretation of it.", "refs": ["Job 38:1-23", "Job 42:1-5"], "tradition": "Orthodox", "src": {"label": "Orthodox Church in America, Scripture readings for Holy Thursday", "url": "https://www.oca.org/readings/daily/2026/04/09"}}], "open": [{"t": "silent", "text": "In God’s speeches in Job 38:1–41:34, God does not tell Job why he suffered.", "refs": ["Job 38:1-41:34"]}, {"t": "silent", "text": "After chapter 2 the book never mentions Satan again, and God’s speeches from the whirlwind do not mention him.", "refs": ["Job 2:7", "Job 38:1-41:34"]}, {"t": "silent", "text": "The text does not say whether Job ever learns of the exchange between the LORD and Satan in Job 1–2.", "refs": ["Job 1:6-12", "Job 2:1-7"]}, {"t": "tn", "text": "In Job 42:6 the Hebrew verb behind “despise” or “abhor” has no stated object. KJV and ASV supply “myself” in brackets, YLT supplies “it” in brackets, and BSB and WEB read “myself.” The NLT reads “I take back everything I said.”", "refs": ["Job 42:6"], "compare": "Job 42:6", "lex": "Strong’s H3988 (ma’as): “to spurn; also (intransitively) to disappear”; H5162 (nacham): “to sigh … to be sorry … to pity, console or (reflexively) rue”"}], "next": [{"t": "q", "text": "What did Job ask for in Job 13:3, and what does he say in Job 42:5?", "refs": ["Job 13:3", "Job 42:5"]}, {"t": "q", "text": "In Job 42:7 God says Job spoke about him accurately, and in Job 42:3 Job says he spoke of things he did not understand. How might both be true?", "refs": ["Job 42:3", "Job 42:7"]}]}}];
+    const QUIZ_ERA1 = [{"id": "qz01", "q": "On which day does Genesis 1 say God created humankind?", "opts": ["The third day", "The sixth day", "The seventh day"], "ok": 1, "expl": "Genesis 1:26–31 records God making humankind in his image, and the section closes with “the sixth day.” On the third day (Genesis 1:9–13) dry land and plants appear; on the seventh day (Genesis 2:2–3) God rests.", "refs": ["Genesis 1:26-31", "Genesis 1:9-13", "Genesis 2:2-3"]}, {"id": "qz02", "q": "Which tree does God tell the man not to eat from in Genesis 2:16–17?", "opts": ["Every tree in the garden", "The tree of the knowledge of good and evil", "The tree of life"], "ok": 1, "expl": "God says the man may eat freely from every tree of the garden except one: the tree of the knowledge of good and evil (Genesis 2:16–17). The tree of life stood in the middle of the garden too (Genesis 2:9).", "refs": ["Genesis 2:16-17", "Genesis 2:9"]}, {"id": "qz03", "q": "When the LORD God asks what they have done, what do the man and the woman each say (Genesis 3:11–13)?", "opts": ["Both say the serpent made them eat.", "Both deny that they ate the fruit.", "The man points to the woman, and the woman points to the serpent."], "ok": 2, "expl": "The man says, “The woman whom You gave me, she gave me fruit from the tree, and I ate it,” and the woman says, “The serpent deceived me, and I ate” (Genesis 3:12–13). Both say they ate.", "refs": ["Genesis 3:12-13"]}, {"id": "qz04", "q": "When the LORD asks Cain where his brother Abel is, what does Cain answer (Genesis 4:9)?", "opts": ["He says he does not know and asks, “Am I my brother’s keeper?”", "He says Abel has gone to the land of Nod.", "He confesses at once and asks for mercy."], "ok": 0, "expl": "After killing Abel in the field, Cain answers, “I do not know!” and asks, “Am I my brother’s keeper?” (Genesis 4:8–9). Nod is where Cain himself later settles (Genesis 4:16).", "refs": ["Genesis 4:8-9", "Genesis 4:16"]}, {"id": "qz05", "q": "What does God give as the sign of his covenant with Noah and every living creature (Genesis 9)?", "opts": ["A pillar of stones", "The rainbow", "Circumcision"], "ok": 1, "expl": "God says, “I have set My rainbow in the clouds, and it will be a sign of the covenant between Me and the earth” (Genesis 9:12–17). Circumcision is the sign God names later, for the covenant with Abraham (Genesis 17:10–11).", "refs": ["Genesis 9:12-17", "Genesis 17:10-11"]}, {"id": "qz06", "q": "What happens at Babel in Genesis 11?", "opts": ["The LORD destroys the city with a flood.", "God commands the people to build a tower to reach heaven.", "The people propose building a city with a tower, and the LORD scatters them over the earth."], "ok": 2, "expl": "The people say to one another, “let us build for ourselves a city with a tower,” and the LORD scatters them over the face of all the earth (Genesis 11:3–4, 8–9). The proposal is theirs, and the scattering, not a flood, ends the building.", "refs": ["Genesis 11:3-4", "Genesis 11:8-9"]}, {"id": "qz07", "q": "Which New Testament letter quotes a prophecy of “Enoch, the seventh from Adam”?", "opts": ["Jude", "Titus", "Philemon"], "ok": 0, "expl": "Jude 1:14–15 says Enoch, the seventh from Adam, prophesied about the Lord coming with his holy ones to judge. Extra-canonical note: the prophecy Jude quotes closely matches 1 Enoch 1:9, and 1 Enoch is not in the Protestant or Catholic Bible. Neither Philemon nor Titus mentions Enoch.", "refs": ["Jude 1:14-15"], "src": {"label": "1 Enoch 1:9, R. H. Charles translation (1917)", "url": "https://sacred-texts.com/bib/boe/boe004.htm"}}, {"id": "qz08", "q": "Genesis 5:21–24 gives the Bible’s own account of Enoch. Which statement matches it?", "opts": ["Enoch built the ark.", "Enoch lived 365 years and walked with God, and then he was no more, because God took him.", "Enoch lived 969 years."], "ok": 1, "expl": "Genesis 5:23–24 says Enoch lived 365 years, walked with God, and was no more because God took him. Methuselah, his son, lived 969 years (Genesis 5:27), and God told Noah, not Enoch, to build the ark (Genesis 6:13–22).", "refs": ["Genesis 5:21-24", "Genesis 5:27", "Genesis 6:13-22"]}, {"id": "qz09", "q": "How does the LORD describe Job in Job 1:8?", "opts": ["A man of great wealth but poor character", "A man who is wise but cares nothing about God", "A man who is blameless and upright, who fears God and shuns evil"], "ok": 2, "expl": "The LORD says there is no one on earth like Job, “a man who is blameless and upright, who fears God and shuns evil” (Job 1:8). Job 1:1 describes him the same way.", "refs": ["Job 1:8", "Job 1:1"]}, {"id": "qz10", "q": "How do Job’s three friends first respond when they come to him (Job 2:11–13)?", "opts": ["They sit on the ground with him for seven days and seven nights, and no one speaks.", "They tell him his suffering must be the result of his sin.", "They urge him to curse God and die."], "ok": 0, "expl": "They sit with Job on the ground seven days and seven nights, and “no one spoke a word to him” (Job 2:11–13). The words “curse God and die” are spoken by Job’s wife (Job 2:9).", "refs": ["Job 2:11-13", "Job 2:9"]}, {"id": "qz11", "q": "How does the LORD begin to answer Job in Job 38:1–4?", "opts": ["Through Elihu, asking whether Job still trusts him", "Out of the whirlwind, asking where Job was when he laid the foundations of the earth", "In a dream at night, asking why Job sinned"], "ok": 1, "expl": "The LORD answers Job “out of the whirlwind” and asks, “Where were you when I laid the foundations of the earth?” (Job 38:1–4). It is God who answers Job directly, not a dream or Elihu.", "refs": ["Job 38:1-4"]}, {"id": "qz12", "q": "In Job 42:7, to whom does the LORD say, “My wrath is kindled against you and your two friends”?", "opts": ["Job", "Elihu the Buzite", "Eliphaz the Temanite"], "ok": 2, "expl": "The LORD says this to Eliphaz the Temanite, and adds, “you have not spoken about Me accurately, as My servant Job has” (Job 42:7). Job is called “My servant” in the same verse, and Elihu is not mentioned there.", "refs": ["Job 42:7"]}, {"id": "qz13", "q": "According to Job 42:10, when does the LORD restore Job’s prosperity?", "opts": ["After Job prayed for his friends", "After Job cursed the day of his birth", "Before the LORD speaks to Job out of the whirlwind"], "ok": 0, "expl": "Job 42:10 says, “After Job had prayed for his friends, the LORD restored his prosperity and doubled his former possessions.” Job’s cry about the day of his birth comes much earlier, in Job 3.", "refs": ["Job 42:10", "Job 3:1"]}, {"id": "qz14", "q": "In which part of the book of Job does Satan appear?", "opts": ["In God’s speeches from the whirlwind", "In the heavenly scenes in chapters 1–2", "In the friends’ speeches in chapters 4–25"], "ok": 1, "expl": "Satan appears before the LORD in Job 1:6–12 and Job 2:1–7. He is not mentioned in the friends’ speeches in chapters 4–25 or in God’s speeches in Job 38:1–41:34.", "refs": ["Job 1:6-12", "Job 2:1-7"]}, {"id": "qz15", "q": "In Genesis 12:3, what does God say will happen through Abram?", "opts": ["Those who bless Abram will be cursed.", "Only Abram’s own household will be blessed.", "All the families of the earth will be blessed through him."], "ok": 2, "expl": "God says, “all the families of the earth will be blessed through you” (Genesis 12:3). In the same verse God says he will bless those who bless Abram.", "refs": ["Genesis 12:3"]}, {"id": "qz16", "q": "In Genesis 15:6, what does the LORD credit to Abram as righteousness?", "opts": ["His belief in the LORD", "His circumcision", "His offering of Isaac"], "ok": 0, "expl": "Genesis 15:6 says, “Abram believed the LORD, and it was credited to him as righteousness.” Circumcision is commanded later (Genesis 17:10–11), and the offering of Isaac comes later still (Genesis 22).", "refs": ["Genesis 15:6", "Genesis 17:10-11", "Genesis 22:1-2"]}, {"id": "qz17", "q": "What does God name as the sign of his covenant with Abraham in Genesis 17?", "opts": ["The rainbow", "Circumcision", "The seventh day"], "ok": 1, "expl": "God says every male must be circumcised, and this “will be a sign of the covenant between Me and you” (Genesis 17:10–11). The rainbow is the sign of the covenant with Noah (Genesis 9:12–13).", "refs": ["Genesis 17:10-11", "Genesis 9:12-13"]}, {"id": "qz18", "q": "In Genesis 22:11–13, who stops Abraham, and what does Abraham offer instead of Isaac?", "opts": ["Isaac is offered and then restored to life.", "Sarah stops him, and he offers a lamb.", "The angel of the LORD calls from heaven, and Abraham offers a ram caught in a thicket."], "ok": 2, "expl": "The angel of the LORD calls to Abraham from heaven, says, “Do not lay a hand on the boy,” and Abraham offers a ram caught in a thicket (Genesis 22:11–13).", "refs": ["Genesis 22:11-13"]}, {"id": "qz19", "q": "What new name does Jacob receive after wrestling until daybreak (Genesis 32:24–28)?", "opts": ["Israel", "Abraham", "Isaac"], "ok": 0, "expl": "The man says, “Your name will no longer be Jacob, but Israel” (Genesis 32:28). The name Abraham was given to Abram (Genesis 17:5), and Isaac is Jacob’s father.", "refs": ["Genesis 32:24-28", "Genesis 17:5"]}, {"id": "qz20", "q": "What does Joseph tell his brothers in Genesis 50:19–20?", "opts": ["That God was not involved in what happened", "That they intended harm, but God intended it for good", "That he will repay them for what they did"], "ok": 1, "expl": "Joseph says, “what you intended against me for evil, God intended for good” (Genesis 50:20). He tells them not to be afraid and promises to provide for them (Genesis 50:19–21).", "refs": ["Genesis 50:19-21"]}];
+    // =========================================================================
+    // ERA 1: "THINK IT THROUGH" GUIDES AND COMPREHENSION CHECK (pre-written, verified content)
+    // =========================================================================
+    const TI_PARTS = [
+      { key: 'says', n: 1, title: 'What the text says', note: 'Key verses bearing on the question, linked to the NLT.' },
+      { key: 'tension', n: 2, title: 'The tension', note: 'What makes the question hard: passages that seem to pull in different directions.' },
+      { key: 'traditions', n: 3, title: 'How traditions have approached it', note: 'Brief and labeled, each from that tradition’s own official or primary source. Listing is not ranking.' },
+      { key: 'open', n: 4, title: 'What the text leaves open', note: 'Where Scripture is silent, or where a translation choice matters.' },
+      { key: 'next', n: 5, title: 'A next step', note: 'One or two smaller questions to help you reason.' }
+    ];
+    const TI_FRAMING = 'These questions are for reflection. Many have no single agreed answer; the guides show what Scripture says, where it’s silent, and how traditions have read it, so you can think it through yourself.';
+    const ti = { open: {}, focus: null };
+    const QP_BATCH = 2;
+    const QP_KEY = (i) => `era-1-q${100 + i}`;
+    let qpLive = null;
+
+    function tiGuideHtml(g, idx) {
+      const open = !!ti.open[g.id];
+      const parts = TI_PARTS.map((p) => {
+        const items = (g.parts[p.key] || []);
+        if (!items.length) return '';
+        return `
+          <section class="ti-part" aria-labelledby="ti-h-${idx}-${p.key}">
+            <h5 id="ti-h-${idx}-${p.key}" class="ti-part-h"><span class="ti-n">${p.n}</span> ${gdEsc(p.title)}</h5>
+            <p class="ti-part-note">${gdEsc(p.note)}</p>
+            <ul class="gd-list">${items.map((it) => gdItemHtml(it, 'Era 1 · Think it through')).join('')}</ul>
+          </section>`;
+      }).join('');
+      return `
+        <div class="ti-wrap">
+          <button type="button" class="ti-btn" data-ti="${g.id}" aria-expanded="${open}" aria-controls="ti-panel-${idx}">
+            <span class="ti-sign" aria-hidden="true">${open ? '−' : '+'}</span> Think it through
+          </button>
+          <div id="ti-panel-${idx}" class="ti-panel" ${open ? '' : 'hidden'}>
+            <p class="ti-intro">This is a guide, not an answer. It shows what the text says, where it pulls in different directions, how traditions have approached it, and what is left open.</p>
+            ${parts}
+            <div class="gd-level-foot"><span></span><a class="gd-report" href="${gdReportUrl('Era 1 · Think it through', g.q.slice(0, 70))}" target="_blank" rel="noopener">Report a possible error</a></div>
+          </div>
+        </div>`;
+    }
+    function socraticHtml(mod) {
+      if (mod.id !== 'era-1' || !THINK_IT.length) {
+        return `<ol class="mt-3.5 space-y-3">${mod.socraticQuestions.map((q, i) => `
+          <li class="flex gap-3 rounded-xl border border-stone-200 bg-stone-50/50 p-3.5 text-sm leading-relaxed text-stone-700">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-100 text-xs font-bold text-amber-900">${i + 1}</span>
+            <span>${q}</span>
+          </li>`).join('')}</ol>
+          <p class="ti-later">Think-it-through guides for this era are coming later.</p>`;
+      }
+      return `
+        <p class="ti-framing">${gdEsc(TI_FRAMING)}</p>
+        <ol class="mt-3.5 space-y-3">${THINK_IT.map((g, i) => `
+          <li class="rounded-xl border border-stone-200 bg-stone-50/50 p-3.5 text-sm leading-relaxed text-stone-700">
+            <div class="flex gap-3">
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-100 text-xs font-bold text-amber-900">${i + 1}</span>
+              <span>${gdEsc(g.q)}</span>
+            </div>
+            ${tiGuideHtml(g, i)}
+          </li>`).join('')}</ol>`;
+    }
+
+    // ---------- Comprehension Check (Era 1 pool, shown two at a time) ----------
+    function qpAnswers() {
+      let answered = 0, correct = 0, maxIdx = -1;
+      QUIZ_ERA1.forEach((q, i) => {
+        const a = state.quizAnswers[QP_KEY(i)];
+        if (Number.isInteger(a)) { answered++; maxIdx = i; if (a === q.ok) correct++; }
+      });
+      return { answered, correct, maxIdx };
+    }
+    function qpBatchIndex() {
+      const st = qpAnswers();
+      const stored = Number.isInteger(state.quizBatch && state.quizBatch['era-1']) ? state.quizBatch['era-1'] : 0;
+      return Math.min(Math.max(stored, st.maxIdx < 0 ? 0 : Math.floor(st.maxIdx / QP_BATCH)), Math.ceil(QUIZ_ERA1.length / QP_BATCH) - 1);
+    }
+    function qpQuestionHtml(q, i) {
+      const chosen = state.quizAnswers[QP_KEY(i)];
+      const done = Number.isInteger(chosen);
+      const opts = q.opts.map((o, j) => {
+        let cls = 'qp-opt';
+        if (done) { if (j === q.ok) cls += ' qp-correct'; else if (j === chosen) cls += ' qp-wrong'; }
+        return `<button type="button" class="${cls}" data-qid="${q.id}" data-qi="${i}" data-oidx="${j}" aria-pressed="${done && j === chosen}" ${done ? 'aria-disabled="true"' : ''}>
+            <span class="qp-letter" aria-hidden="true">${'ABC'[j]}</span><span>${gdEsc(o)}</span>${done && j === q.ok ? '<span class="qp-tag"> (correct answer)</span>' : ''}${done && j === chosen && j !== q.ok ? '<span class="qp-tag"> (your answer)</span>' : ''}
+          </button>`;
+      }).join('');
+      const refs = q.refs.map((r) => `<a class="gd-ref" href="${bgUrl(r)}" target="_blank" rel="noopener">${gdEsc(gdRefLabel(r))}</a>`).join(' ');
+      const src = q.src ? ` <span class="gd-src">Source: <a href="${gdEsc(q.src.url)}" target="_blank" rel="noopener">${gdEsc(q.src.label)}</a></span>` : '';
+      const fb = done ? `
+        <div class="qp-feedback" role="group" aria-label="Answer explanation">
+          <p><strong>${chosen === q.ok ? 'Correct.' : 'Not quite.'}</strong> ${gdEsc(q.expl)}</p>
+          <div class="gd-refs">Scripture: ${refs}${src}</div>
+        </div>` : '';
+      return `
+        <div class="qp-q" role="group" aria-labelledby="qp-l-${q.id}">
+          <p id="qp-l-${q.id}" class="qp-legend" tabindex="-1">${i + 1}. ${gdEsc(q.q)}</p>
+          <div class="qp-opts">${opts}</div>
+          ${fb}
+        </div>`;
+    }
+    function quizPoolHtml() {
+      const N = QUIZ_ERA1.length;
+      const b = qpBatchIndex();
+      const st = qpAnswers();
+      const start = b * QP_BATCH;
+      const shown = QUIZ_ERA1.slice(start, start + QP_BATCH);
+      const batchDone = shown.every((q, k) => Number.isInteger(state.quizAnswers[QP_KEY(start + k)]));
+      const last = start + QP_BATCH >= N;
+      let tail = '';
+      if (batchDone && !last) tail = `<div class="qp-more-row"><button type="button" class="gd-next-btn qp-more">Want two more?</button></div>`;
+      if (batchDone && last) {
+        tail = `
+          <div class="qp-wrap" role="group" aria-label="Wrap-up">
+            <p><strong>That is the whole check.</strong> You answered ${st.answered} of ${N} questions and got ${st.correct} right. Every answer above can be checked in the Scripture linked beside it. For the reasoning behind the passages, open Go Deeper for the same reading block.</p>
+            <button type="button" class="gd-tools-btn qp-restart">Start the check over</button>
+          </div>`;
+      }
+      return `
+        <p class="qp-what"><strong>What this does:</strong> a short check with one answer per question that can be checked against the Scripture cited. It does not grade interpretations. You see two questions at a time.</p>
+        <p class="qp-progress" id="qpProgress">${st.answered} of ${N} answered${st.answered ? ` · ${st.correct} correct` : ''}</p>
+        ${shown.map((q, k) => qpQuestionHtml(q, start + k)).join('')}
+        ${tail}`;
+    }
+    function bindEra1Interactions(container) {
+      if (!qpLive) {
+        qpLive = document.createElement('div');
+        qpLive.id = 'qpLive'; qpLive.setAttribute('role', 'status'); qpLive.setAttribute('aria-live', 'polite');
+        qpLive.className = 'qp-sr'; document.body.appendChild(qpLive);
+      }
+      container.querySelectorAll('.ti-btn').forEach((btn) => btn.addEventListener('click', () => {
+        const id = btn.dataset.ti; ti.open[id] = !ti.open[id];
+        const panel = document.getElementById(btn.getAttribute('aria-controls'));
+        btn.setAttribute('aria-expanded', String(!!ti.open[id]));
+        btn.querySelector('.ti-sign').textContent = ti.open[id] ? '−' : '+';
+        if (ti.open[id]) panel.removeAttribute('hidden'); else panel.setAttribute('hidden', '');
+      }));
+      container.querySelectorAll('.qp-opt').forEach((btn) => btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.qi);
+        if (Number.isInteger(state.quizAnswers[QP_KEY(i)])) return;
+        const j = Number(btn.dataset.oidx);
+        state.quizAnswers[QP_KEY(i)] = j; saveState();
+        ti.focus = `.qp-opt[data-qi="${i}"][data-oidx="${j}"]`;
+        qpLive.textContent = (j === QUIZ_ERA1[i].ok ? 'Correct. ' : 'Not quite. ') + QUIZ_ERA1[i].expl;
+        renderSeminarView();
+      }));
+      const more = container.querySelector('.qp-more');
+      if (more) more.addEventListener('click', () => {
+        state.quizBatch = state.quizBatch || {}; state.quizBatch['era-1'] = qpBatchIndex() + 1; saveState();
+        ti.focus = '.qp-legend'; renderSeminarView();
+        const lg = document.querySelectorAll('.qp-legend'); if (qpLive && lg[0]) qpLive.textContent = `Showing questions ${qpBatchIndex() * QP_BATCH + 1} and ${qpBatchIndex() * QP_BATCH + 2}.`;
+      });
+      const restart = container.querySelector('.qp-restart');
+      if (restart) restart.addEventListener('click', () => {
+        QUIZ_ERA1.forEach((q, i) => { delete state.quizAnswers[QP_KEY(i)]; });
+        state.quizBatch = state.quizBatch || {}; state.quizBatch['era-1'] = 0; saveState();
+        ti.focus = '.qp-legend'; renderSeminarView();
+      });
+      if (ti.focus) { const el = container.querySelector(ti.focus); ti.focus = null; if (el) el.focus(); }
+    }
+
     function fallbackCopy(text) {
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -3653,6 +3846,7 @@
         exportedAt: new Date().toISOString(),
         blockStatuses: state.blockStatuses,
         quizAnswers: state.quizAnswers,
+        quizBatch: state.quizBatch,
         selectedEraId: state.selectedEraId,
         selectedThreadId: state.selectedThreadId,
         selectedSeminarId: state.selectedSeminarId
@@ -3719,7 +3913,7 @@
       const msg = document.getElementById('importMessage');
       try {
         const obj = decodeInput(text);
-        const defaults = { ...state, blockStatuses: buildDefaultBlockStatuses(), quizAnswers: {} };
+        const defaults = { ...state, blockStatuses: buildDefaultBlockStatuses(), quizAnswers: {}, quizBatch: {} };
         state = sanitizeState({ ...state, ...obj, activeTab: 'timeline' }, defaults);
         saveState();
         renderAll();
@@ -3820,6 +4014,7 @@
     document.getElementById('resetConfirmBtn').addEventListener('click', () => {
       state.blockStatuses = buildDefaultBlockStatuses();
       state.quizAnswers = {};
+      state.quizBatch = {};
       saveState();
       resetConfirm.classList.add('hidden');
       renderAll();
