@@ -1,0 +1,123 @@
+# Era 7 Key Word Studies pool (Greek, Berean GNT). Verification log: docs/verification/era-7-wordstudies-log.md
+# Of the two cards already on the page, Pistis and Ekklesia are kept and re-verified, and their interpretive claims are cut.
+def S(text, refs, **kw): return ('says', text, refs, kw)
+def Z(text, refs, **kw): return ('silent', text, refs, kw)
+def TN(text, refs, w=None, nlt=None, **kw):
+    d = dict(kw); d['w'] = w or {}; d['nlt'] = nlt or []; return ('tn', text, refs, d)
+WORDS = [
+{ 'id': 'w01', 'block': 'e7-1', 'term': 'Koinōnia (“fellowship,” “partnership”)', 'lemma': 'κοινωνία', 'sn': ['G2842'], 'hebref': 'Acts 2:42', 'compare': 'Philippians 1:5', 'nlt': 'my partners',
+  'alt_rx': r'fellowship|partnership|contribution', 'witnesses': ['KJV', 'ASV', 'YLT', 'BSB'],
+  'lex': 'Strong’s G2842 (koinōnía): “partnership, i.e. (literally) participation, or (social) intercourse, or (pecuniary) benefaction”',
+  'lines': [
+    S('The first believers in Jerusalem “devoted themselves to the apostles’ teaching and to the fellowship, to the breaking of bread and to prayer.”', ['Acts 2:42']),
+    S('The same word names a gift of money in Romans 15:26: “a contribution for the poor among the saints in Jerusalem.”', ['Romans 15:26']),
+    TN('In Philippians 1:5 KJV and ASV read “fellowship,” BSB “partnership,” and YLT “contribution.” The NLT reads “you have been my partners.”', ['Philippians 1:5'],
+       w={'KJV': ('Philippians 1:5', 'fellowship'), 'BSB': ('Philippians 1:5', 'partnership'), 'YLT': ('Philippians 1:5', 'contribution')}, nlt=[('Philippians 1:5', 'you have been my partners')]),
+  ]},
+{ 'id': 'w02', 'block': 'e7-1', 'term': 'Christianos (“Christian”)', 'lemma': 'Χριστιανός', 'sn': ['G5546'], 'hebref': 'Acts 11:26', 'compare': 'Acts 11:26', 'nlt': 'first called Christians',
+  'alt_rx': r'Christians', 'witnesses': ['KJV', 'ASV', 'YLT', 'BSB'],
+  'lex': 'Strong’s G5546 (Christianós): “a Christian, i.e. follower of Christ”; “from G5547 (Χριστός)”',
+  'lines': [
+    S('“The disciples were first called Christians at Antioch.”', ['Acts 11:26']),
+    S('The word occurs only three times in the New Testament: Acts 11:26, King Agrippa’s question in Acts 26:28 (“Can you persuade me in such a short time to become a Christian?”), and 1 Peter 4:16 (“if you suffer as a Christian, do not be ashamed”).', ['Acts 11:26', 'Acts 26:28', '1 Peter 4:16']),
+  ]},
+{ 'id': 'w03', 'block': 'e7-2', 'term': 'Parousia (“coming,” “presence”)', 'lemma': 'παρουσία', 'sn': ['G3952'], 'hebref': '1 Thessalonians 4:15', 'compare': '1 Thessalonians 4:15', 'nlt': 'when the Lord returns',
+  'alt_rx': r'coming|presence', 'witnesses': ['KJV', 'ASV', 'YLT', 'BSB'],
+  'lex': 'Strong’s G3952 (parousía): “a being near, i.e. advent (often, return…)”; “from the present participle of G3918 (πάρειμι)”',
+  'lines': [
+    S('Paul writes that “we who are alive and remain until the coming of the Lord will by no means precede those who have fallen asleep.”', ['1 Thessalonians 4:15']),
+    S('The same noun is used of an ordinary arrival: God “comforted us by the arrival of Titus.”', ['2 Corinthians 7:6']),
+    TN('In 1 Thessalonians 4:15 KJV, ASV and BSB read “the coming of the Lord,” and YLT reads “the presence of the Lord.” The NLT reads “when the Lord returns.”', ['1 Thessalonians 4:15'],
+       w={'KJV': ('1 Thessalonians 4:15', 'the coming of the Lord'), 'BSB': ('1 Thessalonians 4:15', 'the coming of the Lord'), 'YLT': ('1 Thessalonians 4:15', 'the presence of the Lord')}, nlt=[('1 Thessalonians 4:15', 'when the Lord returns')]),
+  ]},
+{ 'id': 'w04', 'block': 'e7-2b', 'term': 'Ekklēsia (“assembly,” “church”)', 'lemma': 'ἐκκλησία', 'sn': ['G1577'], 'hebref': 'Acts 19:39', 'compare': 'Acts 19:39', 'nlt': 'a legal assembly',
+  'alt_rx': r'assembly', 'witnesses': ['KJV', 'ASV', 'YLT', 'BSB'],
+  'lex': 'Strong’s G1577 (ekklēsía): “a calling out, i.e. (concretely) a popular meeting, especially a religious congregation”; “from a compound of G1537 (ἐκ) and a derivative of G2564 (καλέω)”',
+  'lines': [
+    S('In Acts 19 the word is used three times of gatherings in Ephesus: “the assembly was in turmoil” (19:32), a matter “must be settled in a legal assembly” (19:39), and “he dismissed the assembly” (19:41).', ['Acts 19:32', 'Acts 19:39', 'Acts 19:41']),
+    S('Stephen uses it of Israel with Moses: “He was in the assembly in the wilderness.”', ['Acts 7:38']),
+    TN('In Acts 7:38 KJV and ASV read “the church in the wilderness,” and BSB and YLT read “the assembly in the wilderness.” The NLT reads “the assembly of God’s people in the wilderness.”', ['Acts 7:38'],
+       w={'KJV': ('Acts 7:38', 'the church in the wilderness'), 'BSB': ('Acts 7:38', 'the assembly in the wilderness'), 'YLT': ('Acts 7:38', 'the assembly in the wilderness')}, nlt=[('Acts 7:38', 'the assembly of God’s people in the wilderness')]),
+  ]},
+{ 'id': 'w05', 'block': 'e7-2b', 'term': 'Pistis (“faith,” “faithfulness”)', 'lemma': 'πίστις', 'sn': ['G4102'], 'hebref': 'Romans 3:3', 'compare': 'Romans 3:3', 'nlt': 'God will be unfaithful',
+  'alt_rx': r'faithfulness|faith of God', 'witnesses': ['KJV', 'ASV', 'YLT', 'BSB'],
+  'lex': 'Strong’s G4102 (pístis): “persuasion, i.e. credence; moral conviction (of religious truth, or the truthfulness of God or a religious teacher)… abstractly, constancy in such profession”',
+  'lines': [
+    S('In Romans 3:3 the noun is used of God himself: “Will their lack of faith nullify God’s faithfulness?”', ['Romans 3:3']),
+    TN('In Galatians 5:22 KJV and YLT list “faith” in the fruit of the Spirit, and ASV and BSB read “faithfulness.” The NLT reads “faithfulness.”', ['Galatians 5:22'],
+       w={'KJV': ('Galatians 5:22', 'faith'), 'YLT': ('Galatians 5:22', 'faith'), 'BSB': ('Galatians 5:22', 'faithfulness')}, nlt=[('Galatians 5:22', 'faithfulness')]),
+    TN('In Romans 3:3 KJV reads “the faith of God,” and ASV, YLT and BSB read “faithfulness.” The NLT reads “God will be unfaithful.”', ['Romans 3:3'],
+       w={'KJV': ('Romans 3:3', 'the faith of God'), 'ASV': ('Romans 3:3', 'the faithfulness of God'), 'BSB': ('Romans 3:3', 'God’s faithfulness')}, nlt=[('Romans 3:3', 'God will be unfaithful')]),
+  ]},
+{ 'id': 'w06', 'block': 'e7-2b', 'term': 'Charis and Charisma (“grace,” “gift”)', 'lemma': 'χάρις · χάρισμα', 'sn': ['G5485', 'G5486', 'G5483'], 'show': ['G5485', 'G5486'], 'hebref': 'Romans 12:6', 'compare': 'Romans 12:6', 'nlt': 'different gifts',
+  'alt_rx': r'gifts', 'witnesses': ['KJV', 'ASV', 'YLT', 'BSB'],
+  'lex': 'Strong’s G5485 (cháris): “graciousness (as gratifying), of manner or act”; G5486 (chárisma): “a (divine) gratuity… (specially), a (spiritual) endowment”; “from G5483”; G5483 (charízomai): “to grant as a favor… middle voice from G5485”',
+  'lines': [
+    S('Romans 12:6 puts the two words side by side: “We have different gifts according to the grace given us.”', ['Romans 12:6']),
+    S('“There are different gifts, but the same Spirit.”', ['1 Corinthians 12:4']),
+    S('“For it is by grace you have been saved through faith.”', ['Ephesians 2:8']),
+  ]},
+{ 'id': 'w07', 'block': 'e7-2b', 'term': 'Diakonos (“servant,” “deacon”)', 'lemma': 'διάκονος', 'sn': ['G1249'], 'hebref': 'Romans 16:1', 'compare': 'Romans 16:1', 'nlt': 'who is a deacon',
+  'alt_rx': r'servant|ministrant', 'witnesses': ['KJV', 'ASV', 'YLT', 'BSB'],
+  'lex': 'Strong’s G1249 (diákonos): “an attendant, i.e. (genitive case) a waiter (at table or in other menial duties); specially, a Christian teacher and pastor (technically, a deacon or deaconess)”',
+  'lines': [
+    S('At the wedding in Cana, Jesus’ mother speaks “to the servants”: “Do whatever He tells you.”', ['John 2:1-5']),
+    S('Jesus says, “whoever wants to become great among you must be your servant.”', ['Mark 10:43']),
+    S('Paul greets the church at Philippi “together with the overseers and deacons.”', ['Philippians 1:1']),
+    TN('In Romans 16:1, of Phoebe, KJV, ASV and BSB read “a servant of the church,” and YLT reads “a ministrant of the assembly.” The NLT reads “a deacon in the church.”', ['Romans 16:1'],
+       w={'KJV': ('Romans 16:1', 'a servant of the church'), 'BSB': ('Romans 16:1', 'a servant of the church'), 'YLT': ('Romans 16:1', 'a ministrant of the assembly')}, nlt=[('Romans 16:1', 'a deacon in the church')]),
+  ]},
+{ 'id': 'w08', 'block': 'e7-2b', 'term': 'Marana tha (Aramaic)', 'lemma': 'μαράνα θά', 'sn': ['G3134'], 'hebref': '1 Corinthians 16:22', 'compare': '1 Corinthians 16:22', 'nlt': 'Our Lord, come',
+  'alt_rx': r'Maranatha|Lord hath come|Come, O Lord', 'witnesses': ['KJV', 'ASV', 'YLT', 'BSB'],
+  'lex': 'Strong’s G3134 (marán athá): “maranatha, i.e. an exclamation of the approaching divine judgment”; “of Chaldee origin (meaning our Lord has come)”',
+  'lines': [
+    S('Near the end of 1 Corinthians, Paul writes this Aramaic phrase in Greek letters without translating it.', ['1 Corinthians 16:22']),
+    S('In Revelation 22:20 a similar prayer is written in Greek: “Come, Lord Jesus!”', ['Revelation 22:20']),
+    TN('In 1 Corinthians 16:22 KJV and ASV keep “Maranatha.” YLT reads “The Lord hath come!” (as Strong’s takes it), and BSB reads “Come, O Lord!” The NLT reads “Our Lord, come!”', ['1 Corinthians 16:22'],
+       w={'KJV': ('1 Corinthians 16:22', 'Maranatha'), 'ASV': ('1 Corinthians 16:22', 'Maranatha'), 'YLT': ('1 Corinthians 16:22', 'The Lord hath come'), 'BSB': ('1 Corinthians 16:22', 'Come, O Lord')}, nlt=[('1 Corinthians 16:22', 'Our Lord, come')]),
+  ]},
+{ 'id': 'w09', 'block': 'e7-3', 'term': 'Apostolos (“apostle,” “messenger”)', 'lemma': 'ἀπόστολος', 'sn': ['G652'], 'hebref': 'Philippians 2:25', 'compare': 'Philippians 2:25', 'nlt': 'your messenger',
+  'alt_rx': r'messenger|apostle', 'witnesses': ['KJV', 'ASV', 'YLT', 'BSB'],
+  'lex': 'Strong’s G652 (apóstolos): “a delegate; specially, an ambassador of the Gospel; officially a commissioner of Christ (“apostle”)”; “from G649 (ἀποστέλλω)”',
+  'lines': [
+    S('Paul opens Romans as “a servant of Christ Jesus, called to be an apostle.”', ['Romans 1:1']),
+    S('In Philippians 2:25 the same noun describes Epaphroditus, whom Paul calls the Philippians’ “messenger and minister to my needs.”', ['Philippians 2:25']),
+    S('Jesus uses it in John 13:16: “nor is a messenger greater than the one who sent him.”', ['John 13:16']),
+    TN('In Philippians 2:25 KJV, ASV and BSB read “your messenger,” and YLT reads “your apostle.” The NLT reads “your messenger.”', ['Philippians 2:25'],
+       w={'KJV': ('Philippians 2:25', 'your messenger'), 'BSB': ('Philippians 2:25', 'your messenger'), 'YLT': ('Philippians 2:25', 'your apostle')}, nlt=[('Philippians 2:25', 'your messenger')]),
+  ]},
+{ 'id': 'w10', 'block': 'e7-3', 'term': 'Hagioi (“saints,” “holy ones”)', 'lemma': 'ἅγιοι', 'sn': ['G40'], 'hebref': 'Philippians 1:1', 'compare': 'Philippians 1:1', 'nlt': 'God’s holy people',
+  'alt_rx': r'saints', 'witnesses': ['KJV', 'ASV', 'YLT', 'BSB'],
+  'lex': 'Strong’s G40 (hágios): “sacred (physically, pure, morally blameless or religious, ceremonially, consecrated)”',
+  'lines': [
+    S('Paul writes “To all the saints in Christ Jesus at Philippi.”', ['Philippians 1:1']),
+    S('Romans is addressed to all in Rome “who are loved by God and called to be saints.”', ['Romans 1:7']),
+    S('Strong’s lists the word’s uses as “holy” and “saint”; in these greetings it is plural and names all the believers addressed.', ['Philippians 1:1', 'Romans 1:7']),
+    TN('In Philippians 1:1 KJV, ASV, YLT and BSB read “the saints.” The NLT reads “God’s holy people.”', ['Philippians 1:1'],
+       w={'KJV': ('Philippians 1:1', 'the saints'), 'YLT': ('Philippians 1:1', 'the saints'), 'BSB': ('Philippians 1:1', 'the saints')}, nlt=[('Philippians 1:1', 'God’s holy people')]),
+  ]},
+{ 'id': 'w11', 'block': 'e7-4', 'term': 'Presbyteros (“elder”)', 'lemma': 'πρεσβύτερος', 'sn': ['G4245'], 'hebref': 'Titus 1:5', 'compare': 'Titus 1:5', 'nlt': 'appoint elders',
+  'alt_rx': r'elders', 'witnesses': ['KJV', 'ASV', 'YLT', 'BSB'],
+  'lex': 'Strong’s G4245 (presbýteros): “older; as noun, a senior”; “or Christian “presbyter””',
+  'lines': [
+    S('Titus is left in Crete to “appoint elders in every town.”', ['Titus 1:5']),
+    S('Paul and Barnabas “appointed elders for them in each church.”', ['Acts 14:23']),
+    S('The same word means simply an older man: “Do not rebuke an older man, but appeal to him as to a father.”', ['1 Timothy 5:1']),
+  ]},
+]
+LOG_META = {
+ 'era_label': 'Era 7', 'logfile': 'era-7-wordstudies-log.md', 'trlog': 'era-7-log.md',
+ 'blocks': [('e7-1', 'Acts 1–14; James'), ('e7-2', 'Acts 15–18; Galatians; 1–2 Thessalonians'), ('e7-2b', 'Acts 19–20; 1–2 Corinthians; Romans'), ('e7-3', 'Acts 21–28; Ephesians; Philippians; Colossians; Philemon'), ('e7-4', '1 Timothy; Titus; 1 Peter; 2 Timothy; 2 Peter'), ('e7-4b', 'Hebrews; Jude; 1–3 John'), ('e7-5', '3 Enoch (extra-canonical)')],
+ 'mech_rewrites': [],
+ 'orig_cut': [
+  ('Pistis (original card)', '“Carries both ‘trust/belief’ and ‘allegiance/faithfulness’—active loyalty to a King, not mere mental agreement with facts.”', 'NARROWED: the range “faith / faithfulness” is kept, shown in Romans 3:3 and Galatians 5:22 and in Strong’s (“credence… constancy in such profession”). “Allegiance,” “active loyalty to a King” and “not mere mental agreement” are interpretations not given in Strong’s or the verses, and are not carried over.'),
+  ('Ekklesia (original card)', '“In Greco-Roman cities, the civic ‘assembly’ of citizens called together to deliberate—reimagined as God’s counter-cultural civic assembly.”', 'NARROWED: the civic sense is kept, shown from Acts 19:32, 39, 41, where the word is used of the Ephesus crowd and a “legal assembly.” “Called together to deliberate” (as a general description of Greek cities) and “reimagined as God’s counter-cultural civic assembly” are background and interpretation, and are not carried over.'),
+ ],
+ 'not_drafted': [
+  ('agapē (“love”)', 'G26 is already a translation-note word in this era.'),
+  ('dikaioō (“justify”)', 'G1344 is already a translation-note word in this era.'),
+  ('episkopos (“overseer,” “bishop”)', 'G1985 is already a translation-note word in this era.'),
+  ('theopneustos (“God-breathed”)', 'G2315 is already a translation-note word in this era.'),
+  ('sarx (“flesh”)', 'G4561 is already a translation-note word in this era.'),
+  ('3 Enoch', 'No word study: 3 Enoch is a Hebrew work outside the Greek New Testament and the Hebrew Bible text used for these cards, and no Strong’s-tagged text is available for it.'),
+ ]}
