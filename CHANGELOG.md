@@ -5,6 +5,10 @@ The live page is `index.html`; the entries below dated before the 10:05 PM CST g
 
 ## 2026-12-10
 
+### Feedback tracking by Timestamp; Status and Decision note columns on the responses sheet
+- Responses sheet "Site Feedback Submissions (Responses)", tab "Form Responses 1": added **H = Status** (dropdown: Published, Declined, Deferred, Test (logged only)) and **I = Decision note**, to the right of the form-answer columns A–G.
+- Tracking switched from row numbers to the form's Timestamp: `docs/verification/feedback-state.json` is now `{"processed_timestamps": []}`; `docs/verification/feedback-log.md` has a Timestamp column; `docs/FEEDBACK_PROCESS.md` explains finding rows by Timestamp, the TEST rule (validated and logged, Status "Test (logged only)", never published), and that sorting or deleting rows is safe.
+
 ### Error reports now go to a Google Form; header link added
 - Every **Report a possible error** link now opens John's Google Form instead of a pre-filled GitHub issue (no GitHub account needed). The per-section links (Go Deeper layers, Think It Through, Key Word Studies) pre-fill **Which era?** and **Which section?** (dropdowns) and **Which item?**. The form entry ids are constants in `tools/gd_ui.js` (`REPORT_ENTRY_ERA`, `REPORT_ENTRY_SECTION`, `REPORT_ENTRY_ITEM`).
 - A small **Report a possible error** link was added to the page header (live and staging). It opens the plain form. The staging banner's link now opens the form too.
