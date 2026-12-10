@@ -60,8 +60,15 @@ async def run(b, vp, name):
             rec(q(f'guide {i+1} tradition items labelled and sourced'), await panel.locator('.gd-badge', has_text='Tradition ·').count() == len(trads) and all(t.get('src') for t in trads))
             rec(q(f'guide {i+1} no undefined/NaN/orig/audit text'), not re.search(r'undefined|NaN|\[object', ptxt))
             rep = await panel.locator('.gd-report').get_attribute('href')
-            lab = 'Bridge' if eid == 'era-bridge' else 'Era ' + eid[-1]
-            rec(q(f'guide {i+1} report link labelled'), lab in rep.replace('%C2%B7', '·') or lab.replace(' ', '%20') in rep, rep[:120])
+            # Google Form pre-fill: "Which era?" = the era's title (dropdown option text), "Which section?" = "Think It Through"
+            import urllib.parse as _up
+            _qq = _up.parse_qs(_up.urlparse(rep or '').query)
+            _era_title = await pg.evaluate("id=>{const e=ERAS.find(x=>x.id===id);return e?e.title:''}", eid)
+            ok_rep = (rep or '').startswith('https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform?usp=pp_url&') \
+                and _qq.get(await pg.evaluate('REPORT_ENTRY_ERA'), [''])[0] == _era_title \
+                and _qq.get(await pg.evaluate('REPORT_ENTRY_SECTION'), [''])[0] == 'Think It Through' \
+                and _qq.get(await pg.evaluate('REPORT_ENTRY_ITEM'), [''])[0]
+            rec(q(f'guide {i+1} report link opens the pre-filled Google Form (era, Think It Through, item)'), ok_rep, (rep or '')[:160])
             await btn.focus(); await pg.keyboard.press('Enter')
             rec(q(f'guide {i+1} Enter closes'), await st() == 'false' and not await panel.is_visible())
             await pg.keyboard.press('Space')

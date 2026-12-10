@@ -105,3 +105,4 @@
     .ws-more-row { margin-top: 6px; }
     .ws-end { font-size: 13px; color: #065f46; margin-bottom: 8px; }
     .ws-restart { border: 1px solid #6ee7b7; background: #fff; border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer; min-height: 40px; }
+    .gd-header-report { font-size: 11px; color: #78716c; text-decoration: underline; white-space: nowrap; }
