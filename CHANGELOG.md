@@ -5,6 +5,13 @@ The live page is `index.html`; the entries below dated before the 10:05 PM CST g
 
 ## 2026-12-10
 
+### 11:45 AM CST: "Your canon" filter, STAGING ONLY (`/preview/`; live `index.html` unchanged)
+- New **Your canon** picker in Start Here and beside the Canon Key in Reading Blocks: Protestant (66), Catholic, Eastern Orthodox, Ethiopian Orthodox, Show everything (default). Saved in its own `localStorage` key (`cts-canon-v1`); saved progress and backups are unchanged. It hides readings and quoted passages from books outside the chosen canon; 400-Year Context history always stays; 2 Enoch and 3 Enoch appear only under Show everything. Progress, era counts, Comprehension Check totals and Red Threads milestone counts follow the setting; statuses and answers for hidden items are kept.
+- Canon lists, sources (Westminster Confession 1.2–1.3; Catechism of the Catholic Church 120; OCA; American Bible Society chart; EOTC "The Canonical Books"; Cowley 1974; Wikipedia comparison table), what is tagged, counts per setting and 9 items for John's decision: [docs/CANON_FILTER.md](docs/CANON_FILTER.md).
+- Tagged by book: 7 reading blocks, 39 Go Deeper items, 6 Comprehension Check questions, 1 Key Word Studies line, 1 Think It Through guide (+2 items), 3 Red Threads nodes. One tagged item (era-5-t0, Greek Esther, a tradition statement) is left visible as a passing mention.
+- New files: `tools/canon_ui.js`, `tools/canon_build.py` (called by `tools/build_preview.py` only for the staging build), `tools/canon_test.py`. Rebuilding with `--live` gives a byte-identical `index.html`.
+- Tests on staging: canon test all 5 settings × desktop and mobile pass (Protestant: 0 deuterocanonical or extra-canonical items, badges or thread nodes; no page wider than the screen); Show everything counts unchanged: Go Deeper 1142/1142, Think it through and Comprehension Check 1384/1384, Key Word Studies 620/620, guides 518/518, toggles 173/173 desktop and 173/173 mobile, UI test no errors, go-live test 46/46. Live root: go-live test 44/44, UI test no errors.
+
 ### 11:15 AM CST: Search-engine tags, Google verification tag, and sitemap.xml
 - Search-engine tags added in the build (`tools/build_preview.py`), so every rebuild of the live root `index.html` and the staging copy `preview/index.html` keeps them. `archive/v2-index.html` is unchanged.
 - New page title: "Chronological Theology Studio – Free Bible Study from Creation to Revelation" (staging keeps its "STAGING · " prefix and `noindex` tag). New meta description (157 characters): "Free, non-denominational, chronological Bible study from Creation to Revelation. Scripture-first, with reading plans, word studies, and comprehension checks."
