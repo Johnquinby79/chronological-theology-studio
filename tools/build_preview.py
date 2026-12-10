@@ -147,14 +147,14 @@ rep('  </style>\n</head>', CSS + '  </style>\n</head>')
 
 # ---- search engines (SEO): title, description, canonical, social cards, structured data, verification placeholder
 # Added here, in the build, so every rebuild of preview/index.html and index.html keeps them. archive/v2-index.html stays read only.
-SITE_URL = 'https://johnquinby79.github.io/chronological-theology-studio/'
-SEO_TITLE = 'Chronological Theology Studio – Free Bible Study from Creation to Revelation'
+SITE_URL = 'https://theologytimeline.com/'
+SEO_TITLE = 'Theology Timeline Studio – Free Bible Study from Creation to Revelation'
 SEO_DESC = 'Free, non-denominational, chronological Bible study from Creation to Revelation. Readers can choose their canon: Protestant, Catholic, Orthodox, Ethiopian.'
 GOOGLE_VERIFICATION = '8o4kYf_4DfL9koNimxmvItY2iPpuSEnO51YyMf4RkDA'  # Google Search Console verification value (only the value, not the whole tag). Empty = the tag is left out.
 _ld = {
     '@context': 'https://schema.org',
     '@type': ['WebSite', 'LearningResource'],
-    'name': 'Chronological Theology Studio',
+    'name': 'Theology Timeline Studio',
     'alternateName': SEO_TITLE,
     'description': SEO_DESC,
     'url': SITE_URL,
@@ -166,7 +166,7 @@ SEO_HEAD = '\n'.join([
     '  <meta name="description" content="' + SEO_DESC + '" />',
     '  <link rel="canonical" href="' + SITE_URL + '" />',
     '  <meta property="og:type" content="website" />',
-    '  <meta property="og:site_name" content="Chronological Theology Studio" />',
+    '  <meta property="og:site_name" content="Theology Timeline Studio" />',
     '  <meta property="og:title" content="' + SEO_TITLE + '" />',
     '  <meta property="og:description" content="' + SEO_DESC + '" />',
     '  <meta property="og:url" content="' + SITE_URL + '" />',
@@ -196,8 +196,12 @@ if LIVE:
     rep(TITLE, '<title>' + SEO_TITLE + '</title>\n' + SEO_HEAD + FAVICON.rstrip('\n'))
 else:
     rep(TITLE, '<title>STAGING · ' + SEO_TITLE + '</title>\n  <meta name="robots" content="noindex" />\n' + SEO_HEAD + FAVICON.rstrip('\n'))
-    rep('  <!-- Top Navigation Header -->', '''  <div class="gd-preview-banner" role="note">Staging copy: changes are tried here before they go to the live site. It is not indexed and may be ahead of, or different from, the live page at <a href="https://johnquinby79.github.io/chronological-theology-studio/" target="_blank" rel="noopener">johnquinby79.github.io/chronological-theology-studio</a>. <a href="https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform" target="_blank" rel="noopener">Report a possible error</a></div>
+    rep('  <!-- Top Navigation Header -->', '''  <div class="gd-preview-banner" role="note">Staging copy: changes are tried here before they go to the live site. It is not indexed and may be ahead of, or different from, the live page at <a href="https://theologytimeline.com/" target="_blank" rel="noopener">theologytimeline.com</a>. <a href="https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform" target="_blank" rel="noopener">Report a possible error</a></div>
   <!-- Top Navigation Header -->''')
+# ---- name: the site is called "Theology Timeline Studio" (rebrand of 2026-12-10). archive/v2-index.html stays read only, so the build renames the visible headings.
+# Left as they were on purpose: APP_ID 'chronological-theology-studio' (the key for saved progress and backups) and the repository name.
+rep('sm:text-xl">Chronological Theology Studio</h1>', 'sm:text-xl">Theology Timeline Studio</h1>')
+rep('How to Use &amp; Navigate the Chronological Theology Studio</h2>', 'How to Use &amp; Navigate the Theology Timeline Studio</h2>')
 # ---- page header: small, unobtrusive "Report a possible error" link (plain Google Form, no pre-fill) on both live and staging
 HEADER_REPORT = '        <a id="headerReportLink" class="gd-header-report" href="https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform" target="_blank" rel="noopener">Report a possible error</a>\n'
 rep('        <span id="currentPositionHint" class="sr-only">Goes to this reading block in the Timeline</span>\n',
