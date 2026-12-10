@@ -2,6 +2,8 @@
 # Usage: python3 tools/tit_test.py <url>
 import asyncio, sys, re
 from playwright.async_api import async_playwright
+import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mode_check import mode_checks
 URL = sys.argv[1]
 R = []
 def rec(name, ok, info=''): R.append((name, bool(ok), info))
@@ -17,9 +19,7 @@ async def run(b, vp, name):
     await pg.goto(URL); await pg.evaluate('localStorage.clear()'); await pg.reload()
     await pg.click('#tab-seminar')
     p = lambda s: f'[{name}] {s}'
-    banner = await pg.inner_text('.gd-preview-banner')
-    rec(p('banner: Go Deeper, Think it through, Key Word Studies and Comprehension Check cover every era; still a preview'),
-        all(k in banner for k in ('Go Deeper', 'Think it through', 'Key Word Studies', 'Comprehension Check', 'every era', 'Bridge', 'preview pending go-live')) and 'Era 1 only' not in banner, banner[:300])
+    for n_, ok_, info_ in await mode_checks(pg, URL): rec(p(n_), ok_, info_)
     for eid in ERAS:
         if eid != 'era-1':
             await pg.click(f'[data-sem-id="{eid}"]')

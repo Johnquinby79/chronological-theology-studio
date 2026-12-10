@@ -2,6 +2,8 @@
 # Usage: python3 tools/gd_all_test.py <preview URL>
 import asyncio, sys, re
 from playwright.async_api import async_playwright
+import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mode_check import mode_checks
 URL = sys.argv[1]
 R = []
 def rec(name, ok, info=''):
@@ -89,8 +91,7 @@ async def run(b, vp, name, full):
     # block reading links for deuterocanonical blocks
     rd = await pg.evaluate("()=>[...document.querySelectorAll('a[href*=\"biblegateway\"]')].filter(a=>/Maccabees|Wisdom/.test(decodeURIComponent(a.href))).map(a=>a.href)")
     rec(f'[{name}] page links to Maccabees/Wisdom all NRSVUE', all('NRSVUE' in h for h in rd), [h for h in rd if 'NRSVUE' not in h][:3])
-    banner = await pg.inner_text('.gd-preview-banner')
-    rec(f'[{name}] banner text updated', 'every era' in banner and 'Key Word Studies' in banner and 'Comprehension Check' in banner and 'preview pending go-live' in banner and 'Era 1 only' not in banner, banner[:120])
+    for n_, ok_, info_ in await mode_checks(pg, URL): rec(f'[{name}] {n_}', ok_, info_)
     rec(f'[{name}] no page/console errors', not errs, errs[:3])
     await ctx.close()
 async def main():

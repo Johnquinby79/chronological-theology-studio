@@ -27,8 +27,8 @@ async def main():
         await pg.select_option('#gdEraSelect', 'era-2'); await pg.wait_for_timeout(150)
         print('era-2 empty msg:', await pg.locator('.gd-empty').count())
         await pg.select_option('#gdEraSelect', 'era-1'); await pg.wait_for_timeout(150)
-        await pg.screenshot(path='/workspace/theology-v3/shot_mobile_gd.png', full_page=False)
-        el = pg.locator('#goDeeperSection'); await el.screenshot(path='/workspace/theology-v3/shot_gd_section.png')
+        await pg.screenshot(path='/tmp/cts_shot_mobile_gd.png', full_page=False)
+        el = pg.locator('#goDeeperSection'); await el.screenshot(path='/tmp/cts_shot_gd_section.png')
         # prompt
         await pg.select_option('#promptBlockSelect', 'e1-2'); await pg.wait_for_timeout(100)
         txt = await pg.input_value('#generatedPromptPreview')
@@ -41,4 +41,5 @@ async def main():
         print('threads tab active:', await pg.get_attribute('#tab-threads', 'aria-selected'))
         print('errors:', errs)
         await b.close()
+        sys.exit(1 if errs else 0)
 asyncio.run(main())
