@@ -243,11 +243,49 @@ rep("overview: 'Omitted from the 66-book Protestant canon, these four centuries 
 rep('Standard Protestant reading plans jump straight from Malachi (~430 BCE) to the Gospels (~4 BCE).',
     'Standard Protestant reading plans jump straight from Malachi (~430 BCE) to the Gospels (~4 BCE). Those centuries are the intertestamental period, sometimes called the “400 years of silence.”')
 
-# ---- header badge colours (2026-12-10, staging only): background stone-900 -> neutral grey #4A4A4A, book amber-300 -> Bitcoin orange #F7931A,
-# to match the new site icon. The compiled Tailwind CSS has no arbitrary-colour classes for these, so an inline style sets them (it overrides the classes).
+# ---- grey header banner (2026-12-10, staging only; John reviews before live). Restyles the top header like og-image.png:
+# flat #4A4A4A banner, large Heroicons "book-open" outline in Bitcoin orange #F7931A (no badge square), large white serif title,
+# light-grey subtitle, progress pill and Report link restyled for grey, nav tabs light/white with an orange underline.
+# The brand row scrolls away; the tab bar is moved out of <header> into its own sticky wrapper, so only a slim grey bar stays.
+# The book stroke is set directly on the <svg> and <path> (stroke="#F7931A") and again in CSS with !important, so it no longer
+# depends on currentColor / text-amber-300.
 if ICON_IN_BUILD:
-    rep('<div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-stone-900 text-amber-300 shadow-sm">',
-        '<div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-stone-900 text-amber-300 shadow-sm" style="background-color:#4A4A4A;color:#F7931A">')
+    rep('<header class="sticky top-0 z-30 border-b border-stone-200/90 bg-[#FBF9F5]/95 backdrop-blur">',
+        '<header class="tts-brand">')
+    rep('<div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-stone-900 text-amber-300 shadow-sm">\n'
+        '          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">\n'
+        '            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />',
+        '<div class="tts-brand-book shrink-0" aria-hidden="true">\n'
+        '          <svg fill="none" viewBox="0 0 24 24" stroke="#F7931A" stroke-width="1.5">\n'
+        '            <path stroke="#F7931A" stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />')
+    rep('    <!-- Primary Tab Bar -->\n    <div class="mx-auto max-w-6xl px-4 sm:px-6">',
+        '  </header>\n\n  <!-- Primary Tab Bar (sticky grey bar) -->\n  <div class="tts-tabbar">\n    <div class="mx-auto max-w-6xl px-4 sm:px-6">')
+    rep('      </nav>\n\n    </div>\n  </header>',
+        '      </nav>\n\n    </div>\n  </div>')
+    rep('  </style>\n</head>', '''    /* Grey header banner (staging only) */
+    .tts-brand, .tts-tabbar { background-color: #4A4A4A; }
+    .tts-brand > div:first-child { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    .tts-brand-book { width: 3.5rem; height: 3.5rem; display: flex; align-items: center; justify-content: center; }
+    .tts-brand-book svg { width: 100%; height: 100%; }
+    .tts-brand-book svg, .tts-brand-book svg path { stroke: #F7931A !important; }
+    .tts-brand h1 { color: #FFFFFF !important; font-size: 2rem; line-height: 1.1; font-weight: 600; }
+    .tts-brand p { color: #D4D4D4 !important; font-size: 0.9rem; margin-top: 0.3rem; }
+    .tts-brand #jumpCurrentBtn { background-color: transparent !important; border-color: #F7931A !important; color: #FFFFFF !important; }
+    .tts-brand #jumpCurrentBtn:hover { background-color: rgba(247,147,26,0.16) !important; }
+    .tts-brand #jumpCurrentBtn > span:first-child { background-color: #F7931A !important; }
+    .tts-brand .gd-header-report { color: #D4D4D4 !important; text-decoration: underline; }
+    .tts-brand .gd-header-report:hover { color: #F7931A !important; }
+    .tts-tabbar { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .tts-tabbar .main-tab[aria-selected="false"] { color: #E5E5E5 !important; border-bottom-color: transparent !important; }
+    .tts-tabbar .main-tab[aria-selected="true"] { color: #FFFFFF !important; border-bottom-color: #F7931A !important; }
+    .tts-tabbar .main-tab:hover, .tts-tabbar .main-tab:focus-visible { color: #FFFFFF !important; border-bottom-color: #F7931A !important; }
+    @media (min-width: 640px) {
+      .tts-brand > div:first-child { padding-top: 1.75rem; padding-bottom: 1.5rem; }
+      .tts-brand-book { width: 5.5rem; height: 5.5rem; }
+      .tts-brand h1 { font-size: 3rem; }
+      .tts-brand p { font-size: 1.05rem; }
+    }
+''' + '  </style>\n</head>')
 
 # ---- page header: small, unobtrusive "Report a possible error" link (plain Google Form, no pre-fill) on both live and staging
 HEADER_REPORT = '        <a id="headerReportLink" class="gd-header-report" href="https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform" target="_blank" rel="noopener">Report a possible error</a>\n'
