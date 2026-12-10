@@ -1,4 +1,6 @@
 {
-  "processed_timestamps": [],
+  "processed_timestamps": [
+    "12/10/2026 10:15:43"
+  ],
   "note": "Timestamps (column A of the responses tab, exactly as displayed) of every form submission already decided and logged in feedback-log.md. A submission is new if its Timestamp is in neither this list nor the log. Rows may be sorted or deleted safely; never track by row position."
 }
