@@ -21,8 +21,18 @@ def texts(ref, names=('BSB', 'WEB', 'KJV', 'ASV', 'YLT')):
     return {n: ' '.join(T.text(n, k) or '' for k in verse_keys(ref)) for n in names}
 def nlt_text(ref): return ' '.join(tscan.nlt(T.label(k)) for k in verse_keys(ref))
 def present(ref, sn):
+    """Strong's number tagged in the Berean interlinear for the verse. The Berean tables carry no Strong's numbers for the
+    Aramaic portions (Daniel 2:4b-7:28, Ezra 4:8-6:18, 7:12-26, Jeremiah 10:11), so there the OSHB (WLC) lemma tagging is used."""
     il = T.interlinear(); L, n = sn[0], int(sn[1:])
-    return any(w[0] == L and w[1] == n for k in verse_keys(ref) for w in il.get(T.label(k), []))
+    if any(w[0] == L and w[1] == n for k in verse_keys(ref) for w in il.get(T.label(k), [])): return True
+    if L == 'H':
+        for k in verse_keys(ref):
+            ws = il.get(T.label(k), [])
+            if ws and all(w[0] == 'A' or w[1] is None for w in ws if w[0] != 'H'):
+                if any(w[0] == 'A' for w in ws):
+                    b = T.label(k).rsplit(' ', 1)[0]; c, v = k[1], k[2]
+                    if wlc.words(b, c, v, sn): return True
+    return False
 def occurrences(sn):
     il = T.interlinear(); L, n = sn[0], int(sn[1:]); out = []
     for lab, ws in il.items():
