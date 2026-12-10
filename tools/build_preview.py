@@ -148,6 +148,27 @@ rep('  </style>\n</head>', CSS + '  </style>\n</head>')
 # ---- search engines (SEO): title, description, canonical, social cards, structured data, verification placeholder
 # Added here, in the build, so every rebuild of preview/index.html and index.html keeps them. archive/v2-index.html stays read only.
 SITE_URL = 'https://theologytimeline.com/'
+# Site icon (favicon, Apple touch icon) and social link-preview image: the site's header badge (stone-900 rounded square,
+# Heroicons outline "book-open" in Bitcoin orange #F7931A). Files in the repo root, shared by staging and live.
+# Added 2026-12-10 on staging only. Set SITE_ICON_LIVE = True to include the same tags (and the orange header badge) in the live build.
+SITE_ICON_LIVE = False
+ICON_IN_BUILD = SITE_ICON_LIVE or not LIVE
+OG_IMAGE = 'https://theologytimeline.com/og-image.png'
+OG_IMAGE_ALT = 'Theology Timeline Studio: an orange open-book icon beside the site name on a dark grey background'
+ICON_LINKS = '\n'.join([
+    '  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />',
+    '  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />',
+    '  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />',
+    '  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />',
+]) + '\n'
+ICON_SOCIAL_TAGS = [
+    '  <meta property="og:image" content="' + OG_IMAGE + '" />',
+    '  <meta property="og:image:width" content="1200" />',
+    '  <meta property="og:image:height" content="630" />',
+    '  <meta property="og:image:alt" content="' + OG_IMAGE_ALT + '" />',
+    '  <meta name="twitter:image" content="' + OG_IMAGE + '" />',
+    '  <meta name="twitter:image:alt" content="' + OG_IMAGE_ALT + '" />',
+]
 SEO_TITLE = 'Theology Timeline Studio – Chronological Bible Study'
 SEO_DESC = 'Free, non-denominational, chronological Bible study from Creation to Revelation. Readers can choose their canon: Protestant, Catholic, Orthodox, Ethiopian.'
 GOOGLE_VERIFICATION = '8o4kYf_4DfL9koNimxmvItY2iPpuSEnO51YyMf4RkDA'  # Google Search Console verification value (only the value, not the whole tag). Empty = the tag is left out.
@@ -174,7 +195,9 @@ SEO_HEAD = '\n'.join([
     '  <meta property="og:description" content="' + SEO_DESC + '" />',
     '  <meta property="og:url" content="' + SITE_URL + '" />',
     '  <meta property="og:locale" content="en_US" />',
-    '  <meta name="twitter:card" content="summary" />',
+    # Link-preview image (staging only until John approves; a later --live build picks it up when SITE_ICON_LIVE = True)
+    *(ICON_SOCIAL_TAGS if ICON_IN_BUILD else []),
+    '  <meta name="twitter:card" content="' + ('summary_large_image' if ICON_IN_BUILD else 'summary') + '" />',
     '  <meta name="twitter:title" content="' + SEO_TITLE + '" />',
     '  <meta name="twitter:description" content="' + SEO_DESC + '" />',
     '  <script type="application/ld+json">',
@@ -194,9 +217,9 @@ rep('''    function bgUrl(query, version) {
 FAVICON = '  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%231c1917%27/%3E%3Cpath d=%27M7 8h8c2 0 3 1 3 3v13c0-2-1-3-3-3H7zM25 8h-8c-2 0-3 1-3 3v13c0-2 1-3 3-3h8z%27 fill=%27%23fde68a%27/%3E%3C/svg%3E" />\n'
 TITLE = '<title>Chronological Theology Studio — Complete Beginning-to-End Study Companion</title>'
 if LIVE:
-    rep(TITLE, '<title>' + SEO_TITLE + '</title>\n' + SEO_HEAD + FAVICON.rstrip('\n'))
+    rep(TITLE, '<title>' + SEO_TITLE + '</title>\n' + SEO_HEAD + (ICON_LINKS if ICON_IN_BUILD else FAVICON).rstrip('\n'))
 else:
-    rep(TITLE, '<title>STAGING · ' + SEO_TITLE + '</title>\n  <meta name="robots" content="noindex" />\n' + SEO_HEAD + FAVICON.rstrip('\n'))
+    rep(TITLE, '<title>STAGING · ' + SEO_TITLE + '</title>\n  <meta name="robots" content="noindex" />\n' + SEO_HEAD + (ICON_LINKS if ICON_IN_BUILD else FAVICON).rstrip('\n'))
     rep('  <!-- Top Navigation Header -->', '''  <div class="gd-preview-banner" role="note">Staging copy: changes are tried here before they go to the live site. It is not indexed and may be ahead of, or different from, the live page at <a href="https://theologytimeline.com/" target="_blank" rel="noopener">theologytimeline.com</a>. <a href="https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform" target="_blank" rel="noopener">Report a possible error</a></div>
   <!-- Top Navigation Header -->''')
 # ---- name: the site is called "Theology Timeline Studio" (rebrand of 2026-12-10). archive/v2-index.html stays read only, so the build renames the visible headings.
@@ -219,6 +242,12 @@ rep("overview: 'Omitted from the 66-book Protestant canon, these four centuries 
     "overview: 'These four centuries are the intertestamental period, sometimes called the “400 years of silence.” The phrase “400 years of silence” refers to the lack of new prophetic books in the Protestant canon between Malachi and the New Testament, not to a lack of history. Omitted from the 66-book Protestant canon, these four centuries are the essential historical bridge between Malachi and Matthew.")
 rep('Standard Protestant reading plans jump straight from Malachi (~430 BCE) to the Gospels (~4 BCE).',
     'Standard Protestant reading plans jump straight from Malachi (~430 BCE) to the Gospels (~4 BCE). Those centuries are the intertestamental period, sometimes called the “400 years of silence.”')
+
+# ---- header badge colours (2026-12-10, staging only): background stone-900 -> neutral grey #4A4A4A, book amber-300 -> Bitcoin orange #F7931A,
+# to match the new site icon. The compiled Tailwind CSS has no arbitrary-colour classes for these, so an inline style sets them (it overrides the classes).
+if ICON_IN_BUILD:
+    rep('<div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-stone-900 text-amber-300 shadow-sm">',
+        '<div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-stone-900 text-amber-300 shadow-sm" style="background-color:#4A4A4A;color:#F7931A">')
 
 # ---- page header: small, unobtrusive "Report a possible error" link (plain Google Form, no pre-fill) on both live and staging
 HEADER_REPORT = '        <a id="headerReportLink" class="gd-header-report" href="https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform" target="_blank" rel="noopener">Report a possible error</a>\n'

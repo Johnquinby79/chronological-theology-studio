@@ -14,5 +14,5 @@ async def mode_checks(pg, url):
     else:
         out.append(('live: no preview/staging banner', banner == 0, banner))
         out.append(('live: title is the plain site title and no noindex tag', title == 'Theology Timeline Studio – Chronological Bible Study' and noindex == 0, title))
-    out.append(('favicon link present', icon == 1, icon))
+    out.append(('favicon link present', icon >= 1, icon))  # staging links /favicon.ico, /favicon.svg and /favicon-32.png (2026-12-10)
     return out
