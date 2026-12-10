@@ -148,7 +148,7 @@ rep('  </style>\n</head>', CSS + '  </style>\n</head>')
 # ---- search engines (SEO): title, description, canonical, social cards, structured data, verification placeholder
 # Added here, in the build, so every rebuild of preview/index.html and index.html keeps them. archive/v2-index.html stays read only.
 SITE_URL = 'https://theologytimeline.com/'
-SEO_TITLE = 'Theology Timeline Studio – Free Bible Study from Creation to Revelation'
+SEO_TITLE = 'Theology Timeline Studio – Chronological Bible Study'
 SEO_DESC = 'Free, non-denominational, chronological Bible study from Creation to Revelation. Readers can choose their canon: Protestant, Catholic, Orthodox, Ethiopian.'
 GOOGLE_VERIFICATION = '8o4kYf_4DfL9koNimxmvItY2iPpuSEnO51YyMf4RkDA'  # Google Search Console verification value (only the value, not the whole tag). Empty = the tag is left out.
 GOOGLE_VERIFICATION_2 = 'ceo3A6ORLdYNcDbuzcy5AEYxu0vq58udggc1ZTi2oQ4'  # Second Search Console account (added 2026-12-10). Both verification tags are kept.
@@ -203,7 +203,10 @@ else:
 # Left as they were on purpose: APP_ID 'chronological-theology-studio' (the key for saved progress and backups) and the repository name.
 rep('sm:text-xl">Chronological Theology Studio</h1>', 'sm:text-xl">Theology Timeline Studio</h1>')
 rep('How to Use &amp; Navigate the Chronological Theology Studio</h2>', 'How to Use &amp; Navigate the Theology Timeline Studio</h2>')
-# ---- search phrases (2026-12-10, staging only for now; John reviews before live). Wording only: no new features, no FAQ section, no images.
+# ---- header subtitle (2026-12-10, John approved): under the "Theology Timeline Studio" h1, in both builds.
+rep('NLT + 1–3 Enoch · 8 Eras &amp; 400-Year Bridge · Non-Denominational Lens</p>', 'Free Chronological Bible Study · Creation to Revelation · Choose Your Canon</p>')
+
+# ---- search phrases (2026-12-10; staged first, published to live the same day with John's approval [pt87u]). Wording only: no new features, no FAQ section, no images.
 # Phrases worked into existing headings and copy: "chronological Bible reading plan", "Bible in chronological order", "interactive Bible timeline",
 # "chronological Catholic Bible reading plan", "Bible with the Apocrypha in chronological order", "intertestamental period", "400 years of silence".
 rep('Your Complete Journey Through Redemptive History</h2>', 'Your Complete Journey Through Redemptive History: The Interactive Bible Timeline</h2>')
