@@ -90,7 +90,7 @@ async def run(b, vp, name, full):
     rd = await pg.evaluate("()=>[...document.querySelectorAll('a[href*=\"biblegateway\"]')].filter(a=>/Maccabees|Wisdom/.test(decodeURIComponent(a.href))).map(a=>a.href)")
     rec(f'[{name}] page links to Maccabees/Wisdom all NRSVUE', all('NRSVUE' in h for h in rd), [h for h in rd if 'NRSVUE' not in h][:3])
     banner = await pg.inner_text('.gd-preview-banner')
-    rec(f'[{name}] banner text updated', 'every era' in banner and 'Era 1 only' in banner, banner[:120])
+    rec(f'[{name}] banner text updated', 'every era' in banner and 'Key Word Studies' in banner and 'Comprehension Check' in banner and 'preview pending go-live' in banner and 'Era 1 only' not in banner, banner[:120])
     rec(f'[{name}] no page/console errors', not errs, errs[:3])
     await ctx.close()
 async def main():
