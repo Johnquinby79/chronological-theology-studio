@@ -235,6 +235,12 @@ rep("      clean.lastExport = typeof obj.lastExport", "      clean.quizBatch = {
 rep("        quizAnswers: state.quizAnswers,\n        selectedEraId", "        quizAnswers: state.quizAnswers,\n        quizBatch: state.quizBatch,\n        selectedEraId")
 rep("blockStatuses: buildDefaultBlockStatuses(), quizAnswers: {} };", "blockStatuses: buildDefaultBlockStatuses(), quizAnswers: {}, quizBatch: {} };")
 rep("      state.quizAnswers = {};\n      saveState();\n      resetConfirm", "      state.quizAnswers = {};\n      state.quizBatch = {};\n      saveState();\n      resetConfirm")
+# ---- canon filter: STAGING ONLY until approved for live (tools/canon_build.py, docs/CANON_FILTER.md)
+if not LIVE:
+    sys.path.insert(0, TOOLS)
+    import canon_build
+    s = canon_build.apply(s)
+    print('canon tags:', canon_build.STATS)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))
