@@ -5,6 +5,15 @@ The live page is `index.html`; the entries below dated before the 10:05 PM CST g
 
 ## 2026-12-10
 
+### 11:15 AM CST: Search-engine tags, Google verification tag, and sitemap.xml
+- Search-engine tags added in the build (`tools/build_preview.py`), so every rebuild of the live root `index.html` and the staging copy `preview/index.html` keeps them. `archive/v2-index.html` is unchanged.
+- New page title: "Chronological Theology Studio – Free Bible Study from Creation to Revelation" (staging keeps its "STAGING · " prefix and `noindex` tag). New meta description (157 characters): "Free, non-denominational, chronological Bible study from Creation to Revelation. Scripture-first, with reading plans, word studies, and comprehension checks."
+- Added `<link rel="canonical">` pointing to the live root URL; Open Graph tags (`og:type` website, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:locale`); Twitter card tags (`twitter:card` summary, `twitter:title`, `twitter:description`); and JSON-LD structured data (`WebSite` + `LearningResource`: name, description, url, `inLanguage` en, `isAccessibleForFree` true). No `og:image`: the repository has no suitable image.
+- Google Search Console verification tag added: `<meta name="google-site-verification" content="8o4kYf_4DfL9koNimxmvItY2iPpuSEnO51YyMf4RkDA" />` (value held in `GOOGLE_VERIFICATION` in `tools/build_preview.py`).
+- New root [`sitemap.xml`](https://johnquinby79.github.io/chronological-theology-studio/sitemap.xml) lists the live root URL with `lastmod` 2026-12-10. No robots.txt: it only works at the domain root, `johnquinby79.github.io`, which this repository does not control.
+- `tools/mode_check.py`: the live title check now expects the new title.
+- Tests on the live build: Go Deeper all eras 1142/1142; Think it through and Comprehension Check 1384/1384; Key Word Studies 620/620; Think it through guides 518/518; toggles 173/173 desktop and 173/173 mobile; UI test no errors; go-live test 44/44.
+
 ### Decision emails now sent from a no-reply address (docs only)
 - [docs/FEEDBACK_PROCESS.md](docs/FEEDBACK_PROCESS.md), section 6: decision emails are sent from `noreply@jrkrholdingsllc.com` (send-as alias on the `ourteam@jrkrholdingsllc.com` account, display name "Chronological Theology Studio"; Gmail connector `user-Gmail--ourteam`, `send_email`, `from: noreply@jrkrholdingsllc.com`). A Gmail filter deletes mail sent to that address, so replies never reach John. All four templates end, after the signature, with a blank line and "This is an automated message from an unmonitored address. Please do not reply." The Declined template now invites resubmission through the site's Report a Possible Error form, not by replying. Approved by John on 2026-12-10.
 

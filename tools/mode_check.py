@@ -13,6 +13,6 @@ async def mode_checks(pg, url):
         out.append(('staging: title marked STAGING and noindex present', title.startswith('STAGING') and noindex == 1, title))
     else:
         out.append(('live: no preview/staging banner', banner == 0, banner))
-        out.append(('live: title is the plain site title and no noindex tag', title == 'Chronological Theology Studio — Complete Beginning-to-End Study Companion' and noindex == 0, title))
+        out.append(('live: title is the plain site title and no noindex tag', title == 'Chronological Theology Studio – Free Bible Study from Creation to Revelation' and noindex == 0, title))
     out.append(('favicon link present', icon == 1, icon))
     return out

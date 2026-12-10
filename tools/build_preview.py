@@ -145,6 +145,42 @@ tq_js += ('    // Key Word Studies pools: generated from tools/content_words_<er
 CSS = SRC('gd.css')
 rep('  </style>\n</head>', CSS + '  </style>\n</head>')
 
+# ---- search engines (SEO): title, description, canonical, social cards, structured data, verification placeholder
+# Added here, in the build, so every rebuild of preview/index.html and index.html keeps them. archive/v2-index.html stays read only.
+SITE_URL = 'https://johnquinby79.github.io/chronological-theology-studio/'
+SEO_TITLE = 'Chronological Theology Studio – Free Bible Study from Creation to Revelation'
+SEO_DESC = 'Free, non-denominational, chronological Bible study from Creation to Revelation. Scripture-first, with reading plans, word studies, and comprehension checks.'
+GOOGLE_VERIFICATION = '8o4kYf_4DfL9koNimxmvItY2iPpuSEnO51YyMf4RkDA'  # Google Search Console verification value (only the value, not the whole tag). Empty = the tag is left out.
+_ld = {
+    '@context': 'https://schema.org',
+    '@type': ['WebSite', 'LearningResource'],
+    'name': 'Chronological Theology Studio',
+    'alternateName': SEO_TITLE,
+    'description': SEO_DESC,
+    'url': SITE_URL,
+    'inLanguage': 'en',
+    'isAccessibleForFree': True,
+    'learningResourceType': 'Bible study',
+}
+SEO_HEAD = '\n'.join([
+    '  <meta name="description" content="' + SEO_DESC + '" />',
+    '  <link rel="canonical" href="' + SITE_URL + '" />',
+    '  <meta property="og:type" content="website" />',
+    '  <meta property="og:site_name" content="Chronological Theology Studio" />',
+    '  <meta property="og:title" content="' + SEO_TITLE + '" />',
+    '  <meta property="og:description" content="' + SEO_DESC + '" />',
+    '  <meta property="og:url" content="' + SITE_URL + '" />',
+    '  <meta property="og:locale" content="en_US" />',
+    '  <meta name="twitter:card" content="summary" />',
+    '  <meta name="twitter:title" content="' + SEO_TITLE + '" />',
+    '  <meta name="twitter:description" content="' + SEO_DESC + '" />',
+    '  <script type="application/ld+json">',
+    '  ' + json.dumps(_ld, ensure_ascii=False, indent=2).replace('\n', '\n  '),
+    '  </script>',
+    ('  <meta name="google-site-verification" content="' + GOOGLE_VERIFICATION + '" />') if GOOGLE_VERIFICATION
+    else '  <!-- Google Search Console verification: set GOOGLE_VERIFICATION in tools/build_preview.py, then rebuild. -->',
+]) + '\n'
+
 # ---- title / banner / favicon
 # Deuterocanonical references (not in the NLT) open in NRSVUE on Bible Gateway; everything else stays on NLT.
 rep('''    function bgUrl(query, version) {
@@ -157,9 +193,9 @@ rep('''    function bgUrl(query, version) {
 FAVICON = '  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%231c1917%27/%3E%3Cpath d=%27M7 8h8c2 0 3 1 3 3v13c0-2-1-3-3-3H7zM25 8h-8c-2 0-3 1-3 3v13c0-2 1-3 3-3h8z%27 fill=%27%23fde68a%27/%3E%3C/svg%3E" />\n'
 TITLE = '<title>Chronological Theology Studio — Complete Beginning-to-End Study Companion</title>'
 if LIVE:
-    rep(TITLE, TITLE + '\n' + FAVICON.rstrip('\n'))
+    rep(TITLE, '<title>' + SEO_TITLE + '</title>\n' + SEO_HEAD + FAVICON.rstrip('\n'))
 else:
-    rep(TITLE, '<title>STAGING · Chronological Theology Studio — Complete Beginning-to-End Study Companion</title>\n  <meta name="robots" content="noindex" />\n' + FAVICON.rstrip('\n'))
+    rep(TITLE, '<title>STAGING · ' + SEO_TITLE + '</title>\n  <meta name="robots" content="noindex" />\n' + SEO_HEAD + FAVICON.rstrip('\n'))
     rep('  <!-- Top Navigation Header -->', '''  <div class="gd-preview-banner" role="note">Staging copy: changes are tried here before they go to the live site. It is not indexed and may be ahead of, or different from, the live page at <a href="https://johnquinby79.github.io/chronological-theology-studio/" target="_blank" rel="noopener">johnquinby79.github.io/chronological-theology-studio</a>. <a href="https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform" target="_blank" rel="noopener">Report a possible error</a></div>
   <!-- Top Navigation Header -->''')
 # ---- page header: small, unobtrusive "Report a possible error" link (plain Google Form, no pre-fill) on both live and staging
