@@ -16,7 +16,7 @@ async def panel_vis(pg, key):
     return await pg.eval_on_selector(f'#gd-panel-{key}', VIS)
 async def run(b, vp, name, full):
     ctx = await b.new_context(viewport=vp); pg = await ctx.new_page(); errs = []
-    if '/preview' in URL: await pg.add_init_script(CANON_ALL)
+    await pg.add_init_script(CANON_ALL)  # canon filter is live since 2026-12-10; these counts are for Show everything
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and 'favicon' not in m.text and '404' not in m.text else None)
     await pg.goto(URL); await pg.evaluate('localStorage.clear()'); await pg.reload(); await pg.wait_for_timeout(500)

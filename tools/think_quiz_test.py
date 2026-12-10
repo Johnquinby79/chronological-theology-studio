@@ -69,7 +69,7 @@ async def other_era(pg, eid, p):
 async def run(b, vp, name):
     ctx = await b.new_context(viewport=vp)
     pg = await ctx.new_page()
-    if '/preview' in URL: await pg.add_init_script(CANON_ALL)
+    await pg.add_init_script(CANON_ALL)  # canon filter is live since 2026-12-10; these counts are for Show everything
     errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and 'favicon' not in m.text else None)
