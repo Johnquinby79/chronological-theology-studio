@@ -1,15 +1,22 @@
-# Builds preview/index.html from the live root index.html (read only; the root page is never written).
-# Usage: python3 tools/build_preview.py   (run from anywhere; paths are relative to this repo)
+# Builds the page from the archived v2 page (archive/v2-index.html, read only) plus the verified content in tools/.
+#   python3 tools/build_preview.py          -> preview/index.html  (staging copy: noindex, "staging" banner)
+#   python3 tools/build_preview.py --live   -> index.html          (the live page: no banner, no noindex)
+# Both builds are identical apart from the title, the noindex tag and the banner. Paths are relative to this repo.
 import json, re, sys, os, importlib.util
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(TOOLS)
 sys.path.insert(0, TOOLS); sys.path.insert(0, os.path.join(TOOLS, 'content'))
 from content_era1 import BLOCKS
 from content_think import THINK, QUIZ
-BASE = os.path.join(REPO, 'index.html')
-OUT = os.path.join(REPO, 'preview', 'index.html')
+LIVE = '--live' in sys.argv
+BASE = os.path.join(REPO, 'archive', 'v2-index.html')
+OUT = os.path.join(REPO, 'index.html') if LIVE else os.path.join(REPO, 'preview', 'index.html')
 SRC = lambda name: open(os.path.join(TOOLS, name), encoding='utf-8').read()
 s = open(BASE, encoding='utf-8').read()
+# The archive copy carries a noindex tag so it is not indexed; the page built from it must not.
+_NOINDEX = '  <meta name="robots" content="noindex" />\n'
+assert s.count(_NOINDEX) == 1, 'archive/v2-index.html should carry exactly one noindex tag'
+s = s.replace(_NOINDEX, '')
 def rep(old, new, count=1):
     global s
     assert s.count(old) == count, (old[:80], s.count(old))
@@ -138,7 +145,7 @@ tq_js += ('    // Key Word Studies pools: generated from tools/content_words_<er
 CSS = SRC('gd.css')
 rep('  </style>\n</head>', CSS + '  </style>\n</head>')
 
-# ---- title / preview banner
+# ---- title / banner / favicon
 # Deuterocanonical references (not in the NLT) open in NRSVUE on Bible Gateway; everything else stays on NLT.
 rep('''    function bgUrl(query, version) {
       return `https://www.biblegateway.com/passage/?search=${encodeURIComponent(query)}&version=${version || 'NLT'}`;
@@ -147,11 +154,14 @@ rep('''    function bgUrl(query, version) {
       const v = version || (DEUTERO_RX.test(query) ? 'NRSVUE' : 'NLT');
       return `https://www.biblegateway.com/passage/?search=${encodeURIComponent(query)}&version=${v}`;
     }''')
-rep('<title>Chronological Theology Studio — Complete Beginning-to-End Study Companion</title>',
-    '<title>PREVIEW · Chronological Theology Studio — Complete Beginning-to-End Study Companion</title>\n  <meta name="robots" content="noindex" />')
-rep('  <!-- Top Navigation Header -->', '''  <div class="gd-preview-banner" role="note">Preview build: Go Deeper guided seminars, “Think it through” guides, Key Word Studies and the Comprehension Check now cover every era and the Intertestamental Bridge, plus the Live Seminar Prompt. This is still a preview pending go-live; the live site is unchanged. <a href="https://github.com/Johnquinby79/chronological-theology-studio/issues/new?title=Possible%20error%20(preview)&labels=content-error" target="_blank" rel="noopener">Report a possible error</a></div>
+FAVICON = '  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%231c1917%27/%3E%3Cpath d=%27M7 8h8c2 0 3 1 3 3v13c0-2-1-3-3-3H7zM25 8h-8c-2 0-3 1-3 3v13c0-2 1-3 3-3h8z%27 fill=%27%23fde68a%27/%3E%3C/svg%3E" />\n'
+TITLE = '<title>Chronological Theology Studio — Complete Beginning-to-End Study Companion</title>'
+if LIVE:
+    rep(TITLE, TITLE + '\n' + FAVICON.rstrip('\n'))
+else:
+    rep(TITLE, '<title>STAGING · Chronological Theology Studio — Complete Beginning-to-End Study Companion</title>\n  <meta name="robots" content="noindex" />\n' + FAVICON.rstrip('\n'))
+    rep('  <!-- Top Navigation Header -->', '''  <div class="gd-preview-banner" role="note">Staging copy: changes are tried here before they go to the live site. It is not indexed and may be ahead of, or different from, the live page at <a href="https://johnquinby79.github.io/chronological-theology-studio/" target="_blank" rel="noopener">johnquinby79.github.io/chronological-theology-studio</a>. <a href="https://github.com/Johnquinby79/chronological-theology-studio/issues/new?title=Possible%20error%20(staging)&labels=content-error" target="_blank" rel="noopener">Report a possible error</a></div>
   <!-- Top Navigation Header -->''')
-
 # ---- replace Live Chat Companion block (HTML)
 start = s.index('      <!-- Ask Gemini Live Prompt Builder -->')
 end = s.index('    </section>', start)

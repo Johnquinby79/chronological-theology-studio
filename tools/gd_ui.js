@@ -38,7 +38,7 @@
     function gdReportUrl(blockRef, where) {
       const title = `Possible error: ${blockRef}${where ? ' · ' + where : ''}`;
       const body = [
-        `Page: Go Deeper preview`,
+        `Page: Chronological Theology Studio (${location.pathname.indexOf('/preview/') >= 0 ? 'staging copy' : 'live site'})`,
         `Reading block: ${blockRef}`,
         `Level / statement: ${where || '(general)'}`,
         '',
