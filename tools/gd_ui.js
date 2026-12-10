@@ -28,26 +28,34 @@
       const t = GD_TAGS[tag];
       return t ? `<span class="gd-badge ${t.cls}">${t.text}</span>` : '';
     }
-    const REPO_ISSUES = 'https://github.com/Johnquinby79/chronological-theology-studio/issues/new';
+    // "Report a possible error" links open John's Google Form, pre-filled with the era, the section and the item.
+    // The form's "Which era?" and "Which section?" are dropdowns: pre-filled values must match an option's text exactly.
+    // >>> Form entry ids: if the form changes, swap REPORT_ENTRY_ERA / REPORT_ENTRY_SECTION / REPORT_ENTRY_ITEM here. <<<
+    const REPORT_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform';
+    const REPORT_ENTRY_ERA = 'entry.1070561459';         // "Which era?" (dropdown)
+    const REPORT_ENTRY_SECTION = 'entry.1814019426'; // "Which section?" (dropdown)
+    const REPORT_ENTRY_ITEM = 'entry.459049632';          // "Which item?"
     const gd = { eraId: 'era-1', blockId: 'e1-1', open: { observe: true }, branches: {} };
 
     function gdEsc(s) {
       return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
     function gdRefLabel(r) { return r.replace(/-/g, '–'); }
-    function gdReportUrl(blockRef, where) {
-      const title = `Possible error: ${blockRef}${where ? ' · ' + where : ''}`;
-      const body = [
-        `Page: Chronological Theology Studio (${location.pathname.indexOf('/preview/') >= 0 ? 'staging copy' : 'live site'})`,
-        `Reading block: ${blockRef}`,
-        `Level / statement: ${where || '(general)'}`,
-        '',
-        'What looks wrong?',
-        '',
-        'Which Scripture reference shows it (book chapter:verse)?',
-        ''
-      ].join('\n');
-      return `${REPO_ISSUES}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}&labels=${encodeURIComponent('content-error')}`;
+    // Dropdown option texts of the form (must match exactly). Era option = ERAS[].title ("1. Beginnings & Patriarchs", ...).
+    const REPORT_SECTIONS = {
+      plan: 'Reading plan & Scripture links', gd: 'Go Deeper', ti: 'Think It Through', ws: 'Key Word Studies',
+      quiz: 'Seminar Comprehension Check', threads: 'Red Thread themes', other: 'Other / not sure'
+    };
+    function gdReportEraOption(eraId) {
+      const e = ERAS.find((x) => x.id === eraId);
+      return e ? e.title : '';
+    }
+    function gdReportUrl(eraId, section, item) {
+      const parts = [];
+      if (eraId && gdReportEraOption(eraId)) parts.push(`${REPORT_ENTRY_ERA}=${encodeURIComponent(gdReportEraOption(eraId))}`);
+      if (section) parts.push(`${REPORT_ENTRY_SECTION}=${encodeURIComponent(REPORT_SECTIONS[section] || section)}`);
+      if (item) parts.push(`${REPORT_ENTRY_ITEM}=${encodeURIComponent(item)}`);
+      return parts.length ? `${REPORT_FORM}?usp=pp_url&${parts.join('&')}` : REPORT_FORM;
     }
     function gdItemHtml(it, blockRef) {
       const meta = GD_TYPE_LABELS[it.t] || GD_TYPE_LABELS.says;
@@ -126,7 +134,7 @@
               ${branches}
               <div class="gd-level-foot">
                 ${next && data.levels[next.key] ? `<button type="button" class="gd-next-btn" data-next="${next.key}">Go Deeper → ${next.label}</button>` : '<span class="gd-done">End of this guided seminar.</span>'}
-                <a class="gd-report" href="${gdReportUrl(block.ref, lv.label)}" target="_blank" rel="noopener">Report a possible error</a>
+                <a class="gd-report" href="${gdReportUrl(era.id, 'gd', `${block.ref} · ${lv.label}`)}" target="_blank" rel="noopener">Report a possible error</a>
               </div>
             </div>
           </section>`;

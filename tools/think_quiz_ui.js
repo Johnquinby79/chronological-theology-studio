@@ -40,7 +40,7 @@
           <div id="ti-panel-${idx}" class="ti-panel" ${open ? '' : 'hidden'}>
             <p class="ti-intro">This is a guide, not an answer. It shows what the text says, where it pulls in different directions, how traditions have approached it, and what is left open.</p>
             ${parts}
-            <div class="gd-level-foot"><span></span><a class="gd-report" href="${gdReportUrl(lbl, g.q.slice(0, 70))}" target="_blank" rel="noopener">Report a possible error</a></div>
+            <div class="gd-level-foot"><span></span><a class="gd-report" href="${gdReportUrl(lbl, 'ti', g.q.slice(0, 70))}" target="_blank" rel="noopener">Report a possible error</a></div>
           </div>
         </div>`;
     }
@@ -62,7 +62,7 @@
               <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-100 text-xs font-bold text-amber-900">${i + 1}</span>
               <span>${gdEsc(g.q)}</span>
             </div>
-            ${tiGuideHtml(g, i, tiLabel(mod.id))}
+            ${tiGuideHtml(g, i, mod.id)}
           </li>`).join('')}</ol>`;
     }
 

@@ -31,7 +31,7 @@
           <div class="ws-meta"><span class="ws-orig ${L.cls}" ${L.attrs}>${gdEsc(w.forms)}</span> <span class="ws-sn">${L.label} · Strong’s ${gdEsc(w.sn.join(', '))}${blk ? ` · Reading: ${gdEsc(blk)}` : ''}</span></div>
           <div class="gd-src">Lexicon: ${gdEsc(w.lex)}</div>
           <ul class="gd-list">${items}</ul>
-          <div class="gd-level-foot"><span></span><a class="gd-report" href="${gdReportUrl(where, w.term)}" target="_blank" rel="noopener">Report a possible error</a></div>
+          <div class="gd-level-foot"><span></span><a class="gd-report" href="${gdReportUrl(eid, 'ws', w.term)}" target="_blank" rel="noopener">Report a possible error</a></div>
         </div>`;
     }
     function wsLangNames(pool) {

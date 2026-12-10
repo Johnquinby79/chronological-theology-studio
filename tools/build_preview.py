@@ -160,12 +160,18 @@ if LIVE:
     rep(TITLE, TITLE + '\n' + FAVICON.rstrip('\n'))
 else:
     rep(TITLE, '<title>STAGING · Chronological Theology Studio — Complete Beginning-to-End Study Companion</title>\n  <meta name="robots" content="noindex" />\n' + FAVICON.rstrip('\n'))
-    rep('  <!-- Top Navigation Header -->', '''  <div class="gd-preview-banner" role="note">Staging copy: changes are tried here before they go to the live site. It is not indexed and may be ahead of, or different from, the live page at <a href="https://johnquinby79.github.io/chronological-theology-studio/" target="_blank" rel="noopener">johnquinby79.github.io/chronological-theology-studio</a>. <a href="https://github.com/Johnquinby79/chronological-theology-studio/issues/new?title=Possible%20error%20(staging)&labels=content-error" target="_blank" rel="noopener">Report a possible error</a></div>
+    rep('  <!-- Top Navigation Header -->', '''  <div class="gd-preview-banner" role="note">Staging copy: changes are tried here before they go to the live site. It is not indexed and may be ahead of, or different from, the live page at <a href="https://johnquinby79.github.io/chronological-theology-studio/" target="_blank" rel="noopener">johnquinby79.github.io/chronological-theology-studio</a>. <a href="https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform" target="_blank" rel="noopener">Report a possible error</a></div>
   <!-- Top Navigation Header -->''')
+# ---- page header: small, unobtrusive "Report a possible error" link (plain Google Form, no pre-fill) on both live and staging
+HEADER_REPORT = '        <a id="headerReportLink" class="gd-header-report" href="https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform" target="_blank" rel="noopener">Report a possible error</a>\n'
+rep('        <span id="currentPositionHint" class="sr-only">Goes to this reading block in the Timeline</span>\n',
+    '        <span id="currentPositionHint" class="sr-only">Goes to this reading block in the Timeline</span>\n' + HEADER_REPORT)
+
 # ---- replace Live Chat Companion block (HTML)
 start = s.index('      <!-- Ask Gemini Live Prompt Builder -->')
 end = s.index('    </section>', start)
 NEW_HTML = SRC('sections.html')
+
 s = s[:start] + NEW_HTML + s[end:]
 
 # ---- guide text
