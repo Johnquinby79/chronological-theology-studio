@@ -18,7 +18,7 @@ def ok(st, want_open, is_branch):
 
 async def run_mode(b, vp, name):
     pg = await b.new_page(viewport=vp)
-    if '/preview' in URL: await pg.add_init_script(CANON_ALL)
+    await pg.add_init_script(CANON_ALL)  # canon filter is live since 2026-12-10; these counts are for Show everything
     errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     await pg.goto(URL); await pg.click('#tab-seminar')
