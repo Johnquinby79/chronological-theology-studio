@@ -6,12 +6,13 @@ Witnesses: Berean Standard Bible and World English Bible (public domain) for “
 
 ## Summary
 
-- Words in the pool: **26** (block e1-1, Genesis 1–11: **19**; e1-4, Job: **2**; e1-5, Genesis 12–50: **5**). The Key Word Studies section is one pool per era; each word carries its reading block.
+- Words in the pool: **26** (e1-1, Genesis 1–11: **19**; e1-4, Job: **2**; e1-5, Genesis 12–50: **5**). The Key Word Studies section is one pool per era; each word carries its reading block.
 - Claim lines checked: **82** (51 text says, 5 text is silent, 26 translation notes).
 - Mechanical checks: **550 / 550** pass, plus the overlap check below.
-- Blind check (claim plus verse text only): **66** kept as drafted, **16** rewritten more narrowly and re-checked, **0** whole lines cut. Before the blind pass, **8** more lines were reworded because the mechanical quotation check did not find a quoted phrase in the cited verse.
-- Cut from the two words that were already on the page: **2** unsourced claims (below). The two words themselves were kept and re-verified.
-- Overlap with Era 1 translation-note words (every Strong’s number used in an Era 1 translation note): **none**.
+- Blind check (claim plus verse text only): **66** kept as drafted, **16** rewritten more narrowly and re-checked, **0** added during verification and checked, **0** whole lines cut.
+- Mechanical stage: **8** lines were reworded because the mechanical quotation check did not find a quoted phrase in the cited verse.
+- Cut from the words that were already on the page: **2** unsourced or interpretive claims (below). The words themselves were kept and re-verified.
+- Overlap with Era 1 translation-note words (every Strong’s number used in a translation note in this era’s Go Deeper blocks or guides): **none**.
 - Remaining in the preview with a non-SUPPORTED verdict: **0**.
 
 Verdict key: SUPPORTED = matches the cited verse text in both BSB and WEB (translation notes: the quoted word is in each cited literal witness, and each NLT phrase is in the NLT verse). REWRITTEN = first-pass PARTIAL or UNSUPPORTED; narrowed to what the verses say, then re-checked. CUT = removed.
