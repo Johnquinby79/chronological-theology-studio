@@ -104,3 +104,9 @@ Resolved in this round: the eb-3 split, the "Maccabees & 1 Enoch" node, ebq05, t
 - `tools/canon_build.py`: build-time tagging, checks and staging-only patches; called from `tools/build_preview.py` only when `--live` is not given.
 - `tools/canon_test.py`: every setting on desktop and mobile.
 - `tools/canon_content.py`: the second Bridge guide (staging only). `tools/canon_verify_bridge_guide.py`: its checks and log, `docs/verification/tit-bridge-t1-log.md`.
+
+## Changes of 2026-12-10 (third staging round, 1:00 PM CST)
+- **Picker panels:** both "Your canon" pickers are indigo panels (background `#eef2ff`, outline `#c7d2fe`, left border 4px `#4f46e5`, label `#312e81`, select border `#4f46e5`). Indigo is not a canon badge colour. Contrast 10.22 / 9.19 / 15.99 / 5.62:1.
+- **Pacing guide:** unchanged. The canon-filtered blocks e1-2, e1-3, eb-3, eb-5, eb-6, eb-7 and e7-5 all have `ch: 0`, and there is no per-block reading-time data, so every pacing figure is the same in all five settings (1189 chapters). canon_test compares each setting with Show everything and with a recomputation from the block data.
+- **Key Word Studies:** "The text says" and "Translation notes" are collapsed by default (+/− buttons, `aria-expanded`, keyboard). "The text is silent" lines stay visible. The groups use `ws-group` classes, not `gd-branch-btn`.
+- **Start Here:** order is "How to use this studio" list → Your canon picker → "Choose your canon, then begin." → "Begin with Era 1 →" (same button and handler).
