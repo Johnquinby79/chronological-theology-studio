@@ -6,6 +6,8 @@ from playwright.async_api import async_playwright
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mode_check import mode_checks
 URL = sys.argv[1]
+# Staging defaults to the Protestant canon; these counts are for the Show everything setting, so choose it before the page scripts run.
+CANON_ALL = "try{localStorage.setItem('cts-canon-v1','all')}catch(e){}"
 R = []
 def rec(n, ok, info=''): R.append((n, bool(ok), info))
 # A state saved by the v2 page: v2 quiz keys (era-N-q<small>), no quizBatch, extra unknown keys.
@@ -14,6 +16,7 @@ OLD = {'activeTab': 'seminar', 'selectedEraId': 'era-3', 'selectedSeminarId': 'e
        'quizAnswers': {'era-1-q0': 1, 'era-2-q0': 2, 'era-bridge-q0': 1}, 'lastExport': '2026-11-01T00:00:00.000Z'}
 async def run(b, vp, name):
     ctx = await b.new_context(viewport=vp); pg = await ctx.new_page(); errs = []; bad = []
+    if '/preview' in URL: await pg.add_init_script(CANON_ALL)
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.on('console', lambda m: errs.append(m.text + ' ' + m.location.get('url', '')) if m.type == 'error' else None)
     pg.on('response', lambda r: bad.append((r.status, r.url[:80])) if r.status >= 400 else None)

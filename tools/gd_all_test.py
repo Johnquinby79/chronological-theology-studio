@@ -5,6 +5,8 @@ from playwright.async_api import async_playwright
 import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mode_check import mode_checks
 URL = sys.argv[1]
+# Staging defaults to the Protestant canon; these counts are for the Show everything setting, so choose it before the page scripts run.
+CANON_ALL = "try{localStorage.setItem('cts-canon-v1','all')}catch(e){}"
 R = []
 def rec(name, ok, info=''):
     R.append((name, bool(ok), info))
@@ -14,6 +16,7 @@ async def panel_vis(pg, key):
     return await pg.eval_on_selector(f'#gd-panel-{key}', VIS)
 async def run(b, vp, name, full):
     ctx = await b.new_context(viewport=vp); pg = await ctx.new_page(); errs = []
+    if '/preview' in URL: await pg.add_init_script(CANON_ALL)
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and 'favicon' not in m.text and '404' not in m.text else None)
     await pg.goto(URL); await pg.evaluate('localStorage.clear()'); await pg.reload(); await pg.wait_for_timeout(500)
@@ -28,7 +31,8 @@ async def run(b, vp, name, full):
             await pg.select_option('#gdBlockSelect', bid); await pg.wait_for_timeout(60)
             rec(P + ' has content (no empty message)', await pg.locator('.gd-empty').count() == 0)
             levels = await pg.eval_on_selector_all('.gd-level-btn', 'bs=>bs.map(b=>b.dataset.level)')
-            rec(P + ' 5 levels', len(levels) == 5, levels)
+            want_lv = ['observe', 'understand'] if bid == 'eb-3a' else ['observe', 'understand', 'interpret', 'connect', 'reflect']  # eb-3a (Dead Sea Scrolls history, staging) has two levels: its items were moved from eb-3, none added
+            rec(P + f' {len(want_lv)} levels', levels == want_lv, levels)
             rec(P + ' observe open at start', await panel_vis(pg, 'observe'))
             ok_lv = True; info = []
             for k in levels[1:]:
