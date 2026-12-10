@@ -5,6 +5,16 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-10
 
+### 4:25 PM CST: Search phrases in existing copy (staging only, `/preview/`; John reviews before live)
+- Wording only, no new features. Changes are `rep()` calls in `tools/build_preview.py`, so a later `--live` build picks them up; the live `index.html` is not changed in this commit.
+- **Start Here, heading:** "A Beginner’s Primer to the Bible and This Studio" → "A Beginner’s Primer to the Bible in Chronological Order".
+- **Start Here, "How it is organized":** "This studio puts them back in story order." → "This studio puts them back in story order, so you can follow a chronological Bible reading plan and read the Bible in chronological order."
+- **Start Here, "What the Bible is":** added: "The books found in Catholic and Orthodox Bibles but not in Protestant ones are called deuterocanonical; Protestants often call them the Apocrypha. Readers who want a chronological Catholic Bible reading plan, or the Bible with the Apocrypha in chronological order, can choose **Catholic** under **Your canon** below. That setting shows the optional deuterocanonical readings (1–2 Maccabees and Wisdom of Solomon) in their place on the 400-Year Bridge, each tagged Deuterocanonical."
+- **1. Timeline & Reading Plan, heading:** "Your Complete Journey Through Redemptive History" → "Your Complete Journey Through Redemptive History: The Interactive Bible Timeline".
+- **400-Year Bridge overview (era card):** added at the start: "These four centuries are the intertestamental period, sometimes called the “400 years of silence.” The phrase “400 years of silence” refers to the lack of new prophetic books in the Protestant canon between Malachi and the New Testament, not to a lack of history."
+- **4. How to Use, "Why the 400-Year Bridge Is Included":** added: "Those centuries are the intertestamental period, sometimes called the “400 years of silence.”"
+- Not changed: page title and description (the title is already 71 characters), no FAQ section exists so no FAQPage JSON-LD was added, and the page has no images so no alt text.
+
 ### 4:12 PM CST: Second Google Search Console verification tag (live + build template)
 - Added `<meta name="google-site-verification" content="ceo3A6ORLdYNcDbuzcy5AEYxu0vq58udggc1ZTi2oQ4" />` directly after the existing `8o4kYf_4DfL9koNimxmvItY2iPpuSEnO51YyMf4RkDA` tag, in the live `index.html` and in the `tools/build_preview.py` template (`GOOGLE_VERIFICATION_2`), so both the `--live` and preview builds keep both tags. Nothing else on the live page changed.
 

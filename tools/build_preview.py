@@ -203,6 +203,20 @@ else:
 # Left as they were on purpose: APP_ID 'chronological-theology-studio' (the key for saved progress and backups) and the repository name.
 rep('sm:text-xl">Chronological Theology Studio</h1>', 'sm:text-xl">Theology Timeline Studio</h1>')
 rep('How to Use &amp; Navigate the Chronological Theology Studio</h2>', 'How to Use &amp; Navigate the Theology Timeline Studio</h2>')
+# ---- search phrases (2026-12-10, staging only for now; John reviews before live). Wording only: no new features, no FAQ section, no images.
+# Phrases worked into existing headings and copy: "chronological Bible reading plan", "Bible in chronological order", "interactive Bible timeline",
+# "chronological Catholic Bible reading plan", "Bible with the Apocrypha in chronological order", "intertestamental period", "400 years of silence".
+rep('Your Complete Journey Through Redemptive History</h2>', 'Your Complete Journey Through Redemptive History: The Interactive Bible Timeline</h2>')
+rep('A Beginner’s Primer to the Bible and This Studio</h2>', 'A Beginner’s Primer to the Bible in Chronological Order</h2>')
+rep('This studio puts them back in story order.</p>',
+    'This studio puts them back in story order, so you can follow a chronological Bible reading plan and read the Bible in chronological order.</p>')
+rep('The Jewish Bible (Tanakh) has the same books as the Protestant Old Testament, arranged differently.</p>',
+    'The Jewish Bible (Tanakh) has the same books as the Protestant Old Testament, arranged differently. The books found in Catholic and Orthodox Bibles but not in Protestant ones are called deuterocanonical; Protestants often call them the Apocrypha. Readers who want a chronological Catholic Bible reading plan, or the Bible with the Apocrypha in chronological order, can choose <strong>Catholic</strong> under <strong>Your canon</strong> below. That setting shows the optional deuterocanonical readings (1–2 Maccabees and Wisdom of Solomon) in their place on the 400-Year Bridge, each tagged Deuterocanonical.</p>')
+rep("overview: 'Omitted from the 66-book Protestant canon, these four centuries are the essential historical bridge between Malachi and Matthew.",
+    "overview: 'These four centuries are the intertestamental period, sometimes called the “400 years of silence.” The phrase “400 years of silence” refers to the lack of new prophetic books in the Protestant canon between Malachi and the New Testament, not to a lack of history. Omitted from the 66-book Protestant canon, these four centuries are the essential historical bridge between Malachi and Matthew.")
+rep('Standard Protestant reading plans jump straight from Malachi (~430 BCE) to the Gospels (~4 BCE).',
+    'Standard Protestant reading plans jump straight from Malachi (~430 BCE) to the Gospels (~4 BCE). Those centuries are the intertestamental period, sometimes called the “400 years of silence.”')
+
 # ---- page header: small, unobtrusive "Report a possible error" link (plain Google Form, no pre-fill) on both live and staging
 HEADER_REPORT = '        <a id="headerReportLink" class="gd-header-report" href="https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform" target="_blank" rel="noopener">Report a possible error</a>\n'
 rep('        <span id="currentPositionHint" class="sr-only">Goes to this reading block in the Timeline</span>\n',
