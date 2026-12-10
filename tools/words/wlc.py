@@ -1,8 +1,8 @@
 """Hebrew (Westminster Leningrad Codex, OSHB) form lookup for the word-study checks. English verse numbers are mapped to WLC numbering."""
 import re, os, functools
 T = os.environ.get('CTS_TEXTS', '/workspace/theology-v3/texts/')
-FILES = {'Genesis': 'Gen', 'Exodus': 'Exod', 'Leviticus': 'Lev', 'Numbers': 'Num', 'Ruth': 'Ruth', '1 Samuel': '1Sam', '1 Kings': '1Kgs', 'Job': 'Job', 'Song of Songs': 'Song', 'Isaiah': 'Isa', 'Zechariah': 'Zech', 'Deuteronomy': 'Deut'}
-OSIS = {'Genesis': 'Gen', 'Exodus': 'Exod', 'Leviticus': 'Lev', 'Numbers': 'Num', 'Ruth': 'Ruth', '1 Samuel': '1Sam', '1 Kings': '1Kgs', 'Job': 'Job', 'Song of Songs': 'Song', 'Isaiah': 'Isa', 'Zechariah': 'Zech', 'Deuteronomy': 'Deut'}
+FILES = {'Genesis':'Gen','Exodus':'Exod','Leviticus':'Lev','Numbers':'Num','Deuteronomy':'Deut','Joshua':'Josh','Judges':'Judg','Ruth':'Ruth','1 Samuel':'1Sam','2 Samuel':'2Sam','1 Kings':'1Kgs','2 Kings':'2Kgs','1 Chronicles':'1Chr','2 Chronicles':'2Chr','Ezra':'Ezra','Nehemiah':'Neh','Esther':'Esth','Job':'Job','Psalm':'Ps','Proverbs':'Prov','Ecclesiastes':'Eccl','Song of Songs':'Song','Isaiah':'Isa','Jeremiah':'Jer','Lamentations':'Lam','Ezekiel':'Ezek','Daniel':'Dan','Hosea':'Hos','Joel':'Joel','Amos':'Amos','Obadiah':'Obad','Jonah':'Jonah','Micah':'Mic','Nahum':'Nah','Habakkuk':'Hab','Zephaniah':'Zeph','Haggai':'Hag','Zechariah':'Zech','Malachi':'Mal'}
+OSIS = FILES
 def to_wlc(book, c, v):
     """English (BSB/KJV) numbering -> WLC numbering for the few books used here."""
     if book == 'Genesis' and c == 31 and v == 55: return 32, 1
@@ -14,7 +14,7 @@ def _book(book):
     s = open(T + f'oshb/{FILES[book]}.xml', encoding='utf-8').read()
     out = {}
     for vm in re.finditer(r'<verse osisID="(\w+)\.(\d+)\.(\d+)">(.*?)</verse>', s, re.S):
-        out[(int(vm.group(2)), int(vm.group(3)))] = [(w.group(1), w.group(2), w.group(3)) for w in re.finditer(r'<w lemma="([^"]+)"[^>]*?morph="([^"]+)"[^>]*>([^<]*)</w>', vm.group(4))]
+        out[(int(vm.group(2)), int(vm.group(3)))] = [(w.group(1), w.group(2), re.sub(r'<[^>]+>', '', w.group(3))) for w in re.finditer(r'<w lemma="([^"]+)"[^>]*?morph="([^"]+)"[^>]*>(.*?)</w>', vm.group(4))]
     return out
 def strip_marks(s):
     """Remove cantillation (U+0591-U+05AF) and the slash that separates prefixes; keep consonants and vowel points."""

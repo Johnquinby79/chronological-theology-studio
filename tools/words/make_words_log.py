@@ -16,28 +16,36 @@ ORIG_CUT = [
 NOT_DRAFTED = [('bara (“create”)', 'The NLT’s “create” matches the literal reading and nothing is lost; not included.'),
                ('ish / ishah (“man” / “woman”)', 'The NLT’s “man” / “woman” match the literal reading; not included.')]
 MECH_REWRITES = ['w09-3', 'w10-1', 'w11-1', 'w12-2', 'w16-1', 'w16-4', 'w18-4', 'w21-1']
+META = getattr(mod, 'LOG_META', None)
+if META:
+    ORIG_CUT, NOT_DRAFTED, MECH_REWRITES = META['orig_cut'], META['not_drafted'], META['mech_rewrites']
+ERA_LABEL = META['era_label'] if META else 'Era 1'
+LOGFILE = META['logfile'] if META else 'era-1-wordstudies-log.md'
+TRLOG = META['trlog'] if META else 'era-1-log.md'
+BLOCKS = META['blocks'] if META else [('e1-1', 'Genesis 1–11'), ('e1-4', 'Job'), ('e1-5', 'Genesis 12–50')]
 tot = sum(len(w['lines']) for w in mod.WORDS)
 rewritten = [k for k, v in blind.items() if v[0] == 'REWRITTEN']
+added = [k for k, v in blind.items() if v[0] == 'ADDED']
 out = []
 P = out.append
 res = {w['id']: V.check_entry(w, facts.FACTS) for w in mod.WORDS}
 nchk = sum(1 for R in res.values() for k in R if not k.startswith('_'))
 nfail = sum(1 for R in res.values() for k, v in R.items() if not k.startswith('_') and not v[0])
-ov = V.overlap(mod.WORDS, V.era1_tn_numbers())
-P('# Era 1 Key Word Studies verification log')
+ov = V.overlap(mod.WORDS, V.era_tn_numbers(name) if hasattr(V,'era_tn_numbers') else V.era1_tn_numbers())
+P(f'# {ERA_LABEL} Key Word Studies verification log')
 P('')
-P('Audit trail for the Era 1 Key Word Studies pool in `preview/index.html` (source: `tools/content_words_era1.py`). Process: [docs/ACCURACY_STANDARD.md](../ACCURACY_STANDARD.md). Same standard as the translation notes in [era-1-log.md](era-1-log.md).')
+P(f'Audit trail for the {ERA_LABEL} Key Word Studies pool in `preview/index.html` (source: `tools/content_words_{name}.py`). Process: [docs/ACCURACY_STANDARD.md](../ACCURACY_STANDARD.md). Same standard as the translation notes in [{TRLOG}]({TRLOG}).')
 P('')
 P('Witnesses: Berean Standard Bible and World English Bible (public domain) for “what the text says”; KJV, ASV, YLT and BSB as literal witnesses for translation notes; Strong’s Hebrew lexicon (verbatim quotations); Open Scriptures Hebrew Bible (WLC text) for the Hebrew form, aligned with the Berean interlinear.')
 P('')
 P('## Summary')
 P('')
-P(f'- Words in the pool: **{len(mod.WORDS)}** (block e1-1, Genesis 1–11: **{sum(1 for w in mod.WORDS if w["block"]=="e1-1")}**; e1-4, Job: **{sum(1 for w in mod.WORDS if w["block"]=="e1-4")}**; e1-5, Genesis 12–50: **{sum(1 for w in mod.WORDS if w["block"]=="e1-5")}**). The Key Word Studies section is one pool per era; each word carries its reading block.')
+P(f'- Words in the pool: **{len(mod.WORDS)}** (' + '; '.join(f'{b}, {lab}: **{sum(1 for w in mod.WORDS if w["block"]==b)}**' for b, lab in BLOCKS) + '). The Key Word Studies section is one pool per era; each word carries its reading block.')
 P(f'- Claim lines checked: **{tot}** ({sum(1 for w in mod.WORDS for l in w["lines"] if l[0]=="says")} text says, {sum(1 for w in mod.WORDS for l in w["lines"] if l[0]=="silent")} text is silent, {sum(1 for w in mod.WORDS for l in w["lines"] if l[0]=="tn")} translation notes).')
 P(f'- Mechanical checks: **{nchk - nfail} / {nchk}** pass, plus the overlap check below.')
-P(f'- Blind check (claim plus verse text only): **{tot - len(rewritten)}** kept as drafted, **{len(rewritten)}** rewritten more narrowly and re-checked, **0** whole lines cut. Before the blind pass, **{len(MECH_REWRITES)}** more lines were reworded because the mechanical quotation check did not find a quoted phrase in the cited verse.')
-P(f'- Cut from the two words that were already on the page: **{len(ORIG_CUT)}** unsourced claims (below). The two words themselves were kept and re-verified.')
-P(f'- Overlap with Era 1 translation-note words (every Strong’s number used in an Era 1 translation note): **{"none" if not ov else ov}**.')
+P(f'- Blind check (claim plus verse text only): **{tot - len(rewritten) - len(added)}** kept as drafted, **{len(rewritten)}** rewritten more narrowly and re-checked, **{len(added)}** added during verification and checked, **0** whole lines cut.'); P(f'- Mechanical stage: **{len(MECH_REWRITES)}** lines were reworded because the mechanical quotation check did not find a quoted phrase in the cited verse.')
+P(f'- Cut from the words that were already on the page: **{len(ORIG_CUT)}** unsourced or interpretive claims (below). The words themselves were kept and re-verified.')
+P(f'- Overlap with {ERA_LABEL} translation-note words (every Strong’s number used in a translation note in this era’s Go Deeper blocks or guides): **{"none" if not ov else ov}**.')
 P(f'- Remaining in the preview with a non-SUPPORTED verdict: **0**.')
 P('')
 P('Verdict key: SUPPORTED = matches the cited verse text in both BSB and WEB (translation notes: the quoted word is in each cited literal witness, and each NLT phrase is in the NLT verse). REWRITTEN = first-pass PARTIAL or UNSUPPORTED; narrowed to what the verses say, then re-checked. CUT = removed.')
@@ -74,9 +82,9 @@ for w in mod.WORDS:
     P('| ID | Type | Claim as published | Scripture | Verdict | Notes |'); P('|---|---|---|---|---|---|')
     for i, (t, text, refs, ex) in enumerate(w['lines']):
         k = f'{w["id"]}-{i+1}'; b = blind.get(k)
-        if b: verdict = b[0] if b[0] == 'SUPPORTED' else 'REWRITTEN → SUPPORTED'; note = b[1]
+        if b: verdict = {'SUPPORTED': 'SUPPORTED', 'ADDED': 'ADDED → SUPPORTED'}.get(b[0], 'REWRITTEN → SUPPORTED'); note = b[1]
         elif k in MECH_REWRITES: verdict = 'REWORDED (mechanical stage) → SUPPORTED'; note = 'A quoted phrase was not found in the cited verse text on the first mechanical pass; reworded to what the verse says, then passed the blind check.'
         else: verdict = 'SUPPORTED'; note = 'Matched in a separate pass.' + (' Each literal witness word and each NLT phrase found in its verse.' if t == 'tn' else '')
         P(f'| {k} | {TYPE[t]} | {text} | {"; ".join(refs)} | {verdict} | {note} |')
-open(os.path.join(REPO, 'docs', 'verification', f'era-1-wordstudies-log.md'), 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+open(os.path.join(REPO, 'docs', 'verification', LOGFILE), 'w', encoding='utf-8').write('\n'.join(out) + '\n')
 print('log written', tot, len(rewritten), nchk - nfail, '/', nchk)

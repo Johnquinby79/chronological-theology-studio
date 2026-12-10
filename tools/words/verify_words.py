@@ -5,9 +5,9 @@ Mechanical checks (all must pass before the blind check):
   every quoted witness word found in that witness's verse, every NLT phrase found in the NLT verse (fetched one verse per request, cached outside the repository),
   every quoted string in a statement found in a cited verse or the lexicon, archaic-KJV guard, neutral wording, no overlap with translation-note words, facts (occurrence counts, first occurrences, articles).
 """
-import sys, os, re, json, importlib
+import sys, os, re, json, importlib, importlib.util
 HERE = os.path.dirname(os.path.abspath(__file__)); TOOLS = os.path.dirname(HERE)
-sys.path.insert(0, HERE); sys.path.insert(0, TOOLS); sys.path.insert(0, os.path.join(TOOLS, 'eras'))
+sys.path.insert(0, HERE); sys.path.insert(0, TOOLS); sys.path.insert(0, os.path.join(TOOLS, 'eras')); sys.path.insert(0, os.path.join(TOOLS, 'content'))
 import textlib as T, tscan, wlc
 WORK = os.environ.get('CTS_WORK', '/workspace/cts-eras/work/')
 BANNED = re.compile(r'\bwrong\b|hidden meaning|real meaning|true meaning|deeper meaning|mistranslat|\berror\b|scholars say|actually|really means|\bmistake', re.I)
@@ -164,11 +164,29 @@ def era1_tn_numbers():
     for g in content_think.THINK:
         for v in g['parts'].values(): grab(v)
     return sns
+def era_tn_numbers(name):
+    """Strong's numbers used in translation notes of the era's Go Deeper blocks and Think-it-through guides."""
+    if name == 'era1': return era1_tn_numbers()
+    eid = 'era-' + name[3:]
+    sns = set()
+    def grab(items):
+        for (t, x, r, e) in items:
+            if t == 'tn': sns.update(re.findall(r'\b([HG]\d+)\b', e.get('lex', '')))
+    for fn in (eid + '.py', 'tit-' + eid + '.py'):
+        f = os.path.join(TOOLS, 'content', fn)
+        if not os.path.exists(f): continue
+        sp = importlib.util.spec_from_file_location(fn[:-3].replace('-', '_'), f); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+        for b in getattr(m, 'BLOCKS', []):
+            for L in b['levels'].values():
+                grab(L['items']); [grab(d['items']) for d in L.get('deeper', [])]
+        for g in getattr(m, 'THINK', []):
+            for v in g['parts'].values(): grab(v)
+    return sns
 if __name__ == '__main__':
     name = sys.argv[1]; mod, facts = load(name)
     allr = {}
     for w in mod.WORDS: allr[w['id']] = check_entry(w, facts.FACTS)
-    ov = overlap(mod.WORDS, era1_tn_numbers())
+    ov = overlap(mod.WORDS, era_tn_numbers(name))
     fails = 0; total = 0
     for wid, R in allr.items():
         for k, v in R.items():
