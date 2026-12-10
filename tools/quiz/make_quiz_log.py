@@ -7,7 +7,7 @@ name = sys.argv[1]; mod = importlib.import_module('content_quiz_' + name)
 blind = json.load(open(os.path.join(HERE, f'blind_{name}.json'), encoding='utf-8'))
 M = mod.LOG_META; R = V.check(mod)
 n = sum(1 for d in R.values() for _ in d); ok = sum(1 for d in R.values() for v in d.values() if v[0])
-rq = sorted({k.split('.')[0] for k in blind})
+rq = sorted({k.split('.')[0] for k, v in blind.items() if v[0] != 'SUPPORTED'})  # SUPPORTED entries are notes only
 target = V.size_rule(M.get('chapters', 0), M.get('extra_items', 0))
 out = []; P = out.append
 P(f"# {M['era_label']} Comprehension Check verification log"); P('')

@@ -1,0 +1,30 @@
+# Intertestamental Bridge Comprehension Check verification log
+
+Audit trail for the Intertestamental Bridge Comprehension Check pool in `preview/index.html` (source: `tools/content_quiz_bridge.py`). Process: [docs/ACCURACY_STANDARD.md](../ACCURACY_STANDARD.md); same design as the Era 1 pool (two questions at a time, one answer per question that can be checked against the Scripture cited).
+
+## Summary
+
+- Questions in the pool: **6**. Sizing rule: about 1 question per 5 canonical chapters (0 chapters) plus 1 per pivotal extra-canonical item (5), minimum 6, maximum about 20, which gives **6**.
+- Mechanical checks: **68 / 68** pass (references exist; three distinct options; every quotation in the question, options and explanation found in the cited BSB/WEB text; each wrong option stated as a claim with its own references; each plausibility anchor found in its verse; neutral wording).
+- Blind check (question, answer, explanation and verse text only): **4** questions kept as drafted, **2** with a part rewritten more narrowly and re-checked, **0** cut.
+- Answer claims verified: **6**; wrong options checked against the text and for plausibility: **12**.
+- Existing questions on the page: **1**, replaced or narrowed as listed below.
+
+Plausibility: a wrong option should be something a reader could mistake for the answer. Where possible it draws on something the Bible does say elsewhere (the “anchor,” checked in its verse); the explanation then says where that other thing is found.
+
+## Existing questions
+
+| Original question | Original answer | Outcome |
+|---|---|---|
+| Which empire conquered Jerusalem in 63 BCE and ruled Judea throughout the Gospels (Era 6)? | The Roman Empire (Pompey entered Jerusalem in 63 BCE, ending Hasmonean independence and installing client rulers like Herod the Great). | REPLACED → ebq06. Pompey, the year 63 BCE, the end of Hasmonean rule and Herod’s installation are historical background that no cited Scripture states and that could not be checked against a primary source in the verification set. The question is replaced with what Luke 2:1 says about Roman rule when Jesus is born. |
+
+## Questions
+
+| ID | Block | Question | Correct answer (refs) | Wrong options: claim (refs) · anchor | Verdict | Notes |
+|---|---|---|---|---|---|---|
+| ebq01 | eb-5 | Deuterocanonical: according to 1 Maccabees 1:54, what was set up on the altar? | The abomination of desolation (1 Maccabees 1:54) | A golden statue → “1 Maccabees 1:54 says a golden statue was set up on the altar.” (1 Maccabees 1:54) · anchor “golden statue” (Daniel 3:1)<br>A molten calf → “1 Maccabees 1:54 says a molten calf was set up on the altar.” (1 Maccabees 1:54) · anchor “molten calf” (Exodus 32:4) | REWRITTEN → SUPPORTED | expl: “The same phrase appears in Daniel 11:31” held only for the BSB; WEB and KJV read “the abomination that makes/maketh desolate.” Now names the BSB and quotes the KJV wording. |
+| ebq02 | eb-5 | Deuterocanonical: in 1 Maccabees 4:59, how many days each year were “the days of the dedication of the altar” to be kept? | Eight days (1 Maccabees 4:59) | Seven days → “1 Maccabees 4:59 says seven days.” (1 Maccabees 4:59) · anchor “seven days” (Leviticus 23:34)<br>Forty days → “1 Maccabees 4:59 says forty days.” (1 Maccabees 4:59) · anchor “forty days” (Matthew 4:2) | SUPPORTED | Answer matched in BSB and WEB; each wrong option contradicted or absent in the cited text. |
+| ebq03 | eb-6 | Deuterocanonical: in 2 Maccabees 7, seven brothers and their mother are pressed to eat swine’s flesh. What hope does the second brother state as he dies (2 Maccabees 7:9)? | That the King of the world will raise them up to everlasting life (2 Maccabees 7:9) | That he will go up into heaven by a whirlwind → “2 Maccabees 7:9 says he hopes to go up by a whirlwind.” (2 Maccabees 7:9) · anchor “by a whirlwind into heaven” (2 Kings 2:11)<br>That he will sleep with his fathers → “2 Maccabees 7:9 says he hopes to sleep with his fathers.” (2 Maccabees 7:9) · anchor “slept with his fathers” (1 Kings 2:10) | REWRITTEN → SUPPORTED | expl: The quotation of 2 Maccabees 7:9 is the KJV with Apocrypha wording; the WEB reads “up to an everlasting renewal of life.” Both are now labeled so the reader can see the difference. |
+| ebq04 | eb-7 | Deuterocanonical: where does Wisdom 3:1 say the souls of the righteous are? | In the hand of God (Wisdom 3:1) | Under the altar → “Wisdom 3:1 says the souls of the righteous are under the altar.” (Wisdom 3:1) · anchor “under the altar” (Revelation 6:9)<br>Asleep in the dust of the earth → “Wisdom 3:1 says the souls of the righteous are asleep in the dust.” (Wisdom 3:1) · anchor “sleep in the dust of the earth” (Daniel 12:2) | SUPPORTED | Answer matched in BSB and WEB; each wrong option contradicted or absent in the cited text. |
+| ebq05 | eb-3 | Extra-canonical (1 Enoch): Jude 14–15 quotes a prophecy of Enoch. In it, who is the Lord coming with? | Myriads of His holy ones (Jude 1:14) | More than twelve legions of angels → “Jude 14 says the Lord comes with twelve legions of angels.” (Jude 1:14; Matthew 26:53) · anchor “twelve legions of angels” (Matthew 26:53)<br>Horses and chariots of fire → “Jude 14 says the Lord comes with horses and chariots of fire.” (Jude 1:14; 2 Kings 6:17) · anchor “horses and chariots of fire” (2 Kings 6:17) | SUPPORTED | expl: Jude 14 names no book. 1 Enoch itself is not in the open texts used here, so no claim about its wording is made; the question is tagged Extra-canonical and checked only against Jude 14–15. A first draft asked “how does Jude describe Enoch?”; it was replaced because Era 7 already asks that (e7q19). |
+| ebq06 | eb-4 | In Luke 2:1, from whom does the decree for a census of the whole empire go out? | Caesar Augustus (Luke 2:1) | Cyrus king of Persia → “Luke 2:1 says the decree came from Cyrus king of Persia.” (Luke 2:1) · anchor “Cyrus king of Persia” (Ezra 1:1)<br>Tiberius Caesar → “Luke 2:1 says the decree came from Tiberius Caesar.” (Luke 2:1) · anchor “Tiberius Caesar” (Luke 3:1) | SUPPORTED | Answer matched in BSB and WEB; each wrong option contradicted or absent in the cited text. |

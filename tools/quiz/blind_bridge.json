@@ -1,0 +1,14 @@
+{
+ "ebq01.expl": [
+  "REWRITTEN",
+  "“The same phrase appears in Daniel 11:31” held only for the BSB; WEB and KJV read “the abomination that makes/maketh desolate.” Now names the BSB and quotes the KJV wording."
+ ],
+ "ebq03.expl": [
+  "REWRITTEN",
+  "The quotation of 2 Maccabees 7:9 is the KJV with Apocrypha wording; the WEB reads “up to an everlasting renewal of life.” Both are now labeled so the reader can see the difference."
+ ],
+ "ebq05.expl": [
+  "SUPPORTED",
+  "Jude 14 names no book. 1 Enoch itself is not in the open texts used here, so no claim about its wording is made; the question is tagged Extra-canonical and checked only against Jude 14–15. A first draft asked “how does Jude describe Enoch?”; it was replaced because Era 7 already asks that (e7q19)."
+ ]
+}
