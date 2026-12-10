@@ -3,6 +3,14 @@
 All changes to the Chronological Theology Studio repository, newest first. Times are America/Chicago (CST, UTC−6). Commit links point to this repository.
 The live page is `index.html`; the entries below dated before the 10:05 PM CST go-live on 2026-12-09 describe work that was staged at [`/preview/`](https://johnquinby79.github.io/chronological-theology-studio/preview/) first. The pre-go-live page is kept as `archive/v2-index.html`.
 
+## 2026-12-10
+
+### Error reports now go to a Google Form; header link added
+- Every **Report a possible error** link now opens John's Google Form instead of a pre-filled GitHub issue (no GitHub account needed). The per-section links (Go Deeper layers, Think It Through, Key Word Studies) pre-fill **Which era?** and **Which section?** (dropdowns) and **Which item?**. The form entry ids are constants in `tools/gd_ui.js` (`REPORT_ENTRY_ERA`, `REPORT_ENTRY_SECTION`, `REPORT_ENTRY_ITEM`).
+- A small **Report a possible error** link was added to the page header (live and staging). It opens the plain form. The staging banner's link now opens the form too.
+- New: [docs/FEEDBACK_PROCESS.md](docs/FEEDBACK_PROCESS.md) (weekly review of form responses, validation under the accuracy standard, verified fixes published without owner review per John's authorization of 2026-12-10, monthly report), [docs/verification/feedback-log.md](docs/verification/feedback-log.md), and [docs/verification/feedback-state.json](docs/verification/feedback-state.json) (processed-row marker).
+- `tools/live_test.py` now checks the Google Form links (era and section option texts, item, header link, no remaining GitHub-issue links).
+
 ## 2026-12-09
 
 ### 10:05 PM CST: GO LIVE: v3 is now the live page
