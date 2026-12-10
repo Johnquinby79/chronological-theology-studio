@@ -5,6 +5,11 @@ The live page is `index.html`; the entries below dated before the 10:05 PM CST g
 
 ## 2026-12-10
 
+### Feedback process: decision emails to submitters; process for Deferred items (docs only)
+- [docs/FEEDBACK_PROCESS.md](docs/FEEDBACK_PROCESS.md): new section **6. Decision emails**. The form has an optional final question, "Your email (optional)". After a decision is recorded (for Published, only after the deploy succeeds), the submitter gets one plain-text email from `ourteam@jrkrholdingsllc.com` for Published, Declined or Deferred, and for a Deferred item later Built or Declined; never for Test or spam/bad-faith submissions, and only to the address in that submission. John gave standing authorization for exactly these emails. Columns are found by header name; `Emailed <date>` is added at the end of the Decision note, and the feedback log records the email or "Email failed". Includes four templates.
+- New section **5. Deferred items**: Deferred covers feature requests and new-content ideas that are not corrections. The monthly report lists every open Deferred item, carry-overs included, in "Deferred items awaiting your decision", numbered with a build/decline recommendation; John answers yes or no per item; yes items are built and published under the full process and marked Published, no items are marked Declined; unanswered items roll into the next report.
+- Docs only: no site content or built HTML changed.
+
 ### Feedback tracking by Timestamp; Status and Decision note columns on the responses sheet
 - Responses sheet "Site Feedback Submissions (Responses)", tab "Form Responses 1": added **H = Status** (dropdown: Published, Declined, Deferred, Test (logged only)) and **I = Decision note**, to the right of the form-answer columns A–G.
 - Tracking switched from row numbers to the form's Timestamp: `docs/verification/feedback-state.json` is now `{"processed_timestamps": []}`; `docs/verification/feedback-log.md` has a Timestamp column; `docs/FEEDBACK_PROCESS.md` explains finding rows by Timestamp, the TEST rule (validated and logged, Status "Test (logged only)", never published), and that sorting or deleting rows is safe.
