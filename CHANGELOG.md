@@ -5,6 +5,9 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-10
 
+### 4:12 PM CST: Second Google Search Console verification tag (live + build template)
+- Added `<meta name="google-site-verification" content="ceo3A6ORLdYNcDbuzcy5AEYxu0vq58udggc1ZTi2oQ4" />` directly after the existing `8o4kYf_4DfL9koNimxmvItY2iPpuSEnO51YyMf4RkDA` tag, in the live `index.html` and in the `tools/build_preview.py` template (`GOOGLE_VERIFICATION_2`), so both the `--live` and preview builds keep both tags. Nothing else on the live page changed.
+
 ### 3:50 PM CST: Rebrand to "Theology Timeline Studio" and custom domain theologytimeline.com (John approved)
 - **Name:** "Chronological Theology Studio" is now **Theology Timeline Studio** in the page title (live: "Theology Timeline Studio – Free Bible Study from Creation to Revelation"; staging keeps the "STAGING · " prefix and noindex), the page heading, the "How to Use & Navigate" heading, og:site_name, og:title, twitter:title, JSON-LD name and alternateName, `tools/mode_check.py`, README, docs and the `tools/build_preview.py` templates (the build renames the headings, so `archive/v2-index.html` stays read only). Older CHANGELOG entries keep the name they were written under.
 - **Not renamed on purpose:** the repository (`chronological-theology-studio`), the saved-progress key `APP_ID` (`chronological-theology-studio`; renaming it would break backups and import), the backup file name `chronological-theology-progress-….json`, and the Google Site address (`sites.google.com/view/chronological-theology-studio1`).

@@ -151,6 +151,7 @@ SITE_URL = 'https://theologytimeline.com/'
 SEO_TITLE = 'Theology Timeline Studio – Free Bible Study from Creation to Revelation'
 SEO_DESC = 'Free, non-denominational, chronological Bible study from Creation to Revelation. Readers can choose their canon: Protestant, Catholic, Orthodox, Ethiopian.'
 GOOGLE_VERIFICATION = '8o4kYf_4DfL9koNimxmvItY2iPpuSEnO51YyMf4RkDA'  # Google Search Console verification value (only the value, not the whole tag). Empty = the tag is left out.
+GOOGLE_VERIFICATION_2 = 'ceo3A6ORLdYNcDbuzcy5AEYxu0vq58udggc1ZTi2oQ4'  # Second Search Console account (added 2026-12-10). Both verification tags are kept.
 _ld = {
     '@context': 'https://schema.org',
     '@type': ['WebSite', 'LearningResource'],
@@ -162,6 +163,8 @@ _ld = {
     'isAccessibleForFree': True,
     'learningResourceType': 'Bible study',
 }
+# Google Search Console verification tags (both kept): the original 8o4kYf… tag and the second account's ceo3A6… tag (added 2026-12-10).
+_verif_tags = ['  <meta name="google-site-verification" content="' + v + '" />' for v in (GOOGLE_VERIFICATION, GOOGLE_VERIFICATION_2) if v]
 SEO_HEAD = '\n'.join([
     '  <meta name="description" content="' + SEO_DESC + '" />',
     '  <link rel="canonical" href="' + SITE_URL + '" />',
@@ -177,9 +180,7 @@ SEO_HEAD = '\n'.join([
     '  <script type="application/ld+json">',
     '  ' + json.dumps(_ld, ensure_ascii=False, indent=2).replace('\n', '\n  '),
     '  </script>',
-    ('  <meta name="google-site-verification" content="' + GOOGLE_VERIFICATION + '" />') if GOOGLE_VERIFICATION
-    else '  <!-- Google Search Console verification: set GOOGLE_VERIFICATION in tools/build_preview.py, then rebuild. -->',
-]) + '\n'
+] + _verif_tags) + '\n'
 
 # ---- title / banner / favicon
 # Deuterocanonical references (not in the NLT) open in NRSVUE on Bible Gateway; everything else stays on NLT.
