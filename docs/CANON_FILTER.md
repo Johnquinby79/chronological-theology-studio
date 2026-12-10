@@ -110,3 +110,16 @@ Resolved in this round: the eb-3 split, the "Maccabees & 1 Enoch" node, ebq05, t
 - **Pacing guide:** unchanged. The canon-filtered blocks e1-2, e1-3, eb-3, eb-5, eb-6, eb-7 and e7-5 all have `ch: 0`, and there is no per-block reading-time data, so every pacing figure is the same in all five settings (1189 chapters). canon_test compares each setting with Show everything and with a recomputation from the block data.
 - **Key Word Studies:** "The text says" and "Translation notes" are collapsed by default (+/− buttons, `aria-expanded`, keyboard). "The text is silent" lines stay visible. The groups use `ws-group` classes, not `gd-branch-btn`.
 - **Start Here:** order is "How to use this studio" list → Your canon picker → "Choose your canon, then begin." → "Begin with Era 1 →" (same button and handler).
+
+## Pacing guide follows the canon (2026-12-10, fourth staging round)
+| Block | Reading | Chapters counted | Source |
+|---|---|---|---|
+| e1-2 | 1 Enoch 1–108 | 108 | R. H. Charles, *The Book of Enoch* (1912): the 108-chapter division of Dillmann, followed by later scholars |
+| eb-3 | 1 Enoch (Second Temple Literature) | 0 (no range given; would double-count e1-2) | — |
+| e1-3 | 2 Enoch | 73 | F. I. Andersen in J. H. Charlesworth (ed.), *Old Testament Pseudepigrapha* 1 (1983): numbering continued to 73 for the Melchizedek chapters 69–73 (longer recension); shorter recension ends at 67 |
+| e7-5 | 3 Enoch | 48 | H. Odeberg, *3 Enoch* (1928); P. Alexander in Charlesworth, *OTP* 1 (1983) ("3 Enoch contains 48 chapters") |
+| eb-5 | 1 Maccabees 1–16 | 16 | NRSVUE on Bible Gateway (ch. 16 exists, ch. 17 is empty) |
+| eb-6 | 2 Maccabees 1–15 | 15 | NRSVUE on Bible Gateway; Wikipedia "2 Maccabees" |
+| eb-7 | Wisdom of Solomon 1–19 | 19 | NRSVUE on Bible Gateway |
+
+Pacing totals (total chapters; 1-year / 6-month chapters a day): Protestant 1189 (3.3 / 6.5); Catholic 1239 (3.4 / 6.8); Eastern Orthodox 1239 (3.4 / 6.8); Ethiopian Orthodox 1316 (3.6 / 7.2); Show everything 1468 (4.0 / 8.1). Optional Bridge readings count in the pacing guide but not in progress.
