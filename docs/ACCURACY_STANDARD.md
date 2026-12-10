@@ -140,7 +140,7 @@ Before a block is published:
 
 ## 12. Error reporting and correction
 
-- Every layer of every Go Deeper seminar has a **Report a possible error** link. It opens a prefilled GitHub issue (title, block, and layer filled in; label `content-error`). A free GitHub account is needed to submit.
+- Every layer of every Go Deeper seminar has a **Report a possible error** link. It opens the site's Google Form, pre-filled with the era (“Which era?”), the section (“Which section?”) and the item (“Which item?”); a small link in the page header opens the plain form. No sign-in is needed to submit, and the supporting Scripture or source text is a required field. How submissions are reviewed and applied is described in [FEEDBACK_PROCESS.md](FEEDBACK_PROCESS.md).
 - Each report is checked against this standard. If the content fails, it is corrected or removed, and the correction is noted in the era's verification log.
 - When in doubt, the disputed line is removed until it can be confirmed.
 

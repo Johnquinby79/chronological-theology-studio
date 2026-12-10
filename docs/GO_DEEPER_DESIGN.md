@@ -41,7 +41,7 @@ Every line carries one label so you always know what kind of statement you're re
 
 - Layer headers can be opened and closed in any order; **Open all layers** shows everything and **Start over** returns to Observe.
 - Everything is a real button with `aria-expanded`, works with keyboard (Tab, Enter, Space) and screen readers, and fits a phone screen.
-- Each layer ends with a **Report a possible error** link (a prefilled GitHub issue).
+- Each layer ends with a **Report a possible error** link (opens the site's Google Form, pre-filled with era, section and reading block).
 
 ## Translation-sensitivity layer
 

@@ -31,7 +31,7 @@ An interactive, non-denominational Bible study companion that walks through scri
 - [Verification logs](docs/verification/): every claim, its check, and every translation-note candidate, per era.
 - [Build and verification tools](tools/README.md)
 
-Found a possible error? Use a **Report a possible error** link beside any Go Deeper layer, guide or word study, or [open an issue](https://github.com/Johnquinby79/chronological-theology-studio/issues/new?labels=content-error).
+Found a possible error? Use a **Report a possible error** link in the page header, or beside any Go Deeper layer, guide or word study. It opens a short [Google Form](https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform) (no sign-in needed); see [docs/FEEDBACK_PROCESS.md](docs/FEEDBACK_PROCESS.md) for how reports are checked.
 
 ## Saving progress
 
