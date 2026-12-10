@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-10
 
+### 4:45 PM CST: Search-phrase wording published to live, page title shortened (John approved [pt87u])
+- **Search phrases:** the wording staged at 4:25 PM CST (Start Here heading and text, Timeline heading, 400-Year Bridge overview, "Why the 400-Year Bridge Is Included") is now on the live `index.html` too. It comes from the same `tools/build_preview.py` replacements, so both builds match apart from the staging prefix, noindex and banner.
+- **Title:** "Theology Timeline Studio – Free Bible Study from Creation to Revelation" → **"Theology Timeline Studio – Chronological Bible Study"** (52 characters) in `<title>`, og:title, twitter:title and JSON-LD `alternateName`, set through `SEO_TITLE` in `tools/build_preview.py`. Staging keeps "STAGING · " and noindex. `tools/mode_check.py` now expects the new live title.
+- **Header subtitle** (under the "Theology Timeline Studio" h1): "NLT + 1–3 Enoch · 8 Eras & 400-Year Bridge · Non-Denominational Lens" → **"Free Chronological Bible Study · Creation to Revelation · Choose Your Canon"**, set in `tools/build_preview.py` for both builds. No test checked the old subtitle.
+- **Unchanged:** the description (155 characters), both Google verification tags (8o4kYf… and ceo3A6…), canonical/og:url (https://theologytimeline.com/), and the sitemap (lastmod 2026-12-10).
+
 ### 4:25 PM CST: Search phrases in existing copy (staging only, `/preview/`; John reviews before live)
 - Wording only, no new features. Changes are `rep()` calls in `tools/build_preview.py`, so a later `--live` build picks them up; the live `index.html` is not changed in this commit.
 - **Start Here, heading:** "A Beginner’s Primer to the Bible and This Studio" → "A Beginner’s Primer to the Bible in Chronological Order".
