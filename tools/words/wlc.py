@@ -28,4 +28,14 @@ def words(ref_book, c, v, sn):
         parts = [re.match(r'(\d+)', p.strip()).group(1) for p in lemma.split('/') if re.match(r'\d+', p.strip())]
         if n in parts:
             res.append((strip_marks(w), lemma, morph))
+    if not res:
+        # Hebrew and English verse numbers differ in many chapters (e.g. 1 Samuel 24, Psalm titles): fall back to the WLC words
+        # of the Berean interlinear, which are keyed by English verse numbers (built by build_greek.py).
+        lab = f"{'Song of Solomon' if ref_book == 'Song of Songs' else ref_book} {c}:{v}"
+        for w in _en().get(lab, []):
+            if w[1] == int(n): res.append((strip_marks(w[0]).strip('׃־ '), 'H' + n, w[2]))
     return res
+@functools.lru_cache(None)
+def _en():
+    import json
+    return json.load(open(os.environ.get('CTS_DATA', '/workspace/cts-eras/data/') + 'hebrew_en.json', encoding='utf-8'))

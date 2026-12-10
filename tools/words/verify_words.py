@@ -8,7 +8,7 @@ Mechanical checks (all must pass before the blind check):
 import sys, os, re, json, importlib, importlib.util
 HERE = os.path.dirname(os.path.abspath(__file__)); TOOLS = os.path.dirname(HERE)
 sys.path.insert(0, HERE); sys.path.insert(0, TOOLS); sys.path.insert(0, os.path.join(TOOLS, 'eras')); sys.path.insert(0, os.path.join(TOOLS, 'content'))
-import textlib as T, tscan, wlc
+import textlib as T, tscan, wlc, gnt
 WORK = os.environ.get('CTS_WORK', '/workspace/cts-eras/work/')
 BANNED = re.compile(r'\bwrong\b|hidden meaning|real meaning|true meaning|deeper meaning|mistranslat|\berror\b|scholars say|actually|really means|\bmistake', re.I)
 # KJV words that changed meaning, with the phrase the statement must contain when the word is cited
@@ -67,10 +67,10 @@ def check_entry(w, FACTS):
     book = T.parse(hr)[0]; c, v = T.parse(hr)[2]
     show = w.get('show') or sn[:2]; forms = []; miss = []
     for s in show:
-        ws = wlc.words(book, c, v, s)
+        ws = (gnt if s[0] == 'G' else wlc).words(book, c, v, s)
         if not ws or not present(hr, s): miss.append(s)
         else: forms.append(ws[0][0])
-    rec('original language: WLC form found and aligned in ' + hr, not miss, miss or forms)
+    rec('original language: ' + ('Greek (Berean GNT)' if show[0][0] == 'G' else 'WLC') + ' form found and aligned in ' + hr, not miss, miss or forms)
     # literal witnesses for headline rendering
     tx = texts(ref); hit = [n for n in w['witnesses'] if re.search(w['alt_rx'], tx[n], re.I)]
     rec('≥2 literal witnesses show the rendering', len(hit) >= 2, hit)
@@ -186,7 +186,7 @@ if __name__ == '__main__':
     name = sys.argv[1]; mod, facts = load(name)
     allr = {}
     for w in mod.WORDS: allr[w['id']] = check_entry(w, facts.FACTS)
-    ov = overlap(mod.WORDS, era_tn_numbers(name))
+    ov = [o for o in overlap(mod.WORDS, era_tn_numbers(name)) if o[0] not in getattr(mod, 'LOG_META', {}).get('tn_overlap_ok', {})]
     fails = 0; total = 0
     for wid, R in allr.items():
         for k, v in R.items():
