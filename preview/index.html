@@ -154,10 +154,11 @@
     .ws-more-row { margin-top: 6px; }
     .ws-end { font-size: 13px; color: #065f46; margin-bottom: 8px; }
     .ws-restart { border: 1px solid #6ee7b7; background: #fff; border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer; min-height: 40px; }
+    .gd-header-report { font-size: 11px; color: #78716c; text-decoration: underline; white-space: nowrap; }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-amber-100 selection:text-amber-900">
-  <div class="gd-preview-banner" role="note">Staging copy: changes are tried here before they go to the live site. It is not indexed and may be ahead of, or different from, the live page at <a href="https://johnquinby79.github.io/chronological-theology-studio/" target="_blank" rel="noopener">johnquinby79.github.io/chronological-theology-studio</a>. <a href="https://github.com/Johnquinby79/chronological-theology-studio/issues/new?title=Possible%20error%20(staging)&labels=content-error" target="_blank" rel="noopener">Report a possible error</a></div>
+  <div class="gd-preview-banner" role="note">Staging copy: changes are tried here before they go to the live site. It is not indexed and may be ahead of, or different from, the live page at <a href="https://johnquinby79.github.io/chronological-theology-studio/" target="_blank" rel="noopener">johnquinby79.github.io/chronological-theology-studio</a>. <a href="https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform" target="_blank" rel="noopener">Report a possible error</a></div>
   <!-- Top Navigation Header -->
   <header class="sticky top-0 z-30 border-b border-stone-200/90 bg-[#FBF9F5]/95 backdrop-blur">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
@@ -179,6 +180,7 @@
           <span id="currentPositionBadge">Start: Era 1 · Genesis 1–11</span>
         </button>
         <span id="currentPositionHint" class="sr-only">Goes to this reading block in the Timeline</span>
+        <a id="headerReportLink" class="gd-header-report" href="https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform" target="_blank" rel="noopener">Report a possible error</a>
       </div>
     </div>
 
@@ -17725,26 +17727,34 @@
       const t = GD_TAGS[tag];
       return t ? `<span class="gd-badge ${t.cls}">${t.text}</span>` : '';
     }
-    const REPO_ISSUES = 'https://github.com/Johnquinby79/chronological-theology-studio/issues/new';
+    // "Report a possible error" links open John's Google Form, pre-filled with the era, the section and the item.
+    // The form's "Which era?" and "Which section?" are dropdowns: pre-filled values must match an option's text exactly.
+    // >>> Form entry ids: if the form changes, swap REPORT_ENTRY_ERA / REPORT_ENTRY_SECTION / REPORT_ENTRY_ITEM here. <<<
+    const REPORT_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform';
+    const REPORT_ENTRY_ERA = 'entry.1070561459';         // "Which era?" (dropdown)
+    const REPORT_ENTRY_SECTION = 'entry.1814019426'; // "Which section?" (dropdown)
+    const REPORT_ENTRY_ITEM = 'entry.459049632';          // "Which item?"
     const gd = { eraId: 'era-1', blockId: 'e1-1', open: { observe: true }, branches: {} };
 
     function gdEsc(s) {
       return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
     function gdRefLabel(r) { return r.replace(/-/g, '–'); }
-    function gdReportUrl(blockRef, where) {
-      const title = `Possible error: ${blockRef}${where ? ' · ' + where : ''}`;
-      const body = [
-        `Page: Chronological Theology Studio (${location.pathname.indexOf('/preview/') >= 0 ? 'staging copy' : 'live site'})`,
-        `Reading block: ${blockRef}`,
-        `Level / statement: ${where || '(general)'}`,
-        '',
-        'What looks wrong?',
-        '',
-        'Which Scripture reference shows it (book chapter:verse)?',
-        ''
-      ].join('\n');
-      return `${REPO_ISSUES}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}&labels=${encodeURIComponent('content-error')}`;
+    // Dropdown option texts of the form (must match exactly). Era option = ERAS[].title ("1. Beginnings & Patriarchs", ...).
+    const REPORT_SECTIONS = {
+      plan: 'Reading plan & Scripture links', gd: 'Go Deeper', ti: 'Think It Through', ws: 'Key Word Studies',
+      quiz: 'Seminar Comprehension Check', threads: 'Red Thread themes', other: 'Other / not sure'
+    };
+    function gdReportEraOption(eraId) {
+      const e = ERAS.find((x) => x.id === eraId);
+      return e ? e.title : '';
+    }
+    function gdReportUrl(eraId, section, item) {
+      const parts = [];
+      if (eraId && gdReportEraOption(eraId)) parts.push(`${REPORT_ENTRY_ERA}=${encodeURIComponent(gdReportEraOption(eraId))}`);
+      if (section) parts.push(`${REPORT_ENTRY_SECTION}=${encodeURIComponent(REPORT_SECTIONS[section] || section)}`);
+      if (item) parts.push(`${REPORT_ENTRY_ITEM}=${encodeURIComponent(item)}`);
+      return parts.length ? `${REPORT_FORM}?usp=pp_url&${parts.join('&')}` : REPORT_FORM;
     }
     function gdItemHtml(it, blockRef) {
       const meta = GD_TYPE_LABELS[it.t] || GD_TYPE_LABELS.says;
@@ -17823,7 +17833,7 @@
               ${branches}
               <div class="gd-level-foot">
                 ${next && data.levels[next.key] ? `<button type="button" class="gd-next-btn" data-next="${next.key}">Go Deeper → ${next.label}</button>` : '<span class="gd-done">End of this guided seminar.</span>'}
-                <a class="gd-report" href="${gdReportUrl(block.ref, lv.label)}" target="_blank" rel="noopener">Report a possible error</a>
+                <a class="gd-report" href="${gdReportUrl(era.id, 'gd', `${block.ref} · ${lv.label}`)}" target="_blank" rel="noopener">Report a possible error</a>
               </div>
             </div>
           </section>`;
@@ -17904,7 +17914,7 @@
           <div id="ti-panel-${idx}" class="ti-panel" ${open ? '' : 'hidden'}>
             <p class="ti-intro">This is a guide, not an answer. It shows what the text says, where it pulls in different directions, how traditions have approached it, and what is left open.</p>
             ${parts}
-            <div class="gd-level-foot"><span></span><a class="gd-report" href="${gdReportUrl(lbl, g.q.slice(0, 70))}" target="_blank" rel="noopener">Report a possible error</a></div>
+            <div class="gd-level-foot"><span></span><a class="gd-report" href="${gdReportUrl(lbl, 'ti', g.q.slice(0, 70))}" target="_blank" rel="noopener">Report a possible error</a></div>
           </div>
         </div>`;
     }
@@ -17926,7 +17936,7 @@
               <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-100 text-xs font-bold text-amber-900">${i + 1}</span>
               <span>${gdEsc(g.q)}</span>
             </div>
-            ${tiGuideHtml(g, i, tiLabel(mod.id))}
+            ${tiGuideHtml(g, i, mod.id)}
           </li>`).join('')}</ol>`;
     }
 
@@ -18069,7 +18079,7 @@
           <div class="ws-meta"><span class="ws-orig ${L.cls}" ${L.attrs}>${gdEsc(w.forms)}</span> <span class="ws-sn">${L.label} · Strong’s ${gdEsc(w.sn.join(', '))}${blk ? ` · Reading: ${gdEsc(blk)}` : ''}</span></div>
           <div class="gd-src">Lexicon: ${gdEsc(w.lex)}</div>
           <ul class="gd-list">${items}</ul>
-          <div class="gd-level-foot"><span></span><a class="gd-report" href="${gdReportUrl(where, w.term)}" target="_blank" rel="noopener">Report a possible error</a></div>
+          <div class="gd-level-foot"><span></span><a class="gd-report" href="${gdReportUrl(eid, 'ws', w.term)}" target="_blank" rel="noopener">Report a possible error</a></div>
         </div>`;
     }
     function wsLangNames(pool) {
