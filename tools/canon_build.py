@@ -48,6 +48,32 @@ WS_GROUPS_JS = r'''    const WS_GROUP_LABELS = { says: 'The text says', tn: 'Tra
 '''
 
 # Blocks in the reading plan that hold a non-Protestant book (block id -> book id). History blocks are not listed.
+PACING_JS = r"""    // Pacing guide summary (staging only). Protestant keeps today's wording; the other settings say which books beyond the 66
+    // are counted. "Optional" Bridge readings (eb-5, eb-6, eb-7) are counted in the pacing guide but not in progress.
+    function canonPacingSummary(totalCh) {
+      const shown = (id) => ERAS.some((e) => e.blocks.some((b) => b.id === id));
+      const list = (a) => a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+      const rates = `1-year plan ≈ ${(totalCh / 365).toFixed(1)} chapters a day; 6-month plan ≈ ${(totalCh / 182).toFixed(1)} chapters a day.`;
+      let txt;
+      if (CANON === 'protestant') {
+        txt = `${totalCh} chapters in the 66-book plan (each psalm counts as one). ${rates} 1–3 Enoch and the optional bridge readings are extra.`;
+      } else {
+        const counted = [];
+        if (shown('e1-2')) counted.push('1 Enoch (e1-2)');
+        if (shown('e1-3')) counted.push('2 Enoch');
+        if (shown('e7-5')) counted.push('3 Enoch');
+        [['eb-5', '1 Maccabees'], ['eb-6', '2 Maccabees'], ['eb-7', 'Wisdom of Solomon']].forEach(([id, n]) => { if (shown(id)) counted.push(n); });
+        const missing = ['1 Enoch', '2 Enoch', '3 Enoch', '1 Maccabees', '2 Maccabees', 'Wisdom of Solomon'].filter((n) => !counted.some((c) => c.startsWith(n)));
+        txt = `${totalCh} chapters in this setting (each psalm counts as one): the 66-book plan`;
+        txt += counted.length ? ` plus ${list(counted.map((c) => c.replace(' (e1-2)', '')))}` : '';
+        const opt = [['eb-5', 'eb-6', 'eb-7'].filter(shown).length];
+        if (opt[0]) txt += ` (the optional Bridge reading${opt[0] > 1 ? 's are' : ' is'} counted here but not in progress)`;
+        txt += `. ${rates}`;
+        if (missing.length) txt += ` ${list(missing)} ${missing.length > 1 ? 'are' : 'is'} not shown in this setting.`;
+      }
+      return txt;
+    }
+"""
 BLOCK_BOOK = {'e1-2': '1en', 'e1-3': '2en', 'eb-3': '1en', 'e7-5': '3en', 'eb-5': '1mac', 'eb-6': '2mac', 'eb-7': 'wis'}
 # (The old combined node 'Maccabees & 1 Enoch' is split by apply(): 'Maccabees' is history and always shown; '1 Enoch' is filtered.)
 # Red Threads nodes that report a non-Protestant book (node ref -> book id).
@@ -279,4 +305,27 @@ def apply(s):
         "      const items = wsGroupsHtml(w, eid);")
     rep("    function wsLangNames(pool) {", WS_GROUPS_JS + "    function wsLangNames(pool) {")
 
+
+    # --- Pacing guide follows the canon (staging only, John approved). Chapter counts for the canon-filtered blocks; sources in docs/CANON_FILTER.md.
+    # eb-3 (Bridge, "1 Enoch (Second Temple Literature)") names no reading range and e1-2 already assigns all of 1 Enoch (1–108),
+    # so eb-3 stays at 0 so that 1 Enoch is not counted twice.
+    for bid, old, new in [
+        ('e1-2', '{ id: "e1-2", ref: "1 Enoch 1–108", canon: "extra-canonical", ch: 0,', '{ id: "e1-2", ref: "1 Enoch 1–108", canon: "extra-canonical", ch: 108,'),
+        ('e1-3', '{ id: "e1-3", ref: "2 Enoch", canon: "extra-canonical", ch: 0,', '{ id: "e1-3", ref: "2 Enoch", canon: "extra-canonical", ch: 73,'),
+        ('e7-5', '{ id: "e7-5", ref: "3 Enoch", canon: "extra-canonical", ch: 0,', '{ id: "e7-5", ref: "3 Enoch", canon: "extra-canonical", ch: 48,'),
+        ('eb-5', 'canon: "deuterocanonical", optional: true, ch: 0, q: "1 Maccabees 1-16"', 'canon: "deuterocanonical", optional: true, ch: 16, q: "1 Maccabees 1-16"'),
+        ('eb-6', 'canon: "deuterocanonical", optional: true, ch: 0, q: "2 Maccabees 1-15"', 'canon: "deuterocanonical", optional: true, ch: 15, q: "2 Maccabees 1-15"'),
+        ('eb-7', 'canon: "deuterocanonical", optional: true, ch: 0, q: "Wisdom 1-19"', 'canon: "deuterocanonical", optional: true, ch: 19, q: "Wisdom 1-19"'),
+    ]:
+        rep(old, new)
+
+    # Pacing totals: every visible block, including the optional Bridge readings (eb-5, eb-6, eb-7). Progress tracking still
+    # uses TRACKED_BLOCKS, which leaves the optional blocks out.
+    rep("""      const totalCh = TRACKED_BLOCKS.reduce((s, x) => s + (x.block.ch || 0), 0);""",
+        """      const totalCh = ERAS.reduce((s, e) => s + e.blocks.reduce((t, b) => t + (b.ch || 0), 0), 0);""")
+    rep("""        const ch = era.blocks.filter((b) => !b.optional).reduce((s, b) => s + (b.ch || 0), 0);""",
+        """        const ch = era.blocks.reduce((s, b) => s + (b.ch || 0), 0);""")
+    rep("""        `${totalCh} chapters in the 66-book plan (each psalm counts as one). 1-year plan ≈ ${(totalCh / 365).toFixed(1)} chapters a day; 6-month plan ≈ ${(totalCh / 182).toFixed(1)} chapters a day. 1–3 Enoch and the optional bridge readings are extra.`;""",
+        """        canonPacingSummary(totalCh);""")
+    rep("""    function renderStartView() {""", PACING_JS + """    function renderStartView() {""")
     return s

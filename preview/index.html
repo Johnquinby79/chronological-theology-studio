@@ -619,8 +619,8 @@
         ],
         blocks: [
           { id: "e1-1", ref: "Genesis 1–11", ch: 11, q: "Genesis 1-11", note: "Creation, Eden, Fall, Flood, Tower of Babel" },
-          { id: "e1-2", ref: "1 Enoch 1–108", canon: "extra-canonical", ch: 0, extUrl: "https://sacred-texts.com/bib/boe/index.htm", extLabel: "Read 1 Enoch (R. H. Charles 1917 translation, public domain)", note: "Watchers, cosmic judgment, Son of Man (Second Temple text · not in Protestant NLT)" },
-          { id: "e1-3", ref: "2 Enoch", canon: "extra-canonical", ch: 0, note: "Heavenly ascent & ethical wisdom (later Enochic tradition · not in Protestant NLT · not on Bible Gateway—use a published translation)" },
+          { id: "e1-2", ref: "1 Enoch 1–108", canon: "extra-canonical", ch: 108, extUrl: "https://sacred-texts.com/bib/boe/index.htm", extLabel: "Read 1 Enoch (R. H. Charles 1917 translation, public domain)", note: "Watchers, cosmic judgment, Son of Man (Second Temple text · not in Protestant NLT)" },
+          { id: "e1-3", ref: "2 Enoch", canon: "extra-canonical", ch: 73, note: "Heavenly ascent & ethical wisdom (later Enochic tradition · not in Protestant NLT · not on Bible Gateway—use a published translation)" },
           { id: "e1-4", ref: "Job 1–42", ch: 42, q: "Job 1-42", note: "Wisdom debate on innocent suffering & divine sovereignty (set in the patriarchal era; date of writing debated)" },
           { id: "e1-5", ref: "Genesis 12–50", ch: 39, q: "Genesis 12-50", note: "Abraham, Isaac, Jacob, and Joseph in Egypt" }
         ]
@@ -763,9 +763,9 @@
           { id: "eb-3a", ref: "Dead Sea Scrolls (Second Temple Literature)", canon: "historical-context", ch: 0, note: "Jewish communities debate covenant faithfulness under Greek and Roman rule, awaiting the promised renewal" },
           { id: "eb-3", ref: "1 Enoch (Second Temple Literature)", canon: "extra-canonical", ch: 0, extUrl: "https://sacred-texts.com/bib/boe/index.htm", extLabel: "Read 1 Enoch (R. H. Charles 1917 translation, public domain)", note: "Development of resurrection, Son of Man, and cosmic spiritual warfare imagery" },
           { id: "eb-4", ref: "Roman Rule & Herod the Great (63–4 BCE)", canon: "historical-context", ch: 0, note: "Pompey enters Jerusalem; Herod’s Temple expansion; Messianic fever" },
-          { id: "eb-5", ref: "1 Maccabees 1–16", canon: "deuterocanonical", optional: true, ch: 0, q: "1 Maccabees 1-16", v: "NRSVUE", note: "Optional: history of the Maccabean revolt and Hasmonean rule (~175–134 BCE)" },
-          { id: "eb-6", ref: "2 Maccabees 1–15", canon: "deuterocanonical", optional: true, ch: 0, q: "2 Maccabees 1-15", v: "NRSVUE", note: "Optional: a theological retelling of the revolt—martyrdom, resurrection hope, Temple rededication" },
-          { id: "eb-7", ref: "Wisdom of Solomon 1–19", canon: "deuterocanonical", optional: true, ch: 0, q: "Wisdom 1-19", v: "NRSVUE", note: "Optional: Greek-era Jewish wisdom (commonly dated 1st c. BCE) on immortality, Wisdom personified, and idolatry" }
+          { id: "eb-5", ref: "1 Maccabees 1–16", canon: "deuterocanonical", optional: true, ch: 16, q: "1 Maccabees 1-16", v: "NRSVUE", note: "Optional: history of the Maccabean revolt and Hasmonean rule (~175–134 BCE)" },
+          { id: "eb-6", ref: "2 Maccabees 1–15", canon: "deuterocanonical", optional: true, ch: 15, q: "2 Maccabees 1-15", v: "NRSVUE", note: "Optional: a theological retelling of the revolt—martyrdom, resurrection hope, Temple rededication" },
+          { id: "eb-7", ref: "Wisdom of Solomon 1–19", canon: "deuterocanonical", optional: true, ch: 19, q: "Wisdom 1-19", v: "NRSVUE", note: "Optional: Greek-era Jewish wisdom (commonly dated 1st c. BCE) on immortality, Wisdom personified, and idolatry" }
         ]
       },
       {
@@ -818,7 +818,7 @@
           { id: "e7-3", ref: "Acts 21–28; Ephesians; Philippians; Colossians; Philemon", ch: 23, q: "Acts 21-28; Ephesians 1-6; Philippians 1-4; Colossians 1-4; Philemon 1", note: "Arrest, voyage to Rome & house arrest; the “Prison Letters” (traditionally from Rome, ~60–62 CE)" },
           { id: "e7-4", ref: "1 Timothy; Titus; 1 Peter; 2 Timothy; 2 Peter", ch: 21, q: "1 Timothy 1-6; Titus 1-3; 1 Peter 1-5; 2 Timothy 1-4; 2 Peter 1-3", note: "Pastoral Letters & Peter’s letters (traditionally after Acts 28, early–mid 60s CE; authorship and dating debated)" },
           { id: "e7-4b", ref: "Hebrews; Jude; 1 John; 2 John; 3 John", ch: 21, q: "Hebrews 1-13; Jude 1; 1 John 1-5; 2 John 1; 3 John 1", note: "Perseverance under pressure; John’s letters (often dated ~85–95 CE)" },
-          { id: "e7-5", ref: "3 Enoch", canon: "extra-canonical", ch: 0, note: "Later rabbinic Hekhalot/Merkavah mystical tradition (5th–6th c. CE · not in Protestant NLT · not on Bible Gateway)" }
+          { id: "e7-5", ref: "3 Enoch", canon: "extra-canonical", ch: 48, note: "Later rabbinic Hekhalot/Merkavah mystical tradition (5th–6th c. CE · not in Protestant NLT · not on Bible Gateway)" }
         ]
       },
       {
@@ -18297,12 +18297,37 @@
     // =========================================================================
     // RENDER: START HERE (pacing guide, glossary, maps)
     // =========================================================================
+    // Pacing guide summary (staging only). Protestant keeps today's wording; the other settings say which books beyond the 66
+    // are counted. "Optional" Bridge readings (eb-5, eb-6, eb-7) are counted in the pacing guide but not in progress.
+    function canonPacingSummary(totalCh) {
+      const shown = (id) => ERAS.some((e) => e.blocks.some((b) => b.id === id));
+      const list = (a) => a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+      const rates = `1-year plan ≈ ${(totalCh / 365).toFixed(1)} chapters a day; 6-month plan ≈ ${(totalCh / 182).toFixed(1)} chapters a day.`;
+      let txt;
+      if (CANON === 'protestant') {
+        txt = `${totalCh} chapters in the 66-book plan (each psalm counts as one). ${rates} 1–3 Enoch and the optional bridge readings are extra.`;
+      } else {
+        const counted = [];
+        if (shown('e1-2')) counted.push('1 Enoch (e1-2)');
+        if (shown('e1-3')) counted.push('2 Enoch');
+        if (shown('e7-5')) counted.push('3 Enoch');
+        [['eb-5', '1 Maccabees'], ['eb-6', '2 Maccabees'], ['eb-7', 'Wisdom of Solomon']].forEach(([id, n]) => { if (shown(id)) counted.push(n); });
+        const missing = ['1 Enoch', '2 Enoch', '3 Enoch', '1 Maccabees', '2 Maccabees', 'Wisdom of Solomon'].filter((n) => !counted.some((c) => c.startsWith(n)));
+        txt = `${totalCh} chapters in this setting (each psalm counts as one): the 66-book plan`;
+        txt += counted.length ? ` plus ${list(counted.map((c) => c.replace(' (e1-2)', '')))}` : '';
+        const opt = [['eb-5', 'eb-6', 'eb-7'].filter(shown).length];
+        if (opt[0]) txt += ` (the optional Bridge reading${opt[0] > 1 ? 's are' : ' is'} counted here but not in progress)`;
+        txt += `. ${rates}`;
+        if (missing.length) txt += ` ${list(missing)} ${missing.length > 1 ? 'are' : 'is'} not shown in this setting.`;
+      }
+      return txt;
+    }
     function renderStartView() {
-      const totalCh = TRACKED_BLOCKS.reduce((s, x) => s + (x.block.ch || 0), 0);
+      const totalCh = ERAS.reduce((s, e) => s + e.blocks.reduce((t, b) => t + (b.ch || 0), 0), 0);
       const plans = [{ label: '1-Year Plan', days: 365 }, { label: '6-Month Plan', days: 182 }];
       let cum = [0, 0];
       const rows = ERAS.map((era) => {
-        const ch = era.blocks.filter((b) => !b.optional).reduce((s, b) => s + (b.ch || 0), 0);
+        const ch = era.blocks.reduce((s, b) => s + (b.ch || 0), 0);
         const cells = plans.map((p, i) => {
           if (!ch) return '<td class="border-t border-stone-200 px-2 py-1.5">Read alongside (no chapters)</td>';
           const start = Math.floor(cum[i] / totalCh * p.days) + 1;
@@ -18317,7 +18342,7 @@
         <thead><tr class="text-stone-900"><th scope="col" class="px-2 py-1.5 text-left">Era</th><th scope="col" class="px-2 py-1.5 text-left">Chapters</th>${plans.map((p) => `<th scope="col" class="px-2 py-1.5 text-left">${p.label}</th>`).join('')}</tr></thead>
         <tbody>${rows}</tbody>`;
       document.getElementById('pacingSummary').textContent =
-        `${totalCh} chapters in the 66-book plan (each psalm counts as one). 1-year plan ≈ ${(totalCh / 365).toFixed(1)} chapters a day; 6-month plan ≈ ${(totalCh / 182).toFixed(1)} chapters a day. 1–3 Enoch and the optional bridge readings are extra.`;
+        canonPacingSummary(totalCh);
       document.getElementById('glossaryList').innerHTML = GLOSSARY.map(([t, d]) => `
         <div class="rounded-lg border border-stone-200 bg-stone-50/60 p-3">
           <dt class="text-sm font-semibold text-stone-900">${t}</dt>

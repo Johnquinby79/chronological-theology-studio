@@ -191,22 +191,51 @@ async def run(b, mode, vpname):
     await pg.click('#tab-start')
     await pg.click('#tab-timeline')
     chk(await pg.input_value('#canonPick-plan') == mode, 'plan picker wrong after reload')
-    # pacing guide: compare with the same page in Show everything (today's numbers) and recompute it from the existing per-block chapter data
+    # pacing guide follows the canon: expected totals per setting, and a recomputation from the visible block data (optional Bridge readings included)
+    PACING_EXPECT = {
+        'protestant': {'total': 1189, 'eras': [92, 188, 242, 232, 175, 0, 89, 149, 22]},
+        'catholic':   {'total': 1239, 'eras': [92, 188, 242, 232, 175, 50, 89, 149, 22]},
+        'orthodox':   {'total': 1239, 'eras': [92, 188, 242, 232, 175, 50, 89, 149, 22]},
+        'ethiopian':  {'total': 1316, 'eras': [200, 188, 242, 232, 175, 19, 89, 149, 22]},
+        'all':        {'total': 1468, 'eras': [273, 188, 242, 232, 175, 50, 89, 197, 22]},
+    }
+    PACING_CH = {'e1-2': 108, 'e1-3': 73, 'eb-3': 0, 'e7-5': 48, 'eb-5': 16, 'eb-6': 15, 'eb-7': 19}
     pacing = await pg.evaluate("""() => {
-      const read = () => ({summary: document.getElementById('pacingSummary').textContent, table: document.getElementById('pacingTable').innerText});
-      const cur = read();
-      const expectCh = ERAS.map((e) => e.blocks.filter((b) => !b.optional && canonHas(CANON_BLOCK_BOOK[b.id])).reduce((s, b) => s + (b.ch || 0), 0));
+      const summary = document.getElementById('pacingSummary').textContent;
       const rows = [...document.querySelectorAll('#pacingTable tbody tr')].map((tr) => tr.children[1].textContent.trim());
+      const dayCells = [...document.querySelectorAll('#pacingTable tbody tr')].map((tr) => [...tr.children].slice(2).map((c) => c.textContent.trim()));
       const cells = [...document.querySelectorAll('#pacingTable tbody tr')].map((tr) => [...tr.children].slice(1).map((c) => c.textContent.trim()).join(' | '));
-      const saved = CANON; CANON = 'all'; canonApply(); renderStartView(); const all = read();
-      CANON = saved; canonApply(); renderStartView();
-      const noData = ALL_BLOCKS.filter((x) => CANON_BLOCK_BOOK[x.block.id] && !(x.block.ch > 0)).map((x) => x.block.id);
-      return {cur, all, expectCh, rows, cells, noData};
+      const recomp = ERAS.map((e) => e.blocks.reduce((s, b) => s + (b.ch || 0), 0));
+      // independent day ranges: spread the cumulative chapters evenly over 365 and 182 days
+      const total = recomp.reduce((a, b) => a + b, 0);
+      const expectDays = []; let cum = [0, 0];
+      recomp.forEach((ch) => {
+        expectDays.push([365, 182].map((d, i) => {
+          if (!ch) return 'Read alongside (no chapters)';
+          const start = Math.floor(cum[i] / total * d) + 1; cum[i] += ch;
+          const end = Math.max(start, Math.round(cum[i] / total * d));
+          return `Days ${start}–${end} (≈${Math.round((end - start + 1) / 7 * 10) / 10} wks)`;
+        }));
+      });
+      const chById = {}; ALL_BLOCKS.forEach((x) => { chById[x.block.id] = x.block.ch || 0; });
+      const tracked = TRACKED_BLOCKS.length;
+      return {summary, rows, dayCells, cells, recomp, expectDays, chById, tracked};
     }""")
-    chk(pacing['cur'] == pacing['all'], 'pacing guide differs from Show everything although no canon-filtered block has chapter data')
-    chk(pacing['cur']['summary'].startswith('1189 chapters in the 66-book plan'), 'pacing summary total is not 1189')
+    exp = PACING_EXPECT[mode]
+    chk(pacing['summary'].startswith(f"{exp['total']} chapters"), f"pacing summary total wrong: {pacing['summary']}")
+    chk(f"1-year plan ≈ {exp['total'] / 365:.1f} chapters a day" in pacing['summary'] and f"6-month plan ≈ {exp['total'] / 182:.1f} chapters a day" in pacing['summary'], f"pacing daily rates wrong: {pacing['summary']}")
+    if mode == 'protestant':
+        chk(pacing['summary'] == '1189 chapters in the 66-book plan (each psalm counts as one). 1-year plan ≈ 3.3 chapters a day; 6-month plan ≈ 6.5 chapters a day. 1–3 Enoch and the optional bridge readings are extra.', 'Protestant pacing summary wording changed')
+    else:
+        chk('in this setting' in pacing['summary'] and 'are extra' not in pacing['summary'], f'pacing summary wording for {mode}: {pacing["summary"]}')
     got = [int(x) if x.isdigit() else 0 for x in pacing['rows']]
-    chk(got == pacing['expectCh'], f'per-era chapter totals do not match the visible blocks: {got} vs {pacing["expectCh"]}')
+    chk(got == exp['eras'], f'per-era chapter totals wrong for {mode}: {got} vs {exp["eras"]}')
+    chk(got == pacing['recomp'], f'per-era chapter totals do not match the visible blocks: {got} vs {pacing["recomp"]}')
+    chk(sum(got) == exp['total'], f'per-era totals do not add up to {exp["total"]}: {sum(got)}')
+    chk(pacing['dayCells'] == pacing['expectDays'], f'day ranges wrong for {mode}: {pacing["dayCells"]} vs {pacing["expectDays"]}')
+    chk(all(pacing['chById'].get(k) == v for k, v in PACING_CH.items()), f'canon-filtered block chapter counts wrong: {pacing["chById"]}')
+    bridge_cell = pacing['rows'][5]
+    chk((bridge_cell == '—') == (exp['eras'][5] == 0), f'Bridge row wrong for {mode}: {bridge_cell}')
     # picker colours: WCAG AA for text and 3:1 for the select outline, on both pickers
     cols = await pg.evaluate("""() => {
       const lum = (c) => { const m = c.match(/[\\d.]+/g).map(Number); const f = (x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }; return 0.2126 * f(m[0]) + 0.7152 * f(m[1]) + 0.0722 * f(m[2]); };
@@ -279,7 +308,7 @@ async def run(b, mode, vpname):
                'think_hidden_msg': r['think']['hiddenMsg'], 'quiz_total': r['quiz']['total'], 'quiz_bridge': r['quiz']['perEra'].get('era-bridge'),
                'quiz_era7': r['quiz']['perEra'].get('era-7'), 'quiz_tagged_shown': r['quiz']['tagged'], 'word_lines': r['words']['lines'],
                'word_tagged': sum(r['words']['bk'].values()), 'thread_nodes': r['threads']['nodes'], 'timeline_badges': r['timelineBadges'],
-               'pacing_summary': pacing['cur']['summary'], 'pacing_rows': pacing_line, 'pacing_no_data_blocks': pacing['noData'], 'ws_groups': ws, 'picker_contrast': [c[0] + ': label ' + str(c[4]) + ', status ' + str(c[6]) + ', select text ' + str(c[8]) + ', select border ' + str(c[10]) for c in cols]}
+               'pacing_summary': pacing['summary'], 'pacing_rows': pacing['cells'], 'pacing_tracked_blocks': pacing['tracked'], 'ws_groups': ws, 'picker_contrast': [c[0] + ': label ' + str(c[4]) + ', status ' + str(c[6]) + ', select text ' + str(c[8]) + ', select border ' + str(c[10]) for c in cols]}
     return fails, summary
 
 async def main():
