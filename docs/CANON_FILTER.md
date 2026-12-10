@@ -1,4 +1,6 @@
-# Canon filter ("Your canon"), STAGING ONLY
+# Canon filter ("Your canon")
+
+**Live since 2026-12-10 (John approved [pt63u]).** Both builds (`tools/build_preview.py` for staging and `--live` for the live root) include the canon filter. The notes below that say "staging only" describe the rounds before the live release.
 
 Status: on the staging page [`/preview/`](https://johnquinby79.github.io/chronological-theology-studio/preview/) only, for John to try. The live `index.html` is unchanged. The live build (`python3 tools/build_preview.py --live`) does not include the filter.
 
@@ -123,3 +125,8 @@ Resolved in this round: the eb-3 split, the "Maccabees & 1 Enoch" node, ebq05, t
 | eb-7 | Wisdom of Solomon 1–19 | 19 | NRSVUE on Bible Gateway |
 
 Pacing totals (total chapters; 1-year / 6-month chapters a day): Protestant 1189 (3.3 / 6.5); Catholic 1239 (3.4 / 6.8); Eastern Orthodox 1239 (3.4 / 6.8); Ethiopian Orthodox 1316 (3.6 / 7.2); Show everything 1468 (4.0 / 8.1). Optional Bridge readings count in the pacing guide but not in progress.
+
+## Live release (2026-12-10)
+- The full canon-filter build went live: picker, Protestant default, the five fixes of the second round, indigo picker panels, collapsed word-study groups, Begin button below the picker, and canon-aware pacing.
+- Search description (meta, og:description, twitter:description, JSON-LD) now ends "Readers can choose their canon: Protestant, Catholic, Orthodox, Ethiopian." (155 characters; title unchanged).
+- The click tests (gd_all, think_quiz, words, tit, toggle, ui, live_test) now choose Show everything on the live root as well as on staging, because the live root defaults to Protestant; their counts stay comparable.
