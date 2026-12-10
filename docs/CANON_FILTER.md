@@ -4,7 +4,8 @@ Status: on the staging page [`/preview/`](https://johnquinby79.github.io/chronol
 
 ## What it does
 - A **Your canon** picker in **Start Here** and beside the **Canon Key** in **1. Timeline & Reading Plan → Reading Blocks**. Both pickers show the same setting.
-- Choices, in this order: **Protestant (66 books)**, **Catholic (66 + the deuterocanonical books)**, **Eastern Orthodox** (the Catholic books + 1 Esdras, 3 Maccabees, Prayer of Manasseh, Psalm 151; 4 Maccabees as an appendix), **Ethiopian Orthodox** (adds 1 Enoch, Jubilees and other books), **Show everything**. The default is **Show everything**. The choice is saved in its own `localStorage` key, `cts-canon-v1`, so saved progress and progress backups are not changed.
+- Choices, in this order: **Protestant (66 books)**, **Catholic (66 + the deuterocanonical books)**, **Eastern Orthodox** (the Catholic books + 1 Esdras, 3 Maccabees, Prayer of Manasseh, Psalm 151; 4 Maccabees as an appendix), **Ethiopian Orthodox** (adds 1 Enoch, Jubilees and other books), **Show everything**. **Protestant is the primary setting and the default for new visitors** (changed 2026-12-10; it was Show everything). A saved choice always wins: anyone who already picked a setting keeps it, and an unrecognised saved value falls back to Protestant. The choice is saved in its own `localStorage` key, `cts-canon-v1`, so saved progress and progress backups are not changed.
+- The **Canon Key** legend beside the Reading Blocks shows only the badges that apply to the chosen setting: Protestant Canon (66) and 400-Yr Context always; Extra-Canonical only where a 1, 2 or 3 Enoch reading is shown; Deuterocanonical only where a deuterocanonical reading is shown.
 - The setting hides readings and quoted passages from books outside the chosen canon. It never hides history: the 400-Year Context blocks (Persian, Greek and Roman periods, Herod and the Second Temple) and every era's history text stay visible in every setting. 2 Enoch and 3 Enoch are in no church's canon, so they appear only under **Show everything**. The wording ranks no tradition.
 - Saved progress is kept. Statuses for hidden readings stay saved and return when the reading is shown again. The progress bar, era counts, Comprehension Check totals and Red Threads milestone counts follow the chosen canon.
 
@@ -31,12 +32,12 @@ Tagging is done in `tools/canon_build.py` at build time. Each tagged item gets a
 
 | Where | Tagged items | By book |
 |---|---|---|
-| Reading blocks (timeline, Go Deeper block list, prompt builder) | 7 | 1 Enoch: e1-2 (1 Enoch 1–108), eb-3 (Second Temple Literature: 1 Enoch, Dead Sea Scrolls); 2 Enoch: e1-3; 3 Enoch: e7-5; 1 Maccabees: eb-5; 2 Maccabees: eb-6; Wisdom: eb-7 |
+| Reading blocks (timeline, Go Deeper block list, prompt builder) | 7 | 1 Enoch: e1-2 (1 Enoch 1–108), eb-3 (now "1 Enoch (Second Temple Literature)"; the Dead Sea Scrolls history moved to eb-3a, which is untagged); 2 Enoch: e1-3; 3 Enoch: e7-5; 1 Maccabees: eb-5; 2 Maccabees: eb-6; Wisdom: eb-7 |
 | Go Deeper items | 39 | 1 Enoch 5, 1 Maccabees 10, 2 Maccabees 10, Wisdom 11, 3 Enoch 3 |
-| Comprehension Check | 6 | 1 Maccabees 2 (ebq01, ebq02), 2 Maccabees 1 (ebq03), Wisdom 1 (ebq04), 1 Enoch 1 (ebq05), 3 Enoch 1 (e7q20) |
+| Comprehension Check | 5 | 1 Maccabees 2 (ebq01, ebq02), 2 Maccabees 1 (ebq03), Wisdom 1 (ebq04), 3 Enoch 1 (e7q20). ebq05 is now an untagged Jude 14–15 question |
 | Key Word Studies | 1 line | 1 Maccabees 4:59 line in Bridge word w02 (Enkainia); the word itself stays |
 | Think It Through | 1 guide + 2 items | era-bridge-t0 (its question rests on 1 Maccabees) and its two 1 Maccabees items |
-| Red Threads nodes | 3 | "Maccabees & 1 Enoch" (1 Enoch), "1 Enoch (300 BCE–1st c. CE)" (1 Enoch), "3 Enoch (5th–6th c. CE)" (3 Enoch) |
+| Red Threads nodes | 3 | "1 Enoch" (the 1 Enoch half of the old "Maccabees & 1 Enoch" node), "1 Enoch (300 BCE–1st c. CE)" (1 Enoch), "3 Enoch (5th–6th c. CE)" (3 Enoch) |
 
 Left visible on purpose (passing mentions; no quotation from the book):
 - era-5-t0, Traditions: the USCCB introduction's statement that the Greek additions to Esther name God (tagged "deuterocanonical" because it describes them). The Church of England Article VI item beside it also stays.
@@ -44,29 +45,62 @@ Left visible on purpose (passing mentions; no quotation from the book):
 - Comprehension Check qz07 (Era 1) and e7q19 (Era 7): both ask about Jude 14–15, and their explanations say in passing that Jude's words match 1 Enoch 1:9 (qz07 also links the R. H. Charles 1 Enoch translation as its source). They stay in every setting.
 - Untagged tradition statements about a book's canon status (Catechism, OCA, Thirty-Nine Articles, Westminster, Augsburg Apology, United Methodist Articles) sit inside the Maccabees and Wisdom blocks and hide with them; the Josephus and Talmud history in the 400-Year Context blocks always stays.
 
-## Counts per setting (tools/canon_test.py, desktop and mobile identical)
-See the CHANGELOG entry for the run. In Show everything mode every existing test count is unchanged.
+## Changes of 2026-12-10 (second staging round; John approved [pt57u])
+1. **Protestant is the default** for new visitors (see above). The picker note now says the studio starts with the Protestant canon, that the other settings add the books those traditions read, and that the setting is a display choice that makes no judgment about any tradition.
+2. **eb-3 split.** The old block "Second Temple Literature (1 Enoch, Dead Sea Scrolls)" is now two blocks in the 400-Year Bridge:
+   - **eb-3a "Dead Sea Scrolls (Second Temple Literature)"**: tagged 400-Yr Context, tracked in progress, shown in every setting. It holds the four Go Deeper items that were about the scrolls (the 1947 discovery; the Israel Antiquities Authority dating and languages; copies of every Hebrew Bible book except Esther; the group behind the sectarian scrolls, "believed by many to be the Essenes") in Observe (3) and Understand (1). Its block note reuses the existing Red Threads wording for "Dead Sea Scrolls & 2nd Temple". It has two Go Deeper levels because only those items existed; none were written.
+   - **eb-3 "1 Enoch (Second Temple Literature)"**: unchanged id (saved progress for eb-3 stays on the 1 Enoch reading), still tagged Extra-Canonical, still filtered. It keeps its note, its link to the R. H. Charles translation and all other items.
+   - Items were moved, not reworded. The build checks that no moved item mentions Enoch. A new eb-3a status starts as "Not started" for people who saved progress earlier.
+3. **Red Threads node split.** "Maccabees & 1 Enoch" (Kingdom & Messianic Kingship thread) became "Maccabees" (always shown: "…Jews debate whether the Messiah will be a warrior king or priest.") and "1 Enoch" (filtered: "…Jews debate whether the Messiah will be a heavenly Son of Man."). The original sentence was divided at its commas; no claim was added.
+4. **ebq05 relabelled.** "Extra-canonical (1 Enoch): " was removed from the question and its tag was dropped, so it reads "Jude 14–15 quotes a prophecy of Enoch. In it, who is the Lord coming with?" and shows in every setting. The question text does not quote 1 Enoch, and its explanation already says "Jude does not name the book the prophecy comes from; this site checks the words only as they appear in Jude", so no further note was added.
+5. **Ethiopian setting** still hides 1–2 Maccabees, with the same explanation (the Ethiopian Meqabyan are different books; Cowley 1974).
+6. **Second Bridge guide** (`era-bridge-t1`), untagged, shown in every setting, built only on Protestant-canon Scripture and history: five "what the text says", four "tension", seven tradition, four "what the text leaves open" and two "next step" items. Verification: [docs/verification/tit-bridge-t1-log.md](verification/tit-bridge-t1-log.md) (80 scripted checks, 0 failures; every passage opened in the NLT on Bible Gateway). Daniel 11 is described side by side: the historical reading (Catholic NABRE notes; Matthew Henry), Antiochus as a type of Antichrist (Jamieson, Fausset and Brown), and the final Antichrist from verse 5 (Tregelles, as reported by Jamieson, Fausset and Brown).
+7. **Left as they are**, as asked: the passing Enoch mentions (qz07, e7q19, era-5-t0 Greek Esther), the Enoch headings and names, and the Jude questions.
+8. **Canon Key legend** now follows the setting (see above).
+9. **Test setup.** The existing click tests count the Show everything setting, so on the staging URL each now selects Show everything before the page loads (a `cts-canon-v1` init script, staging URLs only). `tools/canon_test.py` also checks that a new visitor starts on Protestant and that a saved choice wins.
 
-| Setting | Tracked readings | Go Deeper items shown (all levels open) | Tagged Go Deeper items | Think It Through guides | Comprehension Check questions (Bridge / Era 7) | Red Threads nodes | Tag badges in Protestant-only places |
-|---|---|---|---|---|---|---|---|
-| Protestant | 49 | 1374 | 0 | 15 | 144 (1 / 19) | 33 | 0 |
-| Catholic | 49 | 1423 | 31 | 16 | 148 (5 / 19) | 33 | n/a |
-| Eastern Orthodox | 49 | 1423 | 31 | 16 | 148 (5 / 19) | 33 | n/a |
-| Ethiopian Orthodox | 51 | 1415 | 16 | 15 | 146 (3 / 19) | 35 | n/a |
-| Show everything | 53 | 1467 | 39 | 16 | 150 (6 / 20) | 36 | n/a |
+## Counts per setting (tools/canon_test.py, desktop and mobile identical)
+Before = first staging round (default Show everything, before these changes). After = now.
+
+| Setting | Tracked readings | Go Deeper items shown (all levels open) | Tagged Go Deeper items | Think It Through guides | Comprehension Check questions (Bridge / Era 7) | Red Threads nodes |
+|---|---|---|---|---|---|---|
+| Protestant | 49 → 50 | 1374 → 1378 | 0 → 0 | 15 → 16 | 144 → 145 (1 → 2 / 19) | 33 → 34 |
+| Catholic | 49 → 50 | 1423 → 1427 | 31 → 31 | 16 → 17 | 148 → 149 (5 → 6 / 19) | 33 → 34 |
+| Eastern Orthodox | 49 → 50 | 1423 → 1427 | 31 → 31 | 16 → 17 | 148 → 149 (5 → 6 / 19) | 33 → 34 |
+| Ethiopian Orthodox | 51 → 52 | 1415 → 1415 | 16 → 16 | 15 → 16 | 146 → 146 (3 / 19) | 35 → 36 |
+| Show everything | 53 → 54 | 1467 → 1467 | 39 → 39 | 16 → 17 | 150 → 150 (6 / 20) | 36 → 37 |
+
+Reasons for each change:
+- **Tracked readings +1 in every setting**: the new Dead Sea Scrolls block, eb-3a, is a tracked 400-Yr Context block like eb-1, eb-2 and eb-4.
+- **Go Deeper items +4 in Protestant, Catholic and Orthodox**: the four Dead Sea Scrolls items used to hide with the 1 Enoch block and now show. No change where 1 Enoch is shown (Ethiopian, Show everything): the items moved, none were added.
+- **Think It Through guides +1 everywhere**: the new second Bridge guide (22 items; Protestant guide-item total 249 → 271, Show everything 268 → 290).
+- **Comprehension Check +1 in Protestant, Catholic and Orthodox**: ebq05 (Jude 14–15) is no longer tagged and now shows. No change in Ethiopian and Show everything, where it already showed. In Show everything the number of tagged questions shown falls from 6 to 5.
+- **Red Threads nodes +1 everywhere**: the old combined node became two. In Protestant, Catholic and Orthodox the history node now shows and only the 1 Enoch node is hidden.
+
+Existing test totals (Show everything on staging; the live root is unchanged):
+
+| Test | Before | After | Reason |
+|---|---|---|---|
+| gd_all_test | 1142 | 1162 | +20: ten checks for eb-3a on each of desktop and mobile. eb-3a has two Go Deeper levels (Observe, Understand), so the "levels" check now expects 2 for eb-3a and 5 for every other block |
+| tit_test | 518 | 542 | +24: twelve checks for the new Bridge guide on each of desktop and mobile |
+| think_quiz_test | 1384 | 1384 | no new or removed questions; ebq05 was relabelled in place |
+| words_test | 620 | 620 | none |
+| toggle_test | 173 desktop / 173 mobile | 173 / 173 | none (Era 1 only) |
+| ui_test | no errors | no errors | none |
+| live_test (staging) | 46 | 46 | none |
+| live_test (live root) | 44 | 44 | none; `index.html` is byte-identical |
 
 ## Items for John's decision (content not changed)
-1. **eb-3 "Second Temple Literature (1 Enoch, Dead Sea Scrolls)"** is one block, so its Dead Sea Scrolls history hides with 1 Enoch in the Protestant and Catholic/Orthodox settings. Proposal: split it into a 400-Year Context block on the Dead Sea Scrolls (always shown) and a 1 Enoch reading block.
-2. **ebq05** is tagged "Extra-canonical (1 Enoch)" but asks about Jude 14–15, which is in every canon. It is hidden where 1 Enoch is not in the canon. Proposal: either relabel it as a Jude question (then show it everywhere) or keep it with 1 Enoch.
-3. **e1-2 (1 Enoch 1–108)** also holds Genesis, Jude and Hebrews items; they hide with the block. Similar Jude material is in Era 7 (e7-4b), where only the 1 Enoch item hides.
-4. **era-bridge-t0** (Think It Through for the Bridge) rests on 1 Maccabees, so the Bridge shows a note instead of a guide in the Protestant and Ethiopian settings. Proposal: add a second Bridge guide built on Protestant Scripture and history.
-5. **Red Threads "Maccabees & 1 Enoch"** mixes history (the Maccabean period) with 1 Enoch; it hides where 1 Enoch is not in the canon. Proposal: reword it as history only, or split it.
-6. **Names that mention Enoch stay in every setting**: the thread "Enoch, Apocalyptic & Cosmic Conflict" (name, tagline, core question, spotlight "Why 1 Enoch Matters for Your Plan"), the Era 1 seminar title "Genesis, 1–2 Enoch & Job", and era overview and seminar tradition text. In the Protestant setting the thread keeps its Genesis, Daniel, 2 Peter/Jude and Revelation nodes. Decide whether these names should change by setting.
-7. **Ethiopian setting hides 1–2 Maccabees**, because the Ethiopian Meqabyan are different books (Cowley 1974). Confirm this is the behavior you want.
-8. **qz07 and e7q19** mention 1 Enoch in their explanations and stay visible in the Protestant setting. Decide whether that note should be dropped in settings without 1 Enoch.
-9. **Canon Key legend** still lists all four tags in every setting (it explains the badges). Decide whether to trim it by setting.
+Resolved in this round: the eb-3 split, the "Maccabees & 1 Enoch" node, ebq05, the Bridge guide for Protestant and Ethiopian settings, and the default setting. Still open:
+1. **Names that mention Enoch stay in every setting**: the thread "Enoch, Apocalyptic & Cosmic Conflict" (name, tagline, core question, spotlight "Why 1 Enoch Matters for Your Plan"), the Era 1 seminar title "Genesis, 1–2 Enoch & Job", and era overview and seminar tradition text. In the Protestant setting the thread keeps its Genesis, Daniel, 2 Peter/Jude and Revelation nodes.
+2. **e1-2 (1 Enoch 1–108)** also holds Genesis, Jude and Hebrews items; they hide with the block. Similar Jude material in Era 7 (e7-4b) hides only its 1 Enoch item.
+3. **qz07 and e7q19** mention 1 Enoch in their explanations and stay visible in every setting.
+4. **Ethiopian setting hides 1–2 Maccabees** because the Meqabyan are different books (Cowley 1974). Confirm this is wanted. In that setting the 1 Enoch reading keeps the "Extra-Canonical" badge, because the badges describe the site's tag, not a church's canon.
+5. **The first Bridge guide** (era-bridge-t0) rests on 1 Maccabees, so it shows only where 1 Maccabees is in the canon (Catholic, Orthodox, Show everything). The second guide covers every setting. Do you want t0 reworded or kept as is?
+6. **Protestant commentary sources** in the new guide (Matthew Henry; Jamieson, Fausset and Brown) are commentaries, not confessional statements; the Orthodox item is an OCA reflection, not a synodal statement. Replace them if you prefer official sources only.
 
 ## Files
 - `tools/canon_ui.js`: picker, canon lists, runtime filter.
 - `tools/canon_build.py`: build-time tagging, checks and staging-only patches; called from `tools/build_preview.py` only when `--live` is not given.
 - `tools/canon_test.py`: every setting on desktop and mobile.
+- `tools/canon_content.py`: the second Bridge guide (staging only). `tools/canon_verify_bridge_guide.py`: its checks and log, `docs/verification/tit-bridge-t1-log.md`.

@@ -5,6 +5,18 @@ The live page is `index.html`; the entries below dated before the 10:05 PM CST g
 
 ## 2026-12-10
 
+### 12:30 PM CST: Canon filter, second round: Protestant first, eb-3 and Red Threads splits, ebq05 relabelled, second Bridge guide, Canon Key follows the setting (STAGING ONLY; live `index.html` unchanged)
+- **Protestant is now the default** for new visitors (first in the list, as before); a saved choice always wins. Picker note updated. Details, sources and counts: [docs/CANON_FILTER.md](docs/CANON_FILTER.md).
+- **eb-3 split** into eb-3a "Dead Sea Scrolls (Second Temple Literature)" (400-Yr Context, tracked, shown in every setting; four Go Deeper items moved, none added) and eb-3 "1 Enoch (Second Temple Literature)" (still filtered; keeps its id and saved progress).
+- **Red Threads**: "Maccabees & 1 Enoch" split into "Maccabees" (always shown) and "1 Enoch" (filtered); the sentence was divided, not rewritten.
+- **ebq05** relabelled as a Jude 14–15 question: "Extra-canonical (1 Enoch)" prefix and tag removed; shown in every setting.
+- **Second Bridge guide** (era-bridge-t1), untagged, shown in every setting: Daniel 8 and 11, Malachi 3–4, Matthew 11 and 24, Mark 1, John 1 and 10, Galatians 4; Daniel 11 read side by side (historical, type of Antichrist, final Antichrist). 22 items; 80 scripted checks, 0 failures, every passage opened in the NLT: [docs/verification/tit-bridge-t1-log.md](docs/verification/tit-bridge-t1-log.md).
+- **Canon Key legend** shows only the badges that apply to the chosen setting.
+- Left as they were: passing Enoch mentions, Enoch headings and names, the Jude questions qz07 and e7q19, the Ethiopian setting hiding 1–2 Maccabees.
+- New files: `tools/canon_content.py`, `tools/canon_verify_bridge_guide.py`, `docs/verification/tit-bridge-t1-log.md`. The existing click tests now choose Show everything on staging URLs before the page loads, so their counts stay comparable.
+- Counts changed on purpose (Show everything, staging): gd_all_test 1142 → 1162 (+20, new block eb-3a on desktop and mobile); tit_test 518 → 542 (+24, new guide on desktop and mobile); unchanged: think_quiz_test 1384, words_test 620, toggle_test 173/173, ui_test no errors, live_test 46 on staging and 44 on the live root. Per-setting counts and the reason for each change are in docs/CANON_FILTER.md.
+- Canon test: 5 settings × desktop and mobile all pass; Protestant shows 0 deuterocanonical or extra-canonical items, badges and Enoch nodes; new checks for the default, saved choice, eb-3a, the history node, ebq05, the second Bridge guide and the Canon Key.
+
 ### 11:45 AM CST: "Your canon" filter, STAGING ONLY (`/preview/`; live `index.html` unchanged)
 - New **Your canon** picker in Start Here and beside the Canon Key in Reading Blocks: Protestant (66), Catholic, Eastern Orthodox, Ethiopian Orthodox, Show everything (default). Saved in its own `localStorage` key (`cts-canon-v1`); saved progress and backups are unchanged. It hides readings and quoted passages from books outside the chosen canon; 400-Year Context history always stays; 2 Enoch and 3 Enoch appear only under Show everything. Progress, era counts, Comprehension Check totals and Red Threads milestone counts follow the setting; statuses and answers for hidden items are kept.
 - Canon lists, sources (Westminster Confession 1.2–1.3; Catechism of the Catholic Church 120; OCA; American Bible Society chart; EOTC "The Canonical Books"; Cowley 1974; Wikipedia comparison table), what is tagged, counts per setting and 9 items for John's decision: [docs/CANON_FILTER.md](docs/CANON_FILTER.md).
