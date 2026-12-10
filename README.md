@@ -22,6 +22,7 @@ The live page above is unchanged. The preview adds two features to the Seminar T
 
 ## Project documents
 
+- [CHANGELOG.md](CHANGELOG.md): dated record of every update, with commits and verification logs.
 - [Accuracy Standard](docs/ACCURACY_STANDARD.md): how Scripture stays the source of truth, and how content is checked.
 - [Go Deeper design](docs/GO_DEEPER_DESIGN.md): how the layers and branches work, with a worked example.
 - [Future state: live AI chat](docs/FUTURE_STATE_LIVE_AI.md): plan for a free, guarded, on-site chat (not built).
