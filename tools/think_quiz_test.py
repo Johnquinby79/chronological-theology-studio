@@ -141,7 +141,7 @@ async def run(b, vp, name):
     # other eras unchanged
     await pg.click('[data-sem-id="era-2"]')
     rec(p('Era 2: old quiz buttons present, no pool'), await pg.locator('.quiz-opt').count() > 0 and await pg.locator('.qp-q').count() == 0)
-    rec(p('Era 2: guide-coming-later note, no toggle'), await pg.locator('.ti-later').count() == 1 and await pg.locator('.ti-btn').count() == 0)
+    rec(p('Era 2: has its own 2 guide toggles, no pool, no coming-later note'), await pg.locator('.ti-later').count() == 0 and await pg.locator('.ti-btn').count() == 2 and await pg.locator('.qp-q').count() == 0)
     await pg.locator('.quiz-opt').first.click()
     rec(p('Era 2: old quiz still answers'), await pg.locator('.quiz-opt').count() > 0 and 'Exactly right' in (await pg.inner_text('#seminarContentContainer')) or 'Takeaway' in (await pg.inner_text('#seminarContentContainer')))
     # mobile: no horizontal overflow

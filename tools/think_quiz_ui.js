@@ -9,12 +9,14 @@
       { key: 'next', n: 5, title: 'A next step', note: 'One or two smaller questions to help you reason.' }
     ];
     const TI_FRAMING = 'These questions are for reflection. Many have no single agreed answer; the guides show what Scripture says, where it’s silent, and how traditions have read it, so you can think it through yourself.';
+    const THINK_BY_ERA = Object.assign({ 'era-1': THINK_IT }, THINK_OTHER);
+    const tiLabel = (id) => (id === 'era-bridge' ? 'Bridge' : 'Era ' + id.replace('era-', '')) + ' · Think it through';
     const ti = { open: {}, focus: null };
     const QP_BATCH = 2;
     const QP_KEY = (i) => `era-1-q${100 + i}`;
     let qpLive = null;
 
-    function tiGuideHtml(g, idx) {
+    function tiGuideHtml(g, idx, lbl) {
       const open = !!ti.open[g.id];
       const parts = TI_PARTS.map((p) => {
         const items = (g.parts[p.key] || []);
@@ -23,7 +25,7 @@
           <section class="ti-part" aria-labelledby="ti-h-${idx}-${p.key}">
             <h5 id="ti-h-${idx}-${p.key}" class="ti-part-h"><span class="ti-n">${p.n}</span> ${gdEsc(p.title)}</h5>
             <p class="ti-part-note">${gdEsc(p.note)}</p>
-            <ul class="gd-list">${items.map((it) => gdItemHtml(it, 'Era 1 · Think it through')).join('')}</ul>
+            <ul class="gd-list">${items.map((it) => gdItemHtml(it, lbl)).join('')}</ul>
           </section>`;
       }).join('');
       return `
@@ -34,12 +36,13 @@
           <div id="ti-panel-${idx}" class="ti-panel" ${open ? '' : 'hidden'}>
             <p class="ti-intro">This is a guide, not an answer. It shows what the text says, where it pulls in different directions, how traditions have approached it, and what is left open.</p>
             ${parts}
-            <div class="gd-level-foot"><span></span><a class="gd-report" href="${gdReportUrl('Era 1 · Think it through', g.q.slice(0, 70))}" target="_blank" rel="noopener">Report a possible error</a></div>
+            <div class="gd-level-foot"><span></span><a class="gd-report" href="${gdReportUrl(lbl, g.q.slice(0, 70))}" target="_blank" rel="noopener">Report a possible error</a></div>
           </div>
         </div>`;
     }
     function socraticHtml(mod) {
-      if (mod.id !== 'era-1' || !THINK_IT.length) {
+      const guides = THINK_BY_ERA[mod.id];
+      if (!guides || !guides.length) {
         return `<ol class="mt-3.5 space-y-3">${mod.socraticQuestions.map((q, i) => `
           <li class="flex gap-3 rounded-xl border border-stone-200 bg-stone-50/50 p-3.5 text-sm leading-relaxed text-stone-700">
             <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-100 text-xs font-bold text-amber-900">${i + 1}</span>
@@ -49,13 +52,13 @@
       }
       return `
         <p class="ti-framing">${gdEsc(TI_FRAMING)}</p>
-        <ol class="mt-3.5 space-y-3">${THINK_IT.map((g, i) => `
+        <ol class="mt-3.5 space-y-3">${guides.map((g, i) => `
           <li class="rounded-xl border border-stone-200 bg-stone-50/50 p-3.5 text-sm leading-relaxed text-stone-700">
             <div class="flex gap-3">
               <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-100 text-xs font-bold text-amber-900">${i + 1}</span>
               <span>${gdEsc(g.q)}</span>
             </div>
-            ${tiGuideHtml(g, i)}
+            ${tiGuideHtml(g, i, tiLabel(mod.id))}
           </li>`).join('')}</ol>`;
     }
 

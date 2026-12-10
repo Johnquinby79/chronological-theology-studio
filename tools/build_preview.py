@@ -3,7 +3,7 @@
 import json, re, sys, os, importlib.util
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(TOOLS)
-sys.path.insert(0, TOOLS)
+sys.path.insert(0, TOOLS); sys.path.insert(0, os.path.join(TOOLS, 'content'))
 from content_era1 import BLOCKS
 from content_think import THINK, QUIZ
 from content_words_era1 import WORDS as WORDS1
@@ -78,6 +78,17 @@ quiz_json = [{'id': q['id'], 'q': q['q'], 'opts': q['opts'], 'ok': q['ok'], 'exp
 tq_js = ('    // Era 1 guides and comprehension pool: generated from build_src/content_think.py; every statement is logged in docs/verification/era-1-log.md\n'
          '    const THINK_IT = ' + json.dumps(think_json, ensure_ascii=False) + ';\n    const QUIZ_ERA1 = ' + json.dumps(quiz_json, ensure_ascii=False) + ';\n') + SRC('think_quiz_ui.js')
 
+# ---- Eras 2-8 and the Bridge: "Think it through" guides (tools/content/tit-*.py; logs: docs/verification/tit-*-log.md). Only the page data is kept (no orig/audit/scope).
+import glob
+_tit = {}
+for _f in sorted(glob.glob(os.path.join(TOOLS, 'content', 'tit-*.py'))):
+    _n = os.path.basename(_f)[:-3]
+    _sp = importlib.util.spec_from_file_location(_n.replace('-', '_'), _f); _m = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(_m)
+    assert _m.ERA_ID not in _tit and _m.ERA_ID != 'era-1', _m.ERA_ID
+    _tit[_m.ERA_ID] = _m.page_json(_m.THINK) if hasattr(_m, 'page_json') else __import__('tit_common').page_json(_m.THINK)
+    assert all(g['id'].startswith(_m.ERA_ID + '-t') for g in _tit[_m.ERA_ID]), _m.ERA_ID
+tq_js = tq_js.replace('    const THINK_IT = ', '    const THINK_OTHER = ' + json.dumps(_tit, ensure_ascii=False) + ';\n    const THINK_IT = ', 1)
+
 # ---- Era 1: Key Word Studies pool (tools/content_words_era1.py + tools/words/forms_era1.json; log: docs/verification/era-1-wordstudies-log.md)
 _forms = json.load(open(os.path.join(TOOLS, 'words', 'forms_era1.json'), encoding='utf-8'))
 words_json = [{'id': w['id'], 'block': w['block'], 'term': w['term'], 'nlt': w['nlt'], 'forms': _forms[w['id']]['forms'], 'lemma': _forms[w['id']]['lemma'],
@@ -100,7 +111,7 @@ rep('''    function bgUrl(query, version) {
     }''')
 rep('<title>Chronological Theology Studio — Complete Beginning-to-End Study Companion</title>',
     '<title>PREVIEW · Chronological Theology Studio — Complete Beginning-to-End Study Companion</title>\n  <meta name="robots" content="noindex" />')
-rep('  <!-- Top Navigation Header -->', '''  <div class="gd-preview-banner" role="note">Preview build: Go Deeper guided seminars now cover every era and the Intertestamental Bridge, plus the Live Seminar Prompt. “Think it through” guides and the expanded Comprehension Check are on Era 1 only, pending review. The live site is unchanged. <a href="https://github.com/Johnquinby79/chronological-theology-studio/issues/new?title=Possible%20error%20(preview)&labels=content-error" target="_blank" rel="noopener">Report a possible error</a></div>
+rep('  <!-- Top Navigation Header -->', '''  <div class="gd-preview-banner" role="note">Preview build: Go Deeper guided seminars and “Think it through” guides now cover every era and the Intertestamental Bridge, plus the Live Seminar Prompt. The expanded Comprehension Check and the expanded Key Word Studies are on Era 1 only, pending review. The live site is unchanged. <a href="https://github.com/Johnquinby79/chronological-theology-studio/issues/new?title=Possible%20error%20(preview)&labels=content-error" target="_blank" rel="noopener">Report a possible error</a></div>
   <!-- Top Navigation Header -->''')
 
 # ---- replace Live Chat Companion block (HTML)
