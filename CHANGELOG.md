@@ -1,9 +1,16 @@
 # Changelog
 
-All changes to the Chronological Theology Studio repository, newest first. Times are America/Chicago (CST, UTC−6). Commit links point to this repository.
-The live page is `index.html`; the entries below dated before the 10:05 PM CST go-live on 2026-12-09 describe work that was staged at [`/preview/`](https://johnquinby79.github.io/chronological-theology-studio/preview/) first. The pre-go-live page is kept as `archive/v2-index.html`.
+All changes to the Theology Timeline Studio repository (formerly Chronological Theology Studio; the repository keeps its name, `chronological-theology-studio`), newest first. Times are America/Chicago (CST, UTC−6). Commit links point to this repository.
+The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-10 it was https://johnquinby79.github.io/chronological-theology-studio/); the entries below dated before the 10:05 PM CST go-live on 2026-12-09 describe work that was staged at [`/preview/`](https://johnquinby79.github.io/chronological-theology-studio/preview/) first. The pre-go-live page is kept as `archive/v2-index.html`.
 
 ## 2026-12-10
+
+### 3:50 PM CST: Rebrand to "Theology Timeline Studio" and custom domain theologytimeline.com (John approved)
+- **Name:** "Chronological Theology Studio" is now **Theology Timeline Studio** in the page title (live: "Theology Timeline Studio – Free Bible Study from Creation to Revelation"; staging keeps the "STAGING · " prefix and noindex), the page heading, the "How to Use & Navigate" heading, og:site_name, og:title, twitter:title, JSON-LD name and alternateName, `tools/mode_check.py`, README, docs and the `tools/build_preview.py` templates (the build renames the headings, so `archive/v2-index.html` stays read only). Older CHANGELOG entries keep the name they were written under.
+- **Not renamed on purpose:** the repository (`chronological-theology-studio`), the saved-progress key `APP_ID` (`chronological-theology-studio`; renaming it would break backups and import), the backup file name `chronological-theology-progress-….json`, and the Google Site address (`sites.google.com/view/chronological-theology-studio1`).
+- **Domain:** `CNAME` file added (`theologytimeline.com`). Canonical, og:url, JSON-LD url and `sitemap.xml` now use `https://theologytimeline.com/`. `/preview/` stays noindex. The Google verification meta is unchanged. The staging banner links to `theologytimeline.com`.
+- **Note for readers:** saved progress lives in the browser per web address, so progress saved at the old johnquinby79.github.io address does not appear at theologytimeline.com. Export a backup before switching and import it at the new address (the format is unchanged).
+- Tests: see the release report; only `tools/mode_check.py` checked the old name.
 
 ### 3:25 PM CST: LIVE RELEASE: canon filter goes live (John approved [pt63u])
 - The live root `index.html` now has the full canon-filter staging build: the **Your canon** picker (Start Here and beside the Canon Key), **Protestant as the default**, the five fixes of the second round (eb-3 split, Red Threads split, ebq05 relabel, second Bridge guide, Canon Key follows the setting), the indigo picker panels, collapsed "The text says" / "Translation notes" groups in Key Word Studies, the "Begin with Era 1 →" button below the picker, and the pacing guide that follows the canon (Protestant 1189 chapters; Catholic and Orthodox 1239; Ethiopian 1316; Show everything 1468).
