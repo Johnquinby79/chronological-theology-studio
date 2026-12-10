@@ -177,7 +177,7 @@ def era1_tn_numbers():
 def era_tn_numbers(name):
     """Strong's numbers used in translation notes of the era's Go Deeper blocks and Think-it-through guides."""
     if name == 'era1': return era1_tn_numbers()
-    eid = 'era-' + name[3:]
+    eid = 'era-bridge' if name == 'bridge' else 'era-' + name[3:]
     sns = set()
     def grab(items):
         for (t, x, r, e) in items:

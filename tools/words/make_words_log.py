@@ -43,7 +43,7 @@ P('Witnesses: Berean Standard Bible and World English Bible (public domain) for 
 P('')
 P('## Summary')
 P('')
-P(f'- Words in the pool: **{len(mod.WORDS)}** (' + '; '.join(f'{b}, {lab}: **{sum(1 for w in mod.WORDS if w["block"]==b)}**' for b, lab in BLOCKS) + '). The Key Word Studies section is one pool per era; each word carries its reading block.')
+P(f'- Words in the pool: **{len(mod.WORDS)}** (' + '; '.join(f'{b or "no block"}, {lab}: **{sum(1 for w in mod.WORDS if w["block"]==b)}**' for b, lab in BLOCKS) + '). The Key Word Studies section is one pool per era; each word carries its reading block.')
 P(f'- Claim lines checked: **{tot}** ({sum(1 for w in mod.WORDS for l in w["lines"] if l[0]=="says")} text says, {sum(1 for w in mod.WORDS for l in w["lines"] if l[0]=="silent")} text is silent, {sum(1 for w in mod.WORDS for l in w["lines"] if l[0]=="tn")} translation notes).')
 P(f'- Mechanical checks: **{nchk - nfail} / {nchk}** pass, plus the overlap check below.')
 P(f'- Blind check (claim plus verse text only): **{tot - len(rewritten) - len(added)}** kept as drafted, **{len(rewritten)}** rewritten more narrowly and re-checked, **{len(added)}** added during verification and checked, **0** whole lines cut.'); P(f'- Mechanical stage: **{len(MECH_REWRITES)}** lines were reworded because the mechanical quotation check did not find a quoted phrase in the cited verse.')
@@ -74,7 +74,7 @@ P('## Words')
 for w in mod.WORDS:
     R = res[w['id']]
     P('')
-    P(f'### {w["id"]} · {w["term"]} ({w["block"]})')
+    P(f'### {w["id"]} · {w["term"]} ({w["block"] or "no single reading block"})')
     P('')
     P(f'- {"Greek (Berean GNT)" if w["sn"][0][0] == "G" else "Hebrew (WLC)"} in {w["hebref"]}: {forms[w["id"]]["forms"]} · dictionary form {forms[w["id"]]["lemma"]} · Strong’s {", ".join(w["sn"])}')
     P(f'- Lexicon (verbatim): {w["lex"]}')
@@ -88,6 +88,6 @@ for w in mod.WORDS:
         if b: verdict = {'SUPPORTED': 'SUPPORTED', 'ADDED': 'ADDED → SUPPORTED'}.get(b[0], 'REWRITTEN → SUPPORTED'); note = b[1]
         elif k in MECH_REWRITES: verdict = 'REWORDED (mechanical stage) → SUPPORTED'; note = 'A quoted phrase was not found in the cited verse text on the first mechanical pass; reworded to what the verse says, then passed the blind check.'
         else: verdict = 'SUPPORTED'; note = 'Matched in a separate pass.' + (' Each literal witness word and each NLT phrase found in its verse.' if t == 'tn' else '')
-        P(f'| {k} | {TYPE[t]} | {text} | {"; ".join(refs)} | {verdict} | {note} |')
+        P(f'| {k} | {TYPE[t]}{" · tagged " + ex["tag"] if ex.get("tag") else ""} | {text} | {"; ".join(refs)} | {verdict} | {note} |')
 open(os.path.join(REPO, 'docs', 'verification', LOGFILE), 'w', encoding='utf-8').write('\n'.join(out) + '\n')
 print('log written', tot, len(rewritten), nchk - nfail, '/', nchk)
