@@ -5,9 +5,12 @@ The live page (`index.html`) has not changed since it was added; every feature b
 
 ## 2026-12-09
 
-### 8:30 PM CST: Key Word Studies and Comprehension Check rollout to Eras 2–8 and the Bridge (in progress)
+### 8:20 PM CST: Key Word Studies and Comprehension Check rollout to Eras 2–8 and the Bridge (in progress)
 - Repository record: added this changelog and a toggle click test (`tools/toggle_test.py`) that had only been kept on the working computer.
 - Per-era entries are added below as each era is committed.
+- 8:23 PM CST: changelog and toggle test: [a594ac4](https://github.com/Johnquinby79/chronological-theology-studio/commit/a594ac4).
+- 8:35 PM CST, Era 2 (content and logs only; not yet in the preview): Key Word Studies **15** words (Torah and Goel kept and re-verified; 2 unsourced claims cut or narrowed) and Comprehension Check **20** questions (the original Tabernacle question replaced). Tools generalized for every era: [aa4be2e](https://github.com/Johnquinby79/chronological-theology-studio/commit/aa4be2e). Content and logs: [a9b702b](https://github.com/Johnquinby79/chronological-theology-studio/commit/a9b702b), [5bbe141](https://github.com/Johnquinby79/chronological-theology-studio/commit/5bbe141), [8a65192](https://github.com/Johnquinby79/chronological-theology-studio/commit/8a65192). Logs: [era-2-wordstudies-log.md](docs/verification/era-2-wordstudies-log.md), [era-2-quiz-log.md](docs/verification/era-2-quiz-log.md).
+- Still to do: Eras 3–8 and the Bridge (word studies and quiz), then the preview build, banner, tests and Drive copy.
 
 ### 6:51 PM CST: “Think it through” for every era
 - Guides for Eras 2–8 and the Intertestamental Bridge wired into each era’s Socratic section, the same as Era 1 (build globs `tools/content/tit-*.py`; only page data is published). Banner updated. New test `tools/tit_test.py`.
