@@ -149,7 +149,7 @@ rep('  </style>\n</head>', CSS + '  </style>\n</head>')
 # Added here, in the build, so every rebuild of preview/index.html and index.html keeps them. archive/v2-index.html stays read only.
 SITE_URL = 'https://johnquinby79.github.io/chronological-theology-studio/'
 SEO_TITLE = 'Chronological Theology Studio – Free Bible Study from Creation to Revelation'
-SEO_DESC = 'Free, non-denominational, chronological Bible study from Creation to Revelation. Scripture-first, with reading plans, word studies, and comprehension checks.'
+SEO_DESC = 'Free, non-denominational, chronological Bible study from Creation to Revelation. Readers can choose their canon: Protestant, Catholic, Orthodox, Ethiopian.'
 GOOGLE_VERIFICATION = '8o4kYf_4DfL9koNimxmvItY2iPpuSEnO51YyMf4RkDA'  # Google Search Console verification value (only the value, not the whole tag). Empty = the tag is left out.
 _ld = {
     '@context': 'https://schema.org',
@@ -235,12 +235,11 @@ rep("      clean.lastExport = typeof obj.lastExport", "      clean.quizBatch = {
 rep("        quizAnswers: state.quizAnswers,\n        selectedEraId", "        quizAnswers: state.quizAnswers,\n        quizBatch: state.quizBatch,\n        selectedEraId")
 rep("blockStatuses: buildDefaultBlockStatuses(), quizAnswers: {} };", "blockStatuses: buildDefaultBlockStatuses(), quizAnswers: {}, quizBatch: {} };")
 rep("      state.quizAnswers = {};\n      saveState();\n      resetConfirm", "      state.quizAnswers = {};\n      state.quizBatch = {};\n      saveState();\n      resetConfirm")
-# ---- canon filter: STAGING ONLY until approved for live (tools/canon_build.py, docs/CANON_FILTER.md)
-if not LIVE:
-    sys.path.insert(0, TOOLS)
-    import canon_build
-    s = canon_build.apply(s)
-    print('canon tags:', canon_build.STATS)
+# ---- canon filter (tools/canon_build.py, docs/CANON_FILTER.md): in both builds since the live release of 2026-12-10 (John approved [pt63u])
+sys.path.insert(0, TOOLS)
+import canon_build
+s = canon_build.apply(s)
+print('canon tags:', canon_build.STATS)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))
