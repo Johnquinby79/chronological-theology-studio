@@ -1,9 +1,18 @@
 # Changelog
 
 All changes to the Chronological Theology Studio repository, newest first. Times are America/Chicago (CST, UTC−6). Commit links point to this repository.
-The live page (`index.html`) has not changed since it was added; every feature below is in the preview at [`/preview/`](https://johnquinby79.github.io/chronological-theology-studio/preview/) pending review and go-live.
+The live page is `index.html`; the entries below dated before the 10:05 PM CST go-live on 2026-12-09 describe work that was staged at [`/preview/`](https://johnquinby79.github.io/chronological-theology-studio/preview/) first. The pre-go-live page is kept as `archive/v2-index.html`.
 
 ## 2026-12-09
+
+### 10:05 PM CST: GO LIVE: v3 is now the live page
+- The live root page (`index.html`) is now the v3 build: Go Deeper, “Think it through”, Key Word Studies and the Comprehension Check for every era and the Intertestamental Bridge, plus the Live Seminar Prompt. John approved the go-live. The Google Site embed points at the root URL, so it shows v3 too.
+- **Rollback copy:** the previous live page (blob `f6f66c5`) is kept as [`archive/v2-index.html`](archive/v2-index.html) with a `noindex` tag. To roll back, copy it over `index.html` (removing that one tag line) and commit, or revert [ca17297](https://github.com/Johnquinby79/chronological-theology-studio/commit/ca17297).
+- **Staging:** `preview/` stays as the staging copy (not indexed, “Staging copy” banner). `python3 tools/build_preview.py` builds staging; `python3 tools/build_preview.py --live` builds the live root. Both build from `archive/v2-index.html`.
+- **Saved progress:** unchanged storage key (`theology_studio_state_v2`). v2 progress (reading statuses, seen quiz answers, selected era) loads as before; new quiz progress is saved under new keys (`<era>-q100+i`, `quizBatch`) that cannot clash with v2’s (`<era>-q0…`). A v2-format export still imports. Checked by `tools/live_test.py`.
+- Other changes: inline favicon (clears the console 404); the “Report a possible error” issue body names the live or staging page; the global preview banner is gone from the live page (the per-section Report links remain).
+- Commits: [3d7de92](https://github.com/Johnquinby79/chronological-theology-studio/commit/3d7de92) (archive), [2154a52](https://github.com/Johnquinby79/chronological-theology-studio/commit/2154a52) (build `--live`, helpers), [7c0bfc8](https://github.com/Johnquinby79/chronological-theology-studio/commit/7c0bfc8) (staging copy, adapted tests), [ca17297](https://github.com/Johnquinby79/chronological-theology-studio/commit/ca17297) (go-live root page). Docs and records: the commit after these.
+- Live tests at https://johnquinby79.github.io/chronological-theology-studio/ after the Pages deploy (page matches the build byte for byte; also checked the staging copy and the archive copy): Go Deeper all eras 1142/1142; Think it through and Comprehension Check 1384/1384; Key Word Studies 620/620; Think it through guides 518/518; toggles 173/173 desktop and 173/173 mobile; Era 1 UI test passed with no console errors; go-live test (migration, export/import, report links, no console or HTTP errors) 34/34 on live and on staging. Google Site check: the embedded frame loads the root URL and contains the v3 data; no banner. Drive copy: `chronological_theology_studio_v3.html` in the Bible Study folder.
 
 ### 8:20 PM CST: Key Word Studies and Comprehension Check rollout to Eras 2–8 and the Bridge (complete; still preview only)
 - Repository record: added this changelog and a toggle click test (`tools/toggle_test.py`) that had only been kept on the working computer.
