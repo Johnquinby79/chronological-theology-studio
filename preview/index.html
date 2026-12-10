@@ -185,10 +185,24 @@
     .gd-header-report { font-size: 11px; color: #78716c; text-decoration: underline; white-space: nowrap; }
   </style>
   <style>
-    .canon-pick select.canon-select { width: 100%; max-width: 100%; border: 1px solid #d6d3d1; border-radius: 0.5rem; background: #fff; padding: 0.4rem 0.5rem; font-size: 0.875rem; color: #292524; }
-    .canon-pick-plan { margin-top: 0.5rem; font-size: 0.75rem; color: #57534e; }
-    .canon-pick-plan select.canon-select-sm { padding: 0.2rem 0.35rem; font-size: 0.75rem; }
-    .canon-pick-plan .canon-status { margin-top: 0.25rem; line-height: 1.5; }
+    /* "Your canon" panels: indigo, a colour the site already uses for tinted panels and not one of the canon badge colours
+       (emerald Protestant, fuchsia Extra-Canonical, orange Deuterocanonical, purple 400-Yr Context). */
+    .canon-pick { background: #eef2ff; border: 1px solid #c7d2fe; border-left: 4px solid #4f46e5; border-radius: 0.75rem; color: #1c1917; }
+    #canonPickStartWrap { padding: 1rem 1rem 1rem 1.1rem; }
+    .canon-pick-plan { margin-top: 0.625rem; padding: 0.625rem 0.75rem 0.625rem 0.8rem; font-size: 0.75rem; color: #44403c; }
+    .canon-pick .canon-label { font-weight: 700; color: #312e81; letter-spacing: 0.01em; }
+    #canonPickStartWrap .canon-label { font-size: 1rem; }
+    .canon-pick select.canon-select { width: 100%; max-width: 100%; border: 2px solid #4f46e5; border-radius: 0.5rem; background-color: #fff; padding: 0.4rem 2rem 0.4rem 0.6rem; font-size: 0.875rem; font-weight: 700; color: #1e1b4b; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%234338ca'%3E%3Cpath d='M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.55rem center; background-size: 1.1rem; }
+    .canon-pick-plan select.canon-select-sm { padding: 0.3rem 1.9rem 0.3rem 0.5rem; font-size: 0.8125rem; margin-top: 0.25rem; }
+    .canon-pick select.canon-select:focus-visible { outline: 3px solid #4338ca; outline-offset: 2px; }
+    .canon-pick-plan .canon-status { margin-top: 0.35rem; line-height: 1.5; }
+    .canon-pick .canon-status { color: #44403c; }
+    /* Key Word Studies: "The text says" / "Translation notes" groups look like the Go Deeper branch buttons but use their own
+       classes, so Go Deeper's branch handlers and the Go Deeper toggle test do not pick them up. */
+    .ws-group { margin-top: 10px; }
+    .ws-group-btn { border: 1px solid #d6d3d1; background: #fafaf9; border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 600; color: #292524; cursor: pointer; min-height: 40px; text-align: left; }
+    .ws-group-btn:hover { background: #f5f5f4; }
+    .ws-group-n { font-weight: 500; color: #57534e; }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-amber-100 selection:text-amber-900">
@@ -272,9 +286,12 @@
             <li>Use <strong>2. Red Threads</strong> and <strong>3. Seminar Tutor</strong> to see the big themes and how different Christian traditions read each era.</li>
             <li>Export a backup of your progress regularly (see the progress box in Tab 1).</li>
           </ol>
+        </div>
+        <div id="canonPickStartWrap" class="canon-pick mt-4"></div>
+        <div class="canon-begin mt-4">
+          <p class="canon-begin-cue text-sm font-semibold text-stone-800">Choose your canon, then begin.</p>
           <button type="button" data-goto-tab="timeline" class="guide-jump-btn mt-3 rounded-lg bg-stone-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-stone-800">Begin with Era 1 →</button>
         </div>
-        <div id="canonPickStartWrap" class="canon-pick mt-4 rounded-xl border border-stone-200 bg-stone-50/70 p-4"></div>
       </div>
 
       <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
@@ -18169,7 +18186,7 @@
     function wsCardHtml(w, i, eid) {
       const where = wsEraLabel(eid) + ' · Word study';
       const L = WS_LANG[w.lang] || WS_LANG.he;
-      const items = w.lines.filter(canonItem).map((l) => gdItemHtml(l.t === 'tn' ? Object.assign({}, l, { compare: w.compare }) : l, where)).join('');
+      const items = wsGroupsHtml(w, eid);
       const blk = wsBlockLabel(w.block, eid);
       return `
         <div class="ws-card" role="group" aria-labelledby="ws-t-${w.id}">
@@ -18183,6 +18200,40 @@
           <div class="gd-level-foot"><span></span><a class="gd-report" href="${gdReportUrl(eid, 'ws', w.term)}" target="_blank" rel="noopener">Report a possible error</a></div>
         </div>`;
     }
+    const WS_GROUP_LABELS = { says: 'The text says', tn: 'Translation notes' };
+    const wsGroupOpen = {};
+    function wsGroupsHtml(w, eid) {
+      const groups = [];
+      w.lines.filter(canonItem).forEach((l) => {
+        const key = WS_GROUP_LABELS[l.t] ? l.t : null;
+        if (!groups.length || groups[groups.length - 1].key !== key) groups.push({ key, lines: [] });
+        groups[groups.length - 1].lines.push(l);
+      });
+      return groups.map((g, gi) => {
+        const list = `<ul class="gd-list">${g.lines.map((l) => gdItemHtml(l.t === 'tn' ? Object.assign({}, l, { compare: w.compare }) : l, wsEraLabel(eid) + ' · Word study')).join('')}</ul>`;
+        if (!g.key) return list;
+        const id = `ws-g-${eid}-${w.id}-${gi}`;
+        const open = !!wsGroupOpen[id];
+        const n = g.lines.length;
+        return `
+          <div class="ws-group">
+            <button type="button" class="ws-group-btn" data-ws-group="${id}" aria-expanded="${open}" aria-controls="${id}">
+              <span aria-hidden="true">${open ? '−' : '+'}</span> ${WS_GROUP_LABELS[g.key]} <span class="ws-group-n">(${n})</span>
+            </button>
+            <div id="${id}" class="ws-group-body" ${open ? '' : 'hidden'}>${list}</div>
+          </div>`;
+      }).join('');
+    }
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest && e.target.closest('.ws-group-btn');
+      if (!btn) return;
+      const id = btn.dataset.wsGroup;
+      wsGroupOpen[id] = !wsGroupOpen[id];
+      btn.setAttribute('aria-expanded', String(wsGroupOpen[id]));
+      btn.querySelector('span[aria-hidden="true"]').textContent = wsGroupOpen[id] ? '−' : '+';
+      const body = document.getElementById(id);
+      if (body) body.toggleAttribute('hidden', !wsGroupOpen[id]);
+    });
     function wsLangNames(pool) {
       const names = [...new Set(pool.map((w) => (WS_LANG[w.lang] || WS_LANG.he).name))];
       return names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
@@ -18555,12 +18606,12 @@
     }
     function canonPickerHtml(where) {
       if (where === 'plan') {
-        return `<div class="canon-pick canon-pick-plan"><label for="canonPick-plan" class="font-semibold text-stone-700">Your canon:</label> ${canonSelectHtml('canonPick-plan', 'canon-select-sm')}<p class="canon-status">${canonStatus()}</p></div>`;
+        return `<div class="canon-pick canon-pick-plan"><label for="canonPick-plan" class="canon-label">Your canon</label>${canonSelectHtml('canonPick-plan', 'canon-select-sm')}<p class="canon-status">${canonStatus()}</p></div>`;
       }
-      return `<h3 class="text-sm font-semibold text-stone-900"><label for="canonPick-start">Your canon</label></h3>
+      return `<h3 class="canon-label"><label for="canonPick-start">Your canon</label></h3>
         <p class="mt-1.5 text-sm leading-relaxed text-stone-700">Christian traditions differ on which books belong in the Old Testament. Choose a setting to show the readings and quoted passages for that canon. The studio starts with the Protestant canon (66 books); the other settings add the books those traditions read. History in the 400-Year Context stays visible in every setting, and your saved progress is kept when you switch. 2 Enoch and 3 Enoch are not in any church’s canon, so they appear only under Show everything. The setting is a display choice and makes no judgment about any tradition.</p>
         <div class="mt-2">${canonSelectHtml('canonPick-start', '')}</div>
-        <p class="canon-status mt-1.5 text-xs leading-relaxed text-stone-600">${canonStatus()}</p>`;
+        <p class="canon-status mt-1.5 text-xs leading-relaxed">${canonStatus()}</p>`;
     }
     function canonGuideHiddenHtml(guides) {
       const names = [];

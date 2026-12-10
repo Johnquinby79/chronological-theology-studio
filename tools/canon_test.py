@@ -173,10 +173,101 @@ async def run(b, mode, vpname):
     await pg.click('#tab-start')
     chk(await pg.input_value('#canonPick-start') == mode, 'start picker wrong after reload')
     chk(await pg.evaluate('document.documentElement.scrollWidth') <= VIEWPORTS[vpname]['width'], 'Start Here wider than the screen')
+    # Start Here order: "How to use this studio" list, then the Your canon picker, then the cue and the Begin button
+    order = await pg.evaluate("""() => {
+      const list = [...document.querySelectorAll('#view-start h3')].find((h) => h.textContent.trim() === 'How to use this studio');
+      const box = list ? list.parentElement : null;
+      const pick = document.getElementById('canonPickStartWrap');
+      const cue = document.querySelector('.canon-begin .canon-begin-cue');
+      const btn = document.querySelector('.canon-begin .guide-jump-btn');
+      const after = (a, b) => !!(a && b && (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING));
+      return {boxHasButton: !!(box && box.querySelector('.guide-jump-btn')), listThenPick: after(box, pick), pickThenCue: after(pick, cue), cueThenBtn: after(cue, btn),
+              cue: cue ? cue.textContent.trim() : '', btnText: btn ? btn.textContent.trim() : '', goto: btn ? btn.dataset.gotoTab : ''};
+    }""")
+    chk(not order['boxHasButton'] and order['listThenPick'] and order['pickThenCue'] and order['cueThenBtn'], f'Start Here order wrong: {order}')
+    chk(order['cue'] == 'Choose your canon, then begin.' and order['btnText'] == 'Begin with Era 1 →' and order['goto'] == 'timeline', f'Begin cue/button wrong: {order}')
+    await pg.click('.canon-begin .guide-jump-btn'); await pg.wait_for_timeout(150)
+    chk(await pg.evaluate("!document.getElementById('view-timeline').classList.contains('hidden') && document.getElementById('view-start').classList.contains('hidden')"), 'Begin button did not open the Timeline')
+    await pg.click('#tab-start')
     await pg.click('#tab-timeline')
     chk(await pg.input_value('#canonPick-plan') == mode, 'plan picker wrong after reload')
+    # pacing guide: compare with the same page in Show everything (today's numbers) and recompute it from the existing per-block chapter data
+    pacing = await pg.evaluate("""() => {
+      const read = () => ({summary: document.getElementById('pacingSummary').textContent, table: document.getElementById('pacingTable').innerText});
+      const cur = read();
+      const expectCh = ERAS.map((e) => e.blocks.filter((b) => !b.optional && canonHas(CANON_BLOCK_BOOK[b.id])).reduce((s, b) => s + (b.ch || 0), 0));
+      const rows = [...document.querySelectorAll('#pacingTable tbody tr')].map((tr) => tr.children[1].textContent.trim());
+      const cells = [...document.querySelectorAll('#pacingTable tbody tr')].map((tr) => [...tr.children].slice(1).map((c) => c.textContent.trim()).join(' | '));
+      const saved = CANON; CANON = 'all'; canonApply(); renderStartView(); const all = read();
+      CANON = saved; canonApply(); renderStartView();
+      const noData = ALL_BLOCKS.filter((x) => CANON_BLOCK_BOOK[x.block.id] && !(x.block.ch > 0)).map((x) => x.block.id);
+      return {cur, all, expectCh, rows, cells, noData};
+    }""")
+    chk(pacing['cur'] == pacing['all'], 'pacing guide differs from Show everything although no canon-filtered block has chapter data')
+    chk(pacing['cur']['summary'].startswith('1189 chapters in the 66-book plan'), 'pacing summary total is not 1189')
+    got = [int(x) if x.isdigit() else 0 for x in pacing['rows']]
+    chk(got == pacing['expectCh'], f'per-era chapter totals do not match the visible blocks: {got} vs {pacing["expectCh"]}')
+    # picker colours: WCAG AA for text and 3:1 for the select outline, on both pickers
+    cols = await pg.evaluate("""() => {
+      const lum = (c) => { const m = c.match(/[\\d.]+/g).map(Number); const f = (x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }; return 0.2126 * f(m[0]) + 0.7152 * f(m[1]) + 0.0722 * f(m[2]); };
+      const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+      const out = [];
+      for (const sel of ['#canonPickStartWrap', '.canon-pick-plan']) {
+        const p = document.querySelector(sel); const bg = getComputedStyle(p).backgroundColor;
+        const lab = p.querySelector('.canon-label'); const selEl = p.querySelector('select'); const st = p.querySelector('.canon-status');
+        out.push([sel, 'panel bg', bg, 'label', +cr(getComputedStyle(lab).color, bg).toFixed(2), 'status', +cr(getComputedStyle(st).color, bg).toFixed(2),
+                  'select text', +cr(getComputedStyle(selEl).color, getComputedStyle(selEl).backgroundColor).toFixed(2),
+                  'select border', +cr(getComputedStyle(selEl).borderTopColor, bg).toFixed(2), 'left border', getComputedStyle(p).borderLeftColor, +cr(getComputedStyle(p).borderLeftColor, 'rgb(255, 255, 255)').toFixed(2),
+                  'label weight', getComputedStyle(lab).fontWeight]);
+      }
+      return out;
+    }""")
+    for c in cols:
+        chk(c[4] >= 4.5 and c[6] >= 4.5 and c[8] >= 4.5, f'{c[0]} text contrast below AA: {c}')
+        chk(c[10] >= 3, f'{c[0]} select border contrast below 3:1: {c}')
+    pacing_line = pacing['cells']
+    # Key Word Studies: "The text says" and "Translation notes" groups start collapsed; expand/collapse by click, Enter and Space
+    await pg.click('#tab-seminar')
+    ws = {'cards': 0, 'groups': 0, 'lines_dom': 0, 'badges_hidden': 0, 'keys_ok': True, 'default_collapsed': True, 'silent_visible': True, 'silent': 0}
+    sem_ids = await pg.evaluate("Object.keys(WORDS_BY_ERA)")
+    for eid in sem_ids:
+        await pg.evaluate(f"() => {{ state.selectedSeminarId = '{eid}'; wsState['{eid}'] = 0; renderSeminarView(); }}")
+        n_pool = await pg.evaluate(f"WORDS_BY_ERA['{eid}'].length")
+        for batch in range((n_pool + 1) // 2):
+            await pg.evaluate(f"() => {{ wsState['{eid}'] = {batch}; renderSeminarView(); }}")
+            cards = pg.locator('#view-seminar .ws-card')
+            for k in range(await cards.count()):
+                card = cards.nth(k); ws['cards'] += 1
+                btns = card.locator('.ws-group-btn')
+                for g in range(await btns.count()):
+                    btn = btns.nth(g); ws['groups'] += 1
+                    body_id = await btn.get_attribute('aria-controls')
+                    body = pg.locator(f'[id="{body_id}"]')
+                    if await btn.get_attribute('aria-expanded') != 'false' or await body.is_visible(): ws['default_collapsed'] = False
+                    ws['lines_dom'] += await body.locator('.gd-item').count()
+                    ws['badges_hidden'] += await body.locator('.gd-b-deutero, .gd-b-extra').count()
+                    label = (await btn.inner_text()).strip()
+                    if not ('The text says' in label or 'Translation notes' in label): ws['keys_ok'] = False
+                    await btn.click()
+                    if await btn.get_attribute('aria-expanded') != 'true' or not await body.is_visible(): ws['keys_ok'] = False
+                    await btn.focus(); await pg.keyboard.press('Enter')
+                    if await btn.get_attribute('aria-expanded') != 'false' or await body.is_visible(): ws['keys_ok'] = False
+                    await btn.focus(); await pg.keyboard.press('Space')
+                    if await btn.get_attribute('aria-expanded') != 'true' or not await body.is_visible(): ws['keys_ok'] = False
+                    await btn.click()
+                # "silent" lines are not in a collapsible group and stay visible
+                sil = card.locator('.gd-b-silent')
+                for g in range(await sil.count()):
+                    if await sil.nth(g).evaluate("el => !!el.closest('.ws-group-body')"): continue
+                    ws['silent'] += 1
+                    if not await sil.nth(g).is_visible(): ws['silent_visible'] = False
+    chk(ws['default_collapsed'], 'a word-study group is open by default')
+    chk(ws['keys_ok'], 'word-study group toggle failed for click, Enter or Space')
+    chk(ws['silent_visible'], 'a "silent" line is hidden')
+    chk(await pg.evaluate('document.documentElement.scrollWidth') <= VIEWPORTS[vpname]['width'], 'Seminar wider than the screen')
     chk(await pg.evaluate('document.documentElement.scrollWidth') <= VIEWPORTS[vpname]['width'], 'Timeline wider than the screen')
     # switch back to everything from the plan picker; hidden progress is still there
+    await pg.click('#tab-timeline')
     await pg.select_option('#canonPick-plan', 'all' if mode != 'all' else 'protestant')
     if mode == 'all': await pg.select_option('#canonPick-plan', 'all')
     back = await pg.evaluate("() => [CANON, state.blockStatuses['eb-5'], state.blockStatuses['e1-2'], TRACKED_BLOCKS.length]")
@@ -187,7 +278,8 @@ async def run(b, mode, vpname):
                'gd_badges': r['gd']['deutero'] + r['gd']['extra'], 'think_guides': r['think']['guides'], 'think_items': r['think']['items'],
                'think_hidden_msg': r['think']['hiddenMsg'], 'quiz_total': r['quiz']['total'], 'quiz_bridge': r['quiz']['perEra'].get('era-bridge'),
                'quiz_era7': r['quiz']['perEra'].get('era-7'), 'quiz_tagged_shown': r['quiz']['tagged'], 'word_lines': r['words']['lines'],
-               'word_tagged': sum(r['words']['bk'].values()), 'thread_nodes': r['threads']['nodes'], 'timeline_badges': r['timelineBadges']}
+               'word_tagged': sum(r['words']['bk'].values()), 'thread_nodes': r['threads']['nodes'], 'timeline_badges': r['timelineBadges'],
+               'pacing_summary': pacing['cur']['summary'], 'pacing_rows': pacing_line, 'pacing_no_data_blocks': pacing['noData'], 'ws_groups': ws, 'picker_contrast': [c[0] + ': label ' + str(c[4]) + ', status ' + str(c[6]) + ', select text ' + str(c[8]) + ', select border ' + str(c[10]) for c in cols]}
     return fails, summary
 
 async def main():

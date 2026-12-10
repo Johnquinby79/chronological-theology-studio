@@ -66,12 +66,12 @@
     }
     function canonPickerHtml(where) {
       if (where === 'plan') {
-        return `<div class="canon-pick canon-pick-plan"><label for="canonPick-plan" class="font-semibold text-stone-700">Your canon:</label> ${canonSelectHtml('canonPick-plan', 'canon-select-sm')}<p class="canon-status">${canonStatus()}</p></div>`;
+        return `<div class="canon-pick canon-pick-plan"><label for="canonPick-plan" class="canon-label">Your canon</label>${canonSelectHtml('canonPick-plan', 'canon-select-sm')}<p class="canon-status">${canonStatus()}</p></div>`;
       }
-      return `<h3 class="text-sm font-semibold text-stone-900"><label for="canonPick-start">Your canon</label></h3>
+      return `<h3 class="canon-label"><label for="canonPick-start">Your canon</label></h3>
         <p class="mt-1.5 text-sm leading-relaxed text-stone-700">Christian traditions differ on which books belong in the Old Testament. Choose a setting to show the readings and quoted passages for that canon. The studio starts with the Protestant canon (66 books); the other settings add the books those traditions read. History in the 400-Year Context stays visible in every setting, and your saved progress is kept when you switch. 2 Enoch and 3 Enoch are not in any church’s canon, so they appear only under Show everything. The setting is a display choice and makes no judgment about any tradition.</p>
         <div class="mt-2">${canonSelectHtml('canonPick-start', '')}</div>
-        <p class="canon-status mt-1.5 text-xs leading-relaxed text-stone-600">${canonStatus()}</p>`;
+        <p class="canon-status mt-1.5 text-xs leading-relaxed">${canonStatus()}</p>`;
     }
     function canonGuideHiddenHtml(guides) {
       const names = [];

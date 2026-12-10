@@ -11,6 +11,41 @@ Canon lists and sources: docs/CANON_FILTER.md.
 import json, os, re, sys
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
+WS_GROUPS_JS = r'''    const WS_GROUP_LABELS = { says: 'The text says', tn: 'Translation notes' };
+    const wsGroupOpen = {};
+    function wsGroupsHtml(w, eid) {
+      const groups = [];
+      w.lines.filter(canonItem).forEach((l) => {
+        const key = WS_GROUP_LABELS[l.t] ? l.t : null;
+        if (!groups.length || groups[groups.length - 1].key !== key) groups.push({ key, lines: [] });
+        groups[groups.length - 1].lines.push(l);
+      });
+      return groups.map((g, gi) => {
+        const list = `<ul class="gd-list">${g.lines.map((l) => gdItemHtml(l.t === 'tn' ? Object.assign({}, l, { compare: w.compare }) : l, wsEraLabel(eid) + ' · Word study')).join('')}</ul>`;
+        if (!g.key) return list;
+        const id = `ws-g-${eid}-${w.id}-${gi}`;
+        const open = !!wsGroupOpen[id];
+        const n = g.lines.length;
+        return `
+          <div class="ws-group">
+            <button type="button" class="ws-group-btn" data-ws-group="${id}" aria-expanded="${open}" aria-controls="${id}">
+              <span aria-hidden="true">${open ? '−' : '+'}</span> ${WS_GROUP_LABELS[g.key]} <span class="ws-group-n">(${n})</span>
+            </button>
+            <div id="${id}" class="ws-group-body" ${open ? '' : 'hidden'}>${list}</div>
+          </div>`;
+      }).join('');
+    }
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest && e.target.closest('.ws-group-btn');
+      if (!btn) return;
+      const id = btn.dataset.wsGroup;
+      wsGroupOpen[id] = !wsGroupOpen[id];
+      btn.setAttribute('aria-expanded', String(wsGroupOpen[id]));
+      btn.querySelector('span[aria-hidden="true"]').textContent = wsGroupOpen[id] ? '−' : '+';
+      const body = document.getElementById(id);
+      if (body) body.toggleAttribute('hidden', !wsGroupOpen[id]);
+    });
+'''
 
 # Blocks in the reading plan that hold a non-Protestant book (block id -> book id). History blocks are not listed.
 BLOCK_BOOK = {'e1-2': '1en', 'e1-3': '2en', 'eb-3': '1en', 'e7-5': '3en', 'eb-5': '1mac', 'eb-6': '2mac', 'eb-7': 'wis'}
@@ -170,16 +205,30 @@ def apply(s):
     rep('    renderAll();\n    initPromptBuilder();\n    initGoDeeper();\n  </script>',
         cfg + js + '\n    canonApply();\n    renderAll();\n    initPromptBuilder();\n    initGoDeeper();\n    canonInit();\n  </script>')
     rep('</head>', '''  <style>
-    .canon-pick select.canon-select { width: 100%; max-width: 100%; border: 1px solid #d6d3d1; border-radius: 0.5rem; background: #fff; padding: 0.4rem 0.5rem; font-size: 0.875rem; color: #292524; }
-    .canon-pick-plan { margin-top: 0.5rem; font-size: 0.75rem; color: #57534e; }
-    .canon-pick-plan select.canon-select-sm { padding: 0.2rem 0.35rem; font-size: 0.75rem; }
-    .canon-pick-plan .canon-status { margin-top: 0.25rem; line-height: 1.5; }
+    /* "Your canon" panels: indigo, a colour the site already uses for tinted panels and not one of the canon badge colours
+       (emerald Protestant, fuchsia Extra-Canonical, orange Deuterocanonical, purple 400-Yr Context). */
+    .canon-pick { background: #eef2ff; border: 1px solid #c7d2fe; border-left: 4px solid #4f46e5; border-radius: 0.75rem; color: #1c1917; }
+    #canonPickStartWrap { padding: 1rem 1rem 1rem 1.1rem; }
+    .canon-pick-plan { margin-top: 0.625rem; padding: 0.625rem 0.75rem 0.625rem 0.8rem; font-size: 0.75rem; color: #44403c; }
+    .canon-pick .canon-label { font-weight: 700; color: #312e81; letter-spacing: 0.01em; }
+    #canonPickStartWrap .canon-label { font-size: 1rem; }
+    .canon-pick select.canon-select { width: 100%; max-width: 100%; border: 2px solid #4f46e5; border-radius: 0.5rem; background-color: #fff; padding: 0.4rem 2rem 0.4rem 0.6rem; font-size: 0.875rem; font-weight: 700; color: #1e1b4b; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%234338ca'%3E%3Cpath d='M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.55rem center; background-size: 1.1rem; }
+    .canon-pick-plan select.canon-select-sm { padding: 0.3rem 1.9rem 0.3rem 0.5rem; font-size: 0.8125rem; margin-top: 0.25rem; }
+    .canon-pick select.canon-select:focus-visible { outline: 3px solid #4338ca; outline-offset: 2px; }
+    .canon-pick-plan .canon-status { margin-top: 0.35rem; line-height: 1.5; }
+    .canon-pick .canon-status { color: #44403c; }
+    /* Key Word Studies: "The text says" / "Translation notes" groups look like the Go Deeper branch buttons but use their own
+       classes, so Go Deeper's branch handlers and the Go Deeper toggle test do not pick them up. */
+    .ws-group { margin-top: 10px; }
+    .ws-group-btn { border: 1px solid #d6d3d1; background: #fafaf9; border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 600; color: #292524; cursor: pointer; min-height: 40px; text-align: left; }
+    .ws-group-btn:hover { background: #f5f5f4; }
+    .ws-group-n { font-weight: 500; color: #57534e; }
   </style>
 </head>''')
 
     # --- picker: Start Here (static) and beside the Canon Key (rendered per era)
     rep('          <button type="button" data-goto-tab="timeline" class="guide-jump-btn mt-3 rounded-lg bg-stone-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-stone-800">Begin with Era 1 →</button>\n        </div>\n      </div>\n',
-        '          <button type="button" data-goto-tab="timeline" class="guide-jump-btn mt-3 rounded-lg bg-stone-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-stone-800">Begin with Era 1 →</button>\n        </div>\n        <div id="canonPickStartWrap" class="canon-pick mt-4 rounded-xl border border-stone-200 bg-stone-50/70 p-4"></div>\n      </div>\n')
+        '        </div>\n        <div id="canonPickStartWrap" class="canon-pick mt-4"></div>\n        <div class="canon-begin mt-4">\n          <p class="canon-begin-cue text-sm font-semibold text-stone-800">Choose your canon, then begin.</p>\n          <button type="button" data-goto-tab="timeline" class="guide-jump-btn mt-3 rounded-lg bg-stone-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-stone-800">Begin with Era 1 →</button>\n        </div>\n      </div>\n')
     rep('                <span class="inline-flex items-center gap-1 rounded border border-purple-300 bg-purple-100 px-1.5 py-0.5 font-medium text-purple-900">400-Yr Context</span>\n              </div>\n',
         '                <span class="inline-flex items-center gap-1 rounded border border-purple-300 bg-purple-100 px-1.5 py-0.5 font-medium text-purple-900">400-Yr Context</span>\n              </div>\n              ${canonPickerHtml(\'plan\')}\n')
 
@@ -223,4 +272,11 @@ def apply(s):
 
     # --- Key Word Studies: lines quoting a non-selected book are hidden
     rep('      const items = w.lines.map((l) =>', '      const items = w.lines.filter(canonItem).map((l) =>')
+
+    # Key Word Studies (staging only): the "The text says" and "Translation notes" groups start collapsed, with an accessible
+    # expand button in the style of the Go Deeper "+ Go deeper" branch buttons. Lines stay in the HTML; only their group is hidden.
+    rep("      const items = w.lines.filter(canonItem).map((l) => gdItemHtml(l.t === 'tn' ? Object.assign({}, l, { compare: w.compare }) : l, where)).join('');",
+        "      const items = wsGroupsHtml(w, eid);")
+    rep("    function wsLangNames(pool) {", WS_GROUPS_JS + "    function wsLangNames(pool) {")
+
     return s
