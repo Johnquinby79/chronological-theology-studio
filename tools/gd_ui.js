@@ -56,7 +56,7 @@
       const refs = (it.refs || []).map((r) => `<a class="gd-ref" href="${bgUrl(r)}" target="_blank" rel="noopener">${gdEsc(gdRefLabel(r))}</a>`).join(' ');
       const src = it.src ? `<div class="gd-src">Source: <a href="${gdEsc(it.src.url)}" target="_blank" rel="noopener">${gdEsc(it.src.label)}</a></div>` : '';
       const tn = it.t === 'tn' ? `
-          <div class="gd-src">Lexicon: ${gdEsc(it.lex)}</div>
+          ${it.lex ? `<div class="gd-src">Lexicon: ${gdEsc(it.lex)}</div>` : ''}
           <div class="gd-src">Compare side by side: ${['NLT', 'KJV', 'YLT'].map((v) => `<a href="${bgUrl(it.compare, v)}" target="_blank" rel="noopener">${gdEsc(gdRefLabel(it.compare))} (${v})</a>`).join(' · ')}</div>` : '';
       return `
         <li class="gd-item">

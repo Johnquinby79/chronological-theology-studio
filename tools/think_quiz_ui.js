@@ -154,5 +154,6 @@
         state.quizBatch = state.quizBatch || {}; state.quizBatch['era-1'] = 0; saveState();
         ti.focus = '.qp-legend'; renderSeminarView();
       });
+      if (typeof bindWordPool === 'function') bindWordPool(container);
       if (ti.focus) { const el = container.querySelector(ti.focus); ti.focus = null; if (el) el.focus(); }
     }

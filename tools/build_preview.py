@@ -6,6 +6,7 @@ REPO = os.path.dirname(TOOLS)
 sys.path.insert(0, TOOLS)
 from content_era1 import BLOCKS
 from content_think import THINK, QUIZ
+from content_words_era1 import WORDS as WORDS1
 BASE = os.path.join(REPO, 'index.html')
 OUT = os.path.join(REPO, 'preview', 'index.html')
 SRC = lambda name: open(os.path.join(TOOLS, name), encoding='utf-8').read()
@@ -77,6 +78,13 @@ quiz_json = [{'id': q['id'], 'q': q['q'], 'opts': q['opts'], 'ok': q['ok'], 'exp
 tq_js = ('    // Era 1 guides and comprehension pool: generated from build_src/content_think.py; every statement is logged in docs/verification/era-1-log.md\n'
          '    const THINK_IT = ' + json.dumps(think_json, ensure_ascii=False) + ';\n    const QUIZ_ERA1 = ' + json.dumps(quiz_json, ensure_ascii=False) + ';\n') + SRC('think_quiz_ui.js')
 
+# ---- Era 1: Key Word Studies pool (tools/content_words_era1.py + tools/words/forms_era1.json; log: docs/verification/era-1-wordstudies-log.md)
+_forms = json.load(open(os.path.join(TOOLS, 'words', 'forms_era1.json'), encoding='utf-8'))
+words_json = [{'id': w['id'], 'block': w['block'], 'term': w['term'], 'nlt': w['nlt'], 'forms': _forms[w['id']]['forms'], 'lemma': _forms[w['id']]['lemma'],
+               'sn': w['sn'], 'lex': w['lex'], 'compare': w['compare'],
+               'lines': [{'t': t, 'text': x, 'refs': r} for (t, x, r, e) in w['lines']]} for w in WORDS1]
+tq_js += '    // Era 1 Key Word Studies: generated from tools/content_words_era1.py; every statement is logged in docs/verification/era-1-wordstudies-log.md\n    const WORDS_ERA1 = ' + json.dumps(words_json, ensure_ascii=False) + ';\n' + SRC('words_ui.js')
+
 # ---- CSS
 CSS = SRC('gd.css')
 rep('  </style>\n</head>', CSS + '  </style>\n</head>')
@@ -118,6 +126,7 @@ s = s[:a1] + '            ${socraticHtml(mod)}\n' + s[a2:]
 rep('            <div class="mt-4 space-y-5">\n              ${mod.quiz.map((item, qIdx) => {',
     '            <div class="mt-4 space-y-5">\n              ${mod.id === \'era-1\' ? quizPoolHtml() : mod.quiz.map((item, qIdx) => {')
 rep("      container.querySelectorAll('.quiz-opt').forEach((btn) => {", "      bindEra1Interactions(container);\n      container.querySelectorAll('.quiz-opt').forEach((btn) => {")
+rep('              ${mod.wordStudies.map((w) => `', "              ${mod.id === 'era-1' ? wordPoolHtml() : mod.wordStudies.map((w) => `")
 # state: quizBatch
 rep("        quizAnswers: {},\n        lastExport: null", "        quizAnswers: {},\n        quizBatch: {},\n        lastExport: null")
 rep("      clean.lastExport = typeof obj.lastExport", "      clean.quizBatch = {};\n      if (obj.quizBatch && Number.isInteger(obj.quizBatch['era-1']) && obj.quizBatch['era-1'] >= 0 && obj.quizBatch['era-1'] < 10) clean.quizBatch['era-1'] = obj.quizBatch['era-1'];\n      clean.lastExport = typeof obj.lastExport")
