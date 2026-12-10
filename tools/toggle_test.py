@@ -2,6 +2,8 @@
 import asyncio, sys
 from playwright.async_api import async_playwright
 URL = sys.argv[1]
+# Staging defaults to the Protestant canon; these counts are for the Show everything setting, so choose it before the page scripts run.
+CANON_ALL = "try{localStorage.setItem('cts-canon-v1','all')}catch(e){}"
 BLOCKS = ['e1-1', 'e1-2', 'e1-3', 'e1-4', 'e1-5']
 
 async def bstate(btn):
@@ -16,6 +18,7 @@ def ok(st, want_open, is_branch):
 
 async def run_mode(b, vp, name):
     pg = await b.new_page(viewport=vp)
+    if '/preview' in URL: await pg.add_init_script(CANON_ALL)
     errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     await pg.goto(URL); await pg.click('#tab-seminar')

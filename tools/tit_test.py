@@ -5,6 +5,8 @@ from playwright.async_api import async_playwright
 import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mode_check import mode_checks
 URL = sys.argv[1]
+# Staging defaults to the Protestant canon; these counts are for the Show everything setting, so choose it before the page scripts run.
+CANON_ALL = "try{localStorage.setItem('cts-canon-v1','all')}catch(e){}"
 R = []
 def rec(name, ok, info=''): R.append((name, bool(ok), info))
 ERAS = ['era-1', 'era-2', 'era-3', 'era-4', 'era-5', 'era-6', 'era-7', 'era-8', 'era-bridge']
@@ -13,6 +15,7 @@ PARTS = ['What the text says', 'The tension', 'How traditions have approached it
 async def run(b, vp, name):
     ctx = await b.new_context(viewport=vp)
     pg = await ctx.new_page()
+    if '/preview' in URL: await pg.add_init_script(CANON_ALL)
     errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.on('console', lambda m: errs.append(m.text + ' ' + m.location.get('url', '')) if m.type == 'error' and 'favicon' not in m.text + m.location.get('url', '') else None)

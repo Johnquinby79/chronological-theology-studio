@@ -1,10 +1,13 @@
 import asyncio, sys
 from playwright.async_api import async_playwright
 URL = sys.argv[1]
+# Staging defaults to the Protestant canon; these counts are for the Show everything setting, so choose it before the page scripts run.
+CANON_ALL = "try{localStorage.setItem('cts-canon-v1','all')}catch(e){}"
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
         pg = await b.new_page(viewport={'width': 390, 'height': 844})
+        if '/preview' in URL: await pg.add_init_script(CANON_ALL)
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.on('console', lambda m: errs.append('console:' + m.text) if m.type == 'error' else None)
