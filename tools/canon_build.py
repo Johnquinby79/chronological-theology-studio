@@ -8,14 +8,15 @@ It does three things to the assembled staging page and never touches the live bu
   3. Patches the render code so readings, items, quiz pools and Red Threads nodes follow the chosen canon.
 Canon lists and sources: docs/CANON_FILTER.md.
 """
-import json, os, re
+import json, os, re, sys
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 
 # Blocks in the reading plan that hold a non-Protestant book (block id -> book id). History blocks are not listed.
 BLOCK_BOOK = {'e1-2': '1en', 'e1-3': '2en', 'eb-3': '1en', 'e7-5': '3en', 'eb-5': '1mac', 'eb-6': '2mac', 'eb-7': 'wis'}
+# (The old combined node 'Maccabees & 1 Enoch' is split by apply(): 'Maccabees' is history and always shown; '1 Enoch' is filtered.)
 # Red Threads nodes that report a non-Protestant book (node ref -> book id).
-THREAD_BOOK = {'Maccabees & 1 Enoch': '1en', '1 Enoch (300 BCE–1st c. CE)': '1en', '3 Enoch (5th–6th c. CE)': '3en'}
+THREAD_BOOK = {'1 Enoch': '1en', '1 Enoch (300 BCE–1st c. CE)': '1en', '3 Enoch (5th–6th c. CE)': '3en'}
 # Tagged items that only mention a book in passing (a tradition's statement about it, no quotation): left visible.
 PASSING = {('think', 'era-5-t0', 'traditions', 1)}
 # Think It Through guides whose question rests on a non-Protestant book: the whole guide follows that book.
@@ -64,7 +65,28 @@ def _swap_json(s, name, fn, indent=None):
     fn(obj)
     return s[:a] + json.dumps(obj, ensure_ascii=False, indent=indent) + s[end:]
 
+def _split_eb3(gd):
+    """eb-3 'Second Temple Literature (1 Enoch, Dead Sea Scrolls)' becomes eb-3a (Dead Sea Scrolls history, 400-Yr Context, always shown)
+    and eb-3 (1 Enoch reading, filtered). Items are moved, not reworded."""
+    b = gd['eb-3']; lv = b['levels']
+    obs, und = lv['observe']['items'], lv['understand']['items']
+    assert len(obs) == 4 and len(und) == 4, (len(obs), len(und))
+    assert [bool(i.get('tag')) for i in obs] == [False, False, False, True], 'eb-3 observe items changed'
+    assert [bool(i.get('tag')) for i in und] == [True, True, False, False], 'eb-3 understand items changed'
+    assert obs[0]['text'].startswith('In 1947 Bedouin') and obs[2]['text'].startswith('Among the scrolls') and und[3]['text'].startswith('Historical background (views differ)')
+    assert 'Enoch' not in json.dumps(obs[:3] + und[3:], ensure_ascii=False), 'a Dead Sea Scrolls item mentions Enoch'
+    new = {'ref': 'Dead Sea Scrolls (Second Temple Literature)', 'notice': None, 'levels': {
+        'observe': {'items': obs[:3], 'deeper': [], 'threads': []},
+        'understand': {'items': und[3:], 'deeper': [], 'threads': []}}}
+    lv['observe']['items'] = obs[3:]; lv['understand']['items'] = und[:3]
+    b['ref'] = '1 Enoch (Second Temple Literature)'
+    pairs = list(gd.items()); gd.clear()
+    for k, v in pairs:
+        if k == 'eb-3': gd['eb-3a'] = new
+        gd[k] = v
+
 def _gd(gd):
+    _split_eb3(gd)
     for bid, b in gd.items():
         for lk, L in b['levels'].items():
             for j, it in enumerate(L['items']): _tag_item(it, ('gd', bid, lk, j), bid)
@@ -81,6 +103,12 @@ def _think(arr_or_dict):
             for j, it in enumerate(items): _tag_item(it, ('think', g['id'], p, j))
 
 def _quiz(q):
+    # ebq05 asks only what Jude 14-15 says; it was labelled 'Extra-canonical (1 Enoch)'. Relabel as a Jude question, untagged, shown in every setting.
+    x = [i for i in q['era-bridge'] if i['id'] == 'ebq05'][0]
+    assert x['q'].startswith('Extra-canonical (1 Enoch): Jude 14–15 quotes a prophecy of Enoch.') and x.get('tag') == 'extra-canonical'
+    assert 'Enoch 1' not in x['q'] and 'Jude does not name the book' in x['expl']
+    x['q'] = x['q'][len('Extra-canonical (1 Enoch): '):]
+    del x['tag']
     for eid, qs in q.items():
         for i, x in enumerate(qs): _tag_item(x, ('quiz', eid, x['id']))
 
@@ -90,6 +118,14 @@ def _words(w):
             assert not x.get('tag'), x.get('id')
             for j, l in enumerate(x.get('lines', [])): _tag_item(l, ('words', eid, x.get('id'), j))
 
+def _think_other(t):
+    sys.path.insert(0, TOOLS)
+    import canon_content
+    new = canon_content.page_guides()
+    assert [g['id'] for g in new] == ['era-bridge-t1'] and 'era-bridge-t1' not in [g['id'] for g in t['era-bridge']]
+    t['era-bridge'].extend(new)
+    _think(t)
+
 def apply(s):
     def rep(old, new, count=1):
         nonlocal s
@@ -98,9 +134,23 @@ def apply(s):
     STATS.clear(); SEEN_PASSING.clear()
     s = _swap_json(s, 'GO_DEEPER', _gd, indent=1)
     s = _swap_json(s, 'THINK_IT', _think)
-    s = _swap_json(s, 'THINK_OTHER', _think)
+    s = _swap_json(s, 'THINK_OTHER', _think_other)
     s = _swap_json(s, 'QUIZ_BY_ERA', _quiz)
     s = _swap_json(s, 'WORDS_BY_ERA', _words)
+
+    # eb-3 split in the reading plan; the old block's note stays with the 1 Enoch block; the Dead Sea Scrolls block reuses the existing Red Threads wording
+    rep('          { id: "eb-3", ref: "Second Temple Literature (1 Enoch, Dead Sea Scrolls)", canon: "extra-canonical", ch: 0, ',
+        '          { id: "eb-3a", ref: "Dead Sea Scrolls (Second Temple Literature)", canon: "historical-context", ch: 0, note: "Jewish communities debate covenant faithfulness under Greek and Roman rule, awaiting the promised renewal" },\n'
+        '          { id: "eb-3", ref: "1 Enoch (Second Temple Literature)", canon: "extra-canonical", ch: 0, ')
+    # Red Threads: the combined node becomes a history node (always shown) and a 1 Enoch node (filtered); the sentence is divided, not rewritten
+    rep("          { era: '400-Yr Bridge', ref: 'Maccabees & 1 Enoch', detail: 'Under Greek and Roman domination, Jews debate whether the Messiah will be a warrior king, priest, or heavenly Son of Man.' },",
+        "          { era: '400-Yr Bridge', ref: 'Maccabees', detail: 'Under Greek and Roman domination, Jews debate whether the Messiah will be a warrior king or priest.' },\n"
+        "          { era: '400-Yr Bridge', ref: '1 Enoch', detail: 'Under Greek and Roman domination, Jews debate whether the Messiah will be a heavenly Son of Man.' },")
+    # Canon Key: show only the badges that apply to the chosen setting
+    rep('                <span class="inline-flex items-center gap-1 rounded border border-fuchsia-300 bg-fuchsia-100 px-1.5 py-0.5 font-medium text-fuchsia-900">Extra-Canonical (1–3 Enoch)</span>\n'
+        '                <span class="inline-flex items-center gap-1 rounded border border-orange-300 bg-orange-100 px-1.5 py-0.5 font-medium text-orange-900">Deuterocanonical</span>\n',
+        '                ${canonKeyShow(\'extra-canonical\') ? `<span class="inline-flex items-center gap-1 rounded border border-fuchsia-300 bg-fuchsia-100 px-1.5 py-0.5 font-medium text-fuchsia-900">Extra-Canonical (1–3 Enoch)</span>` : \'\'}\n'
+        '                ${canonKeyShow(\'deuterocanonical\') ? `<span class="inline-flex items-center gap-1 rounded border border-orange-300 bg-orange-100 px-1.5 py-0.5 font-medium text-orange-900">Deuterocanonical</span>` : \'\'}\n')
 
     assert SEEN_PASSING == PASSING, ('passing-mention list is stale', PASSING - SEEN_PASSING)
     assert all(g in s for g in GUIDE_BOOK), 'GUIDE_BOOK id missing'

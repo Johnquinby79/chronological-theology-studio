@@ -2,6 +2,7 @@
     // CANON FILTER (staging only): tools/canon_ui.js, injected by tools/canon_build.py.
     // Lists and sources: docs/CANON_FILTER.md. The ids name Old Testament books beyond the 66;
     // the page only acts on the books it links or quotes (1en, 2en, 3en, 1mac, 2mac, wis).
+    // Protestant (66 books) is the primary setting and the default for new visitors; a saved choice always wins.
     // The choice is kept in its own localStorage key, so saved progress and backups are unchanged.
     // =========================================================================
     const CANON_KEY = 'cts-canon-v1';
@@ -24,12 +25,15 @@
     const CANON_BOOK_NAMES = { '1en': '1 Enoch', '2en': '2 Enoch', '3en': '3 Enoch', '1mac': '1 Maccabees', '2mac': '2 Maccabees', 'wis': 'Wisdom of Solomon' };
     var CANON = (function () {
       try { const v = localStorage.getItem(CANON_KEY); if (CANON_OPTIONS.some((o) => o.id === v)) return v; } catch (e) { /* storage blocked */ }
-      return 'all';
+      return 'protestant';
     })();
     function canonHas(bk) {
       if (!bk) return true;
       const set = CANON_SETS[CANON || 'all'];
       return !set || set.includes(bk);
+    }
+    function canonKeyShow(kind) {
+      return ERAS.some((e) => (e._allBlocks || e.blocks).some((b) => b.canon === kind && canonHas(CANON_BLOCK_BOOK[b.id])));
     }
     function canonItem(it) { return canonHas(it && it.bk); }
     function canonApply() {
@@ -65,7 +69,7 @@
         return `<div class="canon-pick canon-pick-plan"><label for="canonPick-plan" class="font-semibold text-stone-700">Your canon:</label> ${canonSelectHtml('canonPick-plan', 'canon-select-sm')}<p class="canon-status">${canonStatus()}</p></div>`;
       }
       return `<h3 class="text-sm font-semibold text-stone-900"><label for="canonPick-start">Your canon</label></h3>
-        <p class="mt-1.5 text-sm leading-relaxed text-stone-700">Christian traditions differ on which books belong in the Old Testament. Choose a setting to show the readings and quoted passages for that canon. History in the 400-Year Context stays visible in every setting, and your saved progress is kept when you switch. 2 Enoch and 3 Enoch are not in any church’s canon, so they appear only under Show everything. The setting does not rank the traditions.</p>
+        <p class="mt-1.5 text-sm leading-relaxed text-stone-700">Christian traditions differ on which books belong in the Old Testament. Choose a setting to show the readings and quoted passages for that canon. The studio starts with the Protestant canon (66 books); the other settings add the books those traditions read. History in the 400-Year Context stays visible in every setting, and your saved progress is kept when you switch. 2 Enoch and 3 Enoch are not in any church’s canon, so they appear only under Show everything. The setting is a display choice and makes no judgment about any tradition.</p>
         <div class="mt-2">${canonSelectHtml('canonPick-start', '')}</div>
         <p class="canon-status mt-1.5 text-xs leading-relaxed text-stone-600">${canonStatus()}</p>`;
     }
