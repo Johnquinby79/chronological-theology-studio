@@ -18,8 +18,8 @@ async def run(b, vp, name):
     await pg.click('#tab-seminar')
     p = lambda s: f'[{name}] {s}'
     banner = await pg.inner_text('.gd-preview-banner')
-    rec(p('banner: Think it through covers all eras; Comprehension Check and word studies Era 1 only'),
-        'Think it through' in banner and 'every era' in banner and 'Comprehension Check' in banner and 'Key Word Studies' in banner and 'Era 1 only' in banner, banner[:300])
+    rec(p('banner: Go Deeper, Think it through, Key Word Studies and Comprehension Check cover every era; still a preview'),
+        all(k in banner for k in ('Go Deeper', 'Think it through', 'Key Word Studies', 'Comprehension Check', 'every era', 'Bridge', 'preview pending go-live')) and 'Era 1 only' not in banner, banner[:300])
     for eid in ERAS:
         if eid != 'era-1':
             await pg.click(f'[data-sem-id="{eid}"]')
@@ -32,10 +32,8 @@ async def run(b, vp, name):
         rec(q('guide ids use the era prefix'), all(g['id'].startswith(eid + '-t') for g in data), [g['id'] for g in data])
         txt_all = await pg.inner_text('#seminarContentContainer')
         rec(q('each published question is shown'), all(g['q'][:40] in txt_all for g in data))
-        if eid == 'era-1':
-            rec(q('Era 1 keeps the quiz pool and the word pool'), await pg.locator('.qp-q').count() == 2 and await pg.locator('.ws-card').count() == 2)
-        else:
-            rec(q('no quiz pool or word pool (old quiz and word studies unchanged)'), await pg.locator('.qp-q').count() == 0 and await pg.locator('.ws-card').count() == 0 and await pg.locator('.quiz-opt').count() > 0 and 'Key Word Studies' in txt_all)
+        nw = min(2, await pg.evaluate(f'WORDS_BY_ERA["{eid}"].length'))
+        rec(q('quiz pool and word pool shown with the guides (no old quiz)'), await pg.locator('.qp-q').count() == 2 and await pg.locator('.ws-card').count() == nw and await pg.locator('.quiz-opt').count() == 0 and 'Key Word Studies' in txt_all)
         for i in range(n):
             btn = btns.nth(i)
             panel = pg.locator(f'#ti-panel-{i}')

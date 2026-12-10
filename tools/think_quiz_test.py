@@ -16,6 +16,54 @@ async def tstate(pg, btn):
 async def visible_qs(pg):
     return await pg.eval_on_selector_all('.qp-q', 'els=>els.map(e=>e.querySelector(".qp-legend").textContent.trim().slice(0,40))')
 
+DC_RX = r'^https://www\.biblegateway\.com/passage/\?search=.+&version=(NLT|NRSVUE)$'
+async def other_era(pg, eid, p):
+    import re
+    await pg.click(f'[data-sem-id="{eid}"]')
+    data = await pg.evaluate(f"QUIZ_BY_ERA['{eid}'].map(q=>({{id:q.id,ok:q.ok,tag:q.tag||null,refs:q.refs}}))")
+    n = len(data); L = eid.replace('era-', 'E')
+    rec(p(f'{L}: pool size 6-20 and ids unique'), 6 <= n <= 20 and len({d['id'] for d in data}) == n, n)
+    rec(p(f'{L}: 2 questions at start, progress 0 of {n}'), len(await visible_qs(pg)) == 2 and (await pg.inner_text('#qpProgress')).startswith(f'0 of {n}'))
+    seen = []; batch = 0; answered = 0; correct = 0
+    while True:
+        qs = await visible_qs(pg); seen += qs
+        ids = await pg.eval_on_selector_all('.qp-q .qp-opt', 'els=>[...new Set(els.map(e=>e.dataset.qi))]')
+        for k, qi in enumerate(ids):
+            qi = int(qi); ok = data[qi]['ok']; pick = ok if (batch + k) % 2 else (ok + 1) % 3
+            await pg.click(f'.qp-opt[data-qi="{qi}"][data-oidx="{pick}"]'); answered += 1; correct += pick == ok
+            tagged = await pg.locator(f'#qp-l-{data[qi]["id"]}').evaluate("e=>{const r=e.previousElementSibling;return r&&r.classList.contains('qp-tagrow')?r.textContent.trim():''}")
+            if data[qi]['tag']:
+                want = 'Deuterocanonical' if data[qi]['tag'] == 'deuterocanonical' else 'Extra-Canonical'
+                rec(p(f'{L} q{qi+1}: {data[qi]["tag"]} badge shown'), tagged.startswith(want), tagged)
+            else:
+                rec(p(f'{L} q{qi+1}: no canon badge'), tagged == '', tagged)
+        keys = await pg.evaluate(f"Object.keys(state.quizAnswers).filter(k=>k.startsWith('{eid}-q1'))")
+        rec(p(f'{L} batch {batch+1}: answers saved under {eid}-q100+i'), len(keys) == answered, keys[-2:])
+        prog = await pg.inner_text('#qpProgress')
+        rec(p(f'{L} batch {batch+1}: progress'), prog.startswith(f'{answered} of {n} answered') and f'{correct} correct' in prog, prog)
+        links = await pg.eval_on_selector_all('.qp-feedback a', 'els=>els.map(a=>a.href)')
+        bad = [l for l in links if not (re.match(DC_RX, l) or l.startswith('https://sacred-texts.com'))]
+        rec(p(f'{L} batch {batch+1}: explanation links NLT (NRSVUE for deuterocanonical)'), links and not bad, bad[:2])
+        bad = [l for l in links if 'NRSVUE' in l and not re.search(r'Maccabees|Wisdom|Sirach|Tobit|Judith|Baruch', l)]
+        rec(p(f'{L} batch {batch+1}: NRSVUE only for deuterocanonical refs'), not bad, bad[:2])
+        more = pg.locator('.qp-more')
+        if await more.count():
+            await more.click(); batch += 1
+            nq = await visible_qs(pg)
+            rec(p(f'{L} batch {batch+1}: new questions only'), 1 <= len(nq) <= 2 and not set(nq) & set(seen), nq)
+            st = await pg.evaluate(f"state.quizBatch['{eid}']")
+            rec(p(f'{L} batch {batch+1}: quizBatch[{eid}] = {batch}'), st == batch, st)
+        else:
+            break
+    rec(p(f'{L}: every question seen once'), len(seen) == n and len(set(seen)) == n, len(seen))
+    wrap = await pg.inner_text('.qp-wrap')
+    rec(p(f'{L}: wrap-up totals'), f'{answered} of {n}' in wrap and f'{correct} right' in wrap, wrap[:80])
+    await pg.click('.qp-restart')
+    rec(p(f'{L}: restart clears only this era'), (await pg.inner_text('#qpProgress')).startswith(f'0 of {n}') and await pg.evaluate(f"Object.keys(state.quizAnswers).filter(k=>k.startsWith('{eid}-q1')).length") == 0)
+    await pg.locator('.qp-opt').first.click()
+    await pg.reload(); await pg.click('#tab-seminar')
+    rec(p(f'{L}: progress survives reload'), (await pg.inner_text('#qpProgress')).startswith(f'1 of {n}'))
+
 async def run(b, vp, name):
     ctx = await b.new_context(viewport=vp)
     pg = await ctx.new_page()
@@ -138,12 +186,17 @@ async def run(b, vp, name):
     await pg.click('.qp-restart')
     rec(p('restart resets to 0 of 20 and 2 questions'), (await pg.inner_text('#qpProgress')).startswith('0 of 20') and len(await visible_qs(pg)) == 2)
     # reset-all handler
-    # other eras unchanged
-    await pg.click('[data-sem-id="era-2"]')
-    rec(p('Era 2: old quiz buttons present, no pool'), await pg.locator('.quiz-opt').count() > 0 and await pg.locator('.qp-q').count() == 0)
-    rec(p('Era 2: has its own 2 guide toggles, no pool, no coming-later note'), await pg.locator('.ti-later').count() == 0 and await pg.locator('.ti-btn').count() == 2 and await pg.locator('.qp-q').count() == 0)
-    await pg.locator('.quiz-opt').first.click()
-    rec(p('Era 2: old quiz still answers'), await pg.locator('.quiz-opt').count() > 0 and 'Exactly right' in (await pg.inner_text('#seminarContentContainer')) or 'Takeaway' in (await pg.inner_text('#seminarContentContainer')))
+    # ---- every other era and the Bridge: their own pool, two at a time, own keys and batch
+    eras = await pg.evaluate("Object.keys(QUIZ_BY_ERA).filter(k=>k!=='era-1')")
+    rec(p('pools exist for Eras 2-8 and the Bridge'), sorted(eras) == sorted(['era-2', 'era-3', 'era-4', 'era-5', 'era-6', 'era-7', 'era-8', 'era-bridge']), eras)
+    for eid in eras:
+        await other_era(pg, eid, p)
+    # Era 1 keys survive answering other eras; switching back shows Era 1's own pool
+    await pg.click('[data-sem-id="era-1"]')
+    await pg.locator('.qp-opt[data-qi="0"]').first.click()
+    keys = await pg.evaluate("Object.keys(state.quizAnswers)")
+    rec(p('Era 1 answer saved under era-1-q100'), 'era-1-q100' in keys, [k for k in keys if k.startswith('era-1')][:3])
+    rec(p('no old-style quiz buttons in any era'), await pg.evaluate("Object.keys(SEMINAR_MODULES).every(k=>!!QUIZ_BY_ERA[k])"))
     # mobile: no horizontal overflow
     ov = await pg.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
     rec(p('no horizontal overflow'), ov <= 1, ov)
