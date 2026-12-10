@@ -2,7 +2,7 @@
 
 **Live since 2026-12-10 (John approved [pt63u]).** Both builds (`tools/build_preview.py` for staging and `--live` for the live root) include the canon filter. The notes below that say "staging only" describe the rounds before the live release.
 
-Status: on the staging page [`/preview/`](https://johnquinby79.github.io/chronological-theology-studio/preview/) only, for John to try. The live `index.html` is unchanged. The live build (`python3 tools/build_preview.py --live`) does not include the filter.
+Status: on the staging page [`/preview/`](https://theologytimeline.com/preview/) only, for John to try. The live `index.html` is unchanged. The live build (`python3 tools/build_preview.py --live`) does not include the filter.
 
 ## What it does
 - A **Your canon** picker in **Start Here** and beside the **Canon Key** in **1. Timeline & Reading Plan → Reading Blocks**. Both pickers show the same setting.

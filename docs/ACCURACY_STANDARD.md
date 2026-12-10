@@ -1,6 +1,6 @@
 # Accuracy Standard: Scripture as the source of truth
 
-This standard governs every piece of content in the Chronological Theology Studio: the Go Deeper guided seminars, the Live Seminar Prompt, and any future live AI chat. Its purpose is simple: **what the Bible says comes first, and nothing from outside the text is presented as if the text said it.**
+This standard governs every piece of content in the Theology Timeline Studio: the Go Deeper guided seminars, the Live Seminar Prompt, and any future live AI chat. Its purpose is simple: **what the Bible says comes first, and nothing from outside the text is presented as if the text said it.**
 
 ## 0. Who checks, and how confident we can be
 

@@ -1,6 +1,6 @@
 # Go Deeper: how the guided seminars work
 
-This is the design for the built-in guided seminars in the Seminar Tutor tab. Era 1 (Beginnings & Patriarchs) is written as a sample in the [preview](https://johnquinby79.github.io/chronological-theology-studio/preview/). The live site is unchanged.
+This is the design for the built-in guided seminars in the Seminar Tutor tab. Era 1 (Beginnings & Patriarchs) is written as a sample in the [preview](https://theologytimeline.com/preview/). The live site is unchanged.
 
 ## The idea in one paragraph
 
