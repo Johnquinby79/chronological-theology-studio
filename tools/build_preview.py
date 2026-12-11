@@ -338,6 +338,17 @@ rep("      clean.lastExport = typeof obj.lastExport", "      clean.quizBatch = {
 rep("        quizAnswers: state.quizAnswers,\n        selectedEraId", "        quizAnswers: state.quizAnswers,\n        quizBatch: state.quizBatch,\n        selectedEraId")
 rep("blockStatuses: buildDefaultBlockStatuses(), quizAnswers: {} };", "blockStatuses: buildDefaultBlockStatuses(), quizAnswers: {}, quizBatch: {} };")
 rep("      state.quizAnswers = {};\n      saveState();\n      resetConfirm", "      state.quizAnswers = {};\n      state.quizBatch = {};\n      saveState();\n      resetConfirm")
+# ---- Previous / Next era buttons at the bottom of each era's reading list (added 2026-12-10 on staging only; John reviews before live).
+# Set ERA_NAV_LIVE = True to include them (tools/era_nav.js + tools/era_nav.css) in the live build.
+ERA_NAV_LIVE = False
+if ERA_NAV_LIVE or not LIVE:
+    rep('    function renderEraDetail() {', SRC('era_nav.js') + '    function renderEraDetail() {')
+    rep('              <div class="mt-3.5 space-y-2.5">\n                ${blocksHtml}\n              </div>\n',
+        '              <div class="mt-3.5 space-y-2.5">\n                ${blocksHtml}\n              </div>\n              ${eraNavHtml(era)}\n')
+    rep("      container.querySelectorAll('.status-btn').forEach((btn) => {\n        btn.addEventListener('click', () => setBlockStatus(btn.dataset.blockId, btn.dataset.status));",
+        "      bindEraNav(container);\n      container.querySelectorAll('.status-btn').forEach((btn) => {\n        btn.addEventListener('click', () => setBlockStatus(btn.dataset.blockId, btn.dataset.status));")
+    rep('  </style>\n</head>', SRC('era_nav.css') + '  </style>\n</head>')
+
 # ---- canon filter (tools/canon_build.py, docs/CANON_FILTER.md): in both builds since the live release of 2026-12-10 (John approved [pt63u])
 sys.path.insert(0, TOOLS)
 import canon_build
