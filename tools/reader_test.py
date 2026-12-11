@@ -1,6 +1,6 @@
-# In-site reader test (all nine stops and all five canons, staging only; READER_LIVE = False in build_preview.py).
-# Usage: python3 tools/reader_test.py [-v] <staging URL>     e.g. http://localhost:8821/preview/   or   https://theologytimeline.com/preview/
-#        Add a live root URL as a second argument to check that the live page has no reader.
+# In-site reader test (all nine stops and all five canons; live and staging since the live release of 2026-12-11, READER_LIVE = True in build_preview.py).
+# Usage: python3 tools/reader_test.py [-v] <page URL>     e.g. http://localhost:8821/  http://localhost:8821/preview/  https://theologytimeline.com/  https://theologytimeline.com/preview/
+#        The full browser suite runs on the page given (live root or staging). Add the other page as a second argument for a short check that it has the reader too.
 # Checks: the scripture bundles (every book once, BSB 66 books / 1,189 chapters, WEB 3 books / 50 chapters, 1 and 2 Enoch), that every
 # reading block in the plan resolves to real text with no missing book or chapter, that the 66-book plan's chapters are all covered,
 # then in the browser: every card in every stop and canon (Options 1 + 2 layout, exact external URLs), every passage of every block
@@ -61,10 +61,11 @@ async def run(b):
         q = lambda s: f'[{canon}] {s}'
         eras = await pg.evaluate("ERAS.map(e => e.id)")
         rec(q('nine stops'), len(eras) == 9, eras)
-        wired = []; bad_layout = []; bad_links = []; bad_title = []; bad_none = []; notes = 0
+        wired = []; bad_layout = []; bad_links = []; bad_title = []; bad_none = []; notes = 0; protos = 0
         for eid in eras:
             await goto_era(pg, eid)
-            notes += await pg.locator('.rdr-proto-note').count()
+            notes += await pg.locator('.rdr-note').count()
+            protos += await pg.locator('.rdr-proto-note, .rdr-proto-tag').count() + await pg.evaluate("[...document.querySelectorAll('.rdr-note')].filter(n => /prototype/i.test(n.textContent)).length")
             for c in await pg.evaluate(CARDS_JS):
                 has_text = c['canon'] != 'historical-context' and c['id'] not in NO_TEXT
                 if not has_text:
@@ -81,7 +82,8 @@ async def run(b):
         rec(q('muted external links keep the exact original URLs, labels and target=_blank (none where the card had none)'), not bad_links, bad_links[:3])
         rec(q('every reading card has a clickable passage title'), not bad_title, bad_title[:3])
         rec(q('history-context cards and 3 Enoch have no Read here button or title button'), not bad_none, bad_none)
-        rec(q('the staging note shows once on each of the nine stops'), notes == 9, notes)
+        rec(q('the translation note shows once on each of the nine stops'), notes == 9, notes)
+        rec(q('no PROTOTYPE badge anywhere (dropped at the live release)'), protos == 0, protos)
         rec(q('no scripture JSON loaded on page load or while browsing stops'), not any('/scripture/' in u for u in reqs), [u for u in reqs if '/scripture/' in u][:3])
         rec(q('canon tag pills are not clickable'), await pg.evaluate("!document.querySelector('#eraDetailContainer .block-row button:not(.rdr-open):not(.rdr-title-btn):not(.status-btn)')"))
         rec(q('no console errors'), not errs, errs[:3]); await ctx.close()
@@ -370,19 +372,32 @@ async def run(b):
         await goto_era(pg, eid); await pg.wait_for_timeout(150)
         rec(f'[mobile] {eid}: detail panel is as wide as the screen and its table scrolls inside its own wrapper', await pg.evaluate("(() => { const p = document.querySelector('#eraDetailContainer .lg\\\\:col-span-7'); const w = p.querySelector('.overflow-x-auto'); return p.getBoundingClientRect().width <= innerWidth && p.getBoundingClientRect().right <= innerWidth + 0.5 && !!w && w.scrollWidth > w.clientWidth && w.getBoundingClientRect().right <= innerWidth + 0.5; })()"))
     await ctx.close()
+    # the bundles are loaded from scripture/<bundle>.json next to the page under test (root /scripture/ on live, /preview/scripture/ on staging)
+    ctx, pg, errs, reqs = await page(b, {'width': 1280, 'height': 800}, 'all')
+    resp = []; pg.on('response', lambda r: resp.append((r.url, r.status)) if '/scripture/' in r.url else None)
+    await open_block(pg, 'e1-1'); await pg.wait_for_timeout(200)
+    base = URL if URL.endswith('/') else URL + '/'
+    rec(f'Genesis opens from {base}scripture/pentateuch-1.json (HTTP 200)', (base + 'scripture/pentateuch-1.json', 200) in resp, resp[:3])
+    rec('no console errors', not errs, errs[:3]); await ctx.close()
     if LIVE_URL:
         ctx, pg, errs, reqs = await page(b, {'width': 1280, 'height': 800}, 'all', LIVE_URL)
-        rec('[live] no Read here buttons, staging note or reader code', await pg.locator('.rdr-open, .rdr-title-btn, .rdr-proto-note').count() == 0 and await pg.evaluate("typeof READER_INDEX === 'undefined' && typeof readerOpen === 'undefined'"))
-        rec('[live] no scripture requests', not any('/scripture/' in u for u in reqs)); await ctx.close()
+        rec(f'[{LIVE_URL}] also has Read here buttons, the translation note and the reader code, no PROTOTYPE badge', await pg.locator('.rdr-open').count() > 0 and await pg.locator('.rdr-note').count() == 1 and await pg.locator('.rdr-proto-tag, .rdr-proto-note').count() == 0 and await pg.evaluate("typeof READER_INDEX === 'object' && typeof readerOpen === 'function'"))
+        await open_block(pg, 'e1-1'); await pg.wait_for_timeout(200)
+        rec(f'[{LIVE_URL}] Genesis opens in the reader', await pg.locator('.rdr-panel .rdr-ch').count() > 0)
+        rec(f'[{LIVE_URL}] no console errors', not errs, errs[:3]); await ctx.close()
 def static_checks():
-    d = subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', 'index.html', 'robots.txt', 'llms.txt', 'llms-full.txt', 'sitemap.xml', 'CNAME'], cwd=REPO).returncode
-    rec('live index.html and root files: zero diff vs HEAD', d == 0)
+    d = subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', 'robots.txt', 'llms.txt', 'llms-full.txt', 'sitemap.xml', 'CNAME'], cwd=REPO).returncode
+    rec('root robots.txt, llms.txt, llms-full.txt, sitemap.xml, CNAME: zero diff vs HEAD', d == 0)
     import tempfile; t = tempfile.mkdtemp()
     r = subprocess.run([sys.executable, os.path.join(TOOLS, 'build_preview.py'), '--live', '--out=' + t + '/index.html'], cwd=REPO, capture_output=True, text=True)
-    rec('a --live build is byte-identical to index.html (READER_LIVE = False)', r.returncode == 0 and open(t + '/index.html', encoding='utf-8').read() == open(os.path.join(REPO, 'index.html'), encoding='utf-8').read())
+    rec('a --live build is byte-identical to index.html (READER_LIVE = True)', r.returncode == 0 and open(t + '/index.html', encoding='utf-8').read() == open(os.path.join(REPO, 'index.html'), encoding='utf-8').read())
     live = open(os.path.join(REPO, 'index.html'), encoding='utf-8').read()
-    rec('live index.html has no reader code', 'READER_INDEX' not in live and 'rdr-open' not in live)
-    rec('READER_LIVE = False in build_preview.py', re.search(r'^READER_LIVE = False$', open(os.path.join(TOOLS, 'build_preview.py'), encoding='utf-8').read(), re.M))
+    bp = open(os.path.join(TOOLS, 'build_preview.py'), encoding='utf-8').read()
+    rec('READER_LIVE = True and MOBILE_FIX_LIVE = True in build_preview.py', re.search(r'^READER_LIVE = True$', bp, re.M) and re.search(r'^MOBILE_FIX_LIVE = True$', bp, re.M))
+    rec('live index.html has the reader code, the Era 6/7 mobile fix and no PROTOTYPE badge', 'READER_INDEX' in live and 'rdr-open' in live and '#eraDetailContainer .grid > * { min-width: 0; }' in live and 'rdr-proto' not in live and '>Prototype<' not in live)
+    LDIR = os.path.join(REPO, 'scripture')
+    lf = sorted(f for f in os.listdir(LDIR) if f.endswith('.json')) if os.path.isdir(LDIR) else []
+    rec('root scripture/ holds the same 11 bundles, byte-identical to preview/scripture/', lf == sorted(n + '.json' for n in BUNDLES) and len(lf) == 11 and all(open(os.path.join(LDIR, f), 'rb').read() == open(os.path.join(SDIR, f), 'rb').read() for f in lf), lf)
     rec('11 bundles in preview/scripture (old single-book files removed)', sorted(BUNDLES) == sorted(['pentateuch-1', 'pentateuch-2', 'history-1', 'history-2', 'wisdom', 'major-prophets', 'minor-prophets', 'gospels-acts', 'epistles-revelation', 'deuterocanon', 'extra-canonical']), sorted(BUNDLES))
     by = {}
     for sl, (bn, bk) in BOOKS.items(): by.setdefault(bk['tr'], []).append(bk)

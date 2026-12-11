@@ -11,7 +11,8 @@ STAGING = '/preview' in URL
 LOCAL = 'localhost' in URL or '127.0.0.1' in URL
 BASE_URL = URL if URL.endswith('/') else URL + '/'
 ROOT_URL = BASE_URL[:BASE_URL.index('/preview/') + 1] if STAGING else BASE_URL
-READER_ON_PAGE = STAGING and re.search(r'^READER_LIVE = (True|False)', open(os.path.join(TOOLS, 'build_preview.py'), encoding='utf-8').read(), re.M).group(1) == 'False'  # staging-only reader prototype (2026-12-11) is visible by design
+READER_LIVE = re.search(r'^READER_LIVE = (True|False)', open(os.path.join(TOOLS, 'build_preview.py'), encoding='utf-8').read(), re.M).group(1) == 'True'
+READER_ON_PAGE = STAGING or READER_LIVE  # the in-site reader (2026-12-11; live since the live release, READER_LIVE = True) is a visible change by design
 SEO_GEO_LIVE = re.search(r'^SEO_GEO_LIVE = (True|False)', open(os.path.join(TOOLS, 'build_preview.py'), encoding='utf-8').read(), re.M).group(1) == 'True'
 BASELINE = os.environ.get('SEO_BASELINE', '9756b91')  # the last page before the SEO + GEO package (live release of the era buttons); its preview/index.html or index.html is the baseline
 FULL = STAGING or SEO_GEO_LIVE  # run the full package checks on this page
@@ -114,7 +115,7 @@ async def browser_checks(b, data):
         rec(p('no page errors'), not errs, errs[:2])
         # no visible change: render the page as it was before the package and compare every tab
         if LOCAL and BASELINE and READER_ON_PAGE:
-            rec(p('no visible change vs baseline: skipped on staging (the Era 1 reader prototype is a visible staging-only change; run this test on the live root, and tools/reader_test.py covers the reader)'), True)
+            rec(p('no visible change vs baseline: skipped (the in-site reader is a visible change by design; local_checks proves the SEO/GEO parts equal a build without it, and tools/reader_test.py covers the reader)'), True)
         elif LOCAL and BASELINE:
             d = tempfile.mkdtemp(); os.makedirs(d + '/preview')
             bpath = 'preview/index.html' if STAGING else 'index.html'
@@ -150,13 +151,25 @@ def local_checks():
     if SEO_GEO_LIVE:
         # live and staging differ only in the staging-only parts
         st = open(os.path.join(REPO, 'preview', 'index.html'), encoding='utf-8').read()
-        if 'READER_INDEX' in st or 'READER_BLOCKS' in st:  # staging-only reader: compare a staging build without it
+        if not READER_LIVE and ('READER_INDEX' in st or 'READER_BLOCKS' in st):  # staging-only reader: compare a staging build without it
             t3 = tempfile.mkdtemp()
             subprocess.run([sys.executable, os.path.join(TOOLS, 'build_preview.py'), '--out=' + t3 + '/index.html'], cwd=REPO, capture_output=True, text=True, env=dict(os.environ, TTS_NO_READER='1'))
             st = open(t3 + '/index.html', encoding='utf-8').read()
         x = st.replace('<title>STAGING · ', '<title>', 1).replace('  <meta name="robots" content="noindex" />\n', '', 1)
         x = re.sub(r'  <div class="gd-preview-banner".*?</div>\n', '', x, count=1, flags=re.S)
         rec('live and staging pages differ only by the title prefix, noindex tag and staging banner', x == live, (len(x), len(live)))
+    if SEO_GEO_LIVE and READER_LIVE:
+        # the reader and the mobile fix change no SEO/GEO output: JSON-LD @graph, <noscript> summary, head tags and the three text files equal a live build without them
+        t4 = tempfile.mkdtemp()
+        r = subprocess.run([sys.executable, os.path.join(TOOLS, 'build_preview.py'), '--live', '--out=' + t4 + '/index.html'], cwd=REPO, capture_output=True, text=True, env=dict(os.environ, TTS_NO_READER='1'))
+        nr = open(t4 + '/index.html', encoding='utf-8').read()
+        part = lambda h, a, b: h[h.find(a):h.find(b, h.find(a)) + len(b)] if a in h else None
+        for nm, a, b in (('JSON-LD @graph', '<script type="application/ld+json">', '</script>'), ('<noscript> summary', '<noscript>', '</noscript>'), ('<head> meta/canonical/OG tags', '<head>', '<style')):
+            rec(f'READER_LIVE = True: live {nm} byte-identical to a live build without the reader', part(live, a, b) is not None and part(live, a, b) == part(nr, a, b), r.stderr[-200:])
+        rec('READER_LIVE = True: robots.txt, llms.txt and llms-full.txt identical to a live build without the reader', all(open(os.path.join(t4, f), encoding='utf-8').read() == open(os.path.join(REPO, f), encoding='utf-8').read() for f in names))
+        ld = json.loads(part(live, '<script type="application/ld+json">', '</script>')[len('<script type="application/ld+json">'):-len('</script>')])
+        nst = norm(part(live, '<noscript>', '</noscript>'))
+        rec('live: 13-node @graph and a 4,080-word <noscript> summary', len(ld.get('@graph', [])) == 13 and len(nst.split()) == 4080, (len(ld.get('@graph', [])), len(nst.split())))
 
 async def main():
     st, raw = get(BASE_URL)
