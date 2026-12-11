@@ -150,7 +150,7 @@ def local_checks():
     if SEO_GEO_LIVE:
         # live and staging differ only in the staging-only parts
         st = open(os.path.join(REPO, 'preview', 'index.html'), encoding='utf-8').read()
-        if 'READER_BLOCKS' in st:  # staging-only reader prototype: compare a staging build without it
+        if 'READER_INDEX' in st or 'READER_BLOCKS' in st:  # staging-only reader: compare a staging build without it
             t3 = tempfile.mkdtemp()
             subprocess.run([sys.executable, os.path.join(TOOLS, 'build_preview.py'), '--out=' + t3 + '/index.html'], cwd=REPO, capture_output=True, text=True, env=dict(os.environ, TTS_NO_READER='1'))
             st = open(t3 + '/index.html', encoding='utf-8').read()
