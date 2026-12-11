@@ -1,0 +1,40 @@
+# Theology Timeline Studio
+
+> Free, non-denominational, chronological Bible study from Creation to Revelation. Readers can choose their canon: Protestant, Catholic, Orthodox, Ethiopian.
+
+Site: https://theologytimeline.com/
+A single-page interactive study: a beginner’s primer, a chronological reading plan with progress tracking, five “Red Threads” that trace themes through every era, and a seminar tutor that compares how Christian traditions read each era.
+
+## Key facts
+
+- Free to use, with no login or account. Reading progress is saved in the visitor’s own browser.
+- Non-denominational: it describes how different Christian traditions read each era and ranks none of them.
+- Scripture links open the NLT on Bible Gateway; deuterocanonical readings open the NRSVUE on Bible Gateway (the NLT does not include those books).
+- Deuterocanonical and extra-canonical readings (for example 1 Maccabees, Wisdom of Solomon, 1–3 Enoch) are always tagged.
+- Readers choose a canon (Protestant is the default); the setting only changes which readings are shown.
+
+## Canon options
+
+- [Protestant (66 books)](https://theologytimeline.com/): adds to the 66 books: none. Reading plan in this setting: 1,189 chapters.
+- [Catholic (66 + the deuterocanonical books)](https://theologytimeline.com/): adds to the 66 books: Tobit, Judith, the Greek additions to Esther, 1 and 2 Maccabees, Wisdom, Sirach, Baruch (with the Letter of Jeremiah as Baruch 6), the Greek additions to Daniel. Reading plan in this setting: 1,239 chapters.
+- [Eastern Orthodox (the Catholic books + 1 Esdras, 3 Maccabees, Prayer of Manasseh, Psalm 151; 4 Maccabees as an appendix)](https://theologytimeline.com/): adds to the 66 books: the Catholic books + 1 Esdras, 3 Maccabees, Prayer of Manasseh, Psalm 151; 4 Maccabees as an appendix. Reading plan in this setting: 1,239 chapters.
+- [Ethiopian Orthodox (adds 1 Enoch, Jubilees and other books)](https://theologytimeline.com/): adds to the 66 books: 1 Enoch, Jubilees, Tobit, Judith, Greek Esther, Wisdom, Sirach, Baruch and the rest of Jeremiah, the rest of Daniel, 1 Esdras, 4 Ezra (Ezra Apocalypse), Prayer of Manasseh, Psalm 151, and the three books of Meqabyan. Reading plan in this setting: 1,316 chapters.
+- [Show everything](https://theologytimeline.com/): adds to the 66 books: everything on the site. Reading plan in this setting: 1,468 chapters.
+
+## Chronological stops
+
+- [1. Beginnings & Patriarchs (Primeval History & ~2100–1800 BCE)](https://theologytimeline.com/): Establishes the cosmic prologue (Creation, Fall, Flood, Babel) and narrows to one covenant family (Abraham, Isaac, Jacob, Joseph) through whom God promises to bless all nations.
+- [2. Exodus & Promised Land (~1446 / 1260 – 1050 BCE)](https://theologytimeline.com/): Israel moves from enslaved clan to covenant nation: liberated from Egypt, given the Torah and Tabernacle at Sinai, formed in the wilderness, settled in Canaan, and spiraling into tribal chaos during the Judges.
+- [3. United Kingdom (~1050 – 930 BCE)](https://theologytimeline.com/): Israel transitions from tribal confederacy to monarchy under Saul, David, and Solomon—establishing Jerusalem, the Davidic Covenant, the Psalms, the Wisdom books, and the First Temple.
+- [4. Divided Kingdom & the Prophets (~930 – 586 BCE)](https://theologytimeline.com/): After Solomon’s heavy taxation and idolatry, the kingdom fractures into Israel (North, 10 tribes) and Judah (South, 2 tribes). Classical writing prophets arise as covenant prosecutors warning of social injustice, idolatry, and coming exile.
+- [5. Exile & Return (586 – ~430 BCE)](https://theologytimeline.com/): With the Temple in ruins and the Davidic monarchy suspended, Judeans survive in Babylon, wrestle with grief, and return in waves under Persia to rebuild the Second Temple and Jerusalem’s walls.
+- [The 400-Year Intertestamental Bridge (Second Temple Period) (~430 – 4 BCE)](https://theologytimeline.com/): These four centuries are the intertestamental period, sometimes called the “400 years of silence.” The phrase “400 years of silence” refers to the lack of new prophetic books in the Protestant canon between Malachi and the New Testament, not to a lack of history. Omitted from the 66-book Protestant canon, these four centuries are the essential historical bridge between Malachi and Matthew. Everything that feels "suddenly new" in the Gospels was forged here.
+- [6. Life of Jesus (The Gospels) (~4 BCE – 30/33 CE)](https://theologytimeline.com/): Four distinct theological portraits (Matthew, Mark, Luke, John) woven chronologically to show Jesus of Nazareth announcing the Kingdom of God, fulfilling Israel’s story, and conquering sin and death through cross and resurrection.
+- [7. Early Church & Epistles (~30 – 95 CE (plus 3 Enoch ~5th–6th c. CE))](https://theologytimeline.com/): Empowered at Pentecost, a small Jewish Messianic movement expands across the Mediterranean into a multi-ethnic church, working out theology in real time through occasional letters (Epistles).
+- [8. The End (Revelation) (~95 CE)](https://theologytimeline.com/): John’s apocalyptic letter to seven churches in Asia Minor unveils the spiritual reality behind Roman imperial power and brings every biblical thread full circle—returning to the Tree of Life in a renewed cosmos.
+
+## Optional
+
+- [Full plain-text reference](https://theologytimeline.com/llms-full.txt): every stop with its backdrop, theological turning points and reading list
+- [Accuracy standard](https://github.com/Johnquinby79/chronological-theology-studio/blob/main/docs/ACCURACY_STANDARD.md): how every statement is checked against Scripture
+- [Verification logs](https://github.com/Johnquinby79/chronological-theology-studio/tree/main/docs/verification): the check behind each era
