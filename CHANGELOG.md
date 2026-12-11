@@ -5,6 +5,13 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-11
 
+### 2:23 PM CST: LIVE RELEASE: in-site scripture reader, progress bar + automatic status, Era 6/7 mobile fix (John approved [pt125u])
+- **Published to https://theologytimeline.com/:** the full-width orange **Read here** reader on every reading block in all nine stops and five canons (52 cards in Everything), the in-reader progress bar with automatic `Not started` → `Reading now` → `Done` (external Bible Gateway / source links on a `Not started` card also set `Reading now`, never downgrading `Done`), and the Era 6 / Era 7 390 px horizontal-overflow fix. `tools/build_preview.py`: `READER_LIVE = True`, `MOBILE_FIX_LIVE = True`.
+- **No PROTOTYPE badge:** the note above each stop's readings keeps the translation expectation (BSB for the 66 books, WEB for deuterocanonical books, public-domain translations for 1–2 Enoch; Bible Gateway NLT / NRSVUE links underneath) without the dark `Prototype` tag, on live and staging.
+- **Bundles:** the 11 public-domain bundles are published at the root `scripture/` (byte-identical to `preview/scripture/`; a `--live` build copies them), so `reader.js` loads `scripture/<bundle>.json` next to whichever page it is on.
+- **SEO / GEO unchanged:** the 13-node JSON-LD `@graph`, the 4,080-word `<noscript>` summary, head/canonical tags, `robots.txt`, `llms.txt`, `llms-full.txt` and `sitemap.xml` are byte-identical to a live build without the reader (new checks in `tools/seo_geo_test.py`); `tools/reader_test.py` now runs on the live root and staging.
+- **Commits (≤ 4 files each):** committed in batches (bundles, tools, staging page, live page); hashes are listed in the results entry.
+
 ### 1:27 PM CST: STAGING: results for the reader progress / Era 6–7 mobile release (staging only)
 - **Commits (≤ 4 files each, pushed together to `main`):** [`afae989`](https://github.com/Johnquinby79/chronological-theology-studio/commit/afae989) (`tools/reader.js`, `tools/reader.css`, `CHANGELOG.md`), [`19db219`](https://github.com/Johnquinby79/chronological-theology-studio/commit/19db219) (`tools/build_preview.py`, `tools/era_nav_test.py`, `CHANGELOG.md`), [`139735e`](https://github.com/Johnquinby79/chronological-theology-studio/commit/139735e) (`preview/index.html`, `tools/reader_test.py`, `tools/README.md`, `CHANGELOG.md`).
 - **Local (http://localhost:8821/preview/):** reader_test 285/285, live_test 46/46, canon_test all pass, gd_all_test 1162/1162, toggle_test 173/173 + 173/173, tit_test 542/542, words_test 620/620, think_quiz_test 1384/1384, ui_test no errors, era_nav_test 390/390, seo_geo_test 77/77.
