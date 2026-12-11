@@ -5,6 +5,15 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-10
 
+### 6:48 PM CST: LIVE RELEASE: site icon, link-preview image and centred grey header (John approved publishing staging 090154d)
+- **Published to live (`index.html`, https://theologytimeline.com/):** exactly what was on staging at 090154d.
+  - Site icons: `favicon.ico`, `favicon.svg`, `favicon-32.png` and `apple-touch-icon.png` (replacing the old inline data-URI favicon).
+  - Link preview: `og:image` and `twitter:image` point at https://theologytimeline.com/og-image.png, and `twitter:card` is `summary_large_image`.
+  - Centred grey #4A4A4A header: orange #F7931A book outline, white title, light-grey subtitle, Reading pill and "Report a possible error" link centred on one line with the wider gap (32 px desktop, 20 px mobile), restyled light/white tabs with an orange underline, and the sticky grey tab bar.
+- **How:** `SITE_ICON_LIVE = True` in `tools/build_preview.py`, then the `--live` build.
+- **Unchanged:** the title, description, canonical URL and both Google Search Console verification tags. Staging (`/preview/`) is byte-identical to before and keeps its "STAGING · " title prefix, noindex tag and staging banner; live has none of these.
+- **Tests:** the full suite passed on both the live root and staging locally; no test or `mode_check.py` change was needed.
+
 ### 6:33 PM CST: More space between the Reading pill and the Report link in the centred header (staging only, `/preview/`; John reviews before live)
 - **Change (John [pt101u], "just center it the way it is now but space the pill and the report a possible error out a bit more"):** the centred Option A header is kept exactly as in 44c2aa8; only the gap between the Reading pill ("Start: Era 1 · Genesis 1–11") and the "Report a possible error" link is widened, from 0.5 rem (8 px) to 2 rem (32 px) on desktop and 1.25 rem (20 px) on mobile. If the two wrap onto separate lines on very narrow screens (about 320 px), the vertical gap is 0.75 rem (12 px). The pair stays centred as a group.
 - **How:** CSS only, in the staging-only grey-header block of `tools/build_preview.py` (gated by `SITE_ICON_LIVE = False`): `column-gap` / `row-gap` on the pill and link container. `preview/index.html` rebuilt with the staging build; a `--live` build leaves `index.html` byte-identical.

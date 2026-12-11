@@ -151,7 +151,7 @@ SITE_URL = 'https://theologytimeline.com/'
 # Site icon (favicon, Apple touch icon) and social link-preview image: the site's header badge (stone-900 rounded square,
 # Heroicons outline "book-open" in Bitcoin orange #F7931A). Files in the repo root, shared by staging and live.
 # Added 2026-12-10 on staging only. Set SITE_ICON_LIVE = True to include the same tags (and the orange header badge) in the live build.
-SITE_ICON_LIVE = False
+SITE_ICON_LIVE = True
 ICON_IN_BUILD = SITE_ICON_LIVE or not LIVE
 OG_IMAGE = 'https://theologytimeline.com/og-image.png'
 OG_IMAGE_ALT = 'Theology Timeline Studio: an orange open-book icon beside the site name on a dark grey background'
