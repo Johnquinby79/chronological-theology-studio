@@ -7,8 +7,8 @@
 # rendered in the drawer (book pills, chapter pills, Next), keyboard use, desktop and mobile, Mark Completed, and the live page untouched.
 import asyncio, json, os, re, subprocess, sys
 from playwright.async_api import async_playwright
-URL = sys.argv[1]
 VERBOSE = '-v' in sys.argv; sys.argv = [a for a in sys.argv if a != '-v']
+URL = sys.argv[1]
 LIVE_URL = sys.argv[2] if len(sys.argv) > 2 else None
 TOOLS = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(TOOLS)
 R = []
