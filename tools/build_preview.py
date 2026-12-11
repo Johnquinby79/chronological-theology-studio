@@ -11,6 +11,8 @@ from content_think import THINK, QUIZ
 LIVE = '--live' in sys.argv
 BASE = os.path.join(REPO, 'archive', 'v2-index.html')
 OUT = os.path.join(REPO, 'index.html') if LIVE else os.path.join(REPO, 'preview', 'index.html')
+for _a in sys.argv[1:]:  # --out=<path>: write the page somewhere else (used by tools/seo_geo_test.py to prove the live build is unchanged)
+    if _a.startswith('--out='): OUT = os.path.abspath(_a[6:])
 SRC = lambda name: open(os.path.join(TOOLS, name), encoding='utf-8').read()
 s = open(BASE, encoding='utf-8').read()
 # The archive copy carries a noindex tag so it is not indexed; the page built from it must not.
@@ -354,6 +356,20 @@ sys.path.insert(0, TOOLS)
 import canon_build
 s = canon_build.apply(s)
 print('canon tags:', canon_build.STATS)
+# ---- SEO + GEO package (added 2026-12-11 on staging only; John reviews before live). tools/seo_geo.py generates, from the data already in
+# the page and docs/CANON_FILTER.md: expanded Schema.org JSON-LD (@graph), a <noscript> text summary after </main> (never shown to visitors
+# with JavaScript), aria-hidden on the decorative header book, and robots.txt / llms.txt / llms-full.txt. No visible change, no content change.
+# Staging build: page changes in preview/index.html and the three files in preview/. Set SEO_GEO_LIVE = True to include the page changes in
+# the live build and write the three files to the repo root (https://theologytimeline.com/robots.txt, /llms.txt, /llms-full.txt).
+SEO_GEO_LIVE = False
+SEO_GEO_IN_BUILD = SEO_GEO_LIVE or not LIVE
+if SEO_GEO_IN_BUILD:
+    import seo_geo
+    s, _seo_files, _seo_data = seo_geo.apply(s, SEO_TITLE, 'Free Chronological Bible Study · Creation to Revelation · Choose Your Canon', SEO_DESC)
+    for _name, _txt in _seo_files.items():
+        _p = os.path.join(os.path.dirname(OUT), _name)
+        open(_p, 'w', encoding='utf-8', newline='\n').write(_txt)
+        print('wrote', _p, len(_txt))
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))
