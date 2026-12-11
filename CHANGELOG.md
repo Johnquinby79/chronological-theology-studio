@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-11
 
+### 1:13 PM CST: STAGING: rebuild `preview/index.html` with the reader progress bar and the Era 6 / 7 mobile fix; reader_test extended (staging only, `/preview/`)
+- `preview/index.html` rebuilt from `tools/build_preview.py` (`READER_LIVE = False`, `MOBILE_FIX_LIVE = False`; a `--live` build stays byte-identical to `index.html`).
+- `tools/reader_test.py`: 285 checks (was 209): opening a Not started block -> Reading now; multi-passage block (`2 Samuel 6–10; 1 Chronicles 13–19 + Psalms …`, `e3-3`) shows the progress bar and the orange `Next: … →` with no Mark Completed mid-block, advances through the sections, shows Mark Completed on the last one and goes Done on scroll-to-bottom (not on arrival, not on a pill jump); `Completed ✓` undo; resume from saved progress; card Not started resets to 0%; card Done shows 100% and is never downgraded on reopen; Reset everything clears the progress; a short passage that fits one screen is not completed by opening or by a wheel gesture; external links on cards (NLT, NRSVUE, Psalms, 1 Enoch, Ctrl-click) start a Not started card and never change Reading now / Done; no horizontal overflow on all nine stops at 390 px and 1280 px (Protestant and Everything).
+- **Files:** `preview/index.html`, `tools/reader_test.py`, `tools/README.md`, `CHANGELOG.md`. Live `index.html` and all root files: no change.
+
 ### 1:12 PM CST: STAGING: fix Era 6 and Era 7 sideways scrolling on phones (staging only, `/preview/`; `MOBILE_FIX_LIVE = False`) (John [pt121u])
 - **Symptom:** at 390 px wide the Era 6 and Era 7 detail panels were 644 px and 564 px wide (content ~594 px / ~514 px) and the page scrolled sideways. Eras 1–5, the Bridge and Era 8 were fine.
 - **Root cause:** the detail layout is `grid gap-6 lg:grid-cols-12`; below 1024 px that is one implicit `auto` column, and a grid item's minimum width is its content's min-content width. Era 6 and Era 7 each hold a wide table inside an `overflow-x-auto` wrapper (560 px and 480 px of table), so the single column grew to fit the table instead of letting the wrapper scroll.

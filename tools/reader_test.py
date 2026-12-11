@@ -111,6 +111,7 @@ async def run(b):
     rec(f'all {nblocks} reading blocks open, {npass} passages render every listed chapter with every verse/paragraph ({nver:,})', nblocks == 52 and not miss, miss[:4])
     rec('drawer: no "could not be loaded" and no console errors', not errs, errs[:3])
     # multi-book navigation in detail: e4-3 (2 Kings; 2 Chronicles; Isaiah; Amos; Micah; Hosea; 7 psalms)
+    await pg.evaluate("localStorage.removeItem('tts-reader-progress-v1')")
     await goto_era(pg, 'era-4'); await open_block(pg, 'e4-3')
     rec('e4-3: 7 passage pills with the plan labels', await pg.evaluate("[...document.querySelectorAll('.rdr-book')].map(x => x.textContent)") == ['2 Kings 15–17', '2 Chronicles 26–28', 'Isaiah 1–27', 'Amos 1–9', 'Micah 1–7', 'Hosea 1–14', 'Psalms 73, 75, 77–78, 80–81, 88'])
     rec('e4-3: first passage current, Ch 15 first', await pg.evaluate("document.querySelector('.rdr-book').getAttribute('aria-current') === 'true' && document.querySelector('.rdr-pill').textContent === 'Ch 15'"))
@@ -122,6 +123,7 @@ async def run(b):
     await pg.click('.rdr-pill[data-rdr-ch="88"]'); await pg.wait_for_timeout(100)
     rec('e4-3: Ps 88 pill scrolls to Psalm 88', await pg.evaluate("Math.abs(document.getElementById('rdr-ch-88').getBoundingClientRect().top - document.querySelector('.rdr-body').getBoundingClientRect().top) < 4"))
     rec('e4-3: last passage has no Next button', await pg.locator('.rdr-next').count() == 0)
+    rec('e4-3: jumping with a pill (not reading) did not mark the block Done', await pg.evaluate("state.blockStatuses['e4-3'] === 'reading'"))
     await pg.keyboard.press('Escape'); await pg.wait_for_timeout(60)
     rec('e4-3: Escape closes, focus back on its Read here', await pg.evaluate("document.activeElement && document.activeElement.dataset.rdr === 'e4-3'"))
     # deuterocanonical: WEB + tag + NRSVUE link
@@ -145,8 +147,8 @@ async def run(b):
         ctx, pg, errs, reqs = await page(b, vp, 'all')
         p = lambda s: f'[{name}] {s}'
         rec(p('no horizontal overflow (page)'), await overflow(pg) <= 0, await overflow(pg))
-        before = await pg.evaluate("state.blockStatuses['e1-1'] || 'upcoming'")
         await open_block(pg, 'e1-1')
+        before = 'reading'   # opening a Not started block starts it
         rec(p('pentateuch-1.json (Genesis) fetched on demand, nothing else'), [u.split('/')[-1] for u in reqs if '/scripture/' in u] == ['pentateuch-1.json'], [u for u in reqs if '/scripture/' in u])
         rec(p('dialog semantics'), await pg.evaluate("(() => { const d = document.querySelector('.rdr-panel'); return d.getAttribute('role') === 'dialog' && d.getAttribute('aria-modal') === 'true' && !!document.getElementById(d.getAttribute('aria-labelledby')); })()"))
         rec(p('title Genesis 1–11'), (await pg.inner_text('#rdr-title')) == 'Genesis 1–11')
@@ -182,7 +184,7 @@ async def run(b):
         rec(p('progress bar updated'), p1 != p0, (p0, p1))
         rec(p('reader still open after marking'), await pg.locator('.rdr-panel').count() == 1)
         await pg.click('.rdr-done'); await pg.wait_for_timeout(150)
-        rec(p('toggle back restores previous status'), await pg.evaluate(f"(state.blockStatuses['e1-1'] || 'upcoming') === '{before}'") and (await pg.inner_text('.rdr-done')) == 'Mark Completed')
+        rec(p('Completed ✓ again goes back to Reading now'), await pg.evaluate(f"(state.blockStatuses['e1-1'] || 'upcoming') === '{before}'") and (await pg.inner_text('.rdr-done')) == 'Mark Completed')
         await pg.keyboard.press('Escape'); await pg.wait_for_timeout(100)
         rec(p('Escape closes'), await pg.locator('.rdr-overlay').count() == 0)
         rec(p('focus back on Read here (Genesis 1–11)'), await pg.evaluate("document.activeElement && document.activeElement.dataset.rdr === 'e1-1'"))
@@ -229,6 +231,145 @@ async def run(b):
             # (the page itself is checked against the live page: at 390 px the Era 6 and 7 headings already overflow on live; not the reader's doing)
             rec(p(f'{eid}: reader cards fit their rows (no element wider than its card)'), await pg.evaluate("[...document.querySelectorAll('#eraDetailContainer .block-row')].every(r => { const R = r.getBoundingClientRect(); return [...r.querySelectorAll('*')].every(x => x.getBoundingClientRect().right <= R.right + 0.5); })"))
         rec(p('no console errors'), not errs, errs[:3]); await ctx.close()
+    # 4. progress bar and automatic status (2026-12-11): desktop + mobile
+    PK = 'tts-reader-progress-v1'
+    def card(bid): return f"document.querySelector('.status-btn[aria-pressed=\"true\"][data-block-id=\"{bid}\"]')?.dataset.status"
+    async def info(pg): return await pg.evaluate("""({ label: document.querySelector('.rdr-prog-label').textContent, pct: document.querySelector('.rdr-prog-pct').textContent,
+        now: +document.querySelector('.rdr-prog-track').getAttribute('aria-valuenow'), fill: document.querySelector('.rdr-prog-fill').style.width, track: getComputedStyle(document.querySelector('.rdr-prog-track')).backgroundColor,
+        fillBg: getComputedStyle(document.querySelector('.rdr-prog-fill')).backgroundColor, btns: [...document.querySelectorAll('.rdr-foot-btns button')].map(x => x.textContent), 
+        pills: [...document.querySelectorAll('.rdr-book')].map(x => x.classList.contains('is-done')), cur: [...document.querySelectorAll('.rdr-book')].findIndex(x => x.getAttribute('aria-current') === 'true') })""")
+    async def bottom(pg):
+        await pg.evaluate("(() => { const b = document.querySelector('.rdr-body'); b.scrollTop = b.scrollHeight; })()"); await pg.wait_for_timeout(450)
+    async def reopen(pg, bid):
+        await pg.click('.rdr-close'); await pg.wait_for_timeout(120); await open_block(pg, bid); await pg.wait_for_timeout(450)
+    for vp, name in (({'width': 1280, 'height': 800}, 'desktop'), ({'width': 390, 'height': 844}, 'mobile')):
+        ctx, pg, errs, reqs = await page(b, vp, 'protestant', era='era-3')
+        p = lambda s_: f'[{name}] {s_}'
+        BID = 'e3-3'   # 2 Samuel 6–10; 1 Chronicles 13–19 + Psalms 15, 23–24, 29, ...
+        rec(p('e3-3 card starts on Not started'), await pg.evaluate(card(BID)) == 'upcoming')
+        await open_block(pg, BID); await pg.wait_for_timeout(450); i0 = await info(pg)
+        rec(p('opening a Not started block sets the card to Reading now'), await pg.evaluate("state.blockStatuses['e3-3']") == 'reading' and await pg.evaluate(card(BID)) == 'reading')
+        rec(p('progress bar: Section 1 of 3 · 2 Samuel 6–10, 0%, orange fill on a light stone track'), i0['label'] == 'Section 1 of 3 · 2 Samuel 6–10' and i0['pct'] == '0%' and i0['now'] == 0 and i0['fillBg'] == 'rgb(247, 147, 26)' and i0['track'] == 'rgb(231, 229, 228)', i0)
+        rec(p('mid-block footer: only "Next: … →" (orange) and Close, no Mark Completed'), len(i0['btns']) == 2 and i0['btns'][0].startswith('Next: 1 Chronicles 13–19') and i0['btns'][0].endswith('→') and i0['btns'][1] == 'Close' and await pg.locator('.rdr-done').count() == 0 and await pg.locator('.rdr-next-row').count() == 0
+            and await pg.evaluate("getComputedStyle(document.querySelector('.rdr-next')).backgroundColor") == 'rgb(247, 147, 26)', i0['btns'])
+        rec(p('the Next button sits in the footer, not in the reading area'), await pg.evaluate("!!document.querySelector('.rdr-foot .rdr-next') && !document.querySelector('.rdr-body .rdr-next')"))
+        rec(p('the footer fits the screen (no horizontal overflow, Next label ellipsised if long)'), await pg.evaluate("(() => { const f = document.querySelector('.rdr-foot'); const n = document.querySelector('.rdr-next'); return f.scrollWidth <= f.clientWidth + 1 && n.getBoundingClientRect().right <= innerWidth && document.querySelector('.rdr-close').getBoundingClientRect().right <= innerWidth; })()") and await overflow(pg) <= 0)
+        await pg.evaluate("document.querySelector('.rdr-body').scrollTop = 600"); await pg.wait_for_timeout(300); i1 = await info(pg)
+        rec(p('scrolling a section fills the bar proportionally (more than 0%, less than a third)'), 0 < i1['now'] < 34, i1)
+        await pg.click('.rdr-next'); await pg.wait_for_selector('#rdr-h-13'); await pg.wait_for_timeout(300); i2 = await info(pg)
+        rec(p('Next -> Section 2 of 3 · 1 Chronicles 13–19; section 1 pill gets a check mark; bar at least 33%'), i2['label'] == 'Section 2 of 3 · 1 Chronicles 13–19' and i2['pills'] == [True, False, False] and i2['now'] >= 33 and i2['cur'] == 1, i2)
+        rec(p('Next label is now Psalms …, body scrolled to top, still no Mark Completed'), i2['btns'][0].startswith('Next: Psalms') and await pg.evaluate("document.querySelector('.rdr-body').scrollTop") == 0 and await pg.locator('.rdr-done').count() == 0, i2['btns'])
+        rec(p('status stays Reading now mid-block'), await pg.evaluate("state.blockStatuses['e3-3']") == 'reading')
+        await pg.click('.rdr-next'); await pg.wait_for_selector('#rdr-h-15'); await pg.wait_for_timeout(300); i3 = await info(pg)
+        rec(p('final section: Section 3 of 3, primary button is Mark Completed (no Next), pills 1-2 checked'), i3['label'].startswith('Section 3 of 3 · Psalms') and i3['btns'] == ['Mark Completed', 'Close'] and i3['pills'] == [True, True, False] and await pg.locator('.rdr-next').count() == 0, i3)
+        rec(p('arriving on the last section does not complete the block'), await pg.evaluate("state.blockStatuses['e3-3']") == 'reading' and i3['now'] < 100)
+        await pg.click('.rdr-book[data-rdr-p="1"]'); await pg.wait_for_selector('#rdr-h-13'); await pg.click('.rdr-book[data-rdr-p="2"]'); await pg.wait_for_selector('#rdr-h-15'); await pg.wait_for_timeout(300)
+        await pg.click('.rdr-pill[data-rdr-ch="106"]'); await pg.wait_for_timeout(450)
+        rec(p('jumping to the last psalm with a pill does not count as reading it'), await pg.evaluate("state.blockStatuses['e3-3']") == 'reading')
+        await bottom(pg); i4 = await info(pg)
+        rec(p('scrolling to the bottom of the last section: bar 100%, card Done, footer Completed ✓ (green)'), await pg.evaluate("state.blockStatuses['e3-3']") == 'completed' and await pg.evaluate(card(BID)) == 'completed' and i4['now'] == 100 and i4['label'] == 'Completed ✓' and i4['btns'][0] == 'Completed ✓'
+            and await pg.evaluate("getComputedStyle(document.querySelector('.rdr-done')).backgroundColor") == 'rgb(5, 150, 105)' and all(i4['pills']), i4)
+        rec(p('reader still open and focus still inside it after the auto-complete'), await pg.locator('.rdr-panel').count() == 1 and await pg.evaluate("document.querySelector('.rdr-panel').contains(document.activeElement)"))
+        await pg.click('.rdr-done'); await pg.wait_for_timeout(500)
+        rec(p('clicking Completed ✓ undoes it: back to Reading now, and it does not complete again by itself'), await pg.evaluate("state.blockStatuses['e3-3']") == 'reading' and await pg.evaluate(card(BID)) == 'reading' and (await pg.inner_text('.rdr-done')) == 'Mark Completed')
+        await pg.evaluate("(() => { const b = document.querySelector('.rdr-body'); b.scrollTop = b.scrollHeight - b.clientHeight - 2; })()"); await pg.wait_for_timeout(400)
+        rec(p('  ... even after a scroll that stays at the bottom'), await pg.evaluate("state.blockStatuses['e3-3']") == 'reading')
+        await pg.evaluate("document.querySelector('.rdr-body').scrollTop = 300"); await pg.wait_for_timeout(300); await bottom(pg)
+        rec(p('scrolling away and back to the bottom completes it again'), await pg.evaluate("state.blockStatuses['e3-3']") == 'completed')
+        await pg.click('.rdr-done'); await pg.wait_for_timeout(300)
+        # per-block memory: the reader resumes on the last section
+        await pg.evaluate("document.querySelector('.rdr-body').scrollTop = 500"); await pg.wait_for_timeout(500)
+        saved = await pg.evaluate(f"JSON.parse(localStorage.getItem('{PK}'))['e3-3']")
+        rec(p('progress saved in localStorage (done sections, last section, furthest scroll)'), saved['last'] == 2 and saved['done'] and 0 in saved['done'] and 0 < saved['pos'] <= 1, saved)
+        await reopen(pg, BID); i5 = await info(pg)
+        rec(p('reopening resumes on section 3 with its check marks (status unchanged: Reading now)'), i5['cur'] == 2 and i5['pills'][:2] == [True, True] and await pg.evaluate("state.blockStatuses['e3-3']") == 'reading' and await pg.evaluate("document.querySelector('.rdr-body').scrollTop") > 100, i5)
+        await pg.click('.rdr-close'); await pg.wait_for_timeout(100)
+        # manual Not started resets the saved progress to 0
+        await pg.click(f'.status-btn[data-block-id="{BID}"][data-status="upcoming"]'); await pg.wait_for_timeout(150)
+        rec(p('card Not started: card shows it and the saved reader progress is cleared'), await pg.evaluate(card(BID)) == 'upcoming' and await pg.evaluate(f"!(JSON.parse(localStorage.getItem('{PK}') || '{{}}')['e3-3'])"))
+        await open_block(pg, BID); await pg.wait_for_timeout(450); i6 = await info(pg)
+        rec(p('after Not started the reader reopens at Section 1, 0% (and the card becomes Reading now again)'), i6['label'] == 'Section 1 of 3 · 2 Samuel 6–10' and i6['now'] == 0 and i6['pills'] == [False] * 3 and await pg.evaluate("state.blockStatuses['e3-3']") == 'reading', i6)
+        await pg.click('.rdr-close'); await pg.wait_for_timeout(100)
+        # manual Done: 100% when reopened, and reopening never downgrades it
+        await pg.click(f'.status-btn[data-block-id="{BID}"][data-status="completed"]'); await pg.wait_for_timeout(150)
+        await open_block(pg, BID); await pg.wait_for_timeout(450); i7 = await info(pg)
+        rec(p('card Done -> reader shows Completed ✓ at 100%, and reopening does not downgrade it to Reading now'), i7['label'] == 'Completed ✓' and i7['now'] == 100 and all(i7['pills']) and await pg.evaluate("state.blockStatuses['e3-3']") == 'completed' and await pg.evaluate(card(BID)) == 'completed', i7)
+        await bottom(pg); await pg.wait_for_timeout(200)
+        rec(p('scrolling a Done block keeps it Done'), await pg.evaluate("state.blockStatuses['e3-3']") == 'completed')
+        await pg.keyboard.press('Escape'); await pg.wait_for_timeout(100)
+        rec(p('Escape returns focus to the Read here button even though the card was re-rendered'), await pg.evaluate("document.activeElement && document.activeElement.dataset.rdr === 'e3-3'"))
+        # opening another Not started block makes it Reading now (the page keeps one Reading now at a time) and never touches a Done block
+        await goto_era(pg, 'era-1'); await open_block(pg, 'e1-1'); await pg.wait_for_timeout(300)
+        rec(p('e1-1 opened -> Reading now; the Done block e3-3 stays Done'), await pg.evaluate("[state.blockStatuses['e1-1'], state.blockStatuses['e3-3']]") == ['reading', 'completed'])
+        await pg.keyboard.press('Escape')
+        # reset everything clears the saved reader progress
+        await pg.evaluate(f"localStorage.setItem('{PK}', JSON.stringify({{'e3-3': {{done: [0], last: 1, pos: 0.5, frac: {{}}}}}}))")
+        await pg.evaluate("document.getElementById('resetConfirmBtn').click()"); await pg.wait_for_timeout(200)
+        rec(p('Reset everything also clears the reader progress'), await pg.evaluate(f"localStorage.getItem('{PK}')") is None)
+        rec(p('no console errors'), not errs, errs[:3]); await ctx.close()
+    # external reading links on a card start a Not started block (Reading now) and never touch Reading now / Done
+    ctx, pg, errs, reqs = await page(b, {'width': 1280, 'height': 800}, 'all')
+    await ctx.route(re.compile(r'^https?://(?!localhost|127\.0\.0\.1)'), lambda r: r.fulfill(status=200, content_type='text/html', body='<title>external</title>'))
+    async def ext_click(eid, bid, n=0, mod=None):
+        await goto_era(pg, eid); await pg.wait_for_timeout(80)
+        loc = pg.locator(f'#block-{bid} a[target="_blank"]').nth(n); await loc.scroll_into_view_if_needed()
+        async with ctx.expect_page() as pi: await loc.click(**({'modifiers': mod} if mod else {}))
+        np_ = await pi.value; url = np_.url; await np_.close(); await pg.wait_for_timeout(120); return url
+    st = lambda bid: pg.evaluate(f"state.blockStatuses['{bid}']")
+    rec('[link] e1-1 starts Not started', await st('e1-1') == 'upcoming')
+    u = await ext_click('era-1', 'e1-1')
+    rec('[link] Bible Gateway (NLT) link on a Not started card -> Reading now (card shows it), link still opens', await st('e1-1') == 'reading' and 'biblegateway.com' in u and await pg.evaluate(card('e1-1')) == 'reading', u)
+    await pg.click('.status-btn[data-block-id="e1-1"][data-status="completed"]'); await pg.wait_for_timeout(100)
+    await ext_click('era-1', 'e1-1')
+    rec('[link] link on a Done card never downgrades it', await st('e1-1') == 'completed')
+    await pg.click('.status-btn[data-block-id="e1-1"][data-status="upcoming"]'); await pg.wait_for_timeout(100)
+    await pg.click('.status-btn[data-block-id="e1-4"][data-status="reading"]'); await pg.wait_for_timeout(100)
+    await ext_click('era-1', 'e1-4')
+    rec('[link] link on a Reading now card leaves it Reading now', await st('e1-4') == 'reading')
+    u = await ext_click('era-1', 'e1-2')
+    rec('[link] 1 Enoch source link (not Bible Gateway) on a Not started card -> Reading now', await st('e1-2') == 'reading' and 'biblegateway.com' not in u and await st('e1-4') == 'upcoming', u)
+    await ext_click('era-3', 'e3-3', 1)
+    rec('[link] second (Psalms) Bible Gateway link on e3-3 -> Reading now', await st('e3-3') == 'reading')
+    await pg.click('.status-btn[data-block-id="e3-3"][data-status="upcoming"]'); await pg.wait_for_timeout(100)
+    await ext_click('era-bridge', 'eb-5')
+    rec('[link] Bible Gateway (NRSVUE) link on a deuterocanonical card (1 Maccabees) -> Reading now', await st('eb-5') == 'reading')
+    await goto_era(pg, 'era-1'); await pg.click('.status-btn[data-block-id="e1-2"][data-status="upcoming"]'); await pg.wait_for_timeout(100)
+    await ext_click('era-1', 'e1-2', 0, ['Control'])
+    rec('[link] Ctrl-click (new tab) also starts a Not started card', await st('e1-2') == 'reading')
+    rec('[link] 3 Enoch (e7-5) has no external link on its card, so there is nothing to wire', await pg.evaluate("ERAS.flatMap(e => e._allBlocks || e.blocks).find(x => x.id === 'e7-5').links.length") == 0)
+    rec('[link] no console errors', not [e for e in errs if 'net::ERR' not in e and 'Failed to load resource' not in e], errs[:3]); await ctx.close()
+    # a single short passage that fits the screen is not marked Done just by opening it (it needs a scroll to the end, or Mark Completed)
+    ctx, pg, errs, reqs = await page(b, {'width': 1280, 'height': 800}, 'all')
+    plan = await pg.evaluate("ERAS.flatMap(e => (e._allBlocks || e.blocks).map(b => [e.id, b.id, readerPassages(b)])).filter(x => x[2] && x[2].length === 1)")
+    sizes = sorted((sum(len(BOOK(ps[0]['slug'])['chapters'][str(c)]) for c in ps[0]['chs']), eid, bid) for eid, bid, ps in plan)
+    nv, eid, bid = sizes[0]
+    await ctx.close()
+    ctx, pg, errs, reqs = await page(b, {'width': 1280, 'height': 8000}, 'all', era=eid)
+    await open_block(pg, bid); await pg.wait_for_timeout(600)
+    fits = await pg.evaluate("(() => { const b = document.querySelector('.rdr-body'); return b.scrollHeight <= b.clientHeight + 2; })()")
+    rec(f'short single passage {bid} ({nv} verses) fits one screen', fits)
+    rec(f'{bid}: opened without scrolling -> Reading now, not Done; footer says Mark Completed', await pg.evaluate(f"state.blockStatuses['{bid}']") == 'reading' and (await pg.inner_text('.rdr-done')) == 'Mark Completed')
+    await pg.mouse.wheel(0, 800); await pg.wait_for_timeout(300)
+    rec(f'{bid}: a scroll gesture on a page with nothing to scroll does not complete it', await pg.evaluate(f"state.blockStatuses['{bid}']") == 'reading')
+    await pg.click('.rdr-done'); await pg.wait_for_timeout(200)
+    rec(f'{bid}: explicit Mark Completed -> Done, bar 100%', await pg.evaluate(f"state.blockStatuses['{bid}']") == 'completed' and (await info(pg))['now'] == 100)
+    rec('no console errors', not errs, errs[:3]); await ctx.close()
+    # 5. no horizontal overflow on any of the nine stops at 390 px (Era 6 and Era 7 used to scroll sideways) and at desktop width
+    for vp, name in (({'width': 390, 'height': 844}, 'mobile 390'), ({'width': 1280, 'height': 800}, 'desktop 1280')):
+        for canon in ('protestant', 'all'):
+            ctx, pg, errs, reqs = await page(b, vp, canon)
+            wide = []
+            for eid in await pg.evaluate("ERAS.map(e => e.id)"):
+                await goto_era(pg, eid); await pg.wait_for_timeout(120)
+                d = await pg.evaluate("[document.documentElement.scrollWidth, window.innerWidth, document.body.scrollWidth]")
+                if d[0] > d[1]: wide.append((eid, d))
+            rec(f'[{name}, {canon}] all nine stops: document.documentElement.scrollWidth <= window.innerWidth', not wide, wide)
+            await ctx.close()
+    ctx, pg, errs, reqs = await page(b, {'width': 390, 'height': 844}, 'all', era='era-6')
+    for eid in ('era-6', 'era-7'):
+        await goto_era(pg, eid); await pg.wait_for_timeout(150)
+        rec(f'[mobile] {eid}: detail panel is as wide as the screen and its table scrolls inside its own wrapper', await pg.evaluate("(() => { const p = document.querySelector('#eraDetailContainer .lg\\\\:col-span-7'); const w = p.querySelector('.overflow-x-auto'); return p.getBoundingClientRect().width <= innerWidth && p.getBoundingClientRect().right <= innerWidth + 0.5 && !!w && w.scrollWidth > w.clientWidth && w.getBoundingClientRect().right <= innerWidth + 0.5; })()"))
+    await ctx.close()
     if LIVE_URL:
         ctx, pg, errs, reqs = await page(b, {'width': 1280, 'height': 800}, 'all', LIVE_URL)
         rec('[live] no Read here buttons, staging note or reader code', await pg.locator('.rdr-open, .rdr-title-btn, .rdr-proto-note').count() == 0 and await pg.evaluate("typeof READER_INDEX === 'undefined' && typeof readerOpen === 'undefined'"))
