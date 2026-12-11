@@ -1,0 +1,357 @@
+# Theology Timeline Studio – full reference
+
+> Free, non-denominational, chronological Bible study from Creation to Revelation. Readers can choose their canon: Protestant, Catholic, Orthodox, Ethiopian.
+
+Site: https://theologytimeline.com/
+
+## Key facts
+
+- Free to use, with no login or account. Reading progress is saved in the visitor’s own browser.
+- Non-denominational: it describes how different Christian traditions read each era and ranks none of them.
+- Scripture links open the NLT on Bible Gateway; deuterocanonical readings open the NRSVUE on Bible Gateway (the NLT does not include those books).
+- Deuterocanonical and extra-canonical readings (for example 1 Maccabees, Wisdom of Solomon, 1–3 Enoch) are always tagged.
+- Readers choose a canon (Protestant is the default); the setting only changes which readings are shown.
+
+## Start here: a beginner’s primer
+
+### What the Bible is
+
+The Bible is a library, not a single book: dozens of writings by many authors, composed over more than a thousand years in Hebrew, Aramaic, and Greek. Protestant Bibles contain 66 books (39 Old Testament, 27 New Testament); Catholic Bibles contain 73, and Orthodox Bibles a few more. The Jewish Bible (Tanakh) has the same books as the Protestant Old Testament, arranged differently. The books found in Catholic and Orthodox Bibles but not in Protestant ones are called deuterocanonical; Protestants often call them the Apocrypha. Readers who want a chronological Catholic Bible reading plan, or the Bible with the Apocrypha in chronological order, can choose Catholic under Your canon below. That setting shows the optional deuterocanonical readings (1–2 Maccabees and Wisdom of Solomon) in their place on the 400-Year Bridge, each tagged Deuterocanonical.
+
+### How it is organized
+
+Printed Bibles group books by type, not by date: Law (Genesis–Deuteronomy), History, Poetry & Wisdom, and Prophets; then the Gospels, Acts, the Letters, and Revelation. That is why prophets like Amos appear long after the history books that describe their era. This studio puts them back in story order, so you can follow a chronological Bible reading plan and read the Bible in chronological order.
+
+### Reading a reference
+
+“John 3:16” means the book of John, chapter 3, verse 16. “Genesis 1–11” means chapters 1 through 11. Dates use BCE/CE (the same years as BC/AD). Many dates are approximate, and scholars disagree on some—for example, the Exodus is dated about 1446 or about 1260 BCE, so both appear on the timeline.
+
+## Choose your canon
+
+Christian traditions differ on which books belong in the Old Testament. Choose a setting to show the readings and quoted passages for that canon. The studio starts with the Protestant canon (66 books); the other settings add the books those traditions read. History in the 400-Year Context stays visible in every setting, and your saved progress is kept when you switch. 2 Enoch and 3 Enoch are not in any church’s canon, so they appear only under Show everything. The setting is a display choice and makes no judgment about any tradition.
+
+### Protestant (66 books)
+
+- Adds to the 66 books: none
+- Readings on this site shown: none of the six
+- Reading plan in this setting: 1,189 chapters (each psalm counts as one)
+
+### Catholic (66 + the deuterocanonical books)
+
+- Adds to the 66 books: Tobit, Judith, the Greek additions to Esther, 1 and 2 Maccabees, Wisdom, Sirach, Baruch (with the Letter of Jeremiah as Baruch 6), the Greek additions to Daniel
+- Readings on this site shown: 1 Maccabees, 2 Maccabees, Wisdom
+- Reading plan in this setting: 1,239 chapters (each psalm counts as one)
+
+### Eastern Orthodox (the Catholic books + 1 Esdras, 3 Maccabees, Prayer of Manasseh, Psalm 151; 4 Maccabees as an appendix)
+
+- Adds to the 66 books: the Catholic books + 1 Esdras, 3 Maccabees, Prayer of Manasseh, Psalm 151; 4 Maccabees as an appendix
+- Readings on this site shown: 1 Maccabees, 2 Maccabees, Wisdom
+- Reading plan in this setting: 1,239 chapters (each psalm counts as one)
+
+### Ethiopian Orthodox (adds 1 Enoch, Jubilees and other books)
+
+- Adds to the 66 books: 1 Enoch, Jubilees, Tobit, Judith, Greek Esther, Wisdom, Sirach, Baruch and the rest of Jeremiah, the rest of Daniel, 1 Esdras, 4 Ezra (Ezra Apocalypse), Prayer of Manasseh, Psalm 151, and the three books of Meqabyan
+- Readings on this site shown: 1 Enoch, Wisdom
+- Reading plan in this setting: 1,316 chapters (each psalm counts as one)
+
+### Show everything
+
+- Adds to the 66 books: everything on the site
+- Readings on this site shown: all six, including 2 Enoch and 3 Enoch
+- Reading plan in this setting: 1,468 chapters (each psalm counts as one)
+
+## Tags used on the site
+
+- Protestant Canon
+- Deuterocanonical · Catholic & Orthodox Canons · Not in Protestant Canon
+- Extra-Canonical · Not in Protestant Canon
+- Historical Context · Outside 66-Book Canon
+
+## The nine chronological stops
+
+### 1. Beginnings & Patriarchs
+
+- Label: Era 1
+- Dates: Primeval History & ~2100–1800 BCE
+- Ruling powers & setting: Ancient Near East · Sumer, Akkad, Babylon & Middle Kingdom Egypt
+
+Establishes the cosmic prologue (Creation, Fall, Flood, Babel) and narrows to one covenant family (Abraham, Isaac, Jacob, Joseph) through whom God promises to bless all nations.
+
+#### Historical & cultural backdrop
+
+Genesis 1–11 directly subverts Ancient Near Eastern creation myths (such as the Babylonian Enuma Elish): instead of humanity created as slaves from the blood of a slain god, humans are made as royal image-bearers in a good cosmos. The patriarchal narratives reflect Middle Bronze Age semi-nomadic hospitality, inheritance customs, and treaty-making.
+
+#### What you might miss (chronology & method note)
+
+Story-Order vs. Composition-Order: Your plan places 1–2 Enoch and Job here because their characters live in the primeval/patriarchal era. Historically, 1 Enoch was composed in the Second Temple period (~300 BCE–1st c. CE)—which is why Jude and 2 Peter quote it—while 2 Enoch is later still. Job is wisdom literature set in patriarchal times.
+
+#### Core theological turning points
+
+- Imago Dei (Genesis 1:26–27): Every human bears royal, priestly dignity as God’s image-bearer.
+- The Abrahamic Covenant (Genesis 12, 15, 17): Land, descendants, and universal blessing established by unilateral divine promise.
+- Providence through Suffering: Both Job and Joseph wrestle with innocent suffering without simplistic formulas.
+
+#### Reading blocks
+
+- Genesis 1–11: Creation, Eden, Fall, Flood, Tower of Babel. [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Genesis%201-11&version=NLT)
+- 1 Enoch 1–108 [Extra-Canonical · Not in Protestant Canon]: Watchers, cosmic judgment, Son of Man (Second Temple text · not in Protestant NLT). Shown in: Ethiopian Orthodox; Show everything. [Read 1 Enoch (R. H. Charles 1917 translation, public domain)](https://sacred-texts.com/bib/boe/index.htm)
+- 2 Enoch [Extra-Canonical · Not in Protestant Canon]: Heavenly ascent & ethical wisdom (later Enochic tradition · not in Protestant NLT · not on Bible Gateway—use a published translation). Shown in: Show everything.
+- Job 1–42: Wisdom debate on innocent suffering & divine sovereignty (set in the patriarchal era; date of writing debated). [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Job%201-42&version=NLT)
+- Genesis 12–50: Abraham, Isaac, Jacob, and Joseph in Egypt. [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Genesis%2012-50&version=NLT)
+
+### 2. Exodus & Promised Land
+
+- Label: Era 2
+- Dates: ~1446 / 1260 – 1050 BCE
+- Ruling powers & setting: New Kingdom Egypt · Late Bronze / Early Iron Age Canaan & Philistines
+
+Israel moves from enslaved clan to covenant nation: liberated from Egypt, given the Torah and Tabernacle at Sinai, formed in the wilderness, settled in Canaan, and spiraling into tribal chaos during the Judges.
+
+#### Historical & cultural backdrop
+
+Deuteronomy mirrors the exact legal structure of ancient Hittite Suzerain-Vassal treaties (preamble, historical prologue, stipulations, blessings/curses). The Tabernacle functions as a portable Eden where God dwells among a redeemed people. Judges documents the Iron Age I tribal confederacy before centralized monarchy.
+
+#### What you might miss (chronology & method note)
+
+Do not rush past Leviticus: its sacrificial and purity laws are not arbitrary rules—they form the symbolic grammar of holiness, atonement, and sacred space that the New Testament (especially Hebrews and Romans) assumes you already know.
+
+#### Core theological turning points
+
+- Redemption Precedes Law: God rescues Israel in Exodus 1–19 before giving the Ten Commandments in Exodus 20.
+- Holiness & Atonement (Leviticus): How a holy God can dwell near a flawed people without consuming them.
+- The Moral Spiral of Judges: "Everyone did what was right in their own eyes" sets up the longing for a righteous king—while Ruth quietly introduces David’s lineage through a faithful Moabite outsider.
+
+#### Reading blocks
+
+- Exodus 1–40: Passover, Red Sea, Sinai covenant, Tabernacle. [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Exodus%201-40&version=NLT)
+- Leviticus 1–27: Sacrifices, Day of Atonement, holiness code. [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Leviticus%201-27&version=NLT)
+- Numbers 1–14 + Psalm 90: Wilderness rebellion & Moses’ psalm of mortality (Psalm 90 is titled “a prayer of Moses”). [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Numbers%201-14&version=NLT) [Read Psalm 90 (NLT)](https://www.biblegateway.com/passage/?search=Psalm%2090&version=NLT)
+- Numbers 15–36: 40 years of wandering & Balaam’s oracles. [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Numbers%2015-36&version=NLT)
+- Deuteronomy 1–34 + Psalm 91: Covenant renewal on the plains of Moab (Psalm 91 traditionally read alongside Psalm 90). [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Deuteronomy%201-34&version=NLT) [Read Psalm 91 (NLT)](https://www.biblegateway.com/passage/?search=Psalm%2091&version=NLT)
+- Joshua 1–24: Entry into Canaan & covenant allotment. [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Joshua%201-24&version=NLT)
+- Judges 1–21: Cycle of apostasy, oppression, deliverance, and chaos. [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Judges%201-21&version=NLT)
+- Ruth 1–4: Kinsman-redeemer (goel) & David’s ancestry. [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Ruth%201-4&version=NLT)
+
+### 3. United Kingdom
+
+- Label: Era 3
+- Dates: ~1050 – 930 BCE
+- Ruling powers & setting: Regional Power Vacuum (Egypt & Assyria Weakened) · Philistines & Arameans
+
+Israel transitions from tribal confederacy to monarchy under Saul, David, and Solomon—establishing Jerusalem, the Davidic Covenant, the Psalms, the Wisdom books, and the First Temple.
+
+#### Historical & cultural backdrop
+
+Because major empires (Egypt, Assyria, Hittites) were temporarily in decline during Iron Age IIA, Israel could expand into a unified regional kingdom. Samuel’s Succession Narrative (2 Samuel 9–20; 1 Kings 1–2) is one of the earliest masterpieces of realistic, non-propagandistic political history in the ancient world.
+
+#### What you might miss (chronology & method note)
+
+Notice how Samuel-Kings and Chronicles tell the same era with different lenses: Samuel-Kings (compiled during exile) exposes royal moral failures to explain why exile happened; Chronicles (written after exile) focuses on worship, temple, and covenant hope.
+
+#### Core theological turning points
+
+- The Davidic Covenant (2 Samuel 7): God promises an eternal dynasty—turning "Messiah" (Anointed One) into a royal promise.
+- Power & Accountability (2 Samuel 11–18): Even Israel’s greatest king stands under God’s moral law, with real family and national fallout.
+- Worship & Wisdom: Weaving the Psalms, Proverbs, Song of Solomon, and Ecclesiastes into this era reveals the interior spiritual life behind the politics.
+
+#### Reading blocks
+
+- 1 Samuel 1–31 + Psalms 7, 11, 17, 31, 34–35, 52, 54, 56–57, 59, 63, 142: Samuel, Saul’s rise/fall, David anointed & hunted (psalms linked by their titles or traditionally to David’s flight from Saul). [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=1%20Samuel%201-31&version=NLT) [Read Psalms 7, 11, 17, 31, 34–35, 52, 54, 56–57, 59, 63, 142 (NLT)](https://www.biblegateway.com/passage/?search=Psalm%207%3B%20Psalm%2011%3B%20Psalm%2017%3B%20Psalm%2031%3B%20Psalm%2034-35%3B%20Psalm%2052%3B%20Psalm%2054%3B%20Psalm%2056-57%3B%20Psalm%2059%3B%20Psalm%2063%3B%20Psalm%20142&version=NLT)
+- 2 Samuel 1–5; 1 Chronicles 1–12 + Psalms 1–2, 6, 8–10, 14, 16, 19–21, 53: David crowned king; Jerusalem captured; Chronicles’ genealogies. [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=2%20Samuel%201-5%3B%201%20Chronicles%201-12&version=NLT) [Read Psalms 1–2, 6, 8–10, 14, 16, 19–21, 53 (NLT)](https://www.biblegateway.com/passage/?search=Psalm%201-2%3B%20Psalm%206%3B%20Psalm%208-10%3B%20Psalm%2014%3B%20Psalm%2016%3B%20Psalm%2019-21%3B%20Psalm%2053&version=NLT)
+- 2 Samuel 6–10; 1 Chronicles 13–19 + Psalms 15, 23–24, 29, 33, 36, 47, 65–68, 96, 105–106: Ark brought to Zion; Davidic Covenant (2 Sam 7). 1 Chronicles 16 quotes parts of Psalms 96, 105 & 106. [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=2%20Samuel%206-10%3B%201%20Chronicles%2013-19&version=NLT) [Read Psalms 15, 23–24, 29, 33, 36, 47, 65–68, 96, 105–106 (NLT)](https://www.biblegateway.com/passage/?search=Psalm%2015%3B%20Psalm%2023-24%3B%20Psalm%2029%3B%20Psalm%2033%3B%20Psalm%2036%3B%20Psalm%2047%3B%20Psalm%2065-68%3B%20Psalm%2096%3B%20Psalm%20105-106&version=NLT)
+- 2 Samuel 11–12; 1 Chronicles 20 + Psalms 32, 38, 51: Bathsheba, Uriah, Nathan’s rebuke & repentance. [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=2%20Samuel%2011-12%3B%201%20Chronicles%2020&version=NLT) [Read Psalms 32, 38, 51 (NLT)](https://www.biblegateway.com/passage/?search=Psalm%2032%3B%20Psalm%2038%3B%20Psalm%2051&version=NLT)
+- 2 Samuel 13–15 + Psalms 3–4, 12–13, 28, 55: Tamar, Amnon, Absalom’s conspiracy & David’s flight (Psalm 3 is titled for the flight from Absalom). [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=2%20Samuel%2013-15&version=NLT) [Read Psalms 3–4, 12–13, 28, 55 (NLT)](https://www.biblegateway.com/passage/?search=Psalm%203-4%3B%20Psalm%2012-13%3B%20Psalm%2028%3B%20Psalm%2055&version=NLT)
+- 2 Samuel 16–18 + Psalms 5, 25, 41, 69: Shimei’s curse, Ahithophel vs. Hushai, Absalom’s death. [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=2%20Samuel%2016-18&version=NLT) [Read Psalms 5, 25, 41, 69 (NLT)](https://www.biblegateway.com/passage/?search=Psalm%205%3B%20Psalm%2025%3B%20Psalm%2041%3B%20Psalm%2069&version=NLT)
+- Psalms 26–27, 37, 39–40, 58, 61–62, 64, 70–71, 86: Davidic laments & trust during betrayal and exile. [Read Psalms 26–27, 37, 39–40, 58, 61–62, 64, 70–71, 86 (NLT)](https://www.biblegateway.com/passage/?search=Psalm%2026-27%3B%20Psalm%2037%3B%20Psalm%2039-40%3B%20Psalm%2058%3B%20Psalm%2061-62%3B%20Psalm%2064%3B%20Psalm%2070-71%3B%20Psalm%2086&version=NLT)
+- 2 Samuel 19–24; 1 Chronicles 21–29 + Psalms 18, 22, 30, 60, 95, 97–101, 103–104, 108–110, 138–141, 143–145: David’s return, Sheba’s revolt, temple preparations (2 Samuel 22 is nearly identical to Psalm 18). [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=2%20Samuel%2019-24%3B%201%20Chronicles%2021-29&version=NLT) [Read Psalms 18, 22, 30, 60, 95, 97–101, 103–104, 108–110, 138–141, 143–145 (NLT)](https://www.biblegateway.com/passage/?search=Psalm%2018%3B%20Psalm%2022%3B%20Psalm%2030%3B%20Psalm%2060%3B%20Psalm%2095%3B%20Psalm%2097-101%3B%20Psalm%20103-104%3B%20Psalm%20108-110%3B%20Psalm%20138-141%3B%20Psalm%20143-145&version=NLT)
+- 1 Kings 1–11; 2 Chronicles 1–9 + Psalm 72: Solomon’s reign & the First Temple (Psalm 72 is titled “for Solomon”). [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=1%20Kings%201-11%3B%202%20Chronicles%201-9&version=NLT) [Read Psalm 72 (NLT)](https://www.biblegateway.com/passage/?search=Psalm%2072&version=NLT)
+- Proverbs 1–31: Collected wisdom credited mainly to Solomon (chs. 30–31 to Agur and King Lemuel). [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Proverbs%201-31&version=NLT)
+- Song of Solomon 1–8: Poetry celebrating love and desire (also called Song of Songs). [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Song%20of%20Songs%201-8&version=NLT)
+- Ecclesiastes 1–12: The Teacher’s reflections on “hevel” (vapor); traditionally linked to Solomon’s later years—many scholars date its final form later. [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Ecclesiastes%201-12&version=NLT)
+
+### 4. Divided Kingdom & the Prophets
+
+- Label: Era 4
+- Dates: ~930 – 586 BCE
+- Ruling powers & setting: Neo-Assyrian Empire (Destroys North 722 BCE) · Neo-Babylonian Empire (Destroys Judah 586 BCE)
+
+After Solomon’s heavy taxation and idolatry, the kingdom fractures into Israel (North, 10 tribes) and Judah (South, 2 tribes). Classical writing prophets arise as covenant prosecutors warning of social injustice, idolatry, and coming exile.
+
+#### Historical & cultural backdrop
+
+Prophets were not primarily crystal-ball fortune-tellers; they were covenant ambassadors confronting kings about breaking the Sinai Torah—especially exploitation of the poor and political reliance on foreign superpowers like Egypt or Assyria.
+
+#### What you might miss (chronology & method note)
+
+Keep the two kingdoms distinct in your head: Amos and Hosea preach primarily to the Northern Kingdom (Israel) before Assyria destroys Samaria in 722 BCE; Isaiah, Micah, Zephaniah, and Jeremiah preach to Judah before Babylon destroys Jerusalem in 586 BCE.
+
+#### Core theological turning points
+
+- Social Justice as Worship: Amos and Isaiah insist that ritual sacrifices mean nothing if the vulnerable are crushed.
+- The Remnant & New Covenant: Even while announcing judgment, Isaiah (Servant Songs) and Jeremiah 31 promise a transformed heart.
+- Monotheism Under Pressure: When Jerusalem falls, Israel learns that Yahweh is not a defeated tribal deity—He is sovereign over Assyria and Babylon.
+
+#### Reading blocks
+
+- 1 Kings 12–22; 2 Chronicles 10–20; Obadiah + Psalms 82–83: Kingdom splits; Elijah & Ahab; Jehoshaphat (Obadiah’s date is debated—some place it after 586 BCE). [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=1%20Kings%2012-22%3B%202%20Chronicles%2010-20%3B%20Obadiah%201&version=NLT) [Read Psalms 82–83 (NLT)](https://www.biblegateway.com/passage/?search=Psalm%2082-83&version=NLT)
+- 2 Kings 1–14; 2 Chronicles 21–25; Jonah + Psalms 42–45, 49, 84–85, 87: Elisha, Jehu, Joash, Jonah’s mission to Nineveh (Sons of Korah psalms). [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=2%20Kings%201-14%3B%202%20Chronicles%2021-25%3B%20Jonah%201-4&version=NLT) [Read Psalms 42–45, 49, 84–85, 87 (NLT)](https://www.biblegateway.com/passage/?search=Psalm%2042-45%3B%20Psalm%2049%3B%20Psalm%2084-85%3B%20Psalm%2087&version=NLT)
+- 2 Kings 15–17; 2 Chronicles 26–28; Isaiah 1–27; Amos; Micah; Hosea + Psalms 73, 75, 77–78, 80–81, 88: Assyrian crisis & fall of Northern Israel (722 BCE) (Asaph psalms; Psalm 80 laments the northern tribes). [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=2%20Kings%2015-17%3B%202%20Chronicles%2026-28%3B%20Isaiah%201-27%3B%20Amos%201-9%3B%20Micah%201-7%3B%20Hosea%201-14&version=NLT) [Read Psalms 73, 75, 77–78, 80–81, 88 (NLT)](https://www.biblegateway.com/passage/?search=Psalm%2073%3B%20Psalm%2075%3B%20Psalm%2077-78%3B%20Psalm%2080-81%3B%20Psalm%2088&version=NLT)
+- 2 Kings 18–21; 2 Chronicles 29–33; Isaiah 28–66; Nahum + Psalms 46, 48, 50, 76: Hezekiah’s deliverance, Servant Songs, Manasseh (Psalms 46, 48 & 76 traditionally linked to Jerusalem’s rescue from Assyria). [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=2%20Kings%2018-21%3B%202%20Chronicles%2029-33%3B%20Isaiah%2028-66%3B%20Nahum%201-3&version=NLT) [Read Psalms 46, 48, 50, 76 (NLT)](https://www.biblegateway.com/passage/?search=Psalm%2046%3B%20Psalm%2048%3B%20Psalm%2050%3B%20Psalm%2076&version=NLT)
+- 2 Kings 22–25; 2 Chronicles 34–36; Zephaniah; Jeremiah 1–40 + Psalm 89: Josiah’s reform, Jeremiah’s warnings, fall of Jerusalem (586 BCE) (Psalm 89 laments the fallen Davidic throne). [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=2%20Kings%2022-25%3B%202%20Chronicles%2034-36%3B%20Zephaniah%201-3%3B%20Jeremiah%201-40&version=NLT) [Read Psalm 89 (NLT)](https://www.biblegateway.com/passage/?search=Psalm%2089&version=NLT)
+
+### 5. Exile & Return
+
+- Label: Era 5
+- Dates: 586 – ~430 BCE
+- Ruling powers & setting: Neo-Babylonian Empire → Achaemenid Persian Empire (Cyrus the Great, 539 BCE)
+
+With the Temple in ruins and the Davidic monarchy suspended, Judeans survive in Babylon, wrestle with grief, and return in waves under Persia to rebuild the Second Temple and Jerusalem’s walls.
+
+#### Historical & cultural backdrop
+
+Cyrus of Persia reversed Babylonian deportation policy, allowing exiles to return and rebuild local temples (confirmed by the Cyrus Cylinder). Yet the return felt bittersweet: no Davidic king sat on the throne, and the Second Temple lacked the glory of Solomon’s.
+
+#### What you might miss (chronology & method note)
+
+Watch the birth of apocalyptic imagery here: Ezekiel, Daniel, and Zechariah use cosmic symbols and angelic interpreters to reassure a powerless minority that God still rules history—laying the exact vocabulary for 1 Enoch and Revelation.
+
+#### Core theological turning points
+
+- Faith Without a Temple: Ezekiel sees God’s glory leave Jerusalem and meet the exiles in Babylon.
+- Living Faithfully in Empire: Daniel and Esther model two different ways of surviving pagan superpowers.
+- Unfinished Restoration: Malachi closes the Protestant OT with a cliffhanger—waiting for Elijah and the "Messenger of the Covenant."
+
+#### Reading blocks
+
+- Habakkuk; Jeremiah 41–52; Lamentations + Psalms 74, 79, 102, 137: Theodicy & grief over Jerusalem’s fall (Psalm 137: “Beside the rivers of Babylon”). [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Habakkuk%201-3%3B%20Jeremiah%2041-52%3B%20Lamentations%201-5&version=NLT) [Read Psalms 74, 79, 102, 137 (NLT)](https://www.biblegateway.com/passage/?search=Psalm%2074%3B%20Psalm%2079%3B%20Psalm%20102%3B%20Psalm%20137&version=NLT)
+- Ezekiel 1–48; Joel + Psalm 94: Glory departing, dry bones, visionary temple (Joel’s date is debated). [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Ezekiel%201-48%3B%20Joel%201-3&version=NLT) [Read Psalm 94 (NLT)](https://www.biblegateway.com/passage/?search=Psalm%2094&version=NLT)
+- Daniel 1–12 + Psalms 92–93: Exile in Babylon/Persia & Son of Man vision (Dan 7). [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Daniel%201-12&version=NLT) [Read Psalms 92–93 (NLT)](https://www.biblegateway.com/passage/?search=Psalm%2092-93&version=NLT)
+- Ezra 1–6; Haggai; Zechariah; Esther + Psalms 107, 111–118, 120–136: First return, Second Temple rebuilt (516 BCE), Diaspora. Includes the Hallel (113–118) and the Songs of Ascents (120–134), pilgrim songs used at the festivals—some carry Davidic or Solomonic titles. [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Ezra%201-6%3B%20Haggai%201-2%3B%20Zechariah%201-14%3B%20Esther%201-10&version=NLT) [Read Psalms 107, 111–118, 120–136 (NLT)](https://www.biblegateway.com/passage/?search=Psalm%20107%3B%20Psalm%20111-118%3B%20Psalm%20120-136&version=NLT)
+- Ezra 7–10; Nehemiah 1–13; Malachi + Psalms 119, 146–150: Walls rebuilt, Torah renewal (Psalm 119’s Torah meditation), closing praise psalms, OT cliffhanger. [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Ezra%207-10%3B%20Nehemiah%201-13%3B%20Malachi%201-4&version=NLT) [Read Psalms 119, 146–150 (NLT)](https://www.biblegateway.com/passage/?search=Psalm%20119%3B%20Psalm%20146-150&version=NLT)
+
+### The 400-Year Intertestamental Bridge (Second Temple Period)
+
+- Label: 400-Yr Bridge
+- Dates: ~430 – 4 BCE
+- Ruling powers & setting: Persia → Alexander the Great (Greece) → Ptolemies & Seleucids → Hasmoneans → Rome
+
+These four centuries are the intertestamental period, sometimes called the “400 years of silence.” The phrase “400 years of silence” refers to the lack of new prophetic books in the Protestant canon between Malachi and the New Testament, not to a lack of history. Omitted from the 66-book Protestant canon, these four centuries are the essential historical bridge between Malachi and Matthew. Everything that feels "suddenly new" in the Gospels was forged here.
+
+#### Historical & cultural backdrop
+
+Alexander the Great spread Greek language and culture (Hellenism) across Judea (332 BCE). Around 250 BCE in Alexandria, Jewish scholars translated the Hebrew Bible into Greek—the Septuagint (LXX)—which became the Bible most New Testament authors quote. When Seleucid king Antiochus IV Epiphanes outlawed Torah and desecrated the Temple (167 BCE), the Maccabean Revolt won temporary Jewish independence under the Hasmoneans until Roman general Pompey conquered Jerusalem in 63 BCE.
+
+#### What you might miss (chronology & method note)
+
+This is where 1 Enoch actually belongs historically! Reading 1 Enoch, 1–2 Maccabees, Wisdom of Solomon, and knowing the Dead Sea Scrolls explains why 1st-century Jews suddenly talked so much about resurrection, angels/demons, synagogues, and competing Messianic expectations.
+
+#### Core theological turning points
+
+- Birth of Jewish Sects: Pharisees (Torah devotion & oral tradition), Sadducees (priestly aristocracy rejecting resurrection), Essenes (apocalyptic wilderness purists), and Zealots (armed anti-Roman resistance).
+- The Synagogue & Scripture: Decentralized local gathering houses made Torah study accessible to everyday Jews.
+- Heightened Messianic & Apocalyptic Hope: Under Roman taxation and Herod the Great, Jews longed for God to end the "ongoing exile" and establish His Kingdom.
+
+#### Reading blocks
+
+- Late Persian & Hellenistic Shift (430–167 BCE) [Historical Context · Outside 66-Book Canon]: Aramaic language, Alexander the Great, Septuagint (LXX) translation.
+- Maccabean Revolt & Hasmoneans (167–63 BCE) [Historical Context · Outside 66-Book Canon]: Antiochus IV crisis, Temple rededication (Hanukkah), rise of Pharisees/Sadducees/Essenes.
+- Dead Sea Scrolls (Second Temple Literature) [Historical Context · Outside 66-Book Canon]: Jewish communities debate covenant faithfulness under Greek and Roman rule, awaiting the promised renewal.
+- 1 Enoch (Second Temple Literature) [Extra-Canonical · Not in Protestant Canon]: Development of resurrection, Son of Man, and cosmic spiritual warfare imagery. Shown in: Ethiopian Orthodox; Show everything. [Read 1 Enoch (R. H. Charles 1917 translation, public domain)](https://sacred-texts.com/bib/boe/index.htm)
+- Roman Rule & Herod the Great (63–4 BCE) [Historical Context · Outside 66-Book Canon]: Pompey enters Jerusalem; Herod’s Temple expansion; Messianic fever.
+- 1 Maccabees 1–16 [Deuterocanonical · Catholic & Orthodox Canons · Not in Protestant Canon]: Optional: history of the Maccabean revolt and Hasmonean rule (~175–134 BCE). Shown in: Catholic; Eastern Orthodox; Show everything. [Read on Bible Gateway (NRSVUE)](https://www.biblegateway.com/passage/?search=1%20Maccabees%201-16&version=NRSVUE)
+- 2 Maccabees 1–15 [Deuterocanonical · Catholic & Orthodox Canons · Not in Protestant Canon]: Optional: a theological retelling of the revolt—martyrdom, resurrection hope, Temple rededication. Shown in: Catholic; Eastern Orthodox; Show everything. [Read on Bible Gateway (NRSVUE)](https://www.biblegateway.com/passage/?search=2%20Maccabees%201-15&version=NRSVUE)
+- Wisdom of Solomon 1–19 [Deuterocanonical · Catholic & Orthodox Canons · Not in Protestant Canon]: Optional: Greek-era Jewish wisdom (commonly dated 1st c. BCE) on immortality, Wisdom personified, and idolatry. Shown in: Catholic; Eastern Orthodox; Ethiopian Orthodox; Show everything. [Read on Bible Gateway (NRSVUE)](https://www.biblegateway.com/passage/?search=Wisdom%201-19&version=NRSVUE)
+
+### 6. Life of Jesus (The Gospels)
+
+- Label: Era 6
+- Dates: ~4 BCE – 30/33 CE
+- Ruling powers & setting: Roman Empire (Augustus & Tiberius) · Herodian Tetrarchs · Pontius Pilate
+
+Four distinct theological portraits (Matthew, Mark, Luke, John) woven chronologically to show Jesus of Nazareth announcing the Kingdom of God, fulfilling Israel’s story, and conquering sin and death through cross and resurrection.
+
+#### Historical & cultural backdrop
+
+Jesus’ ministry unfolds in Galilee and Judea under Roman imperial occupation. Terms like "Gospel" (euangelion), "Lord" (kyrios), and "Son of God" were political titles used for Caesar—applying them to a crucified Jewish Messiah was a radical theological claim.
+
+#### What you might miss (chronology & method note)
+
+Harmonizing the Gospels chronologically is great for following the story arc, but remember each Gospel author also arranged scenes thematically (Matthew = New Moses; Mark = Suffering Servant; Luke = Universal Savior; John = Divine Word/Temple).
+
+#### Core theological turning points
+
+- The Upside-Down Kingdom: Power expressed through self-giving love rather than Roman or Zealot violence.
+- Jesus as True Israel & True David: Echoing Exodus (40 days in the wilderness) and David’s exile (Mount of Olives & betrayal).
+- Resurrection as New Creation: Not merely "going to heaven," but the beginning of God renewing the cosmos.
+
+#### Reading blocks
+
+- Matthew 1–4; Mark 1; Luke 1–5; John 1: Incarnation & early ministry: births, John the Baptist, baptism, temptation, first disciples. [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Matthew%201-4%3B%20Mark%201%3B%20Luke%201-5%3B%20John%201&version=NLT)
+- Matthew 5–13; Mark 2–5; Luke 6–8; John 2–6: Galilean ministry, Sermon on the Mount, parables, miracles. [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Matthew%205-13%3B%20Mark%202-5%3B%20Luke%206-8%3B%20John%202-6&version=NLT)
+- Matthew 14–20; Mark 6–10; Luke 9–18; John 7–11: Feeding the 5,000, Peter’s confession, Transfiguration, journey to Jerusalem, Lazarus. [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Matthew%2014-20%3B%20Mark%206-10%3B%20Luke%209-18%3B%20John%207-11&version=NLT)
+- Matthew 21–28; Mark 11–16; Luke 19–24; John 12–21: Passion Week, Cross & Resurrection. [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Matthew%2021-28%3B%20Mark%2011-16%3B%20Luke%2019-24%3B%20John%2012-21&version=NLT)
+
+### 7. Early Church & Epistles
+
+- Label: Era 7
+- Dates: ~30 – 95 CE (plus 3 Enoch ~5th–6th c. CE)
+- Ruling powers & setting: Roman Empire (Claudius, Nero, Vespasian, Domitian) · Destruction of Temple (70 CE)
+
+Empowered at Pentecost, a small Jewish Messianic movement expands across the Mediterranean into a multi-ethnic church, working out theology in real time through occasional letters (Epistles).
+
+#### Historical & cultural backdrop
+
+The Epistles are not abstract systematic theology textbooks—they are pastoral letters written to specific churches navigating Jew-Gentile table fellowship, Greco-Roman patronage, slavery, persecution, and false teaching. Roman roads and Koine Greek accelerated the spread.
+
+#### What you might miss (chronology & method note)
+
+Your plan places 3 Enoch at the end of Era 7. Historically, 3 Enoch (Sefer Hekhalot) is a much later Jewish mystical text (~5th–6th century CE) focusing on Rabbi Ishmael’s heavenly ascent and the angel Metatron—fascinating for comparative history, but written centuries after the New Testament.
+
+#### Core theological turning points
+
+- Jew & Gentile as One New Humanity: The central crisis of Acts 15, Galatians, and Romans.
+- Union with Christ & Ethics: New Testament theology always grounds ethics ("how to live") in grace ("what God has done").
+- Christ as High Priest & Fulfillment: Hebrews connects Leviticus’s Tabernacle directly to Jesus.
+
+#### Reading blocks
+
+- Acts 1–14; James: Pentecost, Stephen, Paul’s conversion, first journey; James (often dated early, ~mid-40s CE). [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Acts%201-14%3B%20James%201-5&version=NLT)
+- Acts 15–18; Galatians; 1 Thessalonians; 2 Thessalonians: Jerusalem Council & second journey; Thessalonian letters sent from Corinth (Acts 18). [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Acts%2015-18%3B%20Galatians%201-6%3B%201%20Thessalonians%201-5%3B%202%20Thessalonians%201-3&version=NLT)
+- Acts 19–20; 1 Corinthians; 2 Corinthians; Romans: Third journey: Ephesus (1 Corinthians), Macedonia (2 Corinthians), Corinth (Romans, Acts 20:2–3). [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Acts%2019-20%3B%201%20Corinthians%201-16%3B%202%20Corinthians%201-13%3B%20Romans%201-16&version=NLT)
+- Acts 21–28; Ephesians; Philippians; Colossians; Philemon: Arrest, voyage to Rome & house arrest; the “Prison Letters” (traditionally from Rome, ~60–62 CE). [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Acts%2021-28%3B%20Ephesians%201-6%3B%20Philippians%201-4%3B%20Colossians%201-4%3B%20Philemon%201&version=NLT)
+- 1 Timothy; Titus; 1 Peter; 2 Timothy; 2 Peter: Pastoral Letters & Peter’s letters (traditionally after Acts 28, early–mid 60s CE; authorship and dating debated). [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=1%20Timothy%201-6%3B%20Titus%201-3%3B%201%20Peter%201-5%3B%202%20Timothy%201-4%3B%202%20Peter%201-3&version=NLT)
+- Hebrews; Jude; 1 John; 2 John; 3 John: Perseverance under pressure; John’s letters (often dated ~85–95 CE). [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Hebrews%201-13%3B%20Jude%201%3B%201%20John%201-5%3B%202%20John%201%3B%203%20John%201&version=NLT)
+- 3 Enoch [Extra-Canonical · Not in Protestant Canon]: Later rabbinic Hekhalot/Merkavah mystical tradition (5th–6th c. CE · not in Protestant NLT · not on Bible Gateway). Shown in: Show everything.
+
+### 8. The End (Revelation)
+
+- Label: Era 8
+- Dates: ~95 CE
+- Ruling powers & setting: Roman Empire (Domitian & Imperial Cult in Asia Minor)
+
+John’s apocalyptic letter to seven churches in Asia Minor unveils the spiritual reality behind Roman imperial power and brings every biblical thread full circle—returning to the Tree of Life in a renewed cosmos.
+
+#### Historical & cultural backdrop
+
+Revelation combines three genres: letter, prophecy, and Jewish apocalypse. Its symbols (beasts, Babylon, 666, bowls, trumpets) draw heavily on Daniel, Ezekiel, Exodus, Isaiah, and 1 Enoch—not as a secret newspaper code, but as resistance literature calling Christians to faithful witness.
+
+#### What you might miss (chronology & method note)
+
+Avoid assuming only one end-times chart exists: non-denominational scholarship recognizes four major historical approaches to Revelation—Preterist (1st-century Rome), Historicist (church history), Futurist (end-time events), and Idealist (recurring spiritual patterns of empire vs. the Lamb).
+
+#### Core theological turning points
+
+- The Lamb Who Was Slain: The Lion of Judah conquers by being a slaughtered Lamb.
+- Heaven Comes to Earth: The climax is not souls escaping Earth, but God’s dwelling descending to renew creation (Rev 21–22).
+- Full Circle to Genesis 1–2: The river of life, Tree of Life, and healed nations reverse the curse of Eden.
+
+#### Reading blocks
+
+- Revelation 1–3: Vision of the risen Christ & letters to 7 churches. [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Revelation%201-3&version=NLT)
+- Revelation 4–16: Throne room, seals, trumpets, dragon & beast. [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Revelation%204-16&version=NLT)
+- Revelation 17–22: Fall of Babylon, victory of the Lamb & New Creation. [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Revelation%2017-22&version=NLT)
+
+## Sources and checks
+
+- Accuracy standard: https://github.com/Johnquinby79/chronological-theology-studio/blob/main/docs/ACCURACY_STANDARD.md
+- Verification logs (one per era): https://github.com/Johnquinby79/chronological-theology-studio/tree/main/docs/verification
