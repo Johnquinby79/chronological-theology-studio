@@ -356,12 +356,12 @@ sys.path.insert(0, TOOLS)
 import canon_build
 s = canon_build.apply(s)
 print('canon tags:', canon_build.STATS)
-# ---- SEO + GEO package (added 2026-12-11 on staging only; John reviews before live). tools/seo_geo.py generates, from the data already in
+# ---- SEO + GEO package (added 2026-12-11; published live the same day, John approved [pt108u]). tools/seo_geo.py generates, from the data already in
 # the page and docs/CANON_FILTER.md: expanded Schema.org JSON-LD (@graph), a <noscript> text summary after </main> (never shown to visitors
 # with JavaScript), aria-hidden on the decorative header book, and robots.txt / llms.txt / llms-full.txt. No visible change, no content change.
-# Staging build: page changes in preview/index.html and the three files in preview/. Set SEO_GEO_LIVE = True to include the page changes in
-# the live build and write the three files to the repo root (https://theologytimeline.com/robots.txt, /llms.txt, /llms-full.txt).
-SEO_GEO_LIVE = False
+# SEO_GEO_LIVE = True: the page changes are in both builds; a staging build writes the three files to preview/, a --live build writes them to
+# the repo root (https://theologytimeline.com/robots.txt, /llms.txt, /llms-full.txt). With False, only staging gets them.
+SEO_GEO_LIVE = True
 SEO_GEO_IN_BUILD = SEO_GEO_LIVE or not LIVE
 if SEO_GEO_IN_BUILD:
     import seo_geo

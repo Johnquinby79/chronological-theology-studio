@@ -17,7 +17,6 @@ SITE_NAME = 'Theology Timeline Studio'
 AUTHOR_NAME = 'John N. Quinby'
 DATE_MODIFIED = '2026-12-11'
 OG_IMAGE = SITE_URL + 'og-image.png'
-LOGO = SITE_URL + 'icon-512.png'
 DOCS_URL = 'https://github.com/Johnquinby79/chronological-theology-studio/blob/main/docs/ACCURACY_STANDARD.md'
 LOGS_URL = 'https://github.com/Johnquinby79/chronological-theology-studio/tree/main/docs/verification'
 # Chapter totals per canon setting (same numbers tools/canon_test.py checks). The build fails if the data ever stops adding up to them.
@@ -123,7 +122,7 @@ def jsonld(data):
                       'isAccessibleForFree': True, 'isPartOf': {'@id': SITE_URL + '#study'}})
     graph = [
         {'@type': 'WebSite', '@id': SITE_URL + '#website', 'name': SITE_NAME, 'alternateName': 'Theology Timeline Studio \u2013 Chronological Bible Study',
-         'url': SITE_URL, 'description': '__DESC__', 'inLanguage': 'en', 'publisher': person, 'creator': person, 'image': OG_IMAGE, 'logo': LOGO},
+         'url': SITE_URL, 'description': '__DESC__', 'inLanguage': 'en', 'publisher': person, 'creator': person, 'image': OG_IMAGE},
         {'@type': 'LearningResource', '@id': SITE_URL + '#study', 'name': SITE_NAME, 'description': '__DESC__', 'url': SITE_URL, 'inLanguage': 'en',
          'isAccessibleForFree': True, 'learningResourceType': 'Chronological Bible Study', 'educationalUse': 'Self-study',
          'audience': {'@type': 'EducationalAudience', 'educationalRole': 'student', 'audienceType': 'Self-directed Bible readers, including first-time readers'},

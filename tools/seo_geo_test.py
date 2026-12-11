@@ -1,4 +1,5 @@
-# SEO + GEO package test (staging /preview/ since 2026-12-11; on the live root it checks the package is NOT there until SEO_GEO_LIVE = True).
+# SEO + GEO package test. Staging /preview/ since 2026-12-11; the live root too since the live release (SEO_GEO_LIVE = True): the same checks run on both,
+# plus root robots.txt / llms.txt / llms-full.txt, @graph, <noscript> and no noindex on live. With SEO_GEO_LIVE = False the live root must NOT have the package.
 # Usage: python3 tools/seo_geo_test.py <page URL>      e.g. http://localhost:8821/preview/   or   https://theologytimeline.com/preview/
 # Local-only checks (repo files, git, a rebuild of the live page) run when the URL is localhost.
 import asyncio, sys, os, re, json, html, subprocess, tempfile, threading, functools, http.server, urllib.request
@@ -11,7 +12,8 @@ LOCAL = 'localhost' in URL or '127.0.0.1' in URL
 BASE_URL = URL if URL.endswith('/') else URL + '/'
 ROOT_URL = BASE_URL[:BASE_URL.index('/preview/') + 1] if STAGING else BASE_URL
 SEO_GEO_LIVE = re.search(r'^SEO_GEO_LIVE = (True|False)', open(os.path.join(TOOLS, 'build_preview.py'), encoding='utf-8').read(), re.M).group(1) == 'True'
-BASELINE = os.environ.get('SEO_BASELINE', '9756b91')  # the last page before the SEO + GEO package (live release of the era buttons)
+BASELINE = os.environ.get('SEO_BASELINE', '9756b91')  # the last page before the SEO + GEO package (live release of the era buttons); its preview/index.html or index.html is the baseline
+FULL = STAGING or SEO_GEO_LIVE  # run the full package checks on this page
 R = []
 def rec(n, ok, info=''): R.append((n, bool(ok), str(info)[:200]))
 def get(u):
@@ -35,7 +37,7 @@ def check_static(raw, files, data):
     ws, lr = g.get('https://theologytimeline.com/#website', {}), g.get('https://theologytimeline.com/#study', {})
     rec('WebSite: type, name, alternateName, url, description, inLanguage', ws.get('@type') == 'WebSite' and ws.get('name') == 'Theology Timeline Studio' and ws.get('alternateName') == 'Theology Timeline Studio – Chronological Bible Study' and ws.get('url') == 'https://theologytimeline.com/' and ws.get('description', '').startswith('Free, non-denominational, chronological Bible study') and ws.get('inLanguage') == 'en')
     rec('WebSite: publisher and creator are Person John N. Quinby', all(ws.get(k) == {'@type': 'Person', 'name': 'John N. Quinby'} for k in ('publisher', 'creator')))
-    rec('WebSite: image og-image.png and logo icon-512.png', ws.get('image') == 'https://theologytimeline.com/og-image.png' and ws.get('logo') == 'https://theologytimeline.com/icon-512.png')
+    rec('WebSite: image og-image.png, and no logo property (not valid on WebSite)', ws.get('image') == 'https://theologytimeline.com/og-image.png' and 'logo' not in ws)
     rec('LearningResource: type, name, url, description, inLanguage, free', lr.get('@type') == 'LearningResource' and lr.get('name') == 'Theology Timeline Studio' and lr.get('url') == 'https://theologytimeline.com/' and lr.get('description') == ws.get('description') and lr.get('inLanguage') == 'en' and lr.get('isAccessibleForFree') is True)
     rec('LearningResource: learningResourceType, educationalUse, audience, about, dateModified', lr.get('learningResourceType') == 'Chronological Bible Study' and lr.get('educationalUse') == 'Self-study' and lr.get('audience', {}).get('@type') == 'EducationalAudience' and len(lr.get('about', [])) >= 1 and lr.get('dateModified') == '2026-12-11')
     stops = [n for n in j.get('@graph', []) if n.get('@id', '').startswith('https://theologytimeline.com/#stop-')]
@@ -107,15 +109,16 @@ async def browser_checks(b, data):
         rec(p(f'all {len(blocks)} reading blocks: page refs (with psalms) and Bible Gateway URLs match the noscript'), len(blocks) == 57 and not miss, miss[:3])
         miss = [x['ref'] for x in blocks if x['ref'] not in FULL_RAW or any(f'[{l}]({u})' not in FULL_RAW for l, u in zip(x['labels'], x['urls']))]
         rec(p('same refs and links match llms-full.txt'), not miss, miss[:3])
-        rec(p('noindex meta still present'), await pg.locator('meta[name="robots"][content="noindex"]').count() == 1)
+        rec(p('noindex meta still present on staging' if STAGING else 'no noindex on the live page'), await pg.locator('meta[name="robots"][content="noindex"]').count() == (1 if STAGING else 0))
         rec(p('no page errors'), not errs, errs[:2])
         # no visible change: render the page as it was before the package and compare every tab
         if LOCAL and BASELINE:
             d = tempfile.mkdtemp(); os.makedirs(d + '/preview')
-            open(d + '/preview/index.html', 'w', encoding='utf-8').write(subprocess.run(['git', 'show', f'{BASELINE}:preview/index.html'], cwd=REPO, capture_output=True, text=True, encoding='utf-8').stdout)
+            bpath = 'preview/index.html' if STAGING else 'index.html'
+            open(d + '/' + bpath, 'w', encoding='utf-8').write(subprocess.run(['git', 'show', f'{BASELINE}:{bpath}'], cwd=REPO, capture_output=True, text=True, encoding='utf-8').stdout)
             srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=d))
             threading.Thread(target=srv.serve_forever, daemon=True).start()
-            ctx2, pg2, base, errs2 = await render_state(b, f'http://127.0.0.1:{srv.server_address[1]}/preview/', vp)
+            ctx2, pg2, base, errs2 = await render_state(b, f'http://127.0.0.1:{srv.server_address[1]}/' + ('preview/' if STAGING else ''), vp)
             for k in out:
                 rec(p(f'no visible change: "{k}" text, page height and width identical to {BASELINE}'), out[k] == base[k], (out[k][1:], base[k][1:]) if out[k] != base[k] else '')
             srv.shutdown(); await ctx2.close()
@@ -123,31 +126,47 @@ async def browser_checks(b, data):
 
 def local_checks():
     live = open(os.path.join(REPO, 'index.html'), encoding='utf-8').read()
-    rec('live index.html: no uncommitted change', subprocess.run(['git', 'diff', '--quiet', '--', 'index.html'], cwd=REPO).returncode == 0)
-    rec('live index.html: basic JSON-LD kept (no @graph), no <noscript> summary, no aria-hidden on svg', '"@graph"' not in live and 'static-summary' not in live and '<noscript>' not in live and 'WebSite",\n      "LearningResource"' in live and '<svg aria-hidden="true" focusable' not in live)
+    names = ('robots.txt', 'llms.txt', 'llms-full.txt')
     t = tempfile.mkdtemp()
     r = subprocess.run([sys.executable, os.path.join(TOOLS, 'build_preview.py'), '--live', '--out=' + t + '/index.html'], cwd=REPO, capture_output=True, text=True)
     same = r.returncode == 0 and open(t + '/index.html', encoding='utf-8').read() == live
-    if SEO_GEO_LIVE: rec('SEO_GEO_LIVE = True: a live rebuild equals index.html and root files exist', same and all(os.path.exists(os.path.join(REPO, f)) for f in ('robots.txt', 'llms.txt', 'llms-full.txt')))
+    if SEO_GEO_LIVE:
+        rec('SEO_GEO_LIVE = True: a --live rebuild is byte-identical to index.html', same, r.stderr[-200:])
+        rec('SEO_GEO_LIVE = True: root robots.txt, llms.txt and llms-full.txt equal what the live build writes', all(os.path.exists(os.path.join(t, f)) and open(os.path.join(t, f), encoding='utf-8').read() == open(os.path.join(REPO, f), encoding='utf-8').read() for f in names))
     else:
+        rec('live index.html: no uncommitted change', subprocess.run(['git', 'diff', '--quiet', '--', 'index.html'], cwd=REPO).returncode == 0)
+        rec('live index.html: basic JSON-LD kept (no @graph), no <noscript> summary, no aria-hidden on svg', '"@graph"' not in live and 'static-summary' not in live and '<noscript>' not in live and 'WebSite",\n      "LearningResource"' in live and '<svg aria-hidden="true" focusable' not in live)
         rec('SEO_GEO_LIVE = False: a --live rebuild is byte-identical to index.html', same, r.stderr[-200:])
-        rec('SEO_GEO_LIVE = False: the live rebuild wrote no robots.txt / llms files', not any(os.path.exists(os.path.join(t, f)) for f in ('robots.txt', 'llms.txt', 'llms-full.txt')))
-        rec('no robots.txt, llms.txt or llms-full.txt at the repo root yet', not any(os.path.exists(os.path.join(REPO, f)) for f in ('robots.txt', 'llms.txt', 'llms-full.txt')))
-    rec('live root files untouched (sitemap.xml, CNAME, IndexNow key, icons, og-image)', subprocess.run(['git', 'diff', '--quiet', '--', 'sitemap.xml', 'CNAME', '0f8cfdb0f6205609012cbe10a965afdb.txt', 'og-image.png', 'icon-512.png', 'favicon.ico', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png'], cwd=REPO).returncode == 0)
+        rec('SEO_GEO_LIVE = False: the live rebuild wrote no robots.txt / llms files', not any(os.path.exists(os.path.join(t, f)) for f in names))
+        rec('no robots.txt, llms.txt or llms-full.txt at the repo root yet', not any(os.path.exists(os.path.join(REPO, f)) for f in names))
+        rec('live root files untouched (sitemap.xml, CNAME, IndexNow key, icons, og-image)', subprocess.run(['git', 'diff', '--quiet', '--', 'sitemap.xml', 'CNAME', '0f8cfdb0f6205609012cbe10a965afdb.txt', 'og-image.png', 'icon-512.png', 'favicon.ico', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png'], cwd=REPO).returncode == 0)
     # a rebuild of staging gives exactly the files in the repo
     t2 = tempfile.mkdtemp()
     r = subprocess.run([sys.executable, os.path.join(TOOLS, 'build_preview.py'), '--out=' + t2 + '/index.html'], cwd=REPO, capture_output=True, text=True)
-    rec('staging rebuild is identical to preview/index.html and the three text files', r.returncode == 0 and all(open(os.path.join(a, f), encoding='utf-8').read() == open(os.path.join(b_, f), encoding='utf-8').read() for a, b_, f in [(t2, os.path.join(REPO, 'preview'), 'index.html')] + [(t2, os.path.join(REPO, 'preview'), x) for x in ('robots.txt', 'llms.txt', 'llms-full.txt')]), r.stderr[-200:])
+    rec('staging rebuild is identical to preview/index.html and the three preview/ text files', r.returncode == 0 and all(open(os.path.join(t2, f), encoding='utf-8').read() == open(os.path.join(REPO, 'preview', f), encoding='utf-8').read() for f in ('index.html',) + names), r.stderr[-200:])
+    if SEO_GEO_LIVE:
+        # live and staging differ only in the staging-only parts
+        st = open(os.path.join(REPO, 'preview', 'index.html'), encoding='utf-8').read()
+        x = st.replace('<title>STAGING · ', '<title>', 1).replace('  <meta name="robots" content="noindex" />\n', '', 1)
+        x = re.sub(r'  <div class="gd-preview-banner".*?</div>\n', '', x, count=1, flags=re.S)
+        rec('live and staging pages differ only by the title prefix, noindex tag and staging banner', x == live, (len(x), len(live)))
 
 async def main():
     st, raw = get(BASE_URL)
     rec('page returns 200', st == 200, st)
-    if STAGING:
+    if FULL:
         files = {}
         for f in ('robots.txt', 'llms.txt', 'llms-full.txt'):
             st, txt = get(BASE_URL + f); files[f] = txt; rec(f'{f} returns 200 next to the page', st == 200 and len(txt) > 20, st)
-        rec('staging: <meta name="robots" content="noindex"> intact, canonical points to the live page', '<meta name="robots" content="noindex" />' in raw and '<link rel="canonical" href="https://theologytimeline.com/" />' in raw)
-        rec('staging: title still marked STAGING', '<title>STAGING · Theology Timeline Studio – Chronological Bible Study</title>' in raw)
+        if STAGING:
+            rec('staging: <meta name="robots" content="noindex"> intact, canonical points to the live page', '<meta name="robots" content="noindex" />' in raw and '<link rel="canonical" href="https://theologytimeline.com/" />' in raw)
+            rec('staging: title still marked STAGING', '<title>STAGING · Theology Timeline Studio – Chronological Bible Study</title>' in raw)
+        else:
+            rec('live: NO noindex anywhere (meta or X-Robots-Tag), canonical is the live page, plain title', 'noindex' not in raw and '<link rel="canonical" href="https://theologytimeline.com/" />' in raw and '<title>Theology Timeline Studio – Chronological Bible Study</title>' in raw)
+            hdr = urllib.request.urlopen(urllib.request.Request(BASE_URL, headers={'User-Agent': 'seo-geo-test'}), timeout=30).headers
+            rec('live: no X-Robots-Tag header', 'x-robots-tag' not in {k.lower() for k in hdr.keys()}, dict(hdr).get('X-Robots-Tag'))
+            rec('live: both Google verification tags still present', raw.count('name="google-site-verification"') == 2)
+            rec('live: og:image, twitter:card summary_large_image and icons still present', 'og:image" content="https://theologytimeline.com/og-image.png"' in raw and 'summary_large_image' in raw and 'rel="apple-touch-icon"' in raw)
         data = json.loads(subprocess.run(['node', os.path.join(TOOLS, 'seo_geo_extract.js')], input=raw, capture_output=True, text=True, encoding='utf-8').stdout)
         from seo_geo import build_data
         data.update({k: v for k, v in build_data(raw).items() if k in ('canon_intro',)})
