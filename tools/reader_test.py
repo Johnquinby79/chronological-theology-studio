@@ -116,6 +116,56 @@ async def run(b):
             rec(p(f'{slug}: panel has no horizontal overflow'), await pg.evaluate("document.querySelector('.rdr-body').scrollWidth <= document.querySelector('.rdr-body').clientWidth + 1"))
             await pg.click('.rdr-close'); await pg.wait_for_timeout(80)
         e1 = await pg.inner_text('#eraDetailContainer')
+        # Options 1 + 2: full-width Read here, muted external link, clickable passage title
+        for canon in CANONS:
+            c2, pg2, e2, _ = await page(b, vp, canon)
+            q = lambda s: f'[{name}/{canon}] {s}'
+            n_before = sum(1 for _ in e2)
+            chk = await pg2.evaluate("""() => [...document.querySelectorAll('#eraDetailContainer .block-row')].map(row => {
+              const id = row.id.replace('block-',''); const btn = row.querySelector('.rdr-open'); const cs = getComputedStyle(row);
+              const inner = row.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+              const st = row.querySelector('.status-btn'); const ext = row.querySelector('a.rdr-ext'); const t = row.querySelector('.rdr-title-btn');
+              return { id, w: btn ? btn.getBoundingClientRect().width : null, inner, h: btn ? btn.getBoundingClientRect().height : null,
+                extText: ext && ext.textContent.replace(/ \\(opens in a new tab\\)$/, '').trim(), extHref: ext && ext.href, extColor: ext && getComputedStyle(ext).color,
+                below: btn && ext ? ext.getBoundingClientRect().top >= btn.getBoundingClientRect().bottom - 1 : (id === 'e1-3'),
+                statusBelow: st && btn ? st.getBoundingClientRect().top > (ext || btn).getBoundingClientRect().bottom - 1 : null,
+                title: t && t.textContent, titleTag: t && t.tagName, titleIsButton: !!(t && t.closest('p')), otherLinks: row.querySelectorAll('a[href*="biblegateway.com"]:not(.rdr-ext), a:not(.rdr-ext)[target="_blank"]').length };
+            })""")
+            exp_ids = EXPECT[canon]
+            rec(q('Read here is full-width on every Era 1 card'), [c['id'] for c in chk] == exp_ids and all(c['w'] is not None and abs(c['w'] - c['inner']) <= 1 for c in chk), [(c['id'], c['w'], c['inner']) for c in chk])
+            rec(q('Read here is comfortably tall (>= 44 px)'), all(c['h'] and c['h'] >= 44 for c in chk), [c['h'] for c in chk])
+            rec(q('muted external link sits under Read here, status buttons below it'), all(c['below'] and c['statusBelow'] for c in chk), chk)
+            ok_links = True; info = []
+            for c in chk:
+                if c['id'] in ('e1-1', 'e1-4', 'e1-5'):
+                    qq = {'e1-1': 'Genesis 1-11', 'e1-4': 'Job 1-42', 'e1-5': 'Genesis 12-50'}[c['id']]
+                    good = c['extText'] == 'Or read on Bible Gateway (NLT) ↗' and c['extHref'] == 'https://www.biblegateway.com/passage/?search=' + qq.replace(' ', '%20') + '&version=NLT'
+                elif c['id'] == 'e1-2':
+                    good = c['extHref'] == 'https://sacred-texts.com/bib/boe/index.htm' and (c['extText'] or '').startswith('Or read 1 Enoch')
+                else:
+                    good = c['extHref'] is None   # 2 Enoch has no external link on the card
+                ok_links = ok_links and good and c['otherLinks'] == 0 and (c['extColor'] in (None, 'rgb(120, 113, 108)'))
+                info.append((c['id'], c['extText'], c['extHref'], c['extColor'], c['otherLinks']))
+            rec(q('muted external link present with the exact Bible Gateway / source URL (2 Enoch has none)'), ok_links, info)
+            rec(q('passage title is a button for every Era 1 card'), all(c['titleTag'] == 'BUTTON' for c in chk) and [c['title'] for c in chk] == await pg2.evaluate("[...document.querySelectorAll('#eraDetailContainer .block-row')].map(r => { const b = ERAS[0].blocks.find(x => x.id === r.id.replace('block-','')) || (ERAS[0]._allBlocks||[]).find(x => x.id === r.id.replace('block-','')); return b.ref; })"), [c['title'] for c in chk])
+            for bid in exp_ids:
+                tb = pg2.locator(f'#block-{bid} .rdr-title-btn')
+                await tb.scroll_into_view_if_needed(); await tb.click(); await pg2.wait_for_selector('.rdr-panel .rdr-ch', timeout=15000)
+                ref = await pg2.evaluate(f"(ERAS[0]._allBlocks || ERAS[0].blocks).find(b => b.id === '{bid}').ref")
+                first = await pg2.evaluate("(() => { const s = document.querySelector('.rdr-body .rdr-ch'); return s && s.id; })()")
+                cfg = {'e1-1': 1, 'e1-2': 1, 'e1-3': 1, 'e1-4': 1, 'e1-5': 12}[bid]
+                rec(q(f'title click opens the reader on {bid} ({ref})'), (await pg2.inner_text('#rdr-title')) == ref and first == f'rdr-ch-{cfg}', (await pg2.inner_text('#rdr-title'), first))
+                await pg2.keyboard.press('Escape'); await pg2.wait_for_timeout(100)
+                rec(q(f'Escape closes and returns focus to the {bid} title'), await pg2.locator('.rdr-overlay').count() == 0 and await pg2.evaluate(f"document.activeElement && document.activeElement.classList.contains('rdr-title-btn') && document.activeElement.closest('.block-row').id === 'block-{bid}'"))
+            kb = pg2.locator(f'#block-{exp_ids[0]} .rdr-title-btn'); await kb.focus(); await pg2.keyboard.press('Enter')
+            await pg2.wait_for_selector('.rdr-panel .rdr-ch', timeout=15000)
+            rec(q('Enter on the focused title opens the reader; visible focus outline'), await pg2.locator('.rdr-panel').count() == 1)
+            await pg2.keyboard.press('Escape'); await pg2.keyboard.press('Shift+Tab'); await pg2.keyboard.press('Tab')
+            rec(q('title shows a focus outline for keyboard users'), await pg2.evaluate("document.activeElement.classList.contains('rdr-title-btn') && getComputedStyle(document.activeElement).outlineStyle !== 'none' && parseFloat(getComputedStyle(document.activeElement).outlineWidth) >= 2"))
+            rec(q('canon tag pill is not clickable'), await pg2.evaluate("!document.querySelector('#eraDetailContainer .block-row button:not(.rdr-open):not(.rdr-title-btn):not(.status-btn)')"))
+            rec(q('no horizontal overflow'), await overflow(pg2) <= 0)
+            rec(q('no console errors'), not e2, e2[:3])
+            await c2.close()
         rec(p('no console errors'), not errs, errs[:3]); await ctx.close()
     if LIVE_URL:
         ctx, pg, errs, reqs = await page(b, {'width': 1280, 'height': 800}, 'all', LIVE_URL)
