@@ -1,7 +1,14 @@
 
     /* In-site reader prototype (Era 1; staging only until READER_LIVE = True) */
-    .rdr-open { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 1.9rem; padding: 0.25rem 0.7rem; border-radius: 9999px; border: 1px solid #F7931A; background: #F7931A; color: #1c1917; font: inherit; font-size: 0.75rem; font-weight: 700; line-height: 1; cursor: pointer; transition: background-color 0.15s; }
+    .rdr-actions { display: flex; flex-direction: column; align-items: stretch; gap: 0.4rem; margin-top: 0.75rem; }
+    .rdr-open { display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; box-sizing: border-box; min-height: 2.75rem; padding: 0.55rem 0.9rem; border-radius: 0.75rem; border: 1px solid #F7931A; background: #F7931A; color: #1c1917; font: inherit; font-size: 0.95rem; font-weight: 700; line-height: 1.2; cursor: pointer; transition: background-color 0.15s, border-color 0.15s; }
     .rdr-open:hover { background: #e8850d; border-color: #e8850d; }
+    .rdr-ext-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.25rem 0.75rem; }
+    .rdr-ext { font-size: 0.75rem; font-weight: 500; line-height: 1.4; color: #78716c; text-decoration: none; }
+    .rdr-ext:hover { color: #44403c; text-decoration: underline; text-underline-offset: 2px; }
+    .rdr-title-btn { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-align: left; cursor: pointer; text-decoration: none; text-underline-offset: 3px; text-decoration-thickness: 1px; border-radius: 0.2rem; }
+    .rdr-title-btn:hover { color: #9a3412; text-decoration: underline; text-decoration-color: #F7931A; }
+    .rdr-title-btn:focus-visible, .rdr-ext:focus-visible { outline: 3px solid #1c1917; outline-offset: 2px; }
     .rdr-open:focus-visible, .rdr-panel button:focus-visible, .rdr-panel a:focus-visible { outline: 3px solid #1c1917; outline-offset: 2px; }
     .rdr-proto-note { margin: 0 0 0.25rem; padding: 0.5rem 0.75rem; border: 1px dashed #d6d3d1; border-radius: 0.75rem; background: #fafaf9; font-size: 0.75rem; line-height: 1.45; color: #44403c; }
     .rdr-proto-tag { display: inline-block; margin-right: 0.25rem; padding: 0.05rem 0.4rem; border-radius: 0.375rem; background: #4A4A4A; color: #fff; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }

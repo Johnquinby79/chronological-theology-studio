@@ -359,6 +359,7 @@ if (READER_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER'):  # TTS_NO_
     rep('    function renderEraDetail() {', SRC('reader.js') + '    function renderEraDetail() {')
     rep('            ${linksHtml}\n', '            ${readerLinksHtml(b, linksHtml)}\n')
     rep('                ${blocksHtml}\n', '                ${readerNoteHtml(era)}${blocksHtml}\n')
+    rep('<p class="text-sm font-semibold text-stone-900">${b.ref}</p>', '<p class="text-sm font-semibold text-stone-900">${readerTitleHtml(b)}</p>')
     rep('  </style>\n</head>', SRC('reader.css') + '  </style>\n</head>')
 
 # ---- canon filter (tools/canon_build.py, docs/CANON_FILTER.md): in both builds since the live release of 2026-12-10 (John approved [pt63u])

@@ -20,12 +20,22 @@
       if (era.id !== 'era-1') return '';
       return '<p class="rdr-proto-note"><span class="rdr-proto-tag">Prototype</span> <strong>Read here</strong> opens the text on this page in the public-domain Berean Standard Bible (BSB); 1 Enoch and 2 Enoch use public-domain translations (R. H. Charles, 1917; Morfill &amp; Charles, 1896). Bible Gateway (NLT) links stay as they are.</p>';
     }
+    // Options 1 + 2 (2026-12-11, staging only): full-width orange "Read here" button with the external link demoted to small muted text below it,
+    // and the passage title made a button that opens the same reader.
+    const READER_BOOK_SVG = '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.04A8.97 8.97 0 0 0 6 3.75c-1.05 0-2.06.18-3 .51v14.25A8.99 8.99 0 0 1 6 18c2.3 0 4.4.87 6 2.29m0-14.25a8.97 8.97 0 0 1 6-2.29c1.05 0 2.06.18 3 .51v14.25A8.99 8.99 0 0 0 18 18a8.97 8.97 0 0 0-6 2.29m0-14.25v14.25"/></svg>';
     function readerLinksHtml(b, linksHtml) {
       if (!READER_BLOCKS[b.id]) return linksHtml;
-      const btn = `<button type="button" class="rdr-open" data-rdr="${b.id}" aria-haspopup="dialog" aria-label="Read ${readerEsc(b.ref)} here"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.04A8.97 8.97 0 0 0 6 3.75c-1.05 0-2.06.18-3 .51v14.25A8.99 8.99 0 0 1 6 18c2.3 0 4.4.87 6 2.29m0-14.25a8.97 8.97 0 0 1 6-2.29c1.05 0 2.06.18 3 .51v14.25A8.99 8.99 0 0 0 18 18a8.97 8.97 0 0 0-6 2.29m0-14.25v14.25"/></svg>Read here</button>`;
-      const open = '<div class="mt-2 flex flex-wrap gap-x-3 gap-y-1">';
-      if (linksHtml.startsWith(open)) return '<div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">' + btn + linksHtml.slice(open.length);
-      return '<div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">' + btn + '</div>' + linksHtml;
+      const btn = `<button type="button" class="rdr-open" data-rdr="${b.id}" aria-haspopup="dialog" aria-label="Read ${readerEsc(b.ref)} here">${READER_BOOK_SVG}<span>Read here</span></button>`;
+      const muted = (b.links || []).map((l) => {
+        const bg = /biblegateway\.com/.test(l.url);
+        const label = bg ? 'Or read on Bible Gateway (NLT) ↗' : `${readerEsc(l.label.replace(/^Read /i, 'Or read '))} ↗`;
+        return `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="rdr-ext">${label}<span class="sr-only"> (opens in a new tab)</span></a>`;
+      }).join('');
+      return `<div class="rdr-actions">${btn}${muted ? `<div class="rdr-ext-row">${muted}</div>` : ''}</div>`;
+    }
+    function readerTitleHtml(b) {
+      if (!READER_BLOCKS[b.id]) return b.ref;
+      return `<button type="button" class="rdr-title-btn" data-rdr="${b.id}" aria-haspopup="dialog" aria-label="${readerEsc(b.ref)}: read here">${readerEsc(b.ref)}</button>`;
     }
     function readerTranslationLine(book, b) {
       const nlt = (b.links || []).find((l) => /biblegateway\.com/.test(l.url));
@@ -143,7 +153,7 @@
     document.addEventListener('click', (e) => {
       const t = e.target.closest ? e.target : null;
       if (!t) return;
-      const open = t.closest('.rdr-open');
+      const open = t.closest('.rdr-open, .rdr-title-btn');
       if (open) { readerOpen(open.dataset.rdr, open); return; }
       if (!reader.el || !reader.el.contains(t)) return;
       if (t.closest('[data-rdr-close]')) { readerClose(); return; }
