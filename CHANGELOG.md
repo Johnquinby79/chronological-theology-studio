@@ -11,6 +11,7 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 - **Bundles:** the 11 public-domain bundles are published at the root `scripture/` (byte-identical to `preview/scripture/`; a `--live` build copies them), so `reader.js` loads `scripture/<bundle>.json` next to whichever page it is on.
 - **SEO / GEO unchanged:** the 13-node JSON-LD `@graph`, the 4,080-word `<noscript>` summary, head/canonical tags, `robots.txt`, `llms.txt`, `llms-full.txt` and `sitemap.xml` are byte-identical to a live build without the reader (new checks in `tools/seo_geo_test.py`); `tools/reader_test.py` now runs on the live root and staging.
 - **Commits (≤ 4 files each):** committed in batches (bundles, tools, staging page, live page); hashes are listed in the results entry.
+  - root scripture/ bundles history-2, wisdom, major-prophets
 
 ### 1:27 PM CST: STAGING: results for the reader progress / Era 6–7 mobile release (staging only)
 - **Commits (≤ 4 files each, pushed together to `main`):** [`afae989`](https://github.com/Johnquinby79/chronological-theology-studio/commit/afae989) (`tools/reader.js`, `tools/reader.css`, `CHANGELOG.md`), [`19db219`](https://github.com/Johnquinby79/chronological-theology-studio/commit/19db219) (`tools/build_preview.py`, `tools/era_nav_test.py`, `CHANGELOG.md`), [`139735e`](https://github.com/Johnquinby79/chronological-theology-studio/commit/139735e) (`preview/index.html`, `tools/reader_test.py`, `tools/README.md`, `CHANGELOG.md`).
