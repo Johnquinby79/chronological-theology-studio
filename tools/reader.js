@@ -50,7 +50,7 @@
     }
     function readerNoteHtml(era) {
       if (!(era._allBlocks || era.blocks).some((b) => readerPassages(b))) return '';
-      return '<p class="rdr-proto-note"><span class="rdr-proto-tag">Prototype</span> <strong>Read here</strong> opens the text on this page: the public-domain Berean Standard Bible (BSB) for the 66 books, the public-domain World English Bible (WEB) for deuterocanonical books, and public-domain translations for extra-canonical texts (1 Enoch: R. H. Charles, 1917; 2 Enoch: Morfill &amp; Charles, 1896). The Bible Gateway (NLT / NRSVUE) links stay underneath.</p>';
+      return '<p class="rdr-note"><strong>Read here</strong> opens the text on this page: the public-domain Berean Standard Bible (BSB) for the 66 books, the public-domain World English Bible (WEB) for deuterocanonical books, and public-domain translations for extra-canonical texts (1 Enoch: R. H. Charles, 1917; 2 Enoch: Morfill &amp; Charles, 1896). The Bible Gateway (NLT / NRSVUE) links stay underneath.</p>';
     }
     // Options 1 + 2 (approved on Era 1, 2026-12-11; all stops on staging): full-width orange "Read here" button with the external link
     // demoted to small muted text below it, and the passage title made a button that opens the same reader.

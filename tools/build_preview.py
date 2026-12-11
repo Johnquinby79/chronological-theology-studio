@@ -355,8 +355,10 @@ if ERA_NAV_LIVE or not LIVE:
 # staging only, John reviews before live). tools/reader.js + tools/reader.css add a full-width "Read here" button (and a clickable passage title)
 # to each reading card (the Bible Gateway / source links are kept, shown underneath) that opens the public-domain text from the bundles in
 # preview/scripture/*.json (built by tools/scripture_fetch.py). READER_INDEX (book slug -> [bundle, book name, chapters]) is read from those
-# bundles here. Set READER_LIVE = True to include it in the live build (the JSON would then also need copying to /scripture/).
-READER_LIVE = False
+# bundles here. READER_LIVE = True (live release 2026-12-11, John approved [pt125u]): in both builds; a --live build also copies the 11 bundles
+# byte for byte from preview/scripture/ to the repo root scripture/ (https://theologytimeline.com/scripture/<bundle>.json), since reader.js loads
+# the relative path scripture/<bundle>.json from whichever page it is on. The note above each stop's readings has no "Prototype" tag.
+READER_LIVE = True
 if (READER_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER'):  # TTS_NO_READER=1: staging without the reader (used by tools/seo_geo_test.py)
     _sdir = os.path.join(REPO, 'preview', 'scripture'); _ridx = {}
     for _f in sorted(os.listdir(_sdir)):
@@ -367,6 +369,14 @@ if (READER_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER'):  # TTS_NO_
             assert _slug not in _ridx, ('book in two bundles', _slug)
             _ridx[_slug] = [_d['bundle'], _bk['book'], len(_bk['chapters'])]
     assert len(_ridx) == 71, len(_ridx)
+    if LIVE and not any(a.startswith('--out=') for a in sys.argv[1:]):  # the live page loads /scripture/<bundle>.json: keep root copies byte-identical
+        import shutil
+        _ldir = os.path.join(REPO, 'scripture'); os.makedirs(_ldir, exist_ok=True)
+        for _f in sorted(os.listdir(_sdir)):
+            if not _f.endswith('.json'): continue
+            _a, _b = os.path.join(_sdir, _f), os.path.join(_ldir, _f)
+            if not os.path.exists(_b) or open(_a, 'rb').read() != open(_b, 'rb').read():
+                shutil.copyfile(_a, _b); print('wrote', _b, os.path.getsize(_b))
     _reader_js = '    const READER_INDEX = ' + json.dumps(_ridx, ensure_ascii=False, separators=(',', ':')) + ';\n' + SRC('reader.js')
     rep('    function renderEraDetail() {', _reader_js + '    function renderEraDetail() {')
     rep('            ${linksHtml}\n', '            ${readerLinksHtml(b, linksHtml)}\n')
@@ -376,12 +386,12 @@ if (READER_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER'):  # TTS_NO_
     # "Reset everything" also clears the reader's saved per-block progress (tts-reader-progress-v1)
     rep("      state.quizBatch = {};\n      saveState();\n      resetConfirm", "      state.quizBatch = {};\n      readerResetAll();\n      saveState();\n      resetConfirm")
 
-# ---- Mobile fix for Era 6 and Era 7 (2026-12-11, John [pt121u]; staging only until MOBILE_FIX_LIVE = True). On a 390 px phone the Era 6 and Era 7 detail
+# ---- Mobile fix for Era 6 and Era 7 (2026-12-11, John [pt121u]; live since the live release the same day, MOBILE_FIX_LIVE = True, John approved [pt125u]). On a 390 px phone the Era 6 and Era 7 detail
 # panels were 644 px / 564 px wide and the page scrolled sideways. Cause: the detail layout is `grid gap-6 lg:grid-cols-12`, so below 1024 px it is one
 # implicit `auto` column, and a grid item's minimum width is its min-content width; both stops hold a wide table (the 560 px / 480 px `overflow-x-auto`
 # table wrapper) and the column grew to fit it instead of letting the wrapper scroll. `min-width: 0` on the grid items lets the column shrink to the
 # screen, so the table scrolls inside its own wrapper. Desktop is unchanged (the 12-column spans have room for the content).
-MOBILE_FIX_LIVE = False
+MOBILE_FIX_LIVE = True
 if (MOBILE_FIX_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER'):  # TTS_NO_READER=1: staging without the staging-only additions (seo_geo_test)
     rep('  </style>\n</head>', '    /* Era 6 / Era 7 mobile: grid items may shrink below their content so wide tables scroll inside their own wrapper */\n    #eraDetailContainer .grid > * { min-width: 0; }\n  </style>\n</head>')
 
