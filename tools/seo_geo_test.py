@@ -11,6 +11,7 @@ STAGING = '/preview' in URL
 LOCAL = 'localhost' in URL or '127.0.0.1' in URL
 BASE_URL = URL if URL.endswith('/') else URL + '/'
 ROOT_URL = BASE_URL[:BASE_URL.index('/preview/') + 1] if STAGING else BASE_URL
+READER_ON_PAGE = STAGING and re.search(r'^READER_LIVE = (True|False)', open(os.path.join(TOOLS, 'build_preview.py'), encoding='utf-8').read(), re.M).group(1) == 'False'  # staging-only reader prototype (2026-12-11) is visible by design
 SEO_GEO_LIVE = re.search(r'^SEO_GEO_LIVE = (True|False)', open(os.path.join(TOOLS, 'build_preview.py'), encoding='utf-8').read(), re.M).group(1) == 'True'
 BASELINE = os.environ.get('SEO_BASELINE', '9756b91')  # the last page before the SEO + GEO package (live release of the era buttons); its preview/index.html or index.html is the baseline
 FULL = STAGING or SEO_GEO_LIVE  # run the full package checks on this page
@@ -112,7 +113,9 @@ async def browser_checks(b, data):
         rec(p('noindex meta still present on staging' if STAGING else 'no noindex on the live page'), await pg.locator('meta[name="robots"][content="noindex"]').count() == (1 if STAGING else 0))
         rec(p('no page errors'), not errs, errs[:2])
         # no visible change: render the page as it was before the package and compare every tab
-        if LOCAL and BASELINE:
+        if LOCAL and BASELINE and READER_ON_PAGE:
+            rec(p('no visible change vs baseline: skipped on staging (the Era 1 reader prototype is a visible staging-only change; run this test on the live root, and tools/reader_test.py covers the reader)'), True)
+        elif LOCAL and BASELINE:
             d = tempfile.mkdtemp(); os.makedirs(d + '/preview')
             bpath = 'preview/index.html' if STAGING else 'index.html'
             open(d + '/' + bpath, 'w', encoding='utf-8').write(subprocess.run(['git', 'show', f'{BASELINE}:{bpath}'], cwd=REPO, capture_output=True, text=True, encoding='utf-8').stdout)
@@ -147,6 +150,10 @@ def local_checks():
     if SEO_GEO_LIVE:
         # live and staging differ only in the staging-only parts
         st = open(os.path.join(REPO, 'preview', 'index.html'), encoding='utf-8').read()
+        if 'READER_BLOCKS' in st:  # staging-only reader prototype: compare a staging build without it
+            t3 = tempfile.mkdtemp()
+            subprocess.run([sys.executable, os.path.join(TOOLS, 'build_preview.py'), '--out=' + t3 + '/index.html'], cwd=REPO, capture_output=True, text=True, env=dict(os.environ, TTS_NO_READER='1'))
+            st = open(t3 + '/index.html', encoding='utf-8').read()
         x = st.replace('<title>STAGING · ', '<title>', 1).replace('  <meta name="robots" content="noindex" />\n', '', 1)
         x = re.sub(r'  <div class="gd-preview-banner".*?</div>\n', '', x, count=1, flags=re.S)
         rec('live and staging pages differ only by the title prefix, noindex tag and staging banner', x == live, (len(x), len(live)))
