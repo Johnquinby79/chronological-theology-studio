@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-10
 
+### 6:09 PM CST: Centred grey header, Option A (staging only, `/preview/`; John reviews before live)
+- **Option A (John [pt97u], "Shouldnt this be centered?"):** in the grey brand row the orange book and the "Theology Timeline Studio" title sit together as a centred group (book left of title); the subtitle is centred beneath; the Reading pill and the "Report a possible error" link are centred on one line beneath that (on narrow screens they wrap and each line is centred). The nav tabs are centred, and each wrapped row is centred on mobile; the active tab keeps its orange underline.
+- **How:** CSS only, in the staging-only block of `tools/build_preview.py` (gated by `SITE_ICON_LIVE = False`). `display: contents` on the two wrapper `<div>`s lifts the book, `<h1>`, subtitle and controls into one grid on the brand row, so the DOM order and all ids are unchanged. The book `<div>` is excluded from `display: contents` so it keeps its 3.5 rem / 5.5 rem size.
+- **Unchanged:** colours and contrast, the sticky tab bar and the scroll behaviour (brand row scrolls away, tab bar stays).
+- **Option B** (pill and Report link on the right of the brand row on screens 1152 px and wider) was prepared and screenshotted locally only; it is not committed or deployed.
+
 ### 5:49 PM CST: Grey header banner like the link-preview image; book stroke set directly (staging only, `/preview/`; John reviews before live)
 - **Book colour check:** John saw the header badge's book outline as pale cream/white. In headless Chrome on the box, the deployed staging badge computed `stroke` was already `rgb(247, 147, 26)` (#F7931A) on the `<svg>` and the `<path>`, in light and dark colour schemes, and zoomed screenshots showed an orange book. No CSS rule or script in the page changes the stroke, colour or filter of the header badge or its SVG, and there is no `!important` on `.text-amber-300`. The page could not reproduce the pale book; a stale cached copy in the browser is the most likely explanation (GitHub Pages sends `cache-control: max-age=600`).
 - **Made robust:** the staging header book no longer relies on `currentColor` / `text-amber-300`. `stroke="#F7931A"` is set directly on the `<svg>` and the `<path>`, and CSS adds `.tts-brand-book svg, .tts-brand-book svg path { stroke: #F7931A !important; }`. The badge square (`bg-stone-900` rounded square) is removed; the book is a larger outline on the banner.

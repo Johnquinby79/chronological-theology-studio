@@ -210,6 +210,16 @@
     .tts-tabbar .main-tab[aria-selected="false"] { color: #E5E5E5 !important; border-bottom-color: transparent !important; }
     .tts-tabbar .main-tab[aria-selected="true"] { color: #FFFFFF !important; border-bottom-color: #F7931A !important; }
     .tts-tabbar .main-tab:hover, .tts-tabbar .main-tab:focus-visible { color: #FFFFFF !important; border-bottom-color: #F7931A !important; }
+    /* Centred grey header (staging only, John [pt97u]): book + title as a centred group, subtitle centred beneath,
+       pill + Report link centred on one line beneath that, nav tabs centred (each wrapped row on mobile).
+       display: contents lifts the book, h1, subtitle and controls into one grid on the brand row; DOM order is unchanged. */
+    .tts-brand > div:first-child { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 1rem; row-gap: 0.6rem; }
+    .tts-brand > div:first-child > div:first-child, .tts-brand > div:first-child > div:first-child > div:not(.tts-brand-book) { display: contents; }
+    .tts-brand-book { grid-column: 1; grid-row: 1; }
+    .tts-brand h1 { grid-column: 2; grid-row: 1; text-align: left; }
+    .tts-brand p { grid-column: 1 / -1; grid-row: 2; text-align: center; margin-top: 0; }
+    .tts-brand > div:first-child > div:last-child { grid-column: 1 / -1; grid-row: 3; justify-content: center; }
+    .tts-tabbar nav { justify-content: center; }
     @media (min-width: 640px) {
       .tts-brand > div:first-child { padding-top: 1.75rem; padding-bottom: 1.5rem; }
       .tts-brand-book { width: 5.5rem; height: 5.5rem; }
