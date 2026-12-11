@@ -386,6 +386,43 @@ if (READER_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER'):  # TTS_NO_
     # "Reset everything" also clears the reader's saved per-block progress (tts-reader-progress-v1)
     rep("      state.quizBatch = {};\n      saveState();\n      resetConfirm", "      state.quizBatch = {};\n      readerResetAll();\n      saveState();\n      resetConfirm")
 
+# ---- Audio Reader (added 2026-12-11 on staging only; John reviews before live). tools/audio.js + tools/audio.css add:
+#  - an era lesson audio bar (Brian / Emma neural narration) in each stop's detail panel and a "Listen" button on every reading-block card,
+#    playing exact segments of preview/audio/era-<n>-<voice>.mp3 (times in preview/audio/manifest.json, built by tools/audio_build.py);
+#  - a human-recorded Berean Standard Bible audio bar (public domain, streamed from openbible.com) in the in-site reader for the 66 canonical
+#    books, with the narrators whose 1,189 chapter URLs were all checked (HTTP 200, audio/mpeg); other books show a short note instead.
+# AUDIO_LIVE = False: staging only; a --live build is unchanged. The page loads audio/manifest.json relative to itself, so a live release
+# only needs the 19 files copied from preview/audio/ to audio/.
+AUDIO_LIVE = False
+BSB_SLUGS = ['genesis', 'exodus', 'leviticus', 'numbers', 'deuteronomy', 'joshua', 'judges', 'ruth', '1-samuel', '2-samuel', '1-kings', '2-kings',
+    '1-chronicles', '2-chronicles', 'ezra', 'nehemiah', 'esther', 'job', 'psalms', 'proverbs', 'ecclesiastes', 'song-of-songs', 'isaiah', 'jeremiah',
+    'lamentations', 'ezekiel', 'daniel', 'hosea', 'joel', 'amos', 'obadiah', 'jonah', 'micah', 'nahum', 'habakkuk', 'zephaniah', 'haggai', 'zechariah',
+    'malachi', 'matthew', 'mark', 'luke', 'john', 'acts', 'romans', '1-corinthians', '2-corinthians', 'galatians', 'ephesians', 'philippians',
+    'colossians', '1-thessalonians', '2-thessalonians', '1-timothy', '2-timothy', 'titus', 'philemon', 'hebrews', 'james', '1-peter', '2-peter',
+    '1-john', '2-john', '3-john', 'jude', 'revelation']
+# openbible.com file codes (from the narrators' directory listings, https://openbible.com/audio/<narrator>/): BSB_<nn>_<code>_<ccc><suffix>.mp3
+BSB_CODES = ['Gen', 'Exo', 'Lev', 'Num', 'Deu', 'Jos', 'Jdg', 'Rut', '1Sa', '2Sa', '1Ki', '2Ki', '1Ch', '2Ch', 'Ezr', 'Neh', 'Est', 'Job', 'Psa', 'Pro',
+    'Ecc', 'Sng', 'Isa', 'Jer', 'Lam', 'Ezk', 'Dan', 'Hos', 'Jol', 'Amo', 'Oba', 'Jon', 'Mic', 'Nam', 'Hab', 'Zep', 'Hag', 'Zec', 'Mal', 'Mat', 'Mrk',
+    'Luk', 'Jhn', 'Act', 'Rom', '1Co', '2Co', 'Gal', 'Eph', 'Php', 'Col', '1Th', '2Th', '1Ti', '2Ti', 'Tts', 'Phm', 'Heb', 'Jas', '1Pe', '2Pe', '1Jn',
+    '2Jn', '3Jn', 'Jud', 'Rev']
+# Narrators offered: each had all 1,189 chapter files answer HTTP 200 audio/mpeg on 2026-12-11 (tools/audio_test.py re-checks samples).
+BSB_NARRATORS = [{'id': 'gilbert', 'name': 'Jordan Gilbert', 'dir': 'gilbert', 'suffix': '_G'},
+                 {'id': 'hays', 'name': 'Barry Hays', 'dir': 'hays', 'suffix': '_H'},
+                 {'id': 'souer', 'name': 'Bob Souer', 'dir': 'souer', 'suffix': ''}]
+if (AUDIO_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER'):
+    assert len(BSB_SLUGS) == len(BSB_CODES) == 66 and all(x in _ridx for x in BSB_SLUGS)
+    _bsb = {sl: '%02d_%s' % (i + 1, c) for i, (sl, c) in enumerate(zip(BSB_SLUGS, BSB_CODES))}
+    _au_js = SRC('audio.js').replace('__BSB_BOOKS__', json.dumps(_bsb, separators=(',', ':'))).replace('__BSB_NARRATORS__', json.dumps(BSB_NARRATORS, separators=(',', ':')))
+    rep('    function renderEraDetail() {', _au_js + '    function renderEraDetail() {')
+    rep('              ${canonBadge}\n', '              ${canonBadge}\n              ${audioListenHtml(b)}\n')
+    rep('              <div class="mt-5 rounded-xl border border-stone-200 bg-stone-50/80 p-4">\n                <h4 class="text-xs font-semibold uppercase tracking-wider text-stone-700">Historical &amp; Cultural Backdrop</h4>',
+        '              ${audioEraBarHtml(era)}\n              <div class="mt-5 rounded-xl border border-stone-200 bg-stone-50/80 p-4">\n                <h4 class="text-xs font-semibold uppercase tracking-wider text-stone-700">Historical &amp; Cultural Backdrop</h4>')
+    rep('            <nav class="rdr-pills" aria-label="Jump to chapter"></nav>\n          </header>',
+        '            <nav class="rdr-pills" aria-label="Jump to chapter"></nav>\n            <div class="rdr-audio" hidden></div>\n          </header>')
+    rep('        readerProgUI();\n      }).catch(() => {', '        readerProgUI();\n        audioReaderShow(p, chs, book);\n      }).catch(() => {')
+    rep('      reader.el.remove(); reader.el = null;', '      audioReaderClose();\n      reader.el.remove(); reader.el = null;')
+    rep('  </style>\n</head>', SRC('audio.css') + '  </style>\n</head>')
+
 # ---- Mobile fix for Era 6 and Era 7 (2026-12-11, John [pt121u]; live since the live release the same day, MOBILE_FIX_LIVE = True, John approved [pt125u]). On a 390 px phone the Era 6 and Era 7 detail
 # panels were 644 px / 564 px wide and the page scrolled sideways. Cause: the detail layout is `grid gap-6 lg:grid-cols-12`, so below 1024 px it is one
 # implicit `auto` column, and a grid item's minimum width is its min-content width; both stops hold a wide table (the 560 px / 480 px `overflow-x-auto`
