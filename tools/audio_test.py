@@ -36,7 +36,8 @@ def static_checks():
         for k in range(1, 10):
             u = URL + f'audio/era-{k}-{v}.mp3'
             s1, c1, _ = http(u, method='HEAD'); s2, c2, d2 = http(u, 'bytes=1000-1999')
-            rec(f'era-{k}-{v}.mp3: 200 audio/mpeg, 206 range', s1 == 200 and c1.startswith('audio/mpeg') and s2 == 206 and len(d2) == 1000, (s1, c1, s2, len(d2)))
+            # GitHub Pages labels .mp3 files audio/mp3 (an alias of audio/mpeg that every browser plays); both are accepted.
+            rec(f'era-{k}-{v}.mp3: 200 audio/mpeg (or audio/mp3), 206 range', s1 == 200 and c1.split(';')[0] in ('audio/mpeg', 'audio/mp3') and s2 == 206 and len(d2) == 1000, (s1, c1, s2, len(d2)))
             total += man[v][str(k)]['bytes']
     rec('audio footprint (18 MP3s)', total > 0, f'{total / 1e6:.2f} MB')
     return man

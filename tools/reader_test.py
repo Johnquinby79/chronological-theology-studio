@@ -85,7 +85,7 @@ async def run(b):
         rec(q('the translation note shows once on each of the nine stops'), notes == 9, notes)
         rec(q('no PROTOTYPE badge anywhere (dropped at the live release)'), protos == 0, protos)
         rec(q('no scripture JSON loaded on page load or while browsing stops'), not any('/scripture/' in u for u in reqs), [u for u in reqs if '/scripture/' in u][:3])
-        rec(q('canon tag pills are not clickable'), await pg.evaluate("!document.querySelector('#eraDetailContainer .block-row button:not(.rdr-open):not(.rdr-title-btn):not(.status-btn)')"))
+        rec(q('canon tag pills are not clickable'), await pg.evaluate("!document.querySelector('#eraDetailContainer .block-row button:not(.rdr-open):not(.rdr-title-btn):not(.status-btn):not(.tts-au-listen)')"))
         rec(q('no console errors'), not errs, errs[:3]); await ctx.close()
     rec('Protestant shows no deuterocanonical or extra-canonical reader cards', not any(x in total_wired['protestant'] for x in ('e1-2', 'e1-3', 'eb-3', 'eb-5', 'eb-6', 'eb-7')), total_wired['protestant'])
     rec('Everything shows all 52 reading cards', len(total_wired['all']) == 52, len(total_wired['all']))
