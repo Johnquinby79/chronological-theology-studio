@@ -373,6 +373,17 @@ if (READER_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER'):  # TTS_NO_
     rep('                ${blocksHtml}\n', '                ${readerNoteHtml(era)}${blocksHtml}\n')
     rep('<p class="text-sm font-semibold text-stone-900">${b.ref}</p>', '<p class="text-sm font-semibold text-stone-900">${readerTitleHtml(b)}</p>')
     rep('  </style>\n</head>', SRC('reader.css') + '  </style>\n</head>')
+    # "Reset everything" also clears the reader's saved per-block progress (tts-reader-progress-v1)
+    rep("      state.quizBatch = {};\n      saveState();\n      resetConfirm", "      state.quizBatch = {};\n      readerResetAll();\n      saveState();\n      resetConfirm")
+
+# ---- Mobile fix for Era 6 and Era 7 (2026-12-11, John [pt121u]; staging only until MOBILE_FIX_LIVE = True). On a 390 px phone the Era 6 and Era 7 detail
+# panels were 644 px / 564 px wide and the page scrolled sideways. Cause: the detail layout is `grid gap-6 lg:grid-cols-12`, so below 1024 px it is one
+# implicit `auto` column, and a grid item's minimum width is its min-content width; both stops hold a wide table (the 560 px / 480 px `overflow-x-auto`
+# table wrapper) and the column grew to fit it instead of letting the wrapper scroll. `min-width: 0` on the grid items lets the column shrink to the
+# screen, so the table scrolls inside its own wrapper. Desktop is unchanged (the 12-column spans have room for the content).
+MOBILE_FIX_LIVE = False
+if (MOBILE_FIX_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER'):  # TTS_NO_READER=1: staging without the staging-only additions (seo_geo_test)
+    rep('  </style>\n</head>', '    /* Era 6 / Era 7 mobile: grid items may shrink below their content so wide tables scroll inside their own wrapper */\n    #eraDetailContainer .grid > * { min-width: 0; }\n  </style>\n</head>')
 
 # ---- canon filter (tools/canon_build.py, docs/CANON_FILTER.md): in both builds since the live release of 2026-12-10 (John approved [pt63u])
 sys.path.insert(0, TOOLS)

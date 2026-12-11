@@ -5,6 +5,13 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-11
 
+### 1:12 PM CST: STAGING: fix Era 6 and Era 7 sideways scrolling on phones (staging only, `/preview/`; `MOBILE_FIX_LIVE = False`) (John [pt121u])
+- **Symptom:** at 390 px wide the Era 6 and Era 7 detail panels were 644 px and 564 px wide (content ~594 px / ~514 px) and the page scrolled sideways. Eras 1–5, the Bridge and Era 8 were fine.
+- **Root cause:** the detail layout is `grid gap-6 lg:grid-cols-12`; below 1024 px that is one implicit `auto` column, and a grid item's minimum width is its content's min-content width. Era 6 and Era 7 each hold a wide table inside an `overflow-x-auto` wrapper (560 px and 480 px of table), so the single column grew to fit the table instead of letting the wrapper scroll.
+- **Fix:** `#eraDetailContainer .grid > * { min-width: 0 }` (added in `tools/build_preview.py`, staging only: `MOBILE_FIX_LIVE = False`, skipped when `TTS_NO_READER=1` so the live-vs-staging comparison in `seo_geo_test` is unchanged). The column now shrinks to the screen and the table scrolls inside its own wrapper. Desktop is unchanged. All nine stops now have `scrollWidth <= innerWidth` at 390 px.
+- **Also:** `build_preview.py` makes `Reset everything` clear the reader's saved progress. `tools/era_nav_test.py` now waits for the smooth scroll to finish instead of a fixed 900 ms (Era 7 is a longer page on a phone once it no longer overflows, so the scroll took longer than 900 ms; the app behaves the same).
+- **Files:** `tools/build_preview.py`, `tools/era_nav_test.py`, `CHANGELOG.md`. Live `index.html` and all root files: no change.
+
 ### 1:12 PM CST: STAGING: reader progress bar, automatic Not started / Reading now / Done, one clear footer button; external reading link starts a card (staging only, `/preview/`; `READER_LIVE = False`) (John [pt120u], [pt121u])
 - **Why:** in a multi-passage block the in-text `Next: Psalms … →` and the orange `Mark Completed` in the footer sat on top of each other and it was unclear whether Mark Completed meant "this passage" or "the whole reading"; and the card's `Not started` / `Reading now` / `Done` buttons never changed while reading.
 - **Automatic status:** opening a block that is `Not started` sets the card to `Reading now` (via the page's own `setBlockStatus`; as everywhere on the page only one card is Reading now at a time). A block that is already `Done` stays Done when reopened. Manual clicks on the card's three buttons always override.

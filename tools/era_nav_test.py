@@ -15,6 +15,13 @@ async def new_page(b, vp, canon):
     await pg.goto(URL); await pg.wait_for_timeout(500)
     await pg.click('#tab-timeline'); await pg.wait_for_timeout(300)
     return ctx, pg, errs
+async def settle(pg):  # wait for the smooth scroll to finish (it takes longer on a long page, e.g. Era 7 on a phone) instead of a fixed wait
+    await pg.wait_for_timeout(300); last = None; same = 0
+    for _ in range(100):
+        y = await pg.evaluate("window.scrollY")
+        same = same + 1 if y == last else 0; last = y
+        if same >= 4: return
+        await pg.wait_for_timeout(100)
 async def tabbar_bottom(pg):
     return await pg.evaluate("(() => { const b = document.querySelector('.tts-tabbar'); return b ? b.getBoundingClientRect().bottom : 0; })()")
 async def run(b, vp, name, canon='protestant'):
@@ -36,7 +43,7 @@ async def run(b, vp, name, canon='protestant'):
     for i in range(8):
         lab = await pg.get_attribute('.era-nav-next', 'aria-label')
         await pg.locator('.era-nav-next').scroll_into_view_if_needed()
-        await pg.click('.era-nav-next'); await pg.wait_for_timeout(900)
+        await pg.click('.era-nav-next'); await settle(pg)
         sel = await pg.evaluate("state.selectedEraId"); seen.append(sel)
         stored = await pg.evaluate("JSON.parse(localStorage.getItem(STORAGE_KEY)).selectedEraId")
         railsel = await pg.evaluate("(() => { const c = document.querySelector('#eraRail .era-card.ring-1'); return c && c.dataset.eraId; })()")
