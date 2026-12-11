@@ -351,6 +351,16 @@ if ERA_NAV_LIVE or not LIVE:
         "      bindEraNav(container);\n      container.querySelectorAll('.status-btn').forEach((btn) => {\n        btn.addEventListener('click', () => setBlockStatus(btn.dataset.blockId, btn.dataset.status));")
     rep('  </style>\n</head>', SRC('era_nav.css') + '  </style>\n</head>')
 
+# ---- In-site reader prototype, Era 1 only (added 2026-12-11 on staging only; John reviews before live). tools/reader.js + tools/reader.css add a
+# "Read here" button to each Era 1 reading card (Bible Gateway links unchanged) that opens the public-domain text from preview/scripture/*.json
+# (built by tools/scripture_fetch.py). Set READER_LIVE = True to include it in the live build (the JSON would then also need copying to /scripture/).
+READER_LIVE = False
+if (READER_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER'):  # TTS_NO_READER=1: staging without the reader (used by tools/seo_geo_test.py)
+    rep('    function renderEraDetail() {', SRC('reader.js') + '    function renderEraDetail() {')
+    rep('            ${linksHtml}\n', '            ${readerLinksHtml(b, linksHtml)}\n')
+    rep('                ${blocksHtml}\n', '                ${readerNoteHtml(era)}${blocksHtml}\n')
+    rep('  </style>\n</head>', SRC('reader.css') + '  </style>\n</head>')
+
 # ---- canon filter (tools/canon_build.py, docs/CANON_FILTER.md): in both builds since the live release of 2026-12-10 (John approved [pt63u])
 sys.path.insert(0, TOOLS)
 import canon_build
