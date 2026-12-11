@@ -351,12 +351,24 @@ if ERA_NAV_LIVE or not LIVE:
         "      bindEraNav(container);\n      container.querySelectorAll('.status-btn').forEach((btn) => {\n        btn.addEventListener('click', () => setBlockStatus(btn.dataset.blockId, btn.dataset.status));")
     rep('  </style>\n</head>', SRC('era_nav.css') + '  </style>\n</head>')
 
-# ---- In-site reader prototype, Era 1 only (added 2026-12-11 on staging only; John reviews before live). tools/reader.js + tools/reader.css add a
-# "Read here" button to each Era 1 reading card (Bible Gateway links unchanged) that opens the public-domain text from preview/scripture/*.json
-# (built by tools/scripture_fetch.py). Set READER_LIVE = True to include it in the live build (the JSON would then also need copying to /scripture/).
+# ---- In-site reader, every reading block in all nine stops (Era 1 prototype added 2026-12-11; all stops the same day, John approved [pt118u];
+# staging only, John reviews before live). tools/reader.js + tools/reader.css add a full-width "Read here" button (and a clickable passage title)
+# to each reading card (the Bible Gateway / source links are kept, shown underneath) that opens the public-domain text from the bundles in
+# preview/scripture/*.json (built by tools/scripture_fetch.py). READER_INDEX (book slug -> [bundle, book name, chapters]) is read from those
+# bundles here. Set READER_LIVE = True to include it in the live build (the JSON would then also need copying to /scripture/).
 READER_LIVE = False
 if (READER_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER'):  # TTS_NO_READER=1: staging without the reader (used by tools/seo_geo_test.py)
-    rep('    function renderEraDetail() {', SRC('reader.js') + '    function renderEraDetail() {')
+    _sdir = os.path.join(REPO, 'preview', 'scripture'); _ridx = {}
+    for _f in sorted(os.listdir(_sdir)):
+        if not _f.endswith('.json'): continue
+        _d = json.load(open(os.path.join(_sdir, _f), encoding='utf-8'))
+        if 'books' not in _d: continue  # (old single-book files)
+        for _slug, _bk in _d['books'].items():
+            assert _slug not in _ridx, ('book in two bundles', _slug)
+            _ridx[_slug] = [_d['bundle'], _bk['book'], len(_bk['chapters'])]
+    assert len(_ridx) == 71, len(_ridx)
+    _reader_js = '    const READER_INDEX = ' + json.dumps(_ridx, ensure_ascii=False, separators=(',', ':')) + ';\n' + SRC('reader.js')
+    rep('    function renderEraDetail() {', _reader_js + '    function renderEraDetail() {')
     rep('            ${linksHtml}\n', '            ${readerLinksHtml(b, linksHtml)}\n')
     rep('                ${blocksHtml}\n', '                ${readerNoteHtml(era)}${blocksHtml}\n')
     rep('<p class="text-sm font-semibold text-stone-900">${b.ref}</p>', '<p class="text-sm font-semibold text-stone-900">${readerTitleHtml(b)}</p>')

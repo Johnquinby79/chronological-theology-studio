@@ -1,5 +1,5 @@
 
-    /* In-site reader prototype (Era 1; staging only until READER_LIVE = True) */
+    /* In-site reader (all stops; staging only until READER_LIVE = True) */
     .rdr-actions { display: flex; flex-direction: column; align-items: stretch; gap: 0.4rem; margin-top: 0.75rem; }
     .rdr-open { display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; box-sizing: border-box; min-height: 2.75rem; padding: 0.55rem 0.9rem; border-radius: 0.75rem; border: 1px solid #F7931A; background: #F7931A; color: #1c1917; font: inherit; font-size: 0.95rem; font-weight: 700; line-height: 1.2; cursor: pointer; transition: background-color 0.15s, border-color 0.15s; }
     .rdr-open:hover { background: #e8850d; border-color: #e8850d; }
@@ -56,4 +56,16 @@
       .rdr-title { font-size: 1.15rem; }
       .rdr-body { padding: 0.4rem 1rem 1.25rem; }
       .rdr-done { max-width: none; }
+    }
+    .rdr-books { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.6rem; }
+    .rdr-book { padding: 0.3rem 0.7rem; border-radius: 0.6rem; border: 1px solid #d6d3d1; background: #fff; color: #292524; font: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .rdr-book:hover { border-color: #F7931A; }
+    .rdr-book[aria-current="true"] { border-color: #F7931A; background: #F7931A; color: #1c1917; }
+    .rdr-omit em { color: #78716c; font-size: 0.85em; }
+    .rdr-next-row { display: flex; justify-content: flex-end; margin: 0.5rem 0 0.25rem; }
+    .rdr-next { min-height: 2.5rem; padding: 0.45rem 1rem; border-radius: 0.75rem; border: 1px solid #F7931A; background: #fff7ed; color: #1c1917; font: inherit; font-size: 0.875rem; font-weight: 700; cursor: pointer; }
+    .rdr-next:hover { background: #ffedd5; }
+    @media (max-width: 640px) {
+      .rdr-books { flex-wrap: nowrap; overflow-x: auto; margin: 0.5rem -0.9rem 0; padding: 0 0.9rem 0.15rem; }
+      .rdr-book { flex: none; white-space: nowrap; }
     }
