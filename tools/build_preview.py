@@ -288,12 +288,16 @@ if ICON_IN_BUILD:
     .tts-brand h1 { grid-column: 2; grid-row: 1; text-align: left; }
     .tts-brand p { grid-column: 1 / -1; grid-row: 2; text-align: center; margin-top: 0; }
     .tts-brand > div:first-child > div:last-child { grid-column: 1 / -1; grid-row: 3; justify-content: center; }
+    /* More space between the Reading pill and the "Report a possible error" link (staging only, John [pt101u]):
+       1.25 rem column gap on mobile, 2 rem from 640 px; 0.75 rem row gap if they wrap on narrow screens. */
+    .tts-brand > div:first-child > div:last-child { column-gap: 1.25rem; row-gap: 0.75rem; }
     .tts-tabbar nav { justify-content: center; }
     @media (min-width: 640px) {
       .tts-brand > div:first-child { padding-top: 1.75rem; padding-bottom: 1.5rem; }
       .tts-brand-book { width: 5.5rem; height: 5.5rem; }
       .tts-brand h1 { font-size: 3rem; }
       .tts-brand p { font-size: 1.05rem; }
+      .tts-brand > div:first-child > div:last-child { column-gap: 2rem; }
     }
 ''' + '  </style>\n</head>')
 

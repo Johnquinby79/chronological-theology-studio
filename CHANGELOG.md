@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-10
 
+### 6:33 PM CST: More space between the Reading pill and the Report link in the centred header (staging only, `/preview/`; John reviews before live)
+- **Change (John [pt101u], "just center it the way it is now but space the pill and the report a possible error out a bit more"):** the centred Option A header is kept exactly as in 44c2aa8; only the gap between the Reading pill ("Start: Era 1 · Genesis 1–11") and the "Report a possible error" link is widened, from 0.5 rem (8 px) to 2 rem (32 px) on desktop and 1.25 rem (20 px) on mobile. If the two wrap onto separate lines on very narrow screens (about 320 px), the vertical gap is 0.75 rem (12 px). The pair stays centred as a group.
+- **How:** CSS only, in the staging-only grey-header block of `tools/build_preview.py` (gated by `SITE_ICON_LIVE = False`): `column-gap` / `row-gap` on the pill and link container. `preview/index.html` rebuilt with the staging build; a `--live` build leaves `index.html` byte-identical.
+
 ### 6:09 PM CST: Centred grey header, Option A (staging only, `/preview/`; John reviews before live)
 - **Option A (John [pt97u], "Shouldnt this be centered?"):** in the grey brand row the orange book and the "Theology Timeline Studio" title sit together as a centred group (book left of title); the subtitle is centred beneath; the Reading pill and the "Report a possible error" link are centred on one line beneath that (on narrow screens they wrap and each line is centred). The nav tabs are centred, and each wrapped row is centred on mobile; the active tab keeps its orange underline.
 - **How:** CSS only, in the staging-only block of `tools/build_preview.py` (gated by `SITE_ICON_LIVE = False`). `display: contents` on the two wrapper `<div>`s lifts the book, `<h1>`, subtitle and controls into one grid on the brand row, so the DOM order and all ids are unchanged. The book `<div>` is excluded from `display: contents` so it keeps its 3.5 rem / 5.5 rem size.
