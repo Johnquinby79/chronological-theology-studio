@@ -5,6 +5,13 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-10
 
+### 8:11 PM CST: LIVE RELEASE: Previous era / Next era buttons at the bottom of each era's reading list (John approved publishing staging e0b08a0 [pt104u])
+- **Published to live (`index.html`, https://theologytimeline.com/):** the Previous era / Next era buttons exactly as they are on staging (e0b08a0). Each era's reading list ends with a smaller "← Previous era: <era>" button on the left and a prominent flat Bitcoin-orange #F7931A "Next era: <era> →" button on the right. On narrow cards, including phones, the buttons stack with Next full-width on top.
+- **Behaviour:** as on staging. A button selects the era the same way a click on the Chronological Rail does, so the rail's active card updates. The page then smooth-scrolls so the new era's header (the era intro) sits just below the sticky tab bar. Era 1 has no Previous button; Era 8 shows "You've reached the end of the reading plan.". No behaviour change from staging ([pt104u]: "go ahead and land on the header for the Eras intro to show and publish").
+- **How:** `ERA_NAV_LIVE = True` in `tools/build_preview.py`, then the `--live` build. `index.html` now differs from `preview/index.html` only in the staging-only parts: the "STAGING · " title prefix, the noindex tag and the staging banner.
+- **Tests:** `tools/era_nav_test.py` now runs the same full checks on the live page (it used to check that the buttons were absent on live). The full suite passed on both the local live page and local staging.
+- **Unchanged:** all reading content, reading progress, status buttons, localStorage keys other than the era choice the rail already saved, the header, icons and link preview.
+
 ### 7:52 PM CST: STAGING: Previous era / Next era buttons at the bottom of each era's reading list (`/preview/` only; John reviews before live)
 - **Why (John [t103u]):** after the last reading of an era, a visitor had to scroll back up to the Chronological Rail to reach the next era. This is most noticeable on mobile, where the reading list is at the very bottom of the page.
 - **What:** in the "1. Timeline & Reading Plan" tab, a nav row now follows the last reading in every era. A prominent Bitcoin-orange #F7931A **"Next era: <era> →"** button (dark text, flat, no gradient) and a smaller white **"← Previous era: <era>"** button. On wide cards they sit side by side (Previous left, Next right); on narrow screens such as phones they stack with Next on top at full width. The first era has no Previous button; the last era (Era 8) shows "You've reached the end of the reading plan." instead of Next.

@@ -340,7 +340,7 @@ rep("blockStatuses: buildDefaultBlockStatuses(), quizAnswers: {} };", "blockStat
 rep("      state.quizAnswers = {};\n      saveState();\n      resetConfirm", "      state.quizAnswers = {};\n      state.quizBatch = {};\n      saveState();\n      resetConfirm")
 # ---- Previous / Next era buttons at the bottom of each era's reading list (added 2026-12-10 on staging only; John reviews before live).
 # Set ERA_NAV_LIVE = True to include them (tools/era_nav.js + tools/era_nav.css) in the live build.
-ERA_NAV_LIVE = False
+ERA_NAV_LIVE = True
 if ERA_NAV_LIVE or not LIVE:
     rep('    function renderEraDetail() {', SRC('era_nav.js') + '    function renderEraDetail() {')
     rep('              <div class="mt-3.5 space-y-2.5">\n                ${blocksHtml}\n              </div>\n',

@@ -1,5 +1,5 @@
-# Previous / Next era buttons (staging; the live page must not have them until ERA_NAV_LIVE = True).
-# Usage: python3 tools/era_nav_test.py <url>   (staging copy: /preview/ ; live root: checks the buttons are absent)
+# Previous / Next era buttons, bottom of each era reading list (staging, and live since the LIVE RELEASE of 2026-12-10, ERA_NAV_LIVE = True).
+# Usage: python3 tools/era_nav_test.py <url>   (staging copy: /preview/ or the live root; the same checks run on both since the live release)
 import asyncio, sys, json
 from playwright.async_api import async_playwright
 URL = sys.argv[1]
@@ -21,8 +21,7 @@ async def run(b, vp, name, canon='protestant'):
     p = lambda s: f'[{name}/{canon}] {s}'
     ctx, pg, errs = await new_page(b, vp, canon)
     if not STAGING:
-        rec(p('live: no era navigation buttons'), await pg.locator('.era-nav').count() == 0)
-        rec(p('live: no console errors'), not errs, errs[:2]); await ctx.close(); return
+        rec(p('live: era navigation buttons present (live release 2026-12-10)'), await pg.locator('.era-nav').count() == 1, await pg.locator('.era-nav').count())
     ids = await pg.evaluate("ERAS.filter(e => e.blocks.length).map(e => e.id)")
     allids = await pg.evaluate("ERAS.map(e => e.id)")
     rec(p('rail lists the same eras (every era has readings in this canon)'), ids == allids and len(ids) == 9, ids)
