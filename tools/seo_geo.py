@@ -16,7 +16,7 @@ SITE_URL = 'https://theologytimeline.com/'
 SITE_NAME = 'Theology Timeline Studio'
 AUTHOR_NAME = 'John N. Quinby'
 DATE_MODIFIED = '2026-12-11'
-OG_IMAGE = SITE_URL + 'og-image.png'
+OG_IMAGE = SITE_URL + 'og-image.png?v=2'
 DOCS_URL = 'https://github.com/Johnquinby79/chronological-theology-studio/blob/main/docs/ACCURACY_STANDARD.md'
 LOGS_URL = 'https://github.com/Johnquinby79/chronological-theology-studio/tree/main/docs/verification'
 # Chapter totals per canon setting (same numbers tools/canon_test.py checks). The build fails if the data ever stops adding up to them.

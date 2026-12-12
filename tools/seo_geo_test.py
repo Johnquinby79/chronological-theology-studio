@@ -39,7 +39,7 @@ def check_static(raw, files, data):
     ws, lr = g.get('https://theologytimeline.com/#website', {}), g.get('https://theologytimeline.com/#study', {})
     rec('WebSite: type, name, alternateName, url, description, inLanguage', ws.get('@type') == 'WebSite' and ws.get('name') == 'Theology Timeline Studio' and ws.get('alternateName') == 'Theology Timeline Studio – Chronological Bible Study' and ws.get('url') == 'https://theologytimeline.com/' and ws.get('description', '').startswith('Free, non-denominational, chronological Bible study') and ws.get('inLanguage') == 'en')
     rec('WebSite: publisher and creator are Person John N. Quinby', all(ws.get(k) == {'@type': 'Person', 'name': 'John N. Quinby'} for k in ('publisher', 'creator')))
-    rec('WebSite: image og-image.png, and no logo property (not valid on WebSite)', ws.get('image') == 'https://theologytimeline.com/og-image.png' and 'logo' not in ws)
+    rec('WebSite: image og-image.png, and no logo property (not valid on WebSite)', ws.get('image') == 'https://theologytimeline.com/og-image.png?v=2' and 'logo' not in ws)
     rec('LearningResource: type, name, url, description, inLanguage, free', lr.get('@type') == 'LearningResource' and lr.get('name') == 'Theology Timeline Studio' and lr.get('url') == 'https://theologytimeline.com/' and lr.get('description') == ws.get('description') and lr.get('inLanguage') == 'en' and lr.get('isAccessibleForFree') is True)
     rec('LearningResource: learningResourceType, educationalUse, audience, about, dateModified', lr.get('learningResourceType') == 'Chronological Bible Study' and lr.get('educationalUse') == 'Self-study' and lr.get('audience', {}).get('@type') == 'EducationalAudience' and len(lr.get('about', [])) >= 1 and lr.get('dateModified') == '2026-12-11')
     stops = [n for n in j.get('@graph', []) if n.get('@id', '').startswith('https://theologytimeline.com/#stop-')]
@@ -186,7 +186,7 @@ async def main():
             hdr = urllib.request.urlopen(urllib.request.Request(BASE_URL, headers={'User-Agent': 'seo-geo-test'}), timeout=30).headers
             rec('live: no X-Robots-Tag header', 'x-robots-tag' not in {k.lower() for k in hdr.keys()}, dict(hdr).get('X-Robots-Tag'))
             rec('live: both Google verification tags still present', raw.count('name="google-site-verification"') == 2)
-            rec('live: og:image, twitter:card summary_large_image and icons still present', 'og:image" content="https://theologytimeline.com/og-image.png"' in raw and 'summary_large_image' in raw and 'rel="apple-touch-icon"' in raw)
+            rec('live: og:image, twitter:card summary_large_image and icons still present', 'og:image" content="https://theologytimeline.com/og-image.png?v=2"' in raw and 'summary_large_image' in raw and 'rel="apple-touch-icon"' in raw)
         data = json.loads(subprocess.run(['node', os.path.join(TOOLS, 'seo_geo_extract.js')], input=raw, capture_output=True, text=True, encoding='utf-8').stdout)
         from seo_geo import build_data
         data.update({k: v for k, v in build_data(raw).items() if k in ('canon_intro',)})

@@ -155,8 +155,8 @@ SITE_URL = 'https://theologytimeline.com/'
 # Added 2026-12-10 on staging only. Set SITE_ICON_LIVE = True to include the same tags (and the orange header badge) in the live build.
 SITE_ICON_LIVE = True
 ICON_IN_BUILD = SITE_ICON_LIVE or not LIVE
-OG_IMAGE = 'https://theologytimeline.com/og-image.png'
-OG_IMAGE_ALT = 'Theology Timeline Studio: an orange open-book icon beside the site name on a dark grey background'
+OG_IMAGE = 'https://theologytimeline.com/og-image.png?v=2'
+OG_IMAGE_ALT = 'Theology Timeline Studio: an orange open-book icon above the site name on a dark grey background'
 ICON_LINKS = '\n'.join([
     '  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />',
     '  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />',
