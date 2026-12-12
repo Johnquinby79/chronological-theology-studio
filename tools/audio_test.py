@@ -1,4 +1,4 @@
-# Audio Reader test (staging; AUDIO_LIVE = False in tools/build_preview.py).
+# Audio Reader test (staging and live; AUDIO_LIVE = True in tools/build_preview.py since the live release of 2026-12-11).
 # Usage: python3 tools/audio_test.py <staging page URL> [<live page URL>]   e.g. https://theologytimeline.com/preview/  https://theologytimeline.com/
 # Checks: audio/manifest.json (9 eras + 57 blocks for Brian and Emma, every segment > 3 s), the 18 era MP3s (HTTP 200, audio/mpeg,
 # HTTP 206 range requests), the era lesson bar (play, voice toggle kept in localStorage, voice switch mid-segment), the Listen button on
@@ -8,7 +8,7 @@
 # Sections (tools/audio_build_extra.py): manifest "sections" (welcome 1, words 109, threads 5, lenses 9 for both voices), every section MP3
 # (200 / 206), the Listen buttons on Start Here, every Tradition Perspectives panel, every Key Word Study card and every Red Thread,
 # segment playback and end-stop, voice switch mid-clip, one clip at a time, canon skipping (Protestant: 1 Enoch stop skipped), 390 px.
-# With a live URL: the live page has no audio player.
+# With a live URL: the live page has the audio player and serves the same audio/manifest.json (AUDIO_LIVE = True since 2026-12-11).
 import asyncio, json, sys, urllib.request
 from playwright.async_api import async_playwright
 URL = sys.argv[1].rstrip('/') + '/'
@@ -307,7 +307,11 @@ async def run(b, man):
     rec('mobile: no console errors', not errs, errs[:5]); await ctx.close()
     if LIVE:
         ctx = await b.new_context(); pg = await ctx.new_page(); await pg.goto(LIVE); await pg.wait_for_timeout(600)
-        rec('live page has no audio player', await pg.evaluate("typeof AU === 'undefined' && !document.querySelector('.tts-au-bar, .tts-au-listen, .rdr-audio')"))
+        # AUDIO_LIVE = True (live release 2026-12-11, John approved [pt173u]): the live page has the audio player and its own audio/manifest.json
+        await pg.evaluate("document.getElementById('tab-timeline') && document.getElementById('tab-timeline').click()")
+        rec('live page has the audio player', await pg.evaluate("typeof AU !== 'undefined' && typeof audioEraBarHtml === 'function'"))
+        st, ct, body = http(LIVE.rstrip('/') + '/audio/manifest.json')
+        rec('live audio/manifest.json HTTP 200 and equals staging', st == 200 and json.loads(body) == man, st)
         await ctx.close()
 async def main():
     man = static_checks()

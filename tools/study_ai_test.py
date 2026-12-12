@@ -1,6 +1,6 @@
 # Study Guide AI test (staging): python3 tools/study_ai_test.py [preview URL] [live URL] [relay URL]
 # Checks the 3-tier panel on desktop and a 390 px phone, Tier 1 instant search (and the canon setting), the Tier 2 relay (CORS, status,
-# NOT_CONFIGURED or a live answer), Tier 3 launchers and the browser-only Groq key, and that the live page has no Study Guide AI.
+# NOT_CONFIGURED or a live answer), Tier 3 launchers and the browser-only Groq key, and that the live page has the Study Guide AI and its Q&A bank.
 import asyncio, json, sys, os, subprocess, urllib.request, urllib.error
 from playwright.async_api import async_playwright
 URL = sys.argv[1] if len(sys.argv) > 1 else 'https://theologytimeline.com/preview/'
@@ -125,11 +125,15 @@ async def page_checks(p, configured):
         check('canon ' + canon + ' 1 Maccabees block ' + ('shown' if expect else 'hidden'), has == expect, titles)
         check('canon ' + canon + ' label', canon[:5] in (await pg.inner_text('#saiCanon')).lower())
         await ctx.close()
-    # live page untouched
+    # live page (AI_CHAT_LIVE = True since the live release of 2026-12-11, John approved [pt173u]): has the Study Guide AI and its own Q&A bank
     ctx = await b.new_context(); pg = await ctx.new_page()
     await pg.goto(LIVE, wait_until='networkidle'); await pg.wait_for_timeout(500)
-    check('live page has no Study Guide AI', await pg.locator('#studyAiSection').count() == 0)
-    check('live page keeps Live Chat Companion', await pg.locator('text=Live Chat Companion').count() >= 1)
+    check('live page has Study Guide AI', await pg.locator('#studyAiSection').count() == 1)
+    try:
+        bank = json.loads(urllib.request.urlopen(urllib.request.Request(LIVE + ('' if LIVE.endswith('/') else '/') + 'study-ai/qa-bank.json', headers={'User-Agent': 'tts-test'}), timeout=30).read())
+        check('live study-ai/qa-bank.json has items', len(bank.get('items', [])) > 0, len(bank.get('items', [])))
+    except Exception as e:
+        check('live study-ai/qa-bank.json fetch', False, e)
     await ctx.close(); await b.close()
 
 def live_bytes():
