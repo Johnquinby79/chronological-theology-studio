@@ -9,7 +9,7 @@
 # (the existing "brian" / "emma" era entries are kept as they are). Parts that the canon filter can hide (thread stops whose
 # ref is in CANON_THREAD_BOOK, word-study lines with a "bk") are listed per segment in "skip" with their canon book, so the
 # player skips them when the reader's canon does not include that book.
-#   python3 tools/audio_build_extra.py [--texts] [--work=<dir>] [--edge-tts=<path>]
+#   python3 tools/audio_build_extra.py [--texts] [--only=<section>] [--work=<dir>] [--edge-tts=<path>]
 import json, os, re, subprocess, sys
 TOOLS = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, TOOLS)
 import audio_build as AB
@@ -56,6 +56,91 @@ LINE_LABEL = {'says': 'The text says', 'tn': 'Translation note', 'silent': 'The 
 def tagtxt(tags, tag):
     t = tags.get(tag, {}).get('text', '')
     return re.sub(r'\s*·\s*', ', ', t.replace('&amp;', 'and'))
+# Lexicon line of each Key Word Study (John, 2026-12-11): only the definitions inside the quotation marks of the card's
+# lexicon field are spoken, without Strong's codes, transliterations or derivation notes; quoted KJV rendering lists are left out.
+# One definition: "Lexicon: <def>."; a compound / several words: "Lexicon: <def1>; <def2>."; a root introduced by "from ...":
+# "Lexicon: <def1>. Root meaning: <def2>."  Abbreviations inside the quotes: i.e. -> that is, e.g. -> for example, etc. -> and so on.
+import re
+ROOT_PRE = re.compile(r"\bfrom\b|\bderived from\b|\bderives\b", re.I)
+DROP_PRE = re.compile(r"KJV", re.I)
+HEB = r"[\u0590-\u05FF\u0370-\u03FF\u1F00-\u1FFF]+"
+CODE = r"\b[HG]\d{1,5}\b"
+BOILER = re.compile(r"\b(?:from|of|origin|derivation|derived|compound|derivative|reduplicated|form|present|participle|imperative|feminine|contraction|corresponding|same|neuter|plural|presumed|and|or|a|the|middle|voice|with|pronominal|suffix|as|Hebrew|Chaldee|Chaldean|Greek|Aramaic)\b", re.I)
+def quotes(lex):
+    out = []; depth = 0; start = None
+    for i, c in enumerate(lex):
+        if c == "“":
+            if depth == 0: start = i
+            depth += 1
+        elif c == "”" and depth:
+            depth -= 1
+            if depth == 0: out.append((start, i + 1, lex[start + 1:i].replace("“", "").replace("”", "")))
+    if depth and start is not None:
+        out.append((start, len(lex), lex[start + 1:].replace("“", "").replace("”", "")))
+    return out
+def _clean_def(q):
+    q = re.sub(r";?\s*\bwhile\s+[HG]\d{1,5}\b.*$", "", q)
+    q = re.sub(HEB, "", q)
+    q = re.sub(r"\(([^()]*\b[HG]\d{1,5}[^()]*)\)", lambda m: "" if re.search(r"origin|suffix|pronominal", m.group(1)) else m.group(0), q)
+    q = re.sub(r"\(\s*\)", "", q)
+    m = re.match(r"^\s*(?:from|of)\b[^;]*;\s*(.+)$", q)
+    if m and re.search(CODE, q.split(";", 1)[0]): q = m.group(1)
+    q = re.sub(CODE, "", q)
+    q = re.sub(r"\bmiddle voice from\b.*$", "", q)
+    q = q.replace("…", ", ").replace("!", "")
+    q = re.sub(r"\bi\.e\b\.?", "that is", q)
+    q = re.sub(r"\be\.g\b\.?", "for example", q)
+    q = re.sub(r"\betc\b\.?", "and so on", q)
+    q = re.sub(r"\s+([,;:.?])", r"\1", q)
+    q = re.sub(r",(\s*,)+", ",", q)
+    q = re.sub(r",\s*\)", ")", q)
+    q = re.sub(r"\(\s*[,;]?\s*\)", "", q)
+    q = re.sub(r"\s+", " ", q).strip(" ,;:.")
+    if q.count("(") > q.count(")"): q += ")" * (q.count("(") - q.count(")"))
+    return q
+def _ref_only(q):
+    s = q.strip()
+    if re.search(CODE, s):
+        rest = re.sub(HEB, "", s)
+        rest = re.sub(CODE, "", rest)
+        rest = BOILER.sub("", rest)
+        if not re.search(r"[A-Za-z]", rest): return True
+    if re.match(r"^(?:feminine of|contraction|corresponding to|the same as|neuter plural|with a play upon)\b", s): return True
+    if re.fullmatch(r"of uncertain derivation|of \w+ derivation", s): return True
+    if re.match(r"^of \w+ origin", s) and not re.search(r"\((?:meaning\s+)?[a-z]", s): return True
+    return False
+def lexicon_spoken(lex):
+    if not lex: return ""
+    items = []; role = "main"; last = 0; pending_root = False
+    for (a, b, q) in quotes(lex):
+        pre = lex[last:a]; last = b
+        cont = re.fullmatch(r"\s*(?:and|,)?\s*", pre) is not None and bool(items)
+        if not cont:
+            if DROP_PRE.search(pre): role = "drop"
+            elif ROOT_PRE.search(pre): role = "root"
+            else: role = "root" if pending_root else "main"
+        r = role
+        if r != "drop":
+            if _ref_only(q):
+                mm = re.search(r"\((?:meaning\s+)?([^)]*)\)", q)
+                after = q[mm.end():].strip() if mm else ""
+                if mm and after and re.search(r"[a-z]", after): q = after
+                elif mm and re.search(r"origin", q) and not re.search(r"suffix", mm.group(1)) and re.search(r"[a-z]", BOILER.sub("", re.sub(CODE, "", mm.group(1)))) and not re.match(r"\s*(?:imperative|from|of)\b", mm.group(1)): q = mm.group(1)
+                else:
+                    if re.search(r"\b(?:from|of|feminine)\b", q): pending_root = True
+                    r = "drop"
+            elif re.match(r"^\s*(?:from|of)\b", q) and ";" in q and re.search(CODE, q): pending_root = True
+        if r != "drop":
+            c = _clean_def(q)
+            if c and not (items and items[-1][0] == c): items.append((c, r))
+        if not cont and r != "drop": pending_root = False
+    if not items: return ""
+    mains = [t for t, r in items if r == "main"]; roots = [t for t, r in items if r == "root"]
+    if not mains: mains, roots = roots, []
+    out = "Lexicon: " + "; ".join(mains) + "."
+    if roots: out += " Root meaning: " + "; ".join(roots) + "."
+    return out
+
 def build_segments(D):
     blockref = {b['id']: b['ref'] for e in D['eras'] for b in e['blocks']}
     eralabel = lambda eid: '400-Year Bridge' if eid == 'era-bridge' else 'Era ' + eid.replace('era-', '')
@@ -67,6 +152,8 @@ def build_segments(D):
             head = f"{w['term']}. {LANG.get(w['lang'], 'Hebrew')}, {eralabel(eid)}. In the NLT: {w['nlt']}."
             if w.get('block') and blockref.get(w['block']): head += ' Reading: ' + E_(blockref[w['block']])
             parts = [(say(head), None)]; prev = None
+            lx = lexicon_spoken(w.get('lex'))
+            if lx: parts.append((say(lx), None))
             for l in w['lines']:
                 lab = LINE_LABEL.get(l['t'], 'The text says')
                 pre = (lab + ': ') if l['t'] != prev else ''
@@ -108,13 +195,17 @@ def main():
     AB.run(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', f'anullsrc=r={AB.SR}:cl=mono', '-t', str(AB.GAP), '-c:a', 'pcm_s16le', sil])
     gapd = AB.dur(sil)
     man = json.load(open(os.path.join(OUTDIR, 'manifest.json'), encoding='utf-8'))
+    OLD_SECTIONS = json.loads(json.dumps(man.get('sections', {})))
     man['sections'] = {}; texts = {}
+    ONLY = next((a[7:] for a in sys.argv[1:] if a.startswith('--only=')), None)  # --only=words: rebuild one section
     # speak every part first, 20 at a time (edge-tts is network bound); AB.tts caches each part's WAV by its text
     from concurrent.futures import ThreadPoolExecutor
-    jobs = [(vk, 'x__' + sec + '__' + sid.replace('/', '_') + '__' + str(pi), text) for sec, segs in secs.items() for vk in AB.VOICES for sid, _, parts in segs for pi, (text, _) in enumerate(parts)]
+    jobs = [(vk, 'x__' + sec + '__' + sid.replace('/', '_') + '__' + str(pi), text) for sec, segs in secs.items() if not ONLY or sec == ONLY for vk in AB.VOICES for sid, _, parts in segs for pi, (text, _) in enumerate(parts)]
     with ThreadPoolExecutor(20) as ex: list(ex.map(lambda j: AB.tts(*j), jobs))
     print('spoken', len(jobs), 'parts', flush=True)
     for sec, segs in secs.items():
+        if ONLY and sec != ONLY:
+            man['sections'][sec] = OLD_SECTIONS[sec]; continue
         man['sections'][sec] = {}
         for vk in AB.VOICES:
             # speak every part, then pack segments in order into sprites of at most MAX_BYTES
@@ -160,7 +251,7 @@ def main():
             for sid, sg in x[vk]['segments'].items():
                 assert sg['duration'] > 3.0 and sg['end'] > sg['start'] and sg['end'] <= x[vk]['files'][sg['file']]['duration'] + 0.05, (sec, sid, sg)
     json.dump(man, open(os.path.join(OUTDIR, 'manifest.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    json.dump(texts, open(os.path.join(AB.WORK, 'spoken_texts_extra.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump(texts, open(os.path.join(AB.WORK, 'spoken_texts_extra' + ('_' + ONLY if ONLY else '') + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('manifest ok', {k: len(v['brian']['segments']) for k, v in man['sections'].items()})
 if __name__ == '__main__':
     main()

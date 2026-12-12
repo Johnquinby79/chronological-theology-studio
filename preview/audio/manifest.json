@@ -883,16 +883,20 @@
    "brian": {
     "files": {
      "audio/words-1-brian.mp3": {
-      "duration": 1863.96,
-      "bytes": 14911872
+      "duration": 1842.048,
+      "bytes": 14736576
      },
      "audio/words-2-brian.mp3": {
-      "duration": 1872.144,
-      "bytes": 14977344
+      "duration": 1856.16,
+      "bytes": 14849472
      },
      "audio/words-3-brian.mp3": {
-      "duration": 1772.112,
-      "bytes": 14177088
+      "duration": 1843.08,
+      "bytes": 14744832
+     },
+     "audio/words-4-brian.mp3": {
+      "duration": 940.488,
+      "bytes": 7524096
      }
     },
     "segments": {
@@ -900,565 +904,565 @@
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Tselem",
       "start": 0.0,
-      "end": 42.642,
-      "duration": 42.642
+      "end": 53.888,
+      "duration": 53.888
      },
      "era-1/w02": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Berit",
-      "start": 42.992,
-      "end": 93.4,
-      "duration": 50.408
+      "start": 54.238,
+      "end": 121.508,
+      "duration": 67.27
      },
      "era-1/w03": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Tohu and bohu",
-      "start": 93.75,
-      "end": 142.32,
-      "duration": 48.57
+      "start": 121.858,
+      "end": 185.634,
+      "duration": 63.776
      },
      "era-1/w04": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Ruach",
-      "start": 142.67,
-      "end": 194.288,
-      "duration": 51.618
+      "start": 185.984,
+      "end": 252.136,
+      "duration": 66.152
      },
      "era-1/w05": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Raqia",
-      "start": 194.638,
-      "end": 231.29,
-      "duration": 36.652
+      "start": 252.486,
+      "end": 296.688,
+      "duration": 44.202
      },
      "era-1/w06": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Shabat",
-      "start": 231.64,
-      "end": 278.458,
-      "duration": 46.818
+      "start": 297.038,
+      "end": 351.55,
+      "duration": 54.512
      },
      "era-1/w07": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Qadash",
-      "start": 278.808,
-      "end": 315.594,
-      "duration": 36.786
+      "start": 351.9,
+      "end": 397.724,
+      "duration": 45.824
      },
      "era-1/w08": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Toledot",
-      "start": 315.944,
-      "end": 367.908,
-      "duration": 51.964
+      "start": 398.074,
+      "end": 457.756,
+      "duration": 59.682
      },
      "era-1/w09": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Adam and adamah",
-      "start": 368.258,
-      "end": 417.682,
-      "duration": 49.424
+      "start": 458.106,
+      "end": 521.488,
+      "duration": 63.382
      },
      "era-1/w10": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Abad and shamar",
-      "start": 418.032,
-      "end": 472.304,
-      "duration": 54.272
+      "start": 521.838,
+      "end": 588.772,
+      "duration": 66.934
      },
      "era-1/w11": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Arum",
-      "start": 472.654,
-      "end": 517.384,
-      "duration": 44.73
+      "start": 589.122,
+      "end": 644.93,
+      "duration": 55.808
      },
      "era-1/w12": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Teshuqah",
-      "start": 517.734,
-      "end": 578.016,
-      "duration": 60.282
+      "start": 645.28,
+      "end": 708.216,
+      "duration": 62.936
      },
      "era-1/w13": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Qanah",
-      "start": 578.366,
-      "end": 633.704,
-      "duration": 55.338
+      "start": 708.566,
+      "end": 773.806,
+      "duration": 65.24
      },
      "era-1/w14": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Nephilim",
-      "start": 634.054,
-      "end": 686.694,
-      "duration": 52.64
+      "start": 774.156,
+      "end": 831.634,
+      "duration": 57.478
      },
      "era-1/w15": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Chen",
-      "start": 687.044,
-      "end": 733.238,
-      "duration": 46.194
+      "start": 831.984,
+      "end": 886.616,
+      "duration": 54.632
      },
      "era-1/w16": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Tamim",
-      "start": 733.588,
-      "end": 784.524,
-      "duration": 50.936
+      "start": 886.966,
+      "end": 949.46,
+      "duration": 62.494
      },
      "era-1/w17": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Tevah",
-      "start": 784.874,
-      "end": 827.022,
-      "duration": 42.148
+      "start": 949.81,
+      "end": 994.18,
+      "duration": 44.37
      },
      "era-1/w18": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Kapar",
-      "start": 827.372,
-      "end": 879.844,
-      "duration": 52.472
+      "start": 994.53,
+      "end": 1056.64,
+      "duration": 62.11
      },
      "era-1/w19": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Nichoach",
-      "start": 880.194,
-      "end": 929.988,
-      "duration": 49.794
+      "start": 1056.99,
+      "end": 1118.174,
+      "duration": 61.184
      },
      "era-1/w20": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Qeshet",
-      "start": 930.338,
-      "end": 986.986,
-      "duration": 56.648
+      "start": 1118.524,
+      "end": 1177.394,
+      "duration": 58.87
      },
      "era-1/w21": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Satan",
-      "start": 987.336,
-      "end": 1033.722,
-      "duration": 46.386
+      "start": 1177.744,
+      "end": 1231.992,
+      "duration": 54.248
      },
      "era-1/w22": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Goel",
-      "start": 1034.072,
-      "end": 1091.488,
-      "duration": 57.416
+      "start": 1232.342,
+      "end": 1301.1,
+      "duration": 68.758
      },
      "era-1/w23": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Chesed",
-      "start": 1091.838,
-      "end": 1146.792,
-      "duration": 54.954
+      "start": 1301.45,
+      "end": 1367.362,
+      "duration": 65.912
      },
      "era-1/w24": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Sullam",
-      "start": 1147.142,
-      "end": 1182.416,
-      "duration": 35.274
+      "start": 1367.712,
+      "end": 1405.952,
+      "duration": 38.24
      },
      "era-1/w25": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Yisrael",
-      "start": 1182.766,
-      "end": 1222.826,
-      "duration": 40.06
+      "start": 1406.302,
+      "end": 1450.624,
+      "duration": 44.322
      },
      "era-1/w26": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Sheol",
-      "start": 1223.176,
-      "end": 1282.498,
-      "duration": 59.322
+      "start": 1450.974,
+      "end": 1519.43,
+      "duration": 68.456
      },
      "era-2/w01": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Torah",
-      "start": 1282.848,
-      "end": 1328.706,
-      "duration": 45.858
+      "start": 1519.78,
+      "end": 1578.588,
+      "duration": 58.808
      },
      "era-2/w02": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Goel",
-      "start": 1329.056,
-      "end": 1381.888,
-      "duration": 52.832
+      "start": 1578.938,
+      "end": 1642.896,
+      "duration": 63.958
      },
      "era-2/w03": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Kavod",
-      "start": 1382.238,
-      "end": 1442.342,
-      "duration": 60.104
+      "start": 1643.246,
+      "end": 1717.812,
+      "duration": 74.566
      },
      "era-2/w04": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Mishkan",
-      "start": 1442.692,
-      "end": 1491.694,
-      "duration": 49.002
+      "start": 1718.162,
+      "end": 1775.746,
+      "duration": 57.584
      },
      "era-2/w05": {
       "file": "audio/words-1-brian.mp3",
       "title": "Key word: Pesach",
-      "start": 1492.044,
-      "end": 1544.022,
-      "duration": 51.978
+      "start": 1776.096,
+      "end": 1841.984,
+      "duration": 65.888
      },
      "era-2/w06": {
-      "file": "audio/words-1-brian.mp3",
+      "file": "audio/words-2-brian.mp3",
       "title": "Key word: Man (manna)",
-      "start": 1544.372,
-      "end": 1588.526,
-      "duration": 44.154
+      "start": 0.0,
+      "end": 51.032,
+      "duration": 51.032
      },
      "era-2/w07": {
-      "file": "audio/words-1-brian.mp3",
+      "file": "audio/words-2-brian.mp3",
       "title": "Key word: Yovel",
-      "start": 1588.876,
-      "end": 1639.27,
-      "duration": 50.394
+      "start": 51.382,
+      "end": 115.422,
+      "duration": 64.04
      },
      "era-2/w08": {
-      "file": "audio/words-1-brian.mp3",
+      "file": "audio/words-2-brian.mp3",
       "title": "Key word: Ger",
-      "start": 1639.62,
-      "end": 1691.046,
-      "duration": 51.426
+      "start": 115.772,
+      "end": 174.1,
+      "duration": 58.328
      },
      "era-2/w09": {
-      "file": "audio/words-1-brian.mp3",
+      "file": "audio/words-2-brian.mp3",
       "title": "Key word: Nazir",
-      "start": 1691.396,
-      "end": 1734.998,
-      "duration": 43.602
+      "start": 174.45,
+      "end": 231.602,
+      "duration": 57.152
      },
      "era-2/w10": {
-      "file": "audio/words-1-brian.mp3",
+      "file": "audio/words-2-brian.mp3",
       "title": "Key word: Nachash",
-      "start": 1735.348,
-      "end": 1779.982,
-      "duration": 44.634
+      "start": 231.952,
+      "end": 284.616,
+      "duration": 52.664
      },
      "era-2/w11": {
-      "file": "audio/words-1-brian.mp3",
+      "file": "audio/words-2-brian.mp3",
       "title": "Key word: Shema",
-      "start": 1780.332,
-      "end": 1820.382,
-      "duration": 40.05
+      "start": 284.966,
+      "end": 334.246,
+      "duration": 49.28
      },
      "era-2/w12": {
-      "file": "audio/words-1-brian.mp3",
+      "file": "audio/words-2-brian.mp3",
       "title": "Key word: Tiqvah",
-      "start": 1820.732,
-      "end": 1863.902,
-      "duration": 43.17
+      "start": 334.596,
+      "end": 389.948,
+      "duration": 55.352
      },
      "era-2/w13": {
       "file": "audio/words-2-brian.mp3",
       "title": "Key word: Shaphat",
-      "start": 0.0,
-      "end": 43.41,
-      "duration": 43.41
+      "start": 390.298,
+      "end": 442.05,
+      "duration": 51.752
      },
      "era-2/w14": {
       "file": "audio/words-2-brian.mp3",
       "title": "Key word: Yashar",
-      "start": 43.76,
-      "end": 109.216,
-      "duration": 65.456
+      "start": 442.4,
+      "end": 512.766,
+      "duration": 70.366
      },
      "era-2/w15": {
       "file": "audio/words-2-brian.mp3",
       "title": "Key word: Nokri",
-      "start": 109.566,
-      "end": 158.386,
-      "duration": 48.82
+      "start": 513.116,
+      "end": 576.854,
+      "duration": 63.738
      },
      "era-3/w01": {
       "file": "audio/words-2-brian.mp3",
       "title": "Key word: Mashiach",
-      "start": 158.736,
-      "end": 224.576,
-      "duration": 65.84
+      "start": 577.204,
+      "end": 659.738,
+      "duration": 82.534
      },
      "era-3/w02": {
       "file": "audio/words-2-brian.mp3",
       "title": "Key word: Hevel",
-      "start": 224.926,
-      "end": 277.182,
-      "duration": 52.256
+      "start": 660.088,
+      "end": 720.878,
+      "duration": 60.79
      },
      "era-3/w03": {
       "file": "audio/words-2-brian.mp3",
       "title": "Key word: Ichabod",
-      "start": 277.532,
-      "end": 325.118,
-      "duration": 47.586
+      "start": 721.228,
+      "end": 781.644,
+      "duration": 60.416
      },
      "era-3/w04": {
       "file": "audio/words-2-brian.mp3",
       "title": "Key word: Ebenezer",
-      "start": 325.468,
-      "end": 358.558,
-      "duration": 33.09
+      "start": 781.994,
+      "end": 822.106,
+      "duration": 40.112
      },
      "era-3/w05": {
       "file": "audio/words-2-brian.mp3",
       "title": "Key word: Nabal",
-      "start": 358.908,
-      "end": 397.6,
-      "duration": 38.692
+      "start": 822.456,
+      "end": 868.698,
+      "duration": 46.242
      },
      "era-3/w06": {
       "file": "audio/words-2-brian.mp3",
       "title": "Key word: Roʿeh (“shepherd”)",
-      "start": 397.95,
-      "end": 454.046,
-      "duration": 56.096
+      "start": 869.048,
+      "end": 930.414,
+      "duration": 61.366
      },
      "era-3/w07": {
       "file": "audio/words-2-brian.mp3",
       "title": "Key word: Aron (“ark”)",
-      "start": 454.396,
-      "end": 492.19,
-      "duration": 37.794
+      "start": 930.764,
+      "end": 970.78,
+      "duration": 40.016
      },
      "era-3/w08": {
       "file": "audio/words-2-brian.mp3",
       "title": "Key word: Selah",
-      "start": 492.54,
-      "end": 537.38,
-      "duration": 44.84
+      "start": 971.13,
+      "end": 1021.336,
+      "duration": 50.206
      },
      "era-3/w09": {
       "file": "audio/words-2-brian.mp3",
       "title": "Key word: Bara (“create”)",
-      "start": 537.73,
-      "end": 583.876,
-      "duration": 46.146
+      "start": 1021.686,
+      "end": 1071.998,
+      "duration": 50.312
      },
      "era-3/w10": {
       "file": "audio/words-2-brian.mp3",
       "title": "Key word: Absalom",
-      "start": 584.226,
-      "end": 630.684,
-      "duration": 46.458
+      "start": 1072.348,
+      "end": 1127.796,
+      "duration": 55.448
      },
      "era-3/w11": {
       "file": "audio/words-2-brian.mp3",
       "title": "Key word: Shelomoh (Solomon)",
-      "start": 631.034,
-      "end": 680.828,
-      "duration": 49.794
+      "start": 1128.146,
+      "end": 1183.93,
+      "duration": 55.784
      },
      "era-3/w12": {
       "file": "audio/words-2-brian.mp3",
       "title": "Key word: Dod (“beloved”) and David",
-      "start": 681.178,
-      "end": 722.428,
-      "duration": 41.25
+      "start": 1184.28,
+      "end": 1237.496,
+      "duration": 53.216
      },
      "era-3/w13": {
       "file": "audio/words-2-brian.mp3",
       "title": "Key word: Chokmah (“wisdom”)",
-      "start": 722.778,
-      "end": 765.636,
-      "duration": 42.858
+      "start": 1237.846,
+      "end": 1285.038,
+      "duration": 47.192
      },
      "era-3/w14": {
       "file": "audio/words-2-brian.mp3",
       "title": "Key word: Mashal (“proverb”)",
-      "start": 765.986,
-      "end": 817.1,
-      "duration": 51.114
+      "start": 1285.388,
+      "end": 1348.252,
+      "duration": 62.864
      },
      "era-4/w01": {
       "file": "audio/words-2-brian.mp3",
       "title": "Key word: Mishpat & Tsedaqah",
-      "start": 817.45,
-      "end": 895.482,
-      "duration": 78.032
+      "start": 1348.602,
+      "end": 1447.096,
+      "duration": 98.494
      },
      "era-4/w02": {
       "file": "audio/words-2-brian.mp3",
       "title": "Key word: Chesed",
-      "start": 895.832,
-      "end": 953.21,
-      "duration": 57.378
+      "start": 1447.446,
+      "end": 1511.198,
+      "duration": 63.752
      },
      "era-4/w03": {
       "file": "audio/words-2-brian.mp3",
       "title": "Key word: Navi (“prophet”)",
-      "start": 953.56,
-      "end": 1008.514,
-      "duration": 54.954
+      "start": 1511.548,
+      "end": 1574.844,
+      "duration": 63.296
      },
      "era-4/w04": {
       "file": "audio/words-2-brian.mp3",
       "title": "Key word: Immanuel",
-      "start": 1008.864,
-      "end": 1051.962,
-      "duration": 43.098
+      "start": 1575.194,
+      "end": 1625.794,
+      "duration": 50.6
      },
      "era-4/w05": {
       "file": "audio/words-2-brian.mp3",
       "title": "Key word: Shear-jashub",
-      "start": 1052.312,
-      "end": 1089.492,
-      "duration": 37.18
+      "start": 1626.144,
+      "end": 1670.226,
+      "duration": 44.082
      },
      "era-4/w06": {
       "file": "audio/words-2-brian.mp3",
       "title": "Key word: Lo-ruhamah and Lo-ammi",
-      "start": 1089.842,
-      "end": 1154.698,
-      "duration": 64.856
+      "start": 1670.576,
+      "end": 1739.694,
+      "duration": 69.118
      },
      "era-4/w07": {
       "file": "audio/words-2-brian.mp3",
       "title": "Key word: Nacham (“relent”)",
-      "start": 1155.048,
-      "end": 1200.138,
-      "duration": 45.09
+      "start": 1740.044,
+      "end": 1797.316,
+      "duration": 57.272
      },
      "era-4/w08": {
       "file": "audio/words-2-brian.mp3",
       "title": "Key word: Nehushtan",
-      "start": 1200.488,
-      "end": 1253.114,
-      "duration": 52.626
+      "start": 1797.666,
+      "end": 1856.09,
+      "duration": 58.424
      },
      "era-4/w09": {
-      "file": "audio/words-2-brian.mp3",
+      "file": "audio/words-3-brian.mp3",
       "title": "Key word: Hephzibah and Beulah",
-      "start": 1253.464,
-      "end": 1300.964,
-      "duration": 47.5
+      "start": 0.0,
+      "end": 54.234,
+      "duration": 54.234
      },
      "era-4/w10": {
-      "file": "audio/words-2-brian.mp3",
+      "file": "audio/words-3-brian.mp3",
       "title": "Key word: Ebed (“servant”)",
-      "start": 1301.314,
-      "end": 1347.652,
-      "duration": 46.338
+      "start": 54.584,
+      "end": 103.888,
+      "duration": 49.304
      },
      "era-4/w11": {
-      "file": "audio/words-2-brian.mp3",
+      "file": "audio/words-3-brian.mp3",
       "title": "Key word: Shuv (“return”)",
-      "start": 1348.002,
-      "end": 1402.932,
-      "duration": 54.93
+      "start": 104.238,
+      "end": 168.758,
+      "duration": 64.52
      },
      "era-4/w12": {
-      "file": "audio/words-2-brian.mp3",
+      "file": "audio/words-3-brian.mp3",
       "title": "Key word: Shaqed (“almond”)",
-      "start": 1403.282,
-      "end": 1456.22,
-      "duration": 52.938
+      "start": 169.108,
+      "end": 234.18,
+      "duration": 65.072
      },
      "era-4/w13": {
-      "file": "audio/words-2-brian.mp3",
+      "file": "audio/words-3-brian.mp3",
       "title": "Key word: Qayits and Qets",
-      "start": 1456.57,
-      "end": 1502.39,
-      "duration": 45.82
+      "start": 234.53,
+      "end": 289.988,
+      "duration": 55.458
      },
      "era-5/w01": {
-      "file": "audio/words-2-brian.mp3",
+      "file": "audio/words-3-brian.mp3",
       "title": "Key word: Bar Enash (Aramaic)",
-      "start": 1502.74,
-      "end": 1570.668,
-      "duration": 67.928
+      "start": 290.338,
+      "end": 363.44,
+      "duration": 73.102
      },
      "era-5/w02": {
-      "file": "audio/words-2-brian.mp3",
+      "file": "audio/words-3-brian.mp3",
       "title": "Key word: Raz and Gelah (“mystery,” “reveal”)",
-      "start": 1571.018,
-      "end": 1618.772,
-      "duration": 47.754
+      "start": 363.79,
+      "end": 421.926,
+      "duration": 58.136
      },
      "era-5/w03": {
-      "file": "audio/words-2-brian.mp3",
+      "file": "audio/words-3-brian.mp3",
       "title": "Key word: Mene, Tekel, Peres",
-      "start": 1619.122,
-      "end": 1681.78,
-      "duration": 62.658
+      "start": 422.276,
+      "end": 492.796,
+      "duration": 70.52
      },
      "era-5/w04": {
-      "file": "audio/words-2-brian.mp3",
+      "file": "audio/words-3-brian.mp3",
       "title": "Key word: Eikhah (“how”)",
-      "start": 1682.13,
-      "end": 1725.372,
-      "duration": 43.242
+      "start": 493.146,
+      "end": 540.746,
+      "duration": 47.6
      },
      "era-5/w05": {
-      "file": "audio/words-2-brian.mp3",
+      "file": "audio/words-3-brian.mp3",
       "title": "Key word: Hadassah and Esther",
-      "start": 1725.722,
-      "end": 1762.23,
-      "duration": 36.508
+      "start": 541.096,
+      "end": 583.762,
+      "duration": 42.666
      },
      "era-5/w06": {
-      "file": "audio/words-2-brian.mp3",
+      "file": "audio/words-3-brian.mp3",
       "title": "Key word: Pur (“lot”)",
-      "start": 1762.58,
-      "end": 1816.3,
-      "duration": 53.72
+      "start": 584.112,
+      "end": 643.126,
+      "duration": 59.014
      },
      "era-5/w07": {
-      "file": "audio/words-2-brian.mp3",
+      "file": "audio/words-3-brian.mp3",
       "title": "Key word: Tsemach (“Branch”)",
-      "start": 1816.65,
-      "end": 1872.074,
-      "duration": 55.424
+      "start": 643.476,
+      "end": 705.082,
+      "duration": 61.606
      },
      "era-5/w08": {
       "file": "audio/words-3-brian.mp3",
       "title": "Key word: Malachi (“my messenger”)",
-      "start": 0.0,
-      "end": 43.362,
-      "duration": 43.362
+      "start": 705.432,
+      "end": 762.848,
+      "duration": 57.416
      },
      "era-5/w09": {
       "file": "audio/words-3-brian.mp3",
       "title": "Key word: Hallelu-Yah",
-      "start": 43.712,
-      "end": 94.754,
-      "duration": 51.042
+      "start": 763.198,
+      "end": 822.078,
+      "duration": 58.88
      },
      "era-5/w10": {
       "file": "audio/words-3-brian.mp3",
       "title": "Key word: Chashmal (“amber”)",
-      "start": 95.104,
-      "end": 143.626,
-      "duration": 48.522
+      "start": 822.428,
+      "end": 875.86,
+      "duration": 53.432
      },
      "era-bridge/w01": {
       "file": "audio/words-3-brian.mp3",
       "title": "Key word: Synagōgē (“synagogue,” “gathering”)",
-      "start": 143.976,
-      "end": 193.568,
-      "duration": 49.592
+      "start": 876.21,
+      "end": 940.768,
+      "duration": 64.558
      },
      "era-bridge/w02": {
       "file": "audio/words-3-brian.mp3",
       "title": "Key word: Enkainia (“Dedication”)",
-      "start": 193.918,
-      "end": 286.704,
-      "duration": 92.786,
+      "start": 941.118,
+      "end": 1042.294,
+      "duration": 101.176,
       "skip": [
        {
-        "start": 247.004,
-        "end": 266.794,
+        "start": 1002.594,
+        "end": 1022.384,
         "bk": "1mac"
        }
       ]
@@ -1466,221 +1470,225 @@
      "era-6/w01": {
       "file": "audio/words-3-brian.mp3",
       "title": "Key word: Euangelion (“good news,” “gospel”)",
-      "start": 287.054,
-      "end": 342.814,
-      "duration": 55.76
+      "start": 1042.644,
+      "end": 1104.466,
+      "duration": 61.822
      },
      "era-6/w02": {
       "file": "audio/words-3-brian.mp3",
       "title": "Key word: Metanoeō (“repent”)",
-      "start": 343.164,
-      "end": 392.238,
-      "duration": 49.074
+      "start": 1104.816,
+      "end": 1161.296,
+      "duration": 56.48
      },
      "era-6/w03": {
       "file": "audio/words-3-brian.mp3",
       "title": "Key word: Basileia tōn ouranōn (“kingdom of heaven”)",
-      "start": 392.588,
-      "end": 459.652,
-      "duration": 67.064
+      "start": 1161.646,
+      "end": 1242.02,
+      "duration": 80.374
      },
      "era-6/w04": {
       "file": "audio/words-3-brian.mp3",
       "title": "Key word: Logos (“Word”)",
-      "start": 460.002,
-      "end": 498.132,
-      "duration": 38.13
+      "start": 1242.37,
+      "end": 1296.186,
+      "duration": 53.816
      },
      "era-6/w05": {
       "file": "audio/words-3-brian.mp3",
       "title": "Key word: Amēn (“truly”)",
-      "start": 498.482,
-      "end": 548.18,
-      "duration": 49.698
+      "start": 1296.536,
+      "end": 1356.544,
+      "duration": 60.008
      },
      "era-6/w06": {
       "file": "audio/words-3-brian.mp3",
       "title": "Key word: Makarios (“blessed”)",
-      "start": 548.53,
-      "end": 595.924,
-      "duration": 47.394
+      "start": 1356.894,
+      "end": 1411.334,
+      "duration": 54.44
      },
      "era-6/w07": {
       "file": "audio/words-3-brian.mp3",
       "title": "Key word: Parabolē (“parable”)",
-      "start": 596.274,
-      "end": 657.506,
-      "duration": 61.232
+      "start": 1411.684,
+      "end": 1483.946,
+      "duration": 72.262
      },
      "era-6/w08": {
       "file": "audio/words-3-brian.mp3",
       "title": "Key word: Talitha koum and Ephphatha (Aramaic in Mark)",
-      "start": 657.856,
-      "end": 710.146,
-      "duration": 52.29
+      "start": 1484.296,
+      "end": 1545.768,
+      "duration": 61.472
      },
      "era-6/w09": {
       "file": "audio/words-3-brian.mp3",
       "title": "Key word: Mamōnas (“money,” “mammon”)",
-      "start": 710.496,
-      "end": 760.578,
-      "duration": 50.082
+      "start": 1546.118,
+      "end": 1606.918,
+      "duration": 60.8
      },
      "era-6/w10": {
       "file": "audio/words-3-brian.mp3",
       "title": "Key word: Hōsanna",
-      "start": 760.928,
-      "end": 822.842,
-      "duration": 61.914
+      "start": 1607.268,
+      "end": 1677.188,
+      "duration": 69.92
      },
      "era-6/w11": {
       "file": "audio/words-3-brian.mp3",
       "title": "Key word: Abba (“Father”)",
-      "start": 823.192,
-      "end": 862.028,
-      "duration": 38.836
+      "start": 1677.538,
+      "end": 1720.108,
+      "duration": 42.57
      },
      "era-6/w12": {
       "file": "audio/words-3-brian.mp3",
       "title": "Key word: Eloi, Eloi, lema sabachthani",
-      "start": 862.378,
-      "end": 915.906,
-      "duration": 53.528
+      "start": 1720.458,
+      "end": 1779.664,
+      "duration": 59.206
      },
      "era-6/w13": {
       "file": "audio/words-3-brian.mp3",
       "title": "Key word: Rabbouni (“Teacher”)",
-      "start": 916.256,
-      "end": 974.138,
-      "duration": 57.882
+      "start": 1780.014,
+      "end": 1843.022,
+      "duration": 63.008
      },
      "era-7/w01": {
-      "file": "audio/words-3-brian.mp3",
+      "file": "audio/words-4-brian.mp3",
       "title": "Key word: Koinōnia (“fellowship,” “partnership”)",
-      "start": 974.488,
-      "end": 1023.706,
-      "duration": 49.218
+      "start": 0.0,
+      "end": 59.408,
+      "duration": 59.408
      },
      "era-7/w02": {
-      "file": "audio/words-3-brian.mp3",
+      "file": "audio/words-4-brian.mp3",
       "title": "Key word: Christianos (“Christian”)",
-      "start": 1024.056,
-      "end": 1062.556,
-      "duration": 38.5
+      "start": 59.758,
+      "end": 102.952,
+      "duration": 43.194
      },
      "era-7/w03": {
-      "file": "audio/words-3-brian.mp3",
+      "file": "audio/words-4-brian.mp3",
       "title": "Key word: Parousia (“coming,” “presence”)",
-      "start": 1062.906,
-      "end": 1115.868,
-      "duration": 52.962
+      "start": 103.302,
+      "end": 162.926,
+      "duration": 59.624
      },
      "era-7/w04": {
-      "file": "audio/words-3-brian.mp3",
+      "file": "audio/words-4-brian.mp3",
       "title": "Key word: Ekklēsia (“assembly,” “church”)",
-      "start": 1116.218,
-      "end": 1179.02,
-      "duration": 62.802
+      "start": 163.276,
+      "end": 234.78,
+      "duration": 71.504
      },
      "era-7/w05": {
-      "file": "audio/words-3-brian.mp3",
+      "file": "audio/words-4-brian.mp3",
       "title": "Key word: Pistis (“faith,” “faithfulness”)",
-      "start": 1179.37,
-      "end": 1237.9,
-      "duration": 58.53
+      "start": 235.13,
+      "end": 305.122,
+      "duration": 69.992
      },
      "era-7/w06": {
-      "file": "audio/words-3-brian.mp3",
+      "file": "audio/words-4-brian.mp3",
       "title": "Key word: Charis and Charisma (“grace,” “gift”)",
-      "start": 1238.25,
-      "end": 1273.044,
-      "duration": 34.794
+      "start": 305.472,
+      "end": 353.888,
+      "duration": 48.416
      },
      "era-7/w07": {
-      "file": "audio/words-3-brian.mp3",
+      "file": "audio/words-4-brian.mp3",
       "title": "Key word: Diakonos (“servant,” “deacon”)",
-      "start": 1273.394,
-      "end": 1328.602,
-      "duration": 55.208
+      "start": 354.238,
+      "end": 423.836,
+      "duration": 69.598
      },
      "era-7/w08": {
-      "file": "audio/words-3-brian.mp3",
+      "file": "audio/words-4-brian.mp3",
       "title": "Key word: Marana tha (Aramaic)",
-      "start": 1328.952,
-      "end": 1382.802,
-      "duration": 53.85
+      "start": 424.186,
+      "end": 488.562,
+      "duration": 64.376
      },
      "era-7/w09": {
-      "file": "audio/words-3-brian.mp3",
+      "file": "audio/words-4-brian.mp3",
       "title": "Key word: Apostolos (“apostle,” “messenger”)",
-      "start": 1383.152,
-      "end": 1442.68,
-      "duration": 59.528
+      "start": 488.912,
+      "end": 558.486,
+      "duration": 69.574
      },
      "era-7/w10": {
-      "file": "audio/words-3-brian.mp3",
+      "file": "audio/words-4-brian.mp3",
       "title": "Key word: Hagioi (“saints,” “holy ones”)",
-      "start": 1443.03,
-      "end": 1495.838,
-      "duration": 52.808
+      "start": 558.836,
+      "end": 621.882,
+      "duration": 63.046
      },
      "era-7/w11": {
-      "file": "audio/words-3-brian.mp3",
+      "file": "audio/words-4-brian.mp3",
       "title": "Key word: Presbyteros (“elder”)",
-      "start": 1496.188,
-      "end": 1532.062,
-      "duration": 35.874
+      "start": 622.232,
+      "end": 664.696,
+      "duration": 42.464
      },
      "era-8/w01": {
-      "file": "audio/words-3-brian.mp3",
+      "file": "audio/words-4-brian.mp3",
       "title": "Key word: Apokalypsis (“revelation”)",
-      "start": 1532.412,
-      "end": 1586.094,
-      "duration": 53.682
+      "start": 665.046,
+      "end": 721.406,
+      "duration": 56.36
      },
      "era-8/w02": {
-      "file": "audio/words-3-brian.mp3",
+      "file": "audio/words-4-brian.mp3",
       "title": "Key word: Martys (“witness”)",
-      "start": 1586.444,
-      "end": 1645.612,
-      "duration": 59.168
+      "start": 721.756,
+      "end": 790.274,
+      "duration": 68.518
      },
      "era-8/w03": {
-      "file": "audio/words-3-brian.mp3",
+      "file": "audio/words-4-brian.mp3",
       "title": "Key word: Alpha and Omega",
-      "start": 1645.962,
-      "end": 1677.358,
-      "duration": 31.396
+      "start": 790.624,
+      "end": 836.002,
+      "duration": 45.378
      },
      "era-8/w04": {
-      "file": "audio/words-3-brian.mp3",
+      "file": "audio/words-4-brian.mp3",
       "title": "Key word: Hallēlouia (“Hallelujah”)",
-      "start": 1677.708,
-      "end": 1733.31,
-      "duration": 55.602
+      "start": 836.352,
+      "end": 896.912,
+      "duration": 60.56
      },
      "era-8/w05": {
-      "file": "audio/words-3-brian.mp3",
+      "file": "audio/words-4-brian.mp3",
       "title": "Key word: Kainos (“new”)",
-      "start": 1733.66,
-      "end": 1772.044,
-      "duration": 38.384
+      "start": 897.262,
+      "end": 940.436,
+      "duration": 43.174
      }
     }
    },
    "emma": {
     "files": {
      "audio/words-1-emma.mp3": {
-      "duration": 1861.224,
-      "bytes": 14889984
+      "duration": 1859.616,
+      "bytes": 14877120
      },
      "audio/words-2-emma.mp3": {
-      "duration": 1838.112,
-      "bytes": 14705088
+      "duration": 1872.936,
+      "bytes": 14983680
      },
      "audio/words-3-emma.mp3": {
-      "duration": 1336.968,
-      "bytes": 10695936
+      "duration": 1849.344,
+      "bytes": 14794944
+     },
+     "audio/words-4-emma.mp3": {
+      "duration": 344.712,
+      "bytes": 2757888
      }
     },
     "segments": {
@@ -1688,565 +1696,565 @@
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Tselem",
       "start": 0.0,
-      "end": 40.41,
-      "duration": 40.41
+      "end": 49.496,
+      "duration": 49.496
      },
      "era-1/w02": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Berit",
-      "start": 40.76,
-      "end": 88.432,
-      "duration": 47.672
+      "start": 49.846,
+      "end": 113.612,
+      "duration": 63.766
      },
      "era-1/w03": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Tohu and bohu",
-      "start": 88.782,
-      "end": 133.2,
-      "duration": 44.418
+      "start": 113.962,
+      "end": 171.594,
+      "duration": 57.632
      },
      "era-1/w04": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Ruach",
-      "start": 133.55,
-      "end": 179.264,
-      "duration": 45.714
+      "start": 171.944,
+      "end": 231.256,
+      "duration": 59.312
      },
      "era-1/w05": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Raqia",
-      "start": 179.614,
-      "end": 213.074,
-      "duration": 33.46
+      "start": 231.606,
+      "end": 272.544,
+      "duration": 40.938
      },
      "era-1/w06": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Shabat",
-      "start": 213.424,
-      "end": 256.618,
-      "duration": 43.194
+      "start": 272.894,
+      "end": 324.454,
+      "duration": 51.56
      },
      "era-1/w07": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Qadash",
-      "start": 256.968,
-      "end": 290.49,
-      "duration": 33.522
+      "start": 324.804,
+      "end": 365.756,
+      "duration": 40.952
      },
      "era-1/w08": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Toledot",
-      "start": 290.84,
-      "end": 335.844,
-      "duration": 45.004
+      "start": 366.106,
+      "end": 417.076,
+      "duration": 50.97
      },
      "era-1/w09": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Adam and adamah",
-      "start": 336.194,
-      "end": 382.714,
-      "duration": 46.52
+      "start": 417.426,
+      "end": 477.208,
+      "duration": 59.782
      },
      "era-1/w10": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Abad and shamar",
-      "start": 383.064,
-      "end": 434.72,
-      "duration": 51.656
+      "start": 477.558,
+      "end": 540.748,
+      "duration": 63.19
      },
      "era-1/w11": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Arum",
-      "start": 435.07,
-      "end": 477.208,
-      "duration": 42.138
+      "start": 541.098,
+      "end": 593.474,
+      "duration": 52.376
      },
      "era-1/w12": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Teshuqah",
-      "start": 477.558,
-      "end": 533.016,
-      "duration": 55.458
+      "start": 593.824,
+      "end": 651.504,
+      "duration": 57.68
      },
      "era-1/w13": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Qanah",
-      "start": 533.366,
-      "end": 585.056,
-      "duration": 51.69
+      "start": 651.854,
+      "end": 714.046,
+      "duration": 62.192
      },
      "era-1/w14": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Nephilim",
-      "start": 585.406,
-      "end": 633.75,
-      "duration": 48.344
+      "start": 714.396,
+      "end": 767.65,
+      "duration": 53.254
      },
      "era-1/w15": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Chen",
-      "start": 634.1,
-      "end": 673.622,
-      "duration": 39.522
+      "start": 768.0,
+      "end": 814.28,
+      "duration": 46.28
      },
      "era-1/w16": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Tamim",
-      "start": 673.972,
-      "end": 720.852,
-      "duration": 46.88
+      "start": 814.63,
+      "end": 871.364,
+      "duration": 56.734
      },
      "era-1/w17": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Tevah",
-      "start": 721.202,
-      "end": 756.75,
-      "duration": 35.548
+      "start": 871.714,
+      "end": 909.484,
+      "duration": 37.77
      },
      "era-1/w18": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Kapar",
-      "start": 757.1,
-      "end": 809.308,
-      "duration": 52.208
+      "start": 909.834,
+      "end": 971.176,
+      "duration": 61.342
      },
      "era-1/w19": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Nichoach",
-      "start": 809.658,
-      "end": 855.468,
-      "duration": 45.81
+      "start": 971.526,
+      "end": 1026.662,
+      "duration": 55.136
      },
      "era-1/w20": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Qeshet",
-      "start": 855.818,
-      "end": 907.018,
-      "duration": 51.2
+      "start": 1027.012,
+      "end": 1080.434,
+      "duration": 53.422
      },
      "era-1/w21": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Satan",
-      "start": 907.368,
-      "end": 949.65,
-      "duration": 42.282
+      "start": 1080.784,
+      "end": 1130.88,
+      "duration": 50.096
      },
      "era-1/w22": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Goel",
-      "start": 950.0,
-      "end": 1003.456,
-      "duration": 53.456
+      "start": 1131.23,
+      "end": 1197.228,
+      "duration": 65.998
      },
      "era-1/w23": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Chesed",
-      "start": 1003.806,
-      "end": 1051.752,
-      "duration": 47.946
+      "start": 1197.578,
+      "end": 1254.922,
+      "duration": 57.344
      },
      "era-1/w24": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Sullam",
-      "start": 1052.102,
-      "end": 1084.928,
-      "duration": 32.826
+      "start": 1255.272,
+      "end": 1290.896,
+      "duration": 35.624
      },
      "era-1/w25": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Yisrael",
-      "start": 1085.278,
-      "end": 1122.314,
-      "duration": 37.036
+      "start": 1291.246,
+      "end": 1332.784,
+      "duration": 41.538
      },
      "era-1/w26": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Sheol",
-      "start": 1122.664,
-      "end": 1176.49,
-      "duration": 53.826
+      "start": 1333.134,
+      "end": 1395.614,
+      "duration": 62.48
      },
      "era-2/w01": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Torah",
-      "start": 1176.84,
-      "end": 1218.21,
-      "duration": 41.37
+      "start": 1395.964,
+      "end": 1449.468,
+      "duration": 53.504
      },
      "era-2/w02": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Goel",
-      "start": 1218.56,
-      "end": 1269.52,
-      "duration": 50.96
+      "start": 1449.818,
+      "end": 1513.248,
+      "duration": 63.43
      },
      "era-2/w03": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Kavod",
-      "start": 1269.87,
-      "end": 1322.99,
-      "duration": 53.12
+      "start": 1513.598,
+      "end": 1579.932,
+      "duration": 66.334
      },
      "era-2/w04": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Mishkan",
-      "start": 1323.34,
-      "end": 1370.71,
-      "duration": 47.37
+      "start": 1580.282,
+      "end": 1635.346,
+      "duration": 55.064
      },
      "era-2/w05": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Pesach",
-      "start": 1371.06,
-      "end": 1419.006,
-      "duration": 47.946
+      "start": 1635.696,
+      "end": 1696.088,
+      "duration": 60.392
      },
      "era-2/w06": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Man (manna)",
-      "start": 1419.356,
-      "end": 1460.462,
-      "duration": 41.106
+      "start": 1696.438,
+      "end": 1745.502,
+      "duration": 49.064
      },
      "era-2/w07": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Yovel",
-      "start": 1460.812,
-      "end": 1508.086,
-      "duration": 47.274
+      "start": 1745.852,
+      "end": 1805.62,
+      "duration": 59.768
      },
      "era-2/w08": {
       "file": "audio/words-1-emma.mp3",
       "title": "Key word: Ger",
-      "start": 1508.436,
-      "end": 1556.838,
-      "duration": 48.402
+      "start": 1805.97,
+      "end": 1859.546,
+      "duration": 53.576
      },
      "era-2/w09": {
-      "file": "audio/words-1-emma.mp3",
+      "file": "audio/words-2-emma.mp3",
       "title": "Key word: Nazir",
-      "start": 1557.188,
-      "end": 1597.214,
-      "duration": 40.026
+      "start": 0.0,
+      "end": 52.28,
+      "duration": 52.28
      },
      "era-2/w10": {
-      "file": "audio/words-1-emma.mp3",
+      "file": "audio/words-2-emma.mp3",
       "title": "Key word: Nachash",
-      "start": 1597.564,
-      "end": 1638.31,
-      "duration": 40.746
+      "start": 52.63,
+      "end": 99.798,
+      "duration": 47.168
      },
      "era-2/w11": {
-      "file": "audio/words-1-emma.mp3",
+      "file": "audio/words-2-emma.mp3",
       "title": "Key word: Shema",
-      "start": 1638.66,
-      "end": 1673.838,
-      "duration": 35.178
+      "start": 100.148,
+      "end": 145.732,
+      "duration": 45.584
      },
      "era-2/w12": {
-      "file": "audio/words-1-emma.mp3",
+      "file": "audio/words-2-emma.mp3",
       "title": "Key word: Tiqvah",
-      "start": 1674.188,
-      "end": 1714.406,
-      "duration": 40.218
+      "start": 146.082,
+      "end": 197.618,
+      "duration": 51.536
      },
      "era-2/w13": {
-      "file": "audio/words-1-emma.mp3",
+      "file": "audio/words-2-emma.mp3",
       "title": "Key word: Shaphat",
-      "start": 1714.756,
-      "end": 1755.454,
-      "duration": 40.698
+      "start": 197.968,
+      "end": 247.584,
+      "duration": 49.616
      },
      "era-2/w14": {
-      "file": "audio/words-1-emma.mp3",
+      "file": "audio/words-2-emma.mp3",
       "title": "Key word: Yashar",
-      "start": 1755.804,
-      "end": 1817.3,
-      "duration": 61.496
+      "start": 247.934,
+      "end": 313.98,
+      "duration": 66.046
      },
      "era-2/w15": {
-      "file": "audio/words-1-emma.mp3",
+      "file": "audio/words-2-emma.mp3",
       "title": "Key word: Nokri",
-      "start": 1817.65,
-      "end": 1861.166,
-      "duration": 43.516
+      "start": 314.33,
+      "end": 371.852,
+      "duration": 57.522
      },
      "era-3/w01": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Mashiach",
-      "start": 0.0,
-      "end": 59.384,
-      "duration": 59.384
+      "start": 372.202,
+      "end": 446.792,
+      "duration": 74.59
      },
      "era-3/w02": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Hevel",
-      "start": 59.734,
-      "end": 107.262,
-      "duration": 47.528
+      "start": 447.142,
+      "end": 502.34,
+      "duration": 55.198
      },
      "era-3/w03": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Ichabod",
-      "start": 107.612,
-      "end": 152.294,
-      "duration": 44.682
+      "start": 502.69,
+      "end": 559.434,
+      "duration": 56.744
      },
      "era-3/w04": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Ebenezer",
-      "start": 152.644,
-      "end": 184.486,
-      "duration": 31.842
+      "start": 559.784,
+      "end": 597.496,
+      "duration": 37.712
      },
      "era-3/w05": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Nabal",
-      "start": 184.836,
-      "end": 222.688,
-      "duration": 37.852
+      "start": 597.846,
+      "end": 642.552,
+      "duration": 44.706
      },
      "era-3/w06": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Roʿeh (“shepherd”)",
-      "start": 223.038,
-      "end": 272.534,
-      "duration": 49.496
+      "start": 642.902,
+      "end": 698.268,
+      "duration": 55.366
      },
      "era-3/w07": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Aron (“ark”)",
-      "start": 272.884,
-      "end": 307.894,
-      "duration": 35.01
+      "start": 698.618,
+      "end": 735.85,
+      "duration": 37.232
      },
      "era-3/w08": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Selah",
-      "start": 308.244,
-      "end": 349.196,
-      "duration": 40.952
+      "start": 736.2,
+      "end": 781.87,
+      "duration": 45.67
      },
      "era-3/w09": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Bara (“create”)",
-      "start": 349.546,
-      "end": 390.94,
-      "duration": 41.394
+      "start": 782.22,
+      "end": 827.516,
+      "duration": 45.296
      },
      "era-3/w10": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Absalom",
-      "start": 391.29,
-      "end": 432.78,
-      "duration": 41.49
+      "start": 827.866,
+      "end": 876.738,
+      "duration": 48.872
      },
      "era-3/w11": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Shelomoh (Solomon)",
-      "start": 433.13,
-      "end": 481.724,
-      "duration": 48.594
+      "start": 877.088,
+      "end": 930.496,
+      "duration": 53.408
      },
      "era-3/w12": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Dod (“beloved”) and David",
-      "start": 482.074,
-      "end": 517.804,
-      "duration": 35.73
+      "start": 930.846,
+      "end": 975.902,
+      "duration": 45.056
      },
      "era-3/w13": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Chokmah (“wisdom”)",
-      "start": 518.154,
-      "end": 559.188,
-      "duration": 41.034
+      "start": 976.252,
+      "end": 1020.996,
+      "duration": 44.744
      },
      "era-3/w14": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Mashal (“proverb”)",
-      "start": 559.538,
-      "end": 607.556,
-      "duration": 48.018
+      "start": 1021.346,
+      "end": 1079.698,
+      "duration": 58.352
      },
      "era-4/w01": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Mishpat & Tsedaqah",
-      "start": 607.906,
-      "end": 679.77,
-      "duration": 71.864
+      "start": 1080.048,
+      "end": 1168.294,
+      "duration": 88.246
      },
      "era-4/w02": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Chesed",
-      "start": 680.12,
-      "end": 731.234,
-      "duration": 51.114
+      "start": 1168.644,
+      "end": 1224.86,
+      "duration": 56.216
      },
      "era-4/w03": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Navi (“prophet”)",
-      "start": 731.584,
-      "end": 782.386,
-      "duration": 50.802
+      "start": 1225.21,
+      "end": 1282.986,
+      "duration": 57.776
      },
      "era-4/w04": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Immanuel",
-      "start": 782.736,
-      "end": 823.386,
-      "duration": 40.65
+      "start": 1283.336,
+      "end": 1329.88,
+      "duration": 46.544
      },
      "era-4/w05": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Shear-jashub",
-      "start": 823.736,
-      "end": 858.972,
-      "duration": 35.236
+      "start": 1330.23,
+      "end": 1371.912,
+      "duration": 41.682
      },
      "era-4/w06": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Lo-ruhamah and Lo-ammi",
-      "start": 859.322,
-      "end": 920.146,
-      "duration": 60.824
+      "start": 1372.262,
+      "end": 1436.988,
+      "duration": 64.726
      },
      "era-4/w07": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Nacham (“relent”)",
-      "start": 920.496,
-      "end": 961.266,
-      "duration": 40.77
+      "start": 1437.338,
+      "end": 1489.906,
+      "duration": 52.568
      },
      "era-4/w08": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Nehushtan",
-      "start": 961.616,
-      "end": 1010.282,
-      "duration": 48.666
+      "start": 1490.256,
+      "end": 1545.416,
+      "duration": 55.16
      },
      "era-4/w09": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Hephzibah and Beulah",
-      "start": 1010.632,
-      "end": 1052.396,
-      "duration": 41.764
+      "start": 1545.766,
+      "end": 1593.184,
+      "duration": 47.418
      },
      "era-4/w10": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Ebed (“servant”)",
-      "start": 1052.746,
-      "end": 1095.388,
-      "duration": 42.642
+      "start": 1593.534,
+      "end": 1638.974,
+      "duration": 45.44
      },
      "era-4/w11": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Shuv (“return”)",
-      "start": 1095.738,
-      "end": 1144.932,
-      "duration": 49.194
+      "start": 1639.324,
+      "end": 1696.26,
+      "duration": 56.936
      },
      "era-4/w12": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Shaqed (“almond”)",
-      "start": 1145.282,
-      "end": 1193.372,
-      "duration": 48.09
+      "start": 1696.61,
+      "end": 1755.586,
+      "duration": 58.976
      },
      "era-4/w13": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Qayits and Qets",
-      "start": 1193.722,
-      "end": 1233.11,
-      "duration": 39.388
+      "start": 1755.936,
+      "end": 1803.426,
+      "duration": 47.49
      },
      "era-5/w01": {
       "file": "audio/words-2-emma.mp3",
       "title": "Key word: Bar Enash (Aramaic)",
-      "start": 1233.46,
-      "end": 1298.364,
-      "duration": 64.904
+      "start": 1803.776,
+      "end": 1872.87,
+      "duration": 69.094
      },
      "era-5/w02": {
-      "file": "audio/words-2-emma.mp3",
+      "file": "audio/words-3-emma.mp3",
       "title": "Key word: Raz and Gelah (“mystery,” “reveal”)",
-      "start": 1298.714,
-      "end": 1342.532,
-      "duration": 43.818
+      "start": 0.0,
+      "end": 53.456,
+      "duration": 53.456
      },
      "era-5/w03": {
-      "file": "audio/words-2-emma.mp3",
+      "file": "audio/words-3-emma.mp3",
       "title": "Key word: Mene, Tekel, Peres",
-      "start": 1342.882,
-      "end": 1396.084,
-      "duration": 53.202
+      "start": 53.806,
+      "end": 113.094,
+      "duration": 59.288
      },
      "era-5/w04": {
-      "file": "audio/words-2-emma.mp3",
+      "file": "audio/words-3-emma.mp3",
       "title": "Key word: Eikhah (“how”)",
-      "start": 1396.434,
-      "end": 1433.82,
-      "duration": 37.386
+      "start": 113.444,
+      "end": 154.276,
+      "duration": 40.832
      },
      "era-5/w05": {
-      "file": "audio/words-2-emma.mp3",
+      "file": "audio/words-3-emma.mp3",
       "title": "Key word: Hadassah and Esther",
-      "start": 1434.17,
-      "end": 1466.886,
-      "duration": 32.716
+      "start": 154.626,
+      "end": 193.188,
+      "duration": 38.562
      },
      "era-5/w06": {
-      "file": "audio/words-2-emma.mp3",
+      "file": "audio/words-3-emma.mp3",
       "title": "Key word: Pur (“lot”)",
-      "start": 1467.236,
-      "end": 1516.636,
-      "duration": 49.4
+      "start": 193.538,
+      "end": 247.896,
+      "duration": 54.358
      },
      "era-5/w07": {
-      "file": "audio/words-2-emma.mp3",
+      "file": "audio/words-3-emma.mp3",
       "title": "Key word: Tsemach (“Branch”)",
-      "start": 1516.986,
-      "end": 1569.29,
-      "duration": 52.304
+      "start": 248.246,
+      "end": 306.276,
+      "duration": 58.03
      },
      "era-5/w08": {
-      "file": "audio/words-2-emma.mp3",
+      "file": "audio/words-3-emma.mp3",
       "title": "Key word: Malachi (“my messenger”)",
-      "start": 1569.64,
-      "end": 1610.074,
-      "duration": 40.434
+      "start": 306.626,
+      "end": 359.146,
+      "duration": 52.52
      },
      "era-5/w09": {
-      "file": "audio/words-2-emma.mp3",
+      "file": "audio/words-3-emma.mp3",
       "title": "Key word: Hallelu-Yah",
-      "start": 1610.424,
-      "end": 1655.442,
-      "duration": 45.018
+      "start": 359.496,
+      "end": 410.72,
+      "duration": 51.224
      },
      "era-5/w10": {
-      "file": "audio/words-2-emma.mp3",
+      "file": "audio/words-3-emma.mp3",
       "title": "Key word: Chashmal (“amber”)",
-      "start": 1655.792,
-      "end": 1698.602,
-      "duration": 42.81
+      "start": 411.07,
+      "end": 458.478,
+      "duration": 47.408
      },
      "era-bridge/w01": {
-      "file": "audio/words-2-emma.mp3",
+      "file": "audio/words-3-emma.mp3",
       "title": "Key word: Synagōgē (“synagogue,” “gathering”)",
-      "start": 1698.952,
-      "end": 1748.232,
-      "duration": 49.28
+      "start": 458.828,
+      "end": 522.234,
+      "duration": 63.406
      },
      "era-bridge/w02": {
-      "file": "audio/words-2-emma.mp3",
+      "file": "audio/words-3-emma.mp3",
       "title": "Key word: Enkainia (“Dedication”)",
-      "start": 1748.582,
-      "end": 1838.056,
-      "duration": 89.474,
+      "start": 522.584,
+      "end": 621.36,
+      "duration": 98.776,
       "skip": [
        {
-        "start": 1799.796,
-        "end": 1820.042,
+        "start": 583.1,
+        "end": 603.346,
         "bk": "1mac"
        }
       ]
@@ -2254,205 +2262,205 @@
      "era-6/w01": {
       "file": "audio/words-3-emma.mp3",
       "title": "Key word: Euangelion (“good news,” “gospel”)",
-      "start": 0.0,
-      "end": 50.528,
-      "duration": 50.528
+      "start": 621.71,
+      "end": 677.964,
+      "duration": 56.254
      },
      "era-6/w02": {
       "file": "audio/words-3-emma.mp3",
       "title": "Key word: Metanoeō (“repent”)",
-      "start": 50.878,
-      "end": 95.632,
-      "duration": 44.754
+      "start": 678.314,
+      "end": 731.554,
+      "duration": 53.24
      },
      "era-6/w03": {
       "file": "audio/words-3-emma.mp3",
       "title": "Key word: Basileia tōn ouranōn (“kingdom of heaven”)",
-      "start": 95.982,
-      "end": 156.038,
-      "duration": 60.056
+      "start": 731.904,
+      "end": 802.63,
+      "duration": 70.726
      },
      "era-6/w04": {
       "file": "audio/words-3-emma.mp3",
       "title": "Key word: Logos (“Word”)",
-      "start": 156.388,
-      "end": 190.774,
-      "duration": 34.386
+      "start": 802.98,
+      "end": 853.484,
+      "duration": 50.504
      },
      "era-6/w05": {
       "file": "audio/words-3-emma.mp3",
       "title": "Key word: Amēn (“truly”)",
-      "start": 191.124,
-      "end": 233.526,
-      "duration": 42.402
+      "start": 853.834,
+      "end": 905.922,
+      "duration": 52.088
      },
      "era-6/w06": {
       "file": "audio/words-3-emma.mp3",
       "title": "Key word: Makarios (“blessed”)",
-      "start": 233.876,
-      "end": 276.59,
-      "duration": 42.714
+      "start": 906.272,
+      "end": 954.88,
+      "duration": 48.608
      },
      "era-6/w07": {
       "file": "audio/words-3-emma.mp3",
       "title": "Key word: Parabolē (“parable”)",
-      "start": 276.94,
-      "end": 330.78,
-      "duration": 53.84
+      "start": 955.23,
+      "end": 1018.876,
+      "duration": 63.646
      },
      "era-6/w08": {
       "file": "audio/words-3-emma.mp3",
       "title": "Key word: Talitha koum and Ephphatha (Aramaic in Mark)",
-      "start": 331.13,
-      "end": 376.508,
-      "duration": 45.378
+      "start": 1019.226,
+      "end": 1072.37,
+      "duration": 53.144
      },
      "era-6/w09": {
       "file": "audio/words-3-emma.mp3",
       "title": "Key word: Mamōnas (“money,” “mammon”)",
-      "start": 376.858,
-      "end": 422.5,
-      "duration": 45.642
+      "start": 1072.72,
+      "end": 1127.568,
+      "duration": 54.848
      },
      "era-6/w10": {
       "file": "audio/words-3-emma.mp3",
       "title": "Key word: Hōsanna",
-      "start": 422.85,
-      "end": 477.852,
-      "duration": 55.002
+      "start": 1127.918,
+      "end": 1189.654,
+      "duration": 61.736
      },
      "era-6/w11": {
       "file": "audio/words-3-emma.mp3",
       "title": "Key word: Abba (“Father”)",
-      "start": 478.202,
-      "end": 512.406,
-      "duration": 34.204
+      "start": 1190.004,
+      "end": 1227.582,
+      "duration": 37.578
      },
      "era-6/w12": {
       "file": "audio/words-3-emma.mp3",
       "title": "Key word: Eloi, Eloi, lema sabachthani",
-      "start": 512.756,
-      "end": 560.212,
-      "duration": 47.456
+      "start": 1227.932,
+      "end": 1280.322,
+      "duration": 52.39
      },
      "era-6/w13": {
       "file": "audio/words-3-emma.mp3",
       "title": "Key word: Rabbouni (“Teacher”)",
-      "start": 560.562,
-      "end": 611.508,
-      "duration": 50.946
+      "start": 1280.672,
+      "end": 1337.728,
+      "duration": 57.056
      },
      "era-7/w01": {
       "file": "audio/words-3-emma.mp3",
       "title": "Key word: Koinōnia (“fellowship,” “partnership”)",
-      "start": 611.858,
-      "end": 658.148,
-      "duration": 46.29
+      "start": 1338.078,
+      "end": 1393.502,
+      "duration": 55.424
      },
      "era-7/w02": {
       "file": "audio/words-3-emma.mp3",
       "title": "Key word: Christianos (“Christian”)",
-      "start": 658.498,
-      "end": 694.982,
-      "duration": 36.484
+      "start": 1393.852,
+      "end": 1434.886,
+      "duration": 41.034
      },
      "era-7/w03": {
       "file": "audio/words-3-emma.mp3",
       "title": "Key word: Parousia (“coming,” “presence”)",
-      "start": 695.332,
-      "end": 743.638,
-      "duration": 48.306
+      "start": 1435.236,
+      "end": 1488.932,
+      "duration": 53.696
      },
      "era-7/w04": {
       "file": "audio/words-3-emma.mp3",
       "title": "Key word: Ekklēsia (“assembly,” “church”)",
-      "start": 743.988,
-      "end": 800.862,
-      "duration": 56.874
+      "start": 1489.282,
+      "end": 1555.986,
+      "duration": 66.704
      },
      "era-7/w05": {
       "file": "audio/words-3-emma.mp3",
       "title": "Key word: Pistis (“faith,” “faithfulness”)",
-      "start": 801.212,
-      "end": 852.614,
-      "duration": 51.402
+      "start": 1556.336,
+      "end": 1620.376,
+      "duration": 64.04
      },
      "era-7/w06": {
       "file": "audio/words-3-emma.mp3",
       "title": "Key word: Charis and Charisma (“grace,” “gift”)",
-      "start": 852.964,
-      "end": 884.302,
-      "duration": 31.338
+      "start": 1620.726,
+      "end": 1664.27,
+      "duration": 43.544
      },
      "era-7/w07": {
       "file": "audio/words-3-emma.mp3",
       "title": "Key word: Diakonos (“servant,” “deacon”)",
-      "start": 884.652,
-      "end": 934.292,
-      "duration": 49.64
+      "start": 1664.62,
+      "end": 1726.97,
+      "duration": 62.35
      },
      "era-7/w08": {
       "file": "audio/words-3-emma.mp3",
       "title": "Key word: Marana tha (Aramaic)",
-      "start": 934.642,
-      "end": 982.036,
-      "duration": 47.394
+      "start": 1727.32,
+      "end": 1784.544,
+      "duration": 57.224
      },
      "era-7/w09": {
       "file": "audio/words-3-emma.mp3",
       "title": "Key word: Apostolos (“apostle,” “messenger”)",
-      "start": 982.386,
-      "end": 1037.93,
-      "duration": 55.544
+      "start": 1784.894,
+      "end": 1849.284,
+      "duration": 64.39
      },
      "era-7/w10": {
-      "file": "audio/words-3-emma.mp3",
+      "file": "audio/words-4-emma.mp3",
       "title": "Key word: Hagioi (“saints,” “holy ones”)",
-      "start": 1038.28,
-      "end": 1084.92,
-      "duration": 46.64
+      "start": 0.0,
+      "end": 54.574,
+      "duration": 54.574
      },
      "era-7/w11": {
-      "file": "audio/words-3-emma.mp3",
+      "file": "audio/words-4-emma.mp3",
       "title": "Key word: Presbyteros (“elder”)",
-      "start": 1085.27,
-      "end": 1117.352,
-      "duration": 32.082
+      "start": 54.924,
+      "end": 92.18,
+      "duration": 37.256
      },
      "era-8/w01": {
-      "file": "audio/words-3-emma.mp3",
+      "file": "audio/words-4-emma.mp3",
       "title": "Key word: Apokalypsis (“revelation”)",
-      "start": 1117.702,
-      "end": 1168.096,
-      "duration": 50.394
+      "start": 92.53,
+      "end": 145.29,
+      "duration": 52.76
      },
      "era-8/w02": {
-      "file": "audio/words-3-emma.mp3",
+      "file": "audio/words-4-emma.mp3",
       "title": "Key word: Martys (“witness”)",
-      "start": 1168.446,
-      "end": 1223.294,
-      "duration": 54.848
+      "start": 145.64,
+      "end": 208.758,
+      "duration": 63.118
      },
      "era-8/w03": {
-      "file": "audio/words-3-emma.mp3",
+      "file": "audio/words-4-emma.mp3",
       "title": "Key word: Alpha and Omega",
-      "start": 1223.644,
-      "end": 1252.808,
-      "duration": 29.164
+      "start": 209.108,
+      "end": 251.246,
+      "duration": 42.138
      },
      "era-8/w04": {
-      "file": "audio/words-3-emma.mp3",
+      "file": "audio/words-4-emma.mp3",
       "title": "Key word: Hallēlouia (“Hallelujah”)",
-      "start": 1253.158,
-      "end": 1301.512,
-      "duration": 48.354
+      "start": 251.596,
+      "end": 304.788,
+      "duration": 53.192
      },
      "era-8/w05": {
-      "file": "audio/words-3-emma.mp3",
+      "file": "audio/words-4-emma.mp3",
       "title": "Key word: Kainos (“new”)",
-      "start": 1301.862,
-      "end": 1336.91,
-      "duration": 35.048
+      "start": 305.138,
+      "end": 344.664,
+      "duration": 39.526
      }
     }
    }
