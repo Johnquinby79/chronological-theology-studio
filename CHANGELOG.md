@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-11
 
+### 8:27 PM CST: STAGING: no orange outline on the new first word in Key Word Studies or the new first question in Practice Quiz (staging only)
+- **Change (John reported [t174u], approved [t175u] "yes"):** after clicking "Show two more", keyboard/screen-reader focus still moves to the new first card (`tabindex="-1"` and `.focus()` unchanged), but the orange focus box that made the heading look clickable is gone. In `tools/gd.css`: `.ws-title:focus` and `.qp-legend:focus` changed from `outline: 3px solid #f59e0b; outline-offset: 2px;` to `outline: none;`. Focus rings on interactive controls (`button`, `a`, `select`, `textarea`, `.sai-q`) are unchanged.
+- **Files:** `tools/gd.css`, rebuilt `preview/index.html` (`python3 tools/build_preview.py`), `CHANGELOG.md`.
+- **Live (https://theologytimeline.com/):** untouched; `index.html` has zero diff.
+
 ### 8:14 PM CST: LIVE RELEASE: Audio Reader (Brian & Emma + human BSB Scripture audio), era card order, and the 3-tier Study Guide AI are live
 - **Approved by John ([pt173u] "looks good, lets publish").** Live page: https://theologytimeline.com/ (`index.html`, rebuilt with `python3 tools/build_preview.py --live`).
 - **Flags (`tools/build_preview.py`):** `AUDIO_LIVE = True`, `ERA_CARD_ORDER_LIVE = True`, `AI_CHAT_LIVE = True` (already live: `SITE_ICON_LIVE`, `ERA_NAV_LIVE`, `READER_LIVE`, `MOBILE_FIX_LIVE`, `SEO_GEO_LIVE`).
