@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-12
 
+### 10:32 AM CST: LIVE RELEASE: Start Here order flipped, "Your canon" now above "How to use this studio"
+- **Change (John [pt201u] "ok, publish the Your canon & How to use this studio flip"):** the Start Here order staged at 10:22 AM CST (`3f3f135`) is now on the live page (`START_ORDER_LIVE = True`). Inside `#view-start`, the **Your canon** picker (`#canonPickStartWrap`) and the **Choose your canon, then begin.** + **Begin with Era 1 →** block (`.canon-begin`) sit directly above the amber **How to use this studio** box, so the top **Choose Your Canon & Begin ↓** CTA lands on the picker right after the three primer cards, and step 1 ("Pick a pace below") sits just above the Pacing Guide.
+- **Stays staging-only:** Tab 5 is not on the live page. `GLOSSARY_TAB_LIVE = False` (5. Glossary & Maps) and `REFERENCE_HUB_LIVE = False` (5. Reference) are unchanged; live `index.html` still has the Glossary and Maps & Places cards inside Start Here and no `view-glossary` tab. `preview/index.html` unchanged.
+- **Files:** `tools/build_preview.py`, rebuilt `index.html`, `CHANGELOG.md`.
+- **Google Drive:** not touched in this release.
+
 ### 10:31 AM CST: STAGING: Tab 5 becomes "5. Reference" (Kings & Prophets, Weights, Measures & Money, Reference audio, AI and cross-links; staging only)
 - **Change (John [pt200u] "I like this, start building it. Ensure that all tools within the site connect to this new piece"):** new module `tools/reference_hub.py`, applied by `tools/build_preview.py` behind `REFERENCE_HUB_LIVE = False` (staging only; needs the Tab 5 block; `TTS_NO_REFERENCE=1` or `TTS_NO_GLOSSARY_TAB=1` builds staging without it). Tab 5 keeps `data-tab="glossary"` (saved-tab compatible) and is renamed **5. Reference**:
   - header card with the Brian & Emma **Reference overview** Listen button, four jump pills (**Glossary**, **Maps & Places**, **Kings & Prophets**, **Weights & Measures**; scroll to just below the sticky tab bar and move focus), and Study Guide AI quick-ask chips;

@@ -615,7 +615,7 @@ if (GLOSSARY_TAB_LIVE or not LIVE) and not os.environ.get('TTS_NO_GLOSSARY_TAB')
 # Pacing Guide. The moved blocks keep their mt-4 spacing.
 # START_ORDER_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
 # TTS_NO_START_ORDER=1: staging without it (tools/seo_geo_test.py compares staging against live).
-START_ORDER_LIVE = False
+START_ORDER_LIVE = True  # live release 2026-12-12, John approved [pt201u]
 if (START_ORDER_LIVE or not LIVE) and not os.environ.get('TTS_NO_START_ORDER'):
     _sv0 = s.index('<section id="view-start"'); _sv1 = s.index('</section>', _sv0)
     _sv = s[_sv0:_sv1]
