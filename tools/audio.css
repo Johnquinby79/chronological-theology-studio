@@ -24,6 +24,9 @@
     .tts-au-listen svg { width: 0.95rem; height: 0.95rem; }
     .tts-au-listen:hover, .tts-au-listen:focus-visible { border-color: #F7931A; color: #1c1917; }
     .tts-au-listen.is-on { border-color: #F7931A; color: #9a3412; background: #fff7ed; }
+    .tts-au-listen-sec { margin-left: 0; }
+    .tts-au-listen-row { display: flex; margin-top: 0.6rem; }
+    .tts-au-grp { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
     .tts-au-mini { position: fixed; z-index: 45; left: 50%; transform: translateX(-50%); bottom: 0.75rem; width: min(40rem, calc(100vw - 1.5rem)); box-shadow: 0 10px 30px rgba(0,0,0,.35); flex-wrap: wrap; }
     .tts-au-mini[hidden] { display: none; }
     .rdr-audio { margin-top: 0.6rem; }
