@@ -694,6 +694,9 @@
     .tts-au-listen svg { width: 0.95rem; height: 0.95rem; }
     .tts-au-listen:hover, .tts-au-listen:focus-visible { border-color: #F7931A; color: #1c1917; }
     .tts-au-listen.is-on { border-color: #F7931A; color: #9a3412; background: #fff7ed; }
+    .tts-au-listen-sec { margin-left: 0; }
+    .tts-au-listen-row { display: flex; margin-top: 0.6rem; }
+    .tts-au-grp { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
     .tts-au-mini { position: fixed; z-index: 45; left: 50%; transform: translateX(-50%); bottom: 0.75rem; width: min(40rem, calc(100vw - 1.5rem)); box-shadow: 0 10px 30px rgba(0,0,0,.35); flex-wrap: wrap; }
     .tts-au-mini[hidden] { display: none; }
     .rdr-audio { margin-top: 0.6rem; }
@@ -792,6 +795,7 @@
       <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
         <p class="text-xs font-semibold uppercase tracking-wider text-amber-700">Start Here · For First-Time Readers</p>
         <h2 class="font-serif-display mt-1 text-2xl font-semibold text-stone-900">A Beginner’s Primer to the Bible in Chronological Order</h2>
+        <div class="tts-au-listen-row" id="ttsAuWelcome"></div>
         <div class="mt-4 grid gap-4 md:grid-cols-3">
           <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4">
             <h3 class="text-sm font-semibold text-stone-900">What the Bible is</h3>
@@ -2936,6 +2940,8 @@
     //    (audio/era-<n>-<voice>.mp3, built by tools/audio_build.py) with exact segment times in audio/manifest.json.
     // 2) Human-recorded Berean Standard Bible audio (public domain) in the in-site reader for the 66 canonical books,
     //    streamed from openbible.com (every one of the 1,189 chapter URLs checked for each narrator offered).
+    // 3) (added later the same day) Brian & Emma narration of the Start Here welcome, every Key Word Study card, every Red Thread and
+    //    every era's Tradition Perspectives: sprites audio/<section>[-<n>]-<voice>.mp3 (tools/audio_build_extra.py), manifest "sections".
     // One <audio> element per kind; starting any audio pauses every other <audio> on the page.
     const AU = { man: null, manP: null, el: null, seg: null, mode: null, eraKey: null, blockId: null, wantPlay: false, timer: null };
     const AU_SPEEDS = [0.85, 1, 1.15, 1.25];
@@ -2950,7 +2956,17 @@
     }
     function auEraKey(eraId) { if (!AU.man) return null; for (const k of Object.keys(AU.man.brian)) if (AU.man.brian[k].id === eraId) return k; return null; }
     function auEraKeyOfBlock(bid) { if (!AU.man) return null; for (const k of Object.keys(AU.man.brian)) if (AU.man.brian[k].blocks[bid]) return k; return null; }
-    function auSegOf(voice, eraKey, blockId) { const e = AU.man && AU.man[voice] && AU.man[voice][eraKey]; if (!e) return null; const s = blockId ? e.blocks[blockId] : e.era; return s ? { file: e.file, start: s.start, end: s.end, duration: s.duration } : null; }
+    function auSegOf(voice, eraKey, blockId) { const e = AU.man && AU.man[voice] && AU.man[voice][eraKey]; if (!e) return null; const s = blockId ? e.blocks[blockId] : e.era; return s ? { file: e.file, start: s.start, end: s.end, duration: s.duration, skips: [] } : null; }
+    // Section sprites (manifest "sections": welcome, words, threads, lenses). Parts whose canon book the reader's canon hides are skipped:
+    // seg.skips holds their absolute [start, end] ranges and seg.duration is the length actually heard.
+    function auSecSeg(voice, sec, sid) {
+      const x = AU.man && AU.man.sections && AU.man.sections[sec] && AU.man.sections[sec][voice]; const s = x && x.segments[sid]; if (!s) return null;
+      const skips = (s.skip || []).filter((k) => typeof canonHas === 'function' && !canonHas(k.bk)).map((k) => [k.start, k.end]);
+      const cut = skips.reduce((n, k) => n + (k[1] - k[0]), 0);
+      return { file: s.file, start: s.start, end: s.end, duration: Math.max(0.1, s.duration - cut), skips, title: s.title };
+    }
+    function auCurSeg(voice) { return AU.mode === 'sec' ? auSecSeg(voice, AU.eraKey, AU.blockId) : auSegOf(voice, AU.eraKey, AU.blockId); }
+    function auToRaw(eff) { let r = AU.seg.start + eff; for (const k of AU.seg.skips) if (r >= k[0]) r += k[1] - k[0]; return r; }
     function auEl() {
       if (AU.el) return AU.el;
       const a = new Audio(); a.preload = 'metadata'; a.className = 'tts-au-el';
@@ -2958,16 +2974,22 @@
       a.addEventListener('ended', () => { AU.wantPlay = false; auRefresh(); });
       document.body.appendChild(a); AU.el = a; return a;
     }
-    function auPos() { const a = AU.el; return a && AU.seg ? Math.min(AU.seg.duration, Math.max(0, a.currentTime - AU.seg.start)) : 0; }
+    function auPos() {
+      const a = AU.el; if (!a || !AU.seg) return 0; const t = a.currentTime; let p = t - AU.seg.start;
+      for (const k of AU.seg.skips) p -= Math.max(0, Math.min(t, k[1]) - k[0]);
+      return Math.min(AU.seg.duration, Math.max(0, p));
+    }
     function auTick() {
       const a = AU.el; if (!a || !AU.seg) return;
-      if (a.currentTime >= AU.seg.end - 0.03 && !a.paused) { a.pause(); a.currentTime = AU.seg.end; AU.wantPlay = false; AU.atEnd = true; }
+      const k = AU.seg.skips.find((x) => a.currentTime >= x[0] && a.currentTime < x[1] - 0.02);
+      if (k && !a.paused && k[1] < AU.seg.end - 0.05) a.currentTime = k[1];
+      if ((a.currentTime >= AU.seg.end - 0.03 || (k && k[1] >= AU.seg.end - 0.05)) && !a.paused) { a.pause(); a.currentTime = AU.seg.end; AU.wantPlay = false; AU.atEnd = true; }
       auRefresh();
     }
     function auSeekTo(sec, play) {  // seconds from the start of the current segment
       const a = auEl(), seg = AU.seg; if (!seg) return Promise.resolve();
       const url = new URL(seg.file, document.baseURI).href;
-      const go = () => { a.currentTime = seg.start + Math.min(Math.max(0, sec), seg.duration - 0.05); a.playbackRate = auPrefs().speed; if (play) return a.play().catch(() => {}); };
+      const go = () => { a.currentTime = auToRaw(Math.min(Math.max(0, sec), seg.duration - 0.05)); a.playbackRate = auPrefs().speed; if (play) return a.play().catch(() => {}); };
       if (a.src !== url) {
         a.src = url;
         return new Promise((res) => { const on = () => { a.removeEventListener('loadedmetadata', on); res(go()); }; a.addEventListener('loadedmetadata', on); a.load(); });
@@ -2976,7 +2998,7 @@
       return new Promise((res) => { const on = () => { a.removeEventListener('loadedmetadata', on); res(go()); }; a.addEventListener('loadedmetadata', on); });
     }
     function auStart(mode, eraKey, blockId) {
-      const voice = auPrefs().voice; const seg = auSegOf(voice, eraKey, blockId); if (!seg) return;
+      const voice = auPrefs().voice; const seg = mode === 'sec' ? auSecSeg(voice, eraKey, blockId) : auSegOf(voice, eraKey, blockId); if (!seg) return;
       const same = AU.mode === mode && AU.eraKey === eraKey && AU.blockId === blockId;
       AU.mode = mode; AU.eraKey = eraKey; AU.blockId = blockId; AU.seg = seg;
       const a = auEl();
@@ -2992,7 +3014,7 @@
       if (AU.seg) {
         const frac = AU.seg.duration ? auPos() / AU.seg.duration : 0; const playing = AU.el && !AU.el.paused;
         if (AU.el) AU.el.pause();
-        AU.seg = auSegOf(p.voice, AU.eraKey, AU.blockId);
+        AU.seg = auCurSeg(p.voice);
         auSeekTo(frac * AU.seg.duration, playing).then(auRefresh);
       }
       auRefresh();
@@ -3013,6 +3035,9 @@
     }
     function audioListenHtml(b) {
       return '<button type="button" class="tts-au-listen" data-au-block="' + b.id + '" aria-label="Listen to the guide for ' + readerEsc(b.ref) + '">' + AU_SPK_SVG + '<span>Listen</span></button>';
+    }
+    function audioSecListenHtml(sec, sid, label, cls) {
+      return '<button type="button" class="tts-au-listen tts-au-listen-sec' + (cls ? ' ' + cls : '') + '" data-au-sec="' + sec + '" data-au-seg="' + sid + '" aria-label="' + readerEsc(label) + '">' + AU_SPK_SVG + '<span>Listen</span></button>';
     }
     function auMini() {
       let m = document.getElementById('ttsAuMini');
@@ -3045,11 +3070,11 @@
         if (seg) bar.dataset.auDur = seg.duration;
         auPaint(bar, AU.mode === 'era' && AU.eraKey === k && !!AU.seg);
       });
-      document.querySelectorAll('.tts-au-listen').forEach((x) => { const on = AU.mode === 'block' && AU.blockId === x.dataset.auBlock; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); });
+      document.querySelectorAll('.tts-au-listen').forEach((x) => { const on = x.dataset.auSec ? AU.mode === 'sec' && AU.eraKey === x.dataset.auSec && AU.blockId === x.dataset.auSeg : AU.mode === 'block' && AU.blockId === x.dataset.auBlock; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); });
       const m = document.getElementById('ttsAuMini');
-      if (AU.mode === 'block' && AU.seg) {
+      if ((AU.mode === 'block' || AU.mode === 'sec') && AU.seg) {
         const mm = auMini(); mm.hidden = false;
-        const b = readerBlock(AU.blockId); mm.querySelector('.tts-au-mini-title').textContent = b ? b.ref : '';
+        const b = AU.mode === 'block' ? readerBlock(AU.blockId) : null; mm.querySelector('.tts-au-mini-title').textContent = AU.mode === 'sec' ? (AU.seg.title || '') : (b ? b.ref : '');
         const slot = mm.querySelector('.tts-au-vslot'); if (!slot.firstChild) slot.innerHTML = auVoiceHtml();
         auPaint(mm, true);
       } else if (m) m.hidden = true;
@@ -3057,6 +3082,7 @@
     function auClick(e) {
       const t = e.target && e.target.closest ? e.target : null; if (!t) return;
       const listen = t.closest('.tts-au-listen');
+      if (listen && listen.dataset.auSec) { e.preventDefault(); auLoadManifest().then(() => auStart('sec', listen.dataset.auSec, listen.dataset.auSeg)).catch(() => {}); return; }
       if (listen) { e.preventDefault(); auLoadManifest().then(() => { const k = auEraKeyOfBlock(listen.dataset.auBlock); if (k) auStart('block', k, listen.dataset.auBlock); }).catch(() => {}); return; }
       const scope = t.closest('.tts-au-bar, .tts-au-mini'); if (!scope) return;
       const v = t.closest('.tts-au-v'); if (v) { auSetVoice(v.dataset.auVoice); return; }
@@ -3078,13 +3104,15 @@
           AU.atEnd = false; auSeekTo(frac * AU.seg.duration, AU.el && !AU.el.paused).then(auRefresh); });
       } else if (AU.seg) { AU.atEnd = false; auSeekTo(frac * AU.seg.duration, AU.el && !AU.el.paused).then(auRefresh); }
     }
+    (function () { const w = document.getElementById('ttsAuWelcome'); if (w) w.innerHTML = audioSecListenHtml('welcome', 'start', 'Listen to the Start Here welcome'); })();
     document.addEventListener('click', auClick);
     document.addEventListener('input', auSeekInput);
     document.addEventListener('change', auSeekInput);
     // Only one clip at a time: starting any <audio> pauses the others.
     document.addEventListener('play', (e) => { document.querySelectorAll('audio').forEach((x) => { if (x !== e.target && !x.paused) x.pause(); }); if (AU.el && e.target !== AU.el) AU.wantPlay = false; }, true);
     // The era detail is re-rendered on status changes: repaint the bars after each render.
-    (function () { const c = document.getElementById('eraDetailContainer'); if (c && window.MutationObserver) new MutationObserver(() => { if (!AU.man) auLoadManifest().catch(() => {}); auRefresh(); }).observe(c, { childList: true }); })();
+    // Also the Red Threads and Seminar views (Listen buttons on threads, traditions and word studies).
+    (function () { ['eraDetailContainer', 'threadDetailContainer', 'seminarContentContainer'].forEach((id) => { const c = document.getElementById(id); if (c && window.MutationObserver) new MutationObserver(() => { if (!AU.man) auLoadManifest().catch(() => {}); auRefresh(); }).observe(c, { childList: true }); }); })();
 
     // ---- Human BSB audio in the reader (66 canonical books; openbible.com, public domain)
     const BSB_BOOKS = {"genesis":"01_Gen","exodus":"02_Exo","leviticus":"03_Lev","numbers":"04_Num","deuteronomy":"05_Deu","joshua":"06_Jos","judges":"07_Jdg","ruth":"08_Rut","1-samuel":"09_1Sa","2-samuel":"10_2Sa","1-kings":"11_1Ki","2-kings":"12_2Ki","1-chronicles":"13_1Ch","2-chronicles":"14_2Ch","ezra":"15_Ezr","nehemiah":"16_Neh","esther":"17_Est","job":"18_Job","psalms":"19_Psa","proverbs":"20_Pro","ecclesiastes":"21_Ecc","song-of-songs":"22_Sng","isaiah":"23_Isa","jeremiah":"24_Jer","lamentations":"25_Lam","ezekiel":"26_Ezk","daniel":"27_Dan","hosea":"28_Hos","joel":"29_Jol","amos":"30_Amo","obadiah":"31_Oba","jonah":"32_Jon","micah":"33_Mic","nahum":"34_Nam","habakkuk":"35_Hab","zephaniah":"36_Zep","haggai":"37_Hag","zechariah":"38_Zec","malachi":"39_Mal","matthew":"40_Mat","mark":"41_Mrk","luke":"42_Luk","john":"43_Jhn","acts":"44_Act","romans":"45_Rom","1-corinthians":"46_1Co","2-corinthians":"47_2Co","galatians":"48_Gal","ephesians":"49_Eph","philippians":"50_Php","colossians":"51_Col","1-thessalonians":"52_1Th","2-thessalonians":"53_2Th","1-timothy":"54_1Ti","2-timothy":"55_2Ti","titus":"56_Tts","philemon":"57_Phm","hebrews":"58_Heb","james":"59_Jas","1-peter":"60_1Pe","2-peter":"61_2Pe","1-john":"62_1Jn","2-john":"63_2Jn","3-john":"64_3Jn","jude":"65_Jud","revelation":"66_Rev"};
@@ -3347,7 +3375,7 @@
           <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="font-serif-display text-2xl font-semibold text-stone-900">${thread.name}</h3>
-              <span class="rounded-full border px-3 py-0.5 text-xs font-semibold ${colors.pill}">${thread.nodes.length} Connected Milestones</span>
+              <span class="tts-au-grp"><span class="rounded-full border px-3 py-0.5 text-xs font-semibold ${colors.pill}">${thread.nodes.length} Connected Milestones</span>${audioSecListenHtml('threads', thread.id, 'Listen to the Red Thread ' + thread.name)}</span>
             </div>
             <p class="mt-1.5 text-sm text-stone-600">${thread.tagline}</p>
 
@@ -3473,6 +3501,7 @@
           <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm lg:col-span-7">
             <p class="text-xs font-semibold uppercase tracking-wider text-indigo-700">Non-Denominational Lens Comparator</p>
             <h4 class="font-serif-display mt-1 text-xl font-semibold text-stone-900">How Different Traditions Read This Era</h4>
+            <div class="tts-au-listen-row">${audioSecListenHtml('lenses', mod.id, 'Listen to how different traditions read ' + mod.pill)}</div>
             <div class="mt-3.5 flex flex-wrap gap-1.5">
               ${mod.traditions.map((t, idx) => `
                 <button type="button" data-trad-idx="${idx}" class="trad-tab rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
@@ -19648,7 +19677,7 @@
           <div class="ws-meta"><span class="ws-orig ${L.cls}" ${L.attrs}>${gdEsc(w.forms)}</span> <span class="ws-sn">${L.label} · Strong’s ${gdEsc(w.sn.join(', '))}${blk ? ` · Reading: ${gdEsc(blk)}` : ''}</span></div>
           <div class="gd-src">Lexicon: ${gdEsc(w.lex)}</div>
           <ul class="gd-list">${items}</ul>
-          <div class="gd-level-foot"><span></span><a class="gd-report" href="${gdReportUrl(eid, 'ws', w.term)}" target="_blank" rel="noopener">Report a possible error</a></div>
+          <div class="gd-level-foot">${audioSecListenHtml('words', eid + '/' + w.id, 'Listen to the word study ' + w.term)}<a class="gd-report" href="${gdReportUrl(eid, 'ws', w.term)}" target="_blank" rel="noopener">Report a possible error</a></div>
         </div>`;
     }
     const WS_GROUP_LABELS = { says: 'The text says', tn: 'Translation notes' };

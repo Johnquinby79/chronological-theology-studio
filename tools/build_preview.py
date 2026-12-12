@@ -422,6 +422,16 @@ if (AUDIO_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER'):
     rep('        readerProgUI();\n      }).catch(() => {', '        readerProgUI();\n        audioReaderShow(p, chs, book);\n      }).catch(() => {')
     rep('      reader.el.remove(); reader.el = null;', '      audioReaderClose();\n      reader.el.remove(); reader.el = null;')
     rep('  </style>\n</head>', SRC('audio.css') + '  </style>\n</head>')
+    # Listen buttons for the narrated sections (tools/audio_build_extra.py; manifest "sections"): Start Here welcome, each Key Word Study
+    # card, each Red Thread, and each era's Tradition Perspectives (the lens comparator). All play in the shared pinned mini player.
+    rep('<h2 class="font-serif-display mt-1 text-2xl font-semibold text-stone-900">A Beginner’s Primer to the Bible in Chronological Order</h2>\n',
+        '<h2 class="font-serif-display mt-1 text-2xl font-semibold text-stone-900">A Beginner’s Primer to the Bible in Chronological Order</h2>\n        <div class="tts-au-listen-row" id="ttsAuWelcome"></div>\n')
+    rep('<div class="gd-level-foot"><span></span><a class="gd-report" href="${gdReportUrl(eid, \'ws\', w.term)}"',
+        '<div class="gd-level-foot">${audioSecListenHtml(\'words\', eid + \'/\' + w.id, \'Listen to the word study \' + w.term)}<a class="gd-report" href="${gdReportUrl(eid, \'ws\', w.term)}"')
+    rep('<span class="rounded-full border px-3 py-0.5 text-xs font-semibold ${colors.pill}">${thread.nodes.length} Connected Milestones</span>',
+        '<span class="tts-au-grp"><span class="rounded-full border px-3 py-0.5 text-xs font-semibold ${colors.pill}">${thread.nodes.length} Connected Milestones</span>${audioSecListenHtml(\'threads\', thread.id, \'Listen to the Red Thread \' + thread.name)}</span>')
+    rep('<h4 class="font-serif-display mt-1 text-xl font-semibold text-stone-900">How Different Traditions Read This Era</h4>\n',
+        '<h4 class="font-serif-display mt-1 text-xl font-semibold text-stone-900">How Different Traditions Read This Era</h4>\n            <div class="tts-au-listen-row">${audioSecListenHtml(\'lenses\', mod.id, \'Listen to how different traditions read \' + mod.pill)}</div>\n')
 
 # ---- Mobile fix for Era 6 and Era 7 (2026-12-11, John [pt121u]; live since the live release the same day, MOBILE_FIX_LIVE = True, John approved [pt125u]). On a 390 px phone the Era 6 and Era 7 detail
 # panels were 644 px / 564 px wide and the page scrolled sideways. Cause: the detail layout is `grid gap-6 lg:grid-cols-12`, so below 1024 px it is one

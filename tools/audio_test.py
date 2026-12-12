@@ -5,6 +5,9 @@
 # block cards (plays only its segment and stops at its end, mini player), one clip at a time, the human BSB audio bar in the reader
 # (Genesis 1, Psalm 23, Matthew 1, Revelation 22, chapter pill switch, all narrators' URLs 200/206 for sample chapters including
 # multi-word books), the fallback note on deuterocanonical / extra-canonical blocks, no console errors, and no sideways scrolling at 390 px.
+# Sections (tools/audio_build_extra.py): manifest "sections" (welcome 1, words 109, threads 5, lenses 9 for both voices), every section MP3
+# (200 / 206), the Listen buttons on Start Here, every Tradition Perspectives panel, every Key Word Study card and every Red Thread,
+# segment playback and end-stop, voice switch mid-clip, one clip at a time, canon skipping (Protestant: 1 Enoch stop skipped), 390 px.
 # With a live URL: the live page has no audio player.
 import asyncio, json, sys, urllib.request
 from playwright.async_api import async_playwright
@@ -41,6 +44,136 @@ def static_checks():
             total += man[v][str(k)]['bytes']
     rec('audio footprint (18 MP3s)', total > 0, f'{total / 1e6:.2f} MB')
     return man
+SECTIONS = {'welcome': 1, 'words': 109, 'threads': 5, 'lenses': 9}
+def section_checks(man):
+    S = man.get('sections', {})
+    rec('manifest: 4 narrated sections', sorted(S) == sorted(SECTIONS), list(S))
+    total = 0; files = set()
+    for sec, n in SECTIONS.items():
+        for v in ('brian', 'emma'):
+            x = S.get(sec, {}).get(v, {'segments': {}, 'files': {}}); segs = x['segments']
+            rec(f'{sec} ({v}): {n} segments, each > 3 s, end > start, inside its file', len(segs) == n and all(s['duration'] > 3.0 and s['end'] > s['start'] and s['file'] in x['files'] and s['end'] <= x['files'][s['file']]['duration'] + 0.05 for s in segs.values()), len(segs))
+            rec(f'{sec} ({v}): sprite file names', all(f.startswith(f'audio/{sec}') and f.endswith(f'-{v}.mp3') for f in x['files']), list(x['files']))
+            for f, meta in x['files'].items(): files.add(f); total += meta['bytes']
+        rec(f'{sec}: Brian and Emma cover the same segments', set(S[sec]['brian']['segments']) == set(S[sec]['emma']['segments']))
+    for f in sorted(files):
+        s1, c1, _ = http(URL + f, method='HEAD'); s2, c2, d2 = http(URL + f, 'bytes=1000-1999')
+        rec(f'{f.split("/")[1]}: 200 audio/mpeg (or audio/mp3), 206 range', s1 == 200 and c1.split(';')[0] in ('audio/mpeg', 'audio/mp3') and s2 == 206 and len(d2) == 1000, (s1, c1, s2, len(d2)))
+    rec('section audio footprint', total > 0, f'{len(files)} MP3s, {total / 1e6:.2f} MB')
+    return files
+async def play_ok(pg, sec, sid):
+    return await wait_ready(pg, f"AU.mode === 'sec' && AU.eraKey === '{sec}' && AU.blockId === '{sid}' && AU.el.readyState >= 1 && !AU.el.paused && AU.el.currentTime >= AU.seg.start - 0.1 && AU.el.currentTime <= AU.seg.end")
+async def end_stop(pg):
+    await pg.evaluate("AU.el.currentTime = AU.seg.end - 0.6"); await pg.wait_for_timeout(2000)
+    st = await pg.evaluate("[AU.el.paused, AU.el.currentTime, AU.seg.end]")
+    return st[0] and st[1] <= st[2] + 0.12, st
+async def run_sections(b, man):
+    S = man['sections']
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); pg = await ctx.new_page(); errs = []
+    await pg.add_init_script("try{localStorage.setItem('cts-canon-v1','all');localStorage.setItem('tts-audio-v1',JSON.stringify({voice:'brian',speed:1}))}catch(e){}")
+    pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
+    await pg.goto(URL); await pg.wait_for_timeout(700)
+    # welcome
+    await pg.click('#tab-start'); await pg.wait_for_timeout(200)
+    rec('Start Here: one welcome Listen button', await pg.locator('#view-start .tts-au-listen[data-au-sec="welcome"][data-au-seg="start"]').count() == 1)
+    await pg.click('#view-start .tts-au-listen[data-au-sec="welcome"]')
+    ok = await play_ok(pg, 'welcome', 'start')
+    rec('welcome plays welcome-brian.mp3 in the mini player', ok and await pg.evaluate("AU.el.src.endsWith('audio/welcome-brian.mp3') && !document.getElementById('ttsAuMini').hidden && document.querySelector('.tts-au-mini-title').textContent === 'Welcome to the studio'"))
+    d = S['welcome']['brian']['segments']['start']['duration']
+    rec('welcome length 35-60 s (Brian)', 35 <= d <= 60, d)
+    await pg.evaluate("AU.el.currentTime = AU.seg.start + AU.seg.duration * 0.5"); await pg.wait_for_timeout(300)
+    await pg.click('#ttsAuMini .tts-au-v[data-au-voice="emma"]')
+    ok = await wait_ready(pg, "AU.el.src.endsWith('audio/welcome-emma.mp3') && AU.el.readyState >= 1 && !AU.el.paused")
+    frac = await pg.evaluate("(AU.el.currentTime - AU.seg.start) / AU.seg.duration")
+    rec('welcome: voice switch to Emma mid-clip keeps the point', ok and 0.4 < frac < 0.65, frac)
+    ok, st = await end_stop(pg); rec('welcome stops at the end of its segment', ok, st)
+    # lenses: every era
+    await pg.click('#tab-seminar'); await pg.wait_for_timeout(250)
+    for eid in ERAS:
+        await pg.click(f'.sem-pill[data-sem-id="{eid}"]'); await pg.wait_for_timeout(200)
+        n = await pg.evaluate(f"document.querySelectorAll('#seminarContentContainer .tts-au-listen[data-au-sec=\"lenses\"][data-au-seg=\"{eid}\"]').length")
+        cards = await pg.evaluate("[...document.querySelectorAll('#seminarContentContainer .ws-card')].map(c => { const b = c.querySelector('.tts-au-listen[data-au-sec=\"words\"]'); return b ? b.dataset.auSeg : null; })")
+        rec(f'{eid}: Tradition Perspectives Listen button', n == 1, n)
+        rec(f'{eid}: a Listen button on every Key Word Study card shown, each in the manifest', cards and all(c and c in S['words']['emma']['segments'] for c in cards), cards)
+    await pg.click('.sem-pill[data-sem-id="era-3"]'); await pg.wait_for_timeout(200)
+    await pg.click('#seminarContentContainer .tts-au-listen[data-au-sec="lenses"]')
+    ok = await play_ok(pg, 'lenses', 'era-3')
+    rec('lenses era-3 plays (Emma) with the mini title', ok and await pg.evaluate("AU.el.src.endsWith('audio/lenses-emma.mp3') && document.querySelector('.tts-au-mini-title').textContent === 'Traditions: Era 3'"))
+    rec('lenses Listen button shows as on', await pg.evaluate("document.querySelector('#seminarContentContainer .tts-au-listen[data-au-sec=\"lenses\"]').getAttribute('aria-pressed') === 'true'"))
+    ok, st = await end_stop(pg); rec('lenses stops at the end of its segment', ok, st)
+    # every word study id in the page has a segment
+    allw = await pg.evaluate("Object.entries(WORDS_BY_ERA).flatMap(([e, p]) => p.map(w => e + '/' + w.id))")
+    rec('every Key Word Study in WORDS_BY_ERA has a segment (both voices)', len(allw) == SECTIONS['words'] and all(w in S['words']['brian']['segments'] and w in S['words']['emma']['segments'] for w in allw), len(allw))
+    btn = '#seminarContentContainer .ws-card .tts-au-listen'
+    sid = await pg.get_attribute(btn, 'data-au-seg'); await pg.click(btn)
+    ok = await play_ok(pg, 'words', sid)
+    rec(f'word study {sid} plays its own segment', ok, await pg.evaluate("[AU.el.src, AU.el.currentTime, AU.seg.start, AU.seg.end]"))
+    await pg.evaluate("AU.el.currentTime = AU.seg.start + AU.seg.duration * 0.5"); await pg.wait_for_timeout(300)
+    await pg.click('#ttsAuMini .tts-au-v[data-au-voice="brian"]')
+    ok = await wait_ready(pg, "/audio\\/words(-\\d)?-brian\\.mp3$/.test(AU.el.src) && AU.el.readyState >= 1 && !AU.el.paused")
+    frac = await pg.evaluate("(AU.el.currentTime - AU.seg.start) / AU.seg.duration")
+    rec('word study: voice switch to Brian mid-clip keeps the point', ok and 0.4 < frac < 0.65, frac)
+    ok, st = await end_stop(pg); rec('word study stops at the end of its segment', ok, st)
+    # a word study in the last sprite, if split
+    last = sorted(S['words']['brian']['files'])[-1]
+    lid = [k for k, s in S['words']['brian']['segments'].items() if s['file'] == last][-1]
+    await pg.evaluate(f"auStart('sec', 'words', '{lid}')"); ok = await play_ok(pg, 'words', lid)
+    rec(f'word study {lid} plays from {last.split("/")[1]}', ok and await pg.evaluate(f"AU.el.src.endsWith('{last}')"))
+    # starting one clip pauses the other: era lesson while a word study plays
+    await pg.click('#tab-timeline'); await pg.wait_for_timeout(250); await era(pg, 'era-1')
+    await pg.click('#eraDetailContainer .tts-au-bar .tts-au-play')
+    ok = await wait_ready(pg, "AU.mode === 'era' && AU.el.src.endsWith('audio/era-1-brian.mp3') && !AU.el.paused")
+    rec('era lesson takes over from the word study (one clip at a time), mini player hidden', ok and await pg.evaluate("document.getElementById('ttsAuMini').hidden"))
+    # threads
+    await pg.click('#tab-threads'); await pg.wait_for_timeout(250)
+    for th in S['threads']['brian']['segments']:
+        await pg.click(f'.thread-pill[data-thread-id="{th}"]'); await pg.wait_for_timeout(150)
+        n = await pg.evaluate(f"document.querySelectorAll('#threadDetailContainer .tts-au-listen[data-au-sec=\"threads\"][data-au-seg=\"{th}\"]').length")
+        rec(f'Red Thread {th}: Listen button', n == 1, n)
+    await pg.click('.thread-pill[data-thread-id="kingdom"]'); await pg.wait_for_timeout(150)
+    await pg.click('#threadDetailContainer .tts-au-listen')
+    ok = await play_ok(pg, 'threads', 'kingdom')
+    rec('Red Thread kingdom plays threads-brian.mp3, title in mini player', ok and await pg.evaluate("AU.el.src.endsWith('audio/threads-brian.mp3') && document.querySelector('.tts-au-mini-title').textContent === 'Red Thread: Kingdom & Messianic Kingship'"))
+    rec('Show everything: no parts skipped', await pg.evaluate("AU.seg.skips.length === 0"))
+    await pg.evaluate("AU.el.currentTime = AU.seg.start + AU.seg.duration * 0.4"); await pg.wait_for_timeout(300)
+    await pg.click('#ttsAuMini .tts-au-v[data-au-voice="emma"]')
+    ok = await wait_ready(pg, "AU.el.src.endsWith('audio/threads-emma.mp3') && AU.el.readyState >= 1 && !AU.el.paused")
+    frac = await pg.evaluate("auPos() / AU.seg.duration")
+    rec('Red Thread: voice switch to Emma mid-clip keeps the point', ok and 0.3 < frac < 0.55, frac)
+    ok, st = await end_stop(pg); rec('Red Thread stops at the end of its segment', ok, st)
+    await pg.click('#ttsAuMini .tts-au-close')
+    rec('desktop sections: no console errors', not errs, errs[:5]); await ctx.close()
+    # Protestant canon: the 1 Enoch stop of the kingdom thread is skipped
+    ctx = await b.new_context(); pg = await ctx.new_page()
+    await pg.add_init_script("try{localStorage.setItem('cts-canon-v1','protestant')}catch(e){}")
+    await pg.goto(URL); await pg.wait_for_timeout(700); await pg.click('#tab-threads'); await pg.wait_for_timeout(200)
+    await pg.click('.thread-pill[data-thread-id="kingdom"]'); await pg.wait_for_timeout(150); await pg.click('#threadDetailContainer .tts-au-listen')
+    ok = await play_ok(pg, 'threads', 'kingdom')
+    sk = await pg.evaluate("[AU.seg.skips, AU.seg.duration, AU.man.sections.threads[auPrefs().voice].segments.kingdom.duration]")
+    rec('Protestant canon: the hidden 1 Enoch stop is skipped (1 range, shorter length)', ok and len(sk[0]) == 1 and sk[1] < sk[2] - 3, sk)
+    await pg.evaluate(f"AU.el.currentTime = {sk[0][0][0]} + 0.05" if sk[0] else "0"); await pg.wait_for_timeout(900)
+    ct = await pg.evaluate("AU.el.currentTime")
+    rec('Protestant canon: playback jumps over the hidden stop', bool(sk[0]) and ct >= sk[0][0][1] - 0.05, (ct, sk[0]))
+    await ctx.close()
+    # 390 px
+    ctx = await b.new_context(viewport={'width': 390, 'height': 844}); pg = await ctx.new_page()
+    await pg.add_init_script("try{localStorage.setItem('cts-canon-v1','all')}catch(e){}")
+    await pg.goto(URL); await pg.wait_for_timeout(700)
+    await pg.click('#tab-start'); await pg.wait_for_timeout(200); await pg.click('#view-start .tts-au-listen')
+    await wait_ready(pg, "AU.el && AU.el.readyState >= 1")
+    w = await pg.evaluate("[document.documentElement.scrollWidth, document.getElementById('ttsAuMini').getBoundingClientRect().right]")
+    rec('390 px Start Here with the mini player: no sideways scrolling', w[0] <= 390 and w[1] <= 390, w)
+    await pg.click('#tab-seminar'); await pg.wait_for_timeout(200)
+    for eid in ERAS:
+        await pg.click(f'.sem-pill[data-sem-id="{eid}"]'); await pg.wait_for_timeout(150)
+        w = await pg.evaluate("document.documentElement.scrollWidth")
+        rec(f'390 px seminar {eid} (traditions + word studies): scrollWidth <= 390', w <= 390, w)
+    await pg.click('#tab-threads'); await pg.wait_for_timeout(200)
+    for th in S['threads']['brian']['segments']:
+        await pg.click(f'.thread-pill[data-thread-id="{th}"]'); await pg.wait_for_timeout(150)
+        w = await pg.evaluate("document.documentElement.scrollWidth")
+        rec(f'390 px Red Thread {th}: scrollWidth <= 390', w <= 390, w)
+    await ctx.close()
 BSB_SAMPLES = [('genesis', 1, '01_Gen'), ('psalms', 23, '19_Psa'), ('matthew', 1, '40_Mat'), ('revelation', 22, '66_Rev'), ('1-samuel', 1, '09_1Sa'),
                ('song-of-songs', 1, '22_Sng'), ('1-corinthians', 1, '46_1Co'), ('3-john', 1, '64_3Jn')]
 async def ctx_page(b, vp, canon='all'):
@@ -178,13 +311,14 @@ async def run(b, man):
         await ctx.close()
 async def main():
     man = static_checks()
+    section_checks(man)
     async with async_playwright() as p:
         b = await p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
-        await run(b, man); await b.close()
+        await run(b, man); await run_sections(b, man); await b.close()
     bad = [r for r in R if not r[1]]
     for n, ok, info in R:
         if not ok or '-v' in sys.argv: print('PASS' if ok else 'FAIL', n, info)
-    print('audio footprint:', [r[2] for r in R if r[0] == 'audio footprint (18 MP3s)'])
+    print('audio footprint:', [r[2] for r in R if r[0] in ('audio footprint (18 MP3s)', 'section audio footprint')])
     print(f'audio_test: {len(R) - len(bad)}/{len(R)} checks passed')
     sys.exit(1 if bad else 0)
 asyncio.run(main())
