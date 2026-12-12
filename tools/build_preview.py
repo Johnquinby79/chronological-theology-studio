@@ -660,6 +660,24 @@ A11Y_FIXES_LIVE = True
 if A11Y_FIXES_LIVE or not LIVE:
     import a11y_fixes
     s = a11y_fixes.apply(s)
+# ---- Cross-device progress sync (2026-12-12, John [t213u]-[t216u] "Lets do Supabase"): optional 1-click email sign-in (Supabase project
+# theology-timeline-studio, ymfiguujvopxzylttafd, us-east-1, Free tier) that merges reading state, reader progress, reader font, audio
+# preferences and canon across devices via public.user_progress (RLS, own row only). tools/sync.js + tools/sync.css; a Sync button in the
+# header and a "Sync across devices" button next to Export / Import in the Tab 1 progress box. Never syncs tts_groq_key.
+# SYNC_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build
+# (and add https://theologytimeline.com/ to the Supabase Auth redirect URLs first). TTS_NO_SYNC=1: staging without it (tools/seo_geo_test.py).
+SYNC_LIVE = False
+if (SYNC_LIVE or not LIVE) and not os.environ.get('TTS_NO_SYNC'):
+    _SYNC_SVG = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/></svg>'
+    rep('        <a id="headerReportLink" class="gd-header-report"',
+        '        <button id="ctsSyncBtn" type="button" class="cts-sync-btn" data-cts-sync aria-haspopup="dialog" aria-label="Sync progress across devices">' + _SYNC_SVG + '<span>Sync</span><span class="cts-sync-dot" aria-hidden="true"></span></button>\n'
+        '        <a id="headerReportLink" class="gd-header-report"')
+    rep('aria-controls="importBox">Import progress</button>\n',
+        'aria-controls="importBox">Import progress</button>\n'
+        '              <button id="ctsSyncBtn2" type="button" class="cts-sync-btn2 rounded-md border border-stone-300 bg-white px-2.5 py-1 text-xs font-semibold text-stone-800 transition hover:bg-stone-100" data-cts-sync aria-haspopup="dialog">Sync across devices<span class="cts-sync-dot" aria-hidden="true"></span></button>\n')
+    rep('  </style>\n  <script>function ttsMotion()', SRC('sync.css') + '  </style>\n  <script>function ttsMotion()')
+    _END = '  </' + 'script>\n</body>'
+    rep(_END, SRC('sync.js') + _END)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))
