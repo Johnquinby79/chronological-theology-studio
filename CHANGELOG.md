@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-11
 
+### 7:00 PM CST: STAGING: results for the Study Guide AI (staging only)
+- **Commits (pushed together to `main` at 6:55 PM CST):** [`4d67060`](https://github.com/Johnquinby79/chronological-theology-studio/commit/4d67060) (relay, `vercel.json`, Q&A bank; 3 files), [`6d18762`](https://github.com/Johnquinby79/chronological-theology-studio/commit/6d18762) (panel HTML/JS/CSS, `tools/build_preview.py`; 4 files), [`920906d`](https://github.com/Johnquinby79/chronological-theology-studio/commit/920906d) (rebuilt preview, `tools/study_ai_test.py`, CHANGELOG; 3 files), then this commit (CHANGELOG).
+- **Vercel:** team `team_5kCx0yx8NVYxZ2U2RsB5UqLG` (johnquinby79's projects, Hobby), project `prj_Q0lw6NzqjQhvIYeEw5etXtAS7z6i`, production https://chronological-theology-studio.vercel.app/api/study-chat (deployment `dpl_7pvrU8KWrMJEorNrrvBayVSj3FUg`, READY). Env vars still to add: `GROQ_API_KEY` (live answers), `GITHUB_LOG_TOKEN` (Q&A log), optional `IP_HASH_SALT`.
+- **Deployed staging (https://theologytimeline.com/preview/):** study_ai_test 90/90 (relay `NOT_CONFIGURED` as expected until `GROQ_API_KEY` is set), reader_test 296/296, audio_test 215/215, ui_test no errors, canon_test ALL PASS, live_test 46/46, words_test 620/620, seo_geo_test 71/71.
+- **Live (https://theologytimeline.com/):** untouched; `index.html` served byte-identical to the repo and has no Study Guide AI.
+
 ### 6:53 PM CST: STAGING: Study Guide AI replaces the Live Chat Companion (staging only, `/preview/`; `AI_CHAT_LIVE = False`; John chose Choice 2 [pt153u])
 - **Panel (Seminar Tutor tab, where the copy-paste Live Chat Companion was):** one question box with the Era / Reading Block pickers and the reader's canon setting shared by three tiers, in the same ink-and-gold card style; works at 390 px.
 - **Tier 1, instant and free:** in-browser search of the page's own verified content (era overviews and reading blocks, 109 Key Word Studies, 5 Red Threads, Tradition Perspectives and seminar insights, Go Deeper statements) plus 20 pre-written, Scripture-checked answers in `preview/study-ai/qa-bank.json` covering all 9 eras, canon differences (Protestant, Catholic, Orthodox, Ethiopian), a word study, the Red Threads and tradition views. Follows the canon setting (hidden books' readings drop out), tags Deuterocanonical / Extra-Canonical, links verses to Bible Gateway (NLT; NRSVUE for deuterocanonical books) and has "Go to this section" jumps.
