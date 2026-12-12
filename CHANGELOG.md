@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-11
 
+### 9:17 PM CST: LIVE RELEASE: automatic cache-busting for the audio manifest and studio MP3s
+- **Change (John [pt182u] "no it was only audio and yes add the auto cache-busting"; published straight to live per John [t183u]):** the Start Here welcome audio had stopped early for a returning visitor because the browser kept an older cached `audio/manifest.json` (with the previous 48 s welcome end time). Each build now bakes `AU_VER`, the first 8 hex characters of the SHA-256 of that build's `manifest.json` (`audio/manifest.json` for live, `preview/audio/manifest.json` for staging), into the page as `const AU_VER = '15255ac0';`. The audio player requests `audio/manifest.json?v=<AU_VER>` and every studio MP3 as `audio/<file>.mp3?v=<AU_VER>`, so a changed manifest or clip is always fetched fresh. The same-file check that avoids reloading the loaded MP3 on pause/resume, seeking and segment switches compares against the versioned URL. External URLs (the human BSB audio on openbible.com) are not changed.
+- **Tests:** `tools/audio_test.py` file-name checks on `AU.el.src` now ignore a trailing `?v=` query.
+- **Files:** `tools/audio.js`, `tools/build_preview.py`, `tools/audio_test.py`, rebuilt `index.html` and `preview/index.html`, `CHANGELOG.md`. The MP3s and both `manifest.json` files are unchanged.
+- **Google Drive:** not touched in this release.
+
 ### 8:57 PM CST: LIVE RELEASE: Start Here Welcome block + revised Brian & Emma welcome audio + focus-outline fix
 - **Release (John [pt180u] "publish"):** three approved staging changes are now on the live site (https://theologytimeline.com/).
   - **Start Here Welcome block** (`#startIntro`, staging `5259299`, `23d9f12`): the revised two-paragraph welcome, the same text Brian and Emma speak, is shown as the first text in Start Here, directly under the Listen button and above the three primer cards, styled in the site's light green with a darker green outline (`border-emerald-200 bg-emerald-50 text-emerald-950`). `WELCOME_INTRO_LIVE = True` in `tools/build_preview.py`.
