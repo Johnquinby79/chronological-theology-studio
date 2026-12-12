@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-12
 
+### 11:56 AM CST: STAGING: BSB human audio credit line notes occasional phrasing variation (staging only)
+- **Change (John [pt206u] "Yes, do this"):** the muted credit line under the in-site reader's BSB human audio bar now reads "Human audio: Berean Standard Bible, Public Domain · Occasional phrasing may vary slightly from the updated text." The human narrator recordings (Jordan Gilbert, Barry Hays, Bob Souer) can differ slightly from the current BSB text, which has been revised since they were recorded.
+- **Tests (local staging):** `tools/audio_test.py` 220/221, the only failure being the known pre-existing 390 px Era 6 Gospel harmony overflow (`scrollWidth` 606); all three BSB audio bar credit-line checks pass. `tools/ui_test.py` passed with 0 errors.
+- **Files:** `tools/audio.js`, `tools/audio_test.py`, rebuilt `preview/index.html`, `CHANGELOG.md`.
+- **Live (https://theologytimeline.com/):** untouched; `index.html` has zero diff and no `*_LIVE` flags changed.
+
 ### 10:32 AM CST: LIVE RELEASE: Start Here order flipped, "Your canon" now above "How to use this studio"
 - **Change (John [pt201u] "ok, publish the Your canon & How to use this studio flip"):** the Start Here order staged at 10:22 AM CST (`3f3f135`) is now on the live page (`START_ORDER_LIVE = True`). Inside `#view-start`, the **Your canon** picker (`#canonPickStartWrap`) and the **Choose your canon, then begin.** + **Begin with Era 1 →** block (`.canon-begin`) sit directly above the amber **How to use this studio** box, so the top **Choose Your Canon & Begin ↓** CTA lands on the picker right after the three primer cards, and step 1 ("Pick a pace below") sits just above the Pacing Guide.
 - **Stays staging-only:** Tab 5 is not on the live page. `GLOSSARY_TAB_LIVE = False` (5. Glossary & Maps) and `REFERENCE_HUB_LIVE = False` (5. Reference) are unchanged; live `index.html` still has the Glossary and Maps & Places cards inside Start Here and no `view-glossary` tab. `preview/index.html` unchanged.

@@ -254,7 +254,7 @@ async def run(b, man):
     for eid, bid, label, src in [('era-1', 'e1-1', 'Genesis 1', 'BSB_01_Gen_001_G.mp3'), ('era-6', 'e6-1', 'Matthew 1', 'BSB_40_Mat_001_G.mp3'), ('era-8', 'e8-3', 'Revelation 17', 'BSB_66_Rev_017_G.mp3')]:
         await open_rdr(eid, bid)
         info = await pg.evaluate("[!!document.querySelector('.rdr-audio .rdr-au-bar'), (document.querySelector('.rdr-au-ch')||{}).textContent, BSB.el && BSB.el.src, (document.querySelector('.rdr-au-credit')||{}).textContent, document.querySelectorAll('.rdr-au-nar option').length]")
-        rec(f'reader {bid}: BSB audio bar for {label}', info[0] and info[1] == label and info[2].endswith(src) and info[3] == 'Human audio: Berean Standard Bible, Public Domain' and info[4] == 3, info)
+        rec(f'reader {bid}: BSB audio bar for {label}', info[0] and info[1] == label and info[2].endswith(src) and info[3] == 'Human audio: Berean Standard Bible, Public Domain · Occasional phrasing may vary slightly from the updated text.' and info[4] == 3, info)
         if bid == 'e8-3':
             await pg.click('.rdr-pill[data-rdr-ch="22"]'); await pg.wait_for_timeout(200)
             rec('chapter pill 22 loads Revelation 22 audio', await pg.evaluate("BSB.el.src.endsWith('BSB_66_Rev_022_G.mp3') && document.querySelector('.rdr-au-ch').textContent === 'Revelation 22'"))

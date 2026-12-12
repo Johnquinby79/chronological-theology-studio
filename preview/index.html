@@ -3525,7 +3525,7 @@
         '<input type="range" class="tts-au-seek" min="0" max="1000" value="0" step="1" aria-label="Seek in chapter audio"></div>' +
         '<div class="tts-au-ctrls"><button type="button" class="tts-au-speed" data-bsb-act="speed" aria-label="' + auSpeedLabel(auPrefs().speed) + ' playback speed">' + auSpeedLabel(auPrefs().speed) + '</button>' +
         (BSB_NARRATORS.length > 1 ? '<select class="rdr-au-nar" aria-label="Narrator">' + BSB_NARRATORS.map((n) => '<option value="' + n.id + '"' + (n.id === nar ? ' selected' : '') + '>' + n.name + '</option>').join('') + '</select>' : '') + '</div></div>' +
-        '<p class="rdr-au-credit">Human audio: Berean Standard Bible, Public Domain</p>';
+        '<p class="rdr-au-credit">Human audio: Berean Standard Bible, Public Domain · Occasional phrasing may vary slightly from the updated text.</p>';
       box.hidden = false;
       bsbLoad(chs[0], false);
     }
