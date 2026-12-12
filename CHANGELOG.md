@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-11
 
+### 8:53 PM CST: STAGING: Start Here welcome block styled light green with a darker green outline (staging only)
+- **Change (John [pt179u] "color the Welcome block the light green with darker green outline that is used throughout the site"):** `#startIntro` in Start Here now uses the site's light-green callout colours: `border border-emerald-200 bg-emerald-50` with `text-emerald-950` (the same pairing as the Protestant Canon summary box in the Seminar Tutor and the Protestant Canon badges). It was `border-stone-200/80 bg-stone-50/50 text-stone-700`. Layout, spacing and wording are unchanged.
+- **Files:** `tools/build_preview.py`, rebuilt `preview/index.html`, `CHANGELOG.md`.
+- **Live (https://theologytimeline.com/):** untouched; `index.html` and `audio/` have zero diff (`WELCOME_INTRO_LIVE = False`).
+
 ### 8:47 PM CST: STAGING: revised Start Here welcome, shown as the first text in Start Here, with matching Brian & Emma audio (staging only)
 - **Change (John [t177u], approved [pt178u] "Awesome! lets get it in staging."):** the Start Here welcome no longer opens like the "What the Bible is" card and then moves to usage steps. It now introduces the studio and sums up what it offers for reading the Bible in chronological order. The same two paragraphs are shown as the first text in Start Here, directly under the Listen button (`#ttsAuWelcome`) and above the three primer cards (What the Bible is / How it is organized / Reading a reference), so readers can read along.
 - **Single source of truth:** `WELCOME_PARAS` (the two paragraphs) and `WELCOME = ' '.join(WELCOME_PARAS)` in `tools/audio_build_extra.py`; `tools/build_preview.py` imports `WELCOME_PARAS` for the on-page block (`#startIntro`), so the screen text and the narration cannot drift apart.

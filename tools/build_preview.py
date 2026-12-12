@@ -451,11 +451,12 @@ if (AUDIO_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER'):
 # right under the Listen button (#ttsAuWelcome) and above the three primer cards (What the Bible is / How it is organized / Reading a reference),
 # so readers can read along. Single source of truth: WELCOME_PARAS in tools/audio_build_extra.py (the same text Brian and Emma speak).
 # WELCOME_INTRO_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
+# Styling (John [pt179u]): the site's light-green callout colours, border-emerald-200 + bg-emerald-50 with text-emerald-950 (as the Protestant Canon summary box).
 WELCOME_INTRO_LIVE = False
 if WELCOME_INTRO_LIVE or not LIVE:
     import html as _html
     from audio_build_extra import WELCOME_PARAS
-    _intro = ('        <div id="startIntro" class="mt-4 space-y-2.5 rounded-xl border border-stone-200/80 bg-stone-50/50 p-4 text-sm leading-relaxed text-stone-700">\n'
+    _intro = ('        <div id="startIntro" class="mt-4 space-y-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm leading-relaxed text-emerald-950">\n'
               + ''.join('          <p>' + _html.escape(p, quote=False) + '</p>\n' for p in WELCOME_PARAS)
               + '        </div>\n')
     rep('        <div class="mt-4 grid gap-4 md:grid-cols-3">\n          <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4">\n            <h3 class="text-sm font-semibold text-stone-900">What the Bible is</h3>',
