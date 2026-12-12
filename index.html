@@ -667,6 +667,48 @@
       .rdr-books { flex-wrap: nowrap; overflow-x: auto; margin: 0.5rem -0.9rem 0; padding: 0 0.9rem 0.15rem; }
       .rdr-book { flex: none; white-space: nowrap; }
     }
+    /* Audio Reader (staging; tools/audio.css) */
+    .tts-au-bar, .tts-au-mini, .rdr-au-bar { display: flex; align-items: center; gap: 0.6rem; background: #1c1917; color: #f5f5f4; border-radius: 0.85rem; padding: 0.55rem 0.7rem; min-width: 0; }
+    .tts-au-bar { margin-top: 1rem; flex-wrap: wrap; }
+    .tts-au-play { flex: none; width: 2.5rem; height: 2.5rem; border-radius: 9999px; background: #F7931A; color: #1c1917; display: inline-flex; align-items: center; justify-content: center; transition: background .15s; }
+    .tts-au-play:hover, .tts-au-play:focus-visible { background: #ffa940; }
+    .tts-au-play svg { width: 1.2rem; height: 1.2rem; }
+    .tts-au-mid { flex: 1 1 10rem; min-width: 0; }
+    .tts-au-row { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; min-width: 0; }
+    .tts-au-label { font-size: 0.78rem; font-weight: 600; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .tts-au-time { flex: none; font-size: 0.72rem; font-variant-numeric: tabular-nums; color: #d6d3d1; }
+    .tts-au-seek { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 0.3rem; margin: 0.45rem 0 0.2rem; border-radius: 9999px; cursor: pointer;
+      background: linear-gradient(to right, #F7931A 0, #F7931A var(--p, 0%), #57534e var(--p, 0%), #57534e 100%); }
+    .tts-au-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 0.85rem; height: 0.85rem; border-radius: 9999px; background: #fff; border: 2px solid #F7931A; }
+    .tts-au-seek::-moz-range-thumb { width: 0.75rem; height: 0.75rem; border-radius: 9999px; background: #fff; border: 2px solid #F7931A; }
+    .tts-au-ctrls { flex: none; display: flex; align-items: center; gap: 0.35rem; }
+    .tts-au-speed, .tts-au-v, .tts-au-close, .rdr-au-nar { font-size: 0.72rem; font-weight: 600; line-height: 1; border-radius: 9999px; border: 1px solid #57534e; color: #f5f5f4; background: transparent; padding: 0.35rem 0.55rem; min-height: 1.75rem; }
+    .tts-au-speed { min-width: 2.75rem; }
+    .tts-au-speed:hover, .tts-au-v:hover, .tts-au-close:hover { border-color: #F7931A; }
+    .tts-au-voice { display: inline-flex; border: 1px solid #57534e; border-radius: 9999px; padding: 1px; }
+    .tts-au-voice .tts-au-v { border: 0; padding: 0.3rem 0.55rem; min-height: 1.6rem; }
+    .tts-au-v[aria-pressed="true"] { background: #F7931A; color: #1c1917; }
+    .tts-au-close { font-size: 1rem; padding: 0.2rem 0.55rem; }
+    .tts-au-listen { display: inline-flex; align-items: center; gap: 0.25rem; margin-left: auto; font-size: 0.72rem; font-weight: 600; color: #57534e; background: #fff; border: 1px solid #d6d3d1; border-radius: 9999px; padding: 0.2rem 0.6rem 0.2rem 0.45rem; transition: border-color .15s, color .15s; }
+    .tts-au-listen svg { width: 0.95rem; height: 0.95rem; }
+    .tts-au-listen:hover, .tts-au-listen:focus-visible { border-color: #F7931A; color: #1c1917; }
+    .tts-au-listen.is-on { border-color: #F7931A; color: #9a3412; background: #fff7ed; }
+    .tts-au-listen-sec { margin-left: 0; }
+    .tts-au-listen-row { display: flex; margin-top: 0.6rem; }
+    .tts-au-grp { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .tts-au-mini { position: fixed; z-index: 45; left: 50%; transform: translateX(-50%); bottom: 0.75rem; width: min(40rem, calc(100vw - 1.5rem)); box-shadow: 0 10px 30px rgba(0,0,0,.35); flex-wrap: wrap; }
+    .tts-au-mini[hidden] { display: none; }
+    .rdr-audio { margin-top: 0.6rem; }
+    .rdr-audio[hidden] { display: none; }
+    .rdr-au-bar { flex-wrap: wrap; padding: 0.45rem 0.6rem; }
+    .rdr-au-bar .tts-au-play { width: 2.2rem; height: 2.2rem; }
+    .rdr-au-nar { background: #292524; padding-right: 0.4rem; max-width: 8.5rem; }
+    .rdr-au-credit { margin-top: 0.3rem; font-size: 0.68rem; color: #78716c; }
+    .rdr-au-note { font-size: 0.75rem; color: #78716c; font-style: italic; }
+    @media (max-width: 520px) {
+      .tts-au-bar .tts-au-ctrls, .tts-au-mini .tts-au-ctrls, .rdr-au-bar .tts-au-ctrls { flex: 1 1 100%; justify-content: flex-end; }
+      .tts-au-mid { flex-basis: 0; }
+    }
     /* Era 6 / Era 7 mobile: grid items may shrink below their content so wide tables scroll inside their own wrapper */
     #eraDetailContainer .grid > * { min-width: 0; }
   </style>
@@ -689,6 +731,72 @@
     .ws-group-btn { border: 1px solid #d6d3d1; background: #fafaf9; border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 600; color: #292524; cursor: pointer; min-height: 40px; text-align: left; }
     .ws-group-btn:hover { background: #f5f5f4; }
     .ws-group-n { font-weight: 500; color: #57534e; }
+    /* ---- Study Guide AI (staging only; tools/study_ai.css) ---- */
+    .sai-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+    .sai-status { font-size: .7rem; font-weight: 600; border-radius: 999px; padding: .15rem .6rem; border: 1px solid #57534e; color: #d6d3d1; }
+    .sai-status[data-state="ready"] { border-color: #b45309; color: #fde68a; background: rgba(180,83,9,.18); }
+    .sai-t { display: inline-flex; align-items: center; justify-content: center; width: 1.15rem; height: 1.15rem; border-radius: 999px; background: #d97706; color: #1c1917; font-size: .68rem; font-weight: 700; }
+    .sai-canon { margin-top: .25rem; padding: .5rem .75rem; border-radius: .5rem; border: 1px dashed #57534e; font-size: .8rem; color: #fde68a; }
+    .sai-q { width: 100%; margin-top: .25rem; min-height: 3.2rem; resize: vertical; border-radius: .6rem; border: 1px solid #57534e; background: #faf6ec; color: #1c1917; padding: .6rem .75rem; font-size: .95rem; line-height: 1.4; }
+    .sai-q:focus { outline: 2px solid #f59e0b; outline-offset: 1px; }
+    .sai-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+    .sai-chip { font-size: .72rem; border-radius: 999px; padding: .2rem .65rem; border: 1px solid #78716c; color: #e7e5e4; background: transparent; }
+    .sai-chip:hover, .sai-chip:focus-visible { border-color: #f59e0b; color: #fde68a; }
+    .sai-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+    .sai-btn { border-radius: .6rem; padding: .5rem .9rem; font-size: .85rem; font-weight: 600; transition: background .15s, border-color .15s; }
+    .sai-btn:disabled { opacity: .55; cursor: not-allowed; }
+    .sai-btn-gold { background: #d97706; color: #1c1917; border: 1px solid #d97706; }
+    .sai-btn-gold:hover:not(:disabled) { background: #f59e0b; }
+    .sai-btn-ghost { background: transparent; color: #f5f5f4; border: 1px solid #78716c; }
+    .sai-btn-ghost:hover:not(:disabled) { border-color: #f59e0b; }
+    .sai-btn:focus-visible, .sai-launch a:focus-visible, .sai-jump:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
+    .sai-instant:not(:empty) { margin-top: .9rem; }
+    .sai-h { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fcd34d; }
+    .sai-h3 { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fcd34d; }
+    .sai-pill { display: inline-block; margin-left: .3rem; padding: 0 .45rem; border-radius: 999px; background: #44403c; color: #fde68a; font-size: .68rem; }
+    .sai-hits { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .55rem; }
+    .sai-hit { background: #faf6ec; color: #292524; border: 1px solid #e7dcc4; border-left: 4px solid #b45309; border-radius: .7rem; padding: .7rem .85rem; min-width: 0; overflow-wrap: anywhere; }
+    .sai-hit-top { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+    .sai-kind { font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #92400e; }
+    .sai-era { font-size: .66rem; color: #57534e; border: 1px solid #d6d3d1; border-radius: 999px; padding: 0 .4rem; }
+    .sai-ctag { font-size: .64rem; font-weight: 700; border-radius: 999px; padding: 0 .45rem; border: 1px solid; }
+    .sai-ctag-dc { color: #6b21a8; border-color: #d8b4fe; background: #faf5ff; }
+    .sai-ctag-ec { color: #9a3412; border-color: #fdba74; background: #fff7ed; }
+    .sai-hit-title { margin-top: .2rem; font-family: Georgia, 'Times New Roman', serif; font-weight: 600; font-size: .98rem; color: #1c1917; }
+    .sai-hit-text { margin-top: .2rem; font-size: .85rem; line-height: 1.5; color: #44403c; }
+    .sai-hit mark, .sai-answer mark { background: #fde68a; color: inherit; padding: 0 .1em; border-radius: .15em; }
+    .sai-refs { margin-top: .3rem; font-size: .78rem; }
+    .sai-ref { color: #92400e; text-decoration: underline; text-underline-offset: 2px; }
+    .sai-live .sai-ref { color: #fcd34d; }
+    .sai-jump { margin-top: .4rem; font-size: .78rem; font-weight: 600; color: #1c1917; background: #fde68a; border-radius: .5rem; padding: .2rem .6rem; }
+    .sai-empty { font-size: .85rem; color: #d6d3d1; }
+    .sai-live { margin-top: .9rem; border-radius: .8rem; padding: .8rem .95rem; border: 1px solid #57534e; background: #292524; font-size: .9rem; line-height: 1.55; overflow-wrap: anywhere; }
+    .sai-live-ok { border-color: #b45309; }
+    .sai-live-note { border-style: dashed; color: #e7e5e4; }
+    .sai-live p + p, .sai-answer p + p, .sai-answer ul { margin-top: .55rem; }
+    .sai-answer ul { padding-left: 1.1rem; list-style: disc; }
+    .sai-live-top { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-bottom: .4rem; }
+    .sai-live-h { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fcd34d; }
+    .sai-model { font-size: .66rem; font-weight: 700; border-radius: 999px; padding: .05rem .5rem; background: #d97706; color: #1c1917; }
+    .sai-left { font-size: .7rem; color: #d6d3d1; margin-left: auto; }
+    .sai-caveat { font-size: .72rem; color: #a8a29e; }
+    .sai-loading { display: flex; align-items: center; gap: .55rem; color: #e7e5e4; }
+    .sai-dots { display: inline-flex; gap: .2rem; }
+    .sai-dots i { width: .4rem; height: .4rem; border-radius: 999px; background: #f59e0b; animation: saiPulse 1s infinite ease-in-out; }
+    .sai-dots i:nth-child(2) { animation-delay: .15s; } .sai-dots i:nth-child(3) { animation-delay: .3s; }
+    @keyframes saiPulse { 0%, 80%, 100% { opacity: .25; transform: scale(.8); } 40% { opacity: 1; transform: scale(1); } }
+    @media (prefers-reduced-motion: reduce) { .sai-dots i { animation: none; opacity: .8; } }
+    .sai-tier3 { margin-top: 1.1rem; padding-top: .9rem; border-top: 1px solid #44403c; }
+    .sai-launch { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .55rem; }
+    .sai-launch a { flex: 1 1 8rem; text-align: center; border-radius: .6rem; padding: .5rem .8rem; font-size: .85rem; font-weight: 600; border: 1px solid #b45309; color: #fde68a; background: rgba(180,83,9,.12); }
+    .sai-launch a:hover { background: rgba(217,119,6,.28); }
+    .sai-byok { margin-top: 1rem; border: 1px solid #44403c; border-radius: .7rem; padding: .6rem .8rem; }
+    .sai-byok summary { cursor: pointer; font-size: .85rem; font-weight: 600; color: #fde68a; }
+    .sai-byok[open] summary { margin-bottom: .45rem; }
+    .sai-byok a { color: #fcd34d; text-decoration: underline; }
+    .sai-key-row { display: flex; flex-wrap: wrap; gap: .45rem; margin: .55rem 0 .35rem; }
+    .sai-key-row input { flex: 1 1 12rem; min-width: 0; border-radius: .55rem; border: 1px solid #57534e; background: #1c1917; color: #fafaf9; padding: .45rem .65rem; font-size: .85rem; }
+    @media (max-width: 480px) { .sai-actions .sai-btn { flex: 1 1 100%; } .sai-left { margin-left: 0; width: 100%; } }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-amber-100 selection:text-amber-900">
@@ -751,6 +859,7 @@
       <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
         <p class="text-xs font-semibold uppercase tracking-wider text-amber-700">Start Here · For First-Time Readers</p>
         <h2 class="font-serif-display mt-1 text-2xl font-semibold text-stone-900">A Beginner’s Primer to the Bible in Chronological Order</h2>
+        <div class="tts-au-listen-row" id="ttsAuWelcome"></div>
         <div class="mt-4 grid gap-4 md:grid-cols-3">
           <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4">
             <h3 class="text-sm font-semibold text-stone-900">What the Bible is</h3>
@@ -920,12 +1029,14 @@
         <div id="gdBody" aria-live="polite"></div>
       </div>
 
-      <!-- Live Seminar Prompt (take it with you) -->
-      <div class="rounded-2xl border border-stone-200 bg-stone-900 p-5 text-stone-100 shadow-sm">
-        <p class="text-xs font-semibold uppercase tracking-wider text-amber-300">Live Chat Companion · Take It With You</p>
-        <h3 class="font-serif-display mt-0.5 text-xl font-semibold text-white">Generate a Live Seminar Prompt for Any Reading Block</h3>
-        <div class="gd-cap gd-cap-dark" role="note"><strong>What this does:</strong> builds a ready-made discussion prompt you can paste into any AI chat assistant you already use. The conversation happens there, not on this site, so this site can't control its answers. Always check what it says against the Scripture references.</div>
-        <p class="mt-2 text-xs text-stone-300">The prompt includes the reading’s references and ground rules for the assistant: Scripture first, chapter-and-verse citations, clear labels for interpretation, fair treatment of traditions, one question at a time, and a polite redirect for off-topic questions.</p>
+      <!-- Study Guide AI (staging only; tools/study_ai.html, replaces the Live Chat Companion block; AI_CHAT_LIVE = False) -->
+      <div id="studyAiSection" class="sai rounded-2xl border border-stone-200 bg-stone-900 p-5 text-stone-100 shadow-sm">
+        <div class="sai-head">
+          <p class="text-xs font-semibold uppercase tracking-wider text-amber-300">Study Guide AI · Ask a Bible Question</p>
+          <span id="saiStatus" class="sai-status" data-state="setup" role="status">Checking live AI…</span>
+        </div>
+        <h3 class="font-serif-display mt-0.5 text-xl font-semibold text-white">Ask About Any Era, Passage or Word</h3>
+        <div class="gd-cap gd-cap-dark" role="note"><strong>How it works:</strong> <span class="sai-t">1</span> <strong>Instant answers</strong> come from this site’s own pre-written, verified content: free, unlimited, and they follow your canon setting. <span class="sai-t">2</span> The <strong>live Study Guide AI</strong> writes a new, Scripture-grounded answer (a few free questions a day); always check it against the verses it cites. <span class="sai-t">3</span> <strong>Take it further</strong> in another AI assistant.</div>
         <div class="mt-4 grid gap-3 sm:grid-cols-12">
           <div class="sm:col-span-5">
             <label for="promptEraSelect" class="block text-xs font-medium text-stone-300">Era</label>
@@ -936,6 +1047,29 @@
             <select id="promptBlockSelect" class="mt-1 w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-sm text-white focus:border-amber-400 focus:outline-none"></select>
           </div>
           <div class="sm:col-span-3">
+            <span class="block text-xs font-medium text-stone-300">Your canon</span>
+            <p id="saiCanon" class="sai-canon">Protestant (66 books)</p>
+          </div>
+        </div>
+        <label for="saiQuestion" class="mt-3 block text-xs font-medium text-stone-300">Your question</label>
+        <textarea id="saiQuestion" class="sai-q" rows="2" maxlength="1000" placeholder="For example: What does “Messiah” mean?"></textarea>
+        <div class="sai-chips" aria-label="Example questions">
+          <button type="button" class="sai-chip" data-q="Mashiach">Mashiach</button><button type="button" class="sai-chip" data-q="covenant">Covenant</button><button type="button" class="sai-chip" data-q="deuterocanonical">Deuterocanonical</button><button type="button" class="sai-chip" data-q="creation">Creation</button><button type="button" class="sai-chip" data-q="Red Thread">Red Threads</button>
+        </div>
+        <div class="sai-actions">
+          <button type="button" id="saiSearchBtn" class="sai-btn sai-btn-ghost">Search this site</button>
+          <button type="button" id="saiAskBtn" class="sai-btn sai-btn-gold">Ask the Study Guide AI</button>
+        </div>
+        <div id="saiInstant" class="sai-instant" aria-live="polite"></div>
+        <div id="saiLive" class="sai-live" aria-live="polite" hidden></div>
+        <div class="sai-tier3">
+          <p class="sai-h3">Take it further · unlimited</p>
+          <p class="text-xs text-stone-300">Opens your question, with this reading’s context and the study’s ground rules, in an assistant you already use. The conversation happens there, so this site can’t check its answers.</p>
+          <div class="sai-launch">
+            <a id="saiGrok" href="https://grok.com/" target="_blank" rel="noopener">Ask Grok ↗</a><a id="saiChatGPT" href="https://chatgpt.com/" target="_blank" rel="noopener">Ask ChatGPT ↗</a><a id="saiClaude" href="https://claude.ai/new" target="_blank" rel="noopener">Ask Claude ↗</a>
+          </div>
+          <p class="sai-h3 mt-4">Or copy a full seminar prompt for this reading block</p>
+          <div class="mt-1 max-w-xs">
             <label for="promptModeSelect" class="block text-xs font-medium text-stone-300">Seminar Focus</label>
             <select id="promptModeSelect" class="mt-1 w-full rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 text-sm text-white focus:border-amber-400 focus:outline-none">
               <option value="full">Full Seminar</option>
@@ -944,15 +1078,27 @@
               <option value="wordstudy">Original-Language Words</option>
             </select>
           </div>
-        </div>
-        <label for="generatedPromptPreview" class="mt-3 block text-xs font-medium text-stone-300">Your prompt (you can edit it before copying)</label>
-        <textarea id="generatedPromptPreview" class="lp-textarea mt-1" spellcheck="false"></textarea>
-        <div class="lp-row">
-          <span id="copyPromptStatus" class="lp-status" role="status" aria-live="polite"></span>
-          <button id="copyPromptBtn" type="button" class="lp-copy">
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
-            <span id="copyPromptLabel">Copy prompt</span>
-          </button>
+          <label for="generatedPromptPreview" class="mt-3 block text-xs font-medium text-stone-300">Your prompt (you can edit it before copying)</label>
+          <textarea id="generatedPromptPreview" class="lp-textarea mt-1" spellcheck="false"></textarea>
+          <div class="lp-row">
+            <span id="copyPromptStatus" class="lp-status" role="status" aria-live="polite"></span>
+            <button id="copyPromptBtn" type="button" class="lp-copy">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+              <span id="copyPromptLabel">Copy prompt</span>
+            </button>
+          </div>
+          <details id="saiByok" class="sai-byok">
+            <summary>Bring your own free Groq API key</summary>
+            <p class="text-xs text-stone-300">With your own free key from <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>, live questions are not limited by the site’s daily allowance. <strong>Privacy:</strong> the key is saved only in this browser (localStorage). It is sent with each question to the site’s relay, which passes it to Groq for that one answer and never stores or logs it. Clear it any time.</p>
+            <div class="sai-key-row">
+              <label for="saiKeyInput" class="sr-only">Groq API key</label>
+              <input id="saiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="gsk_…" />
+              <button type="button" id="saiKeySave" class="sai-btn sai-btn-gold">Save key</button>
+              <button type="button" id="saiKeyClear" class="sai-btn sai-btn-ghost">Clear Key</button>
+            </div>
+            <p id="saiKeyState" class="text-xs text-stone-300"></p>
+            <p id="saiKeyMsg" class="text-xs text-amber-200" role="status" aria-live="polite"></p>
+          </details>
         </div>
       </div>
     </section>
@@ -2759,6 +2905,7 @@
             <p class="rdr-expect"></p>
             ${passages.length > 1 ? `<nav class="rdr-books" aria-label="Passages in this reading">${passages.map((p, i) => `<button type="button" class="rdr-book" data-rdr-p="${i}" aria-current="false">${readerEsc(p.label)}</button>`).join('')}</nav>` : ''}
             <nav class="rdr-pills" aria-label="Jump to chapter"></nav>
+            <div class="rdr-audio" hidden></div>
           </header>
           <div class="rdr-body" tabindex="-1"><p class="rdr-loading">Loading ${readerEsc(b.ref)}…</p></div>
           <footer class="rdr-foot">
@@ -2803,6 +2950,7 @@
         readerScrollTo(0);
         if (resume > 0) { const max = body.scrollHeight - body.clientHeight; if (max > 2) readerScrollTo(Math.round(resume * max)); }
         readerProgUI();
+        audioReaderShow(p, chs, book);
       }).catch(() => {
         if (reader.el && reader.idx === i) reader.loading = true, body.innerHTML = '<p class="rdr-loading">This text could not be loaded. Please check your connection and try again, or use the Bible Gateway link on the reading card.</p>';
       });
@@ -2818,6 +2966,7 @@
     function readerClose(restore) {
       if (!reader.el) return;
       readerProgSave();
+      audioReaderClose();
       reader.el.remove(); reader.el = null;
       document.documentElement.classList.remove('rdr-lock');
       if (restore !== false) {
@@ -2887,6 +3036,246 @@
       }
     });
 
+    // ---- Audio Reader (staging; tools/audio.js, added by tools/build_preview.py behind AUDIO_LIVE = False).
+    // 1) Brian & Emma neural narration of each era lesson and each reading-block guide: one MP3 per era and voice
+    //    (audio/era-<n>-<voice>.mp3, built by tools/audio_build.py) with exact segment times in audio/manifest.json.
+    // 2) Human-recorded Berean Standard Bible audio (public domain) in the in-site reader for the 66 canonical books,
+    //    streamed from openbible.com (every one of the 1,189 chapter URLs checked for each narrator offered).
+    // 3) (added later the same day) Brian & Emma narration of the Start Here welcome, every Key Word Study card, every Red Thread and
+    //    every era's Tradition Perspectives: sprites audio/<section>[-<n>]-<voice>.mp3 (tools/audio_build_extra.py), manifest "sections".
+    // One <audio> element per kind; starting any audio pauses every other <audio> on the page.
+    const AU = { man: null, manP: null, el: null, seg: null, mode: null, eraKey: null, blockId: null, wantPlay: false, timer: null };
+    const AU_SPEEDS = [0.85, 1, 1.15, 1.25];
+    const AU_KEY = 'tts-audio-v1';
+    function auPrefs() { try { const p = JSON.parse(localStorage.getItem(AU_KEY) || '{}'); return { voice: p.voice === 'emma' ? 'emma' : 'brian', speed: AU_SPEEDS.includes(p.speed) ? p.speed : 1, narrator: BSB_NARRATORS.some((n) => n.id === p.narrator) ? p.narrator : BSB_NARRATORS[0].id }; } catch (e) { return { voice: 'brian', speed: 1, narrator: BSB_NARRATORS[0].id }; } }
+    function auSave(patch) { const p = Object.assign(auPrefs(), patch); try { localStorage.setItem(AU_KEY, JSON.stringify(p)); } catch (e) {} return p; }
+    function auFmt(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
+    function auLoadManifest() {
+      if (!AU.manP) AU.manP = fetch('audio/manifest.json').then((r) => { if (!r.ok) throw new Error('manifest ' + r.status); return r.json(); })
+        .then((m) => { AU.man = m; auRefresh(); return m; }).catch((e) => { AU.manP = null; throw e; });
+      return AU.manP;
+    }
+    function auEraKey(eraId) { if (!AU.man) return null; for (const k of Object.keys(AU.man.brian)) if (AU.man.brian[k].id === eraId) return k; return null; }
+    function auEraKeyOfBlock(bid) { if (!AU.man) return null; for (const k of Object.keys(AU.man.brian)) if (AU.man.brian[k].blocks[bid]) return k; return null; }
+    function auSegOf(voice, eraKey, blockId) { const e = AU.man && AU.man[voice] && AU.man[voice][eraKey]; if (!e) return null; const s = blockId ? e.blocks[blockId] : e.era; return s ? { file: e.file, start: s.start, end: s.end, duration: s.duration, skips: [] } : null; }
+    // Section sprites (manifest "sections": welcome, words, threads, lenses). Parts whose canon book the reader's canon hides are skipped:
+    // seg.skips holds their absolute [start, end] ranges and seg.duration is the length actually heard.
+    function auSecSeg(voice, sec, sid) {
+      const x = AU.man && AU.man.sections && AU.man.sections[sec] && AU.man.sections[sec][voice]; const s = x && x.segments[sid]; if (!s) return null;
+      const skips = (s.skip || []).filter((k) => typeof canonHas === 'function' && !canonHas(k.bk)).map((k) => [k.start, k.end]);
+      const cut = skips.reduce((n, k) => n + (k[1] - k[0]), 0);
+      return { file: s.file, start: s.start, end: s.end, duration: Math.max(0.1, s.duration - cut), skips, title: s.title };
+    }
+    function auCurSeg(voice) { return AU.mode === 'sec' ? auSecSeg(voice, AU.eraKey, AU.blockId) : auSegOf(voice, AU.eraKey, AU.blockId); }
+    function auToRaw(eff) { let r = AU.seg.start + eff; for (const k of AU.seg.skips) if (r >= k[0]) r += k[1] - k[0]; return r; }
+    function auEl() {
+      if (AU.el) return AU.el;
+      const a = new Audio(); a.preload = 'metadata'; a.className = 'tts-au-el';
+      a.addEventListener('timeupdate', auTick); a.addEventListener('play', auRefresh); a.addEventListener('pause', auRefresh);
+      a.addEventListener('ended', () => { AU.wantPlay = false; auRefresh(); });
+      document.body.appendChild(a); AU.el = a; return a;
+    }
+    function auPos() {
+      const a = AU.el; if (!a || !AU.seg) return 0; const t = a.currentTime; let p = t - AU.seg.start;
+      for (const k of AU.seg.skips) p -= Math.max(0, Math.min(t, k[1]) - k[0]);
+      return Math.min(AU.seg.duration, Math.max(0, p));
+    }
+    function auTick() {
+      const a = AU.el; if (!a || !AU.seg) return;
+      const k = AU.seg.skips.find((x) => a.currentTime >= x[0] && a.currentTime < x[1] - 0.02);
+      if (k && !a.paused && k[1] < AU.seg.end - 0.05) a.currentTime = k[1];
+      if ((a.currentTime >= AU.seg.end - 0.03 || (k && k[1] >= AU.seg.end - 0.05)) && !a.paused) { a.pause(); a.currentTime = AU.seg.end; AU.wantPlay = false; AU.atEnd = true; }
+      auRefresh();
+    }
+    function auSeekTo(sec, play) {  // seconds from the start of the current segment
+      const a = auEl(), seg = AU.seg; if (!seg) return Promise.resolve();
+      const url = new URL(seg.file, document.baseURI).href;
+      const go = () => { a.currentTime = auToRaw(Math.min(Math.max(0, sec), seg.duration - 0.05)); a.playbackRate = auPrefs().speed; if (play) return a.play().catch(() => {}); };
+      if (a.src !== url) {
+        a.src = url;
+        return new Promise((res) => { const on = () => { a.removeEventListener('loadedmetadata', on); res(go()); }; a.addEventListener('loadedmetadata', on); a.load(); });
+      }
+      if (a.readyState >= 1) return Promise.resolve(go());
+      return new Promise((res) => { const on = () => { a.removeEventListener('loadedmetadata', on); res(go()); }; a.addEventListener('loadedmetadata', on); });
+    }
+    function auStart(mode, eraKey, blockId) {
+      const voice = auPrefs().voice; const seg = mode === 'sec' ? auSecSeg(voice, eraKey, blockId) : auSegOf(voice, eraKey, blockId); if (!seg) return;
+      const same = AU.mode === mode && AU.eraKey === eraKey && AU.blockId === blockId;
+      AU.mode = mode; AU.eraKey = eraKey; AU.blockId = blockId; AU.seg = seg;
+      const a = auEl();
+      if (same && !a.paused) { a.pause(); AU.wantPlay = false; auRefresh(); return; }
+      AU.wantPlay = true;
+      const from = same && !AU.atEnd ? auPos() : 0; AU.atEnd = false;
+      auSeekTo(from, true).then(auRefresh);
+      auRefresh();
+    }
+    function auToggle() { const a = AU.el; if (!a || !AU.seg) return; if (a.paused) { if (AU.atEnd) { AU.atEnd = false; auSeekTo(0, true); } else { AU.wantPlay = true; a.play().catch(() => {}); } } else { AU.wantPlay = false; a.pause(); } }
+    function auSetVoice(v) {
+      const p = auSave({ voice: v });
+      if (AU.seg) {
+        const frac = AU.seg.duration ? auPos() / AU.seg.duration : 0; const playing = AU.el && !AU.el.paused;
+        if (AU.el) AU.el.pause();
+        AU.seg = auCurSeg(p.voice);
+        auSeekTo(frac * AU.seg.duration, playing).then(auRefresh);
+      }
+      auRefresh();
+    }
+    function auCycleSpeed() { const p = auPrefs(); const n = AU_SPEEDS[(AU_SPEEDS.indexOf(p.speed) + 1) % AU_SPEEDS.length]; auSave({ speed: n }); if (AU.el) AU.el.playbackRate = n; if (BSB.el) BSB.el.playbackRate = n; auRefresh(); bsbRefresh(); }
+    function auStop() { if (AU.el) AU.el.pause(); AU.mode = null; AU.seg = null; AU.eraKey = null; AU.blockId = null; AU.wantPlay = false; auRefresh(); }
+    function auSpeedLabel(s) { return (s === 1 ? '1' : String(s)) + '×'; }
+    const AU_PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
+    const AU_PAUSE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>';
+    const AU_SPK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+    function auVoiceHtml() { const v = auPrefs().voice; return '<span class="tts-au-voice" role="group" aria-label="Narrator voice">' + ['brian', 'emma'].map((k) => '<button type="button" class="tts-au-v" data-au-voice="' + k + '" aria-pressed="' + (v === k) + '">' + (k === 'brian' ? 'Brian' : 'Emma') + '</button>').join('') + '</span>'; }
+    function audioEraBarHtml(era) {
+      return '<div class="tts-au-bar" data-au-era="' + era.id + '" role="region" aria-label="Listen to the ' + readerEsc(era.badge) + ' lesson">' +
+        '<button type="button" class="tts-au-play" data-au-act="era" aria-label="Play era lesson">' + AU_PLAY_SVG + '</button>' +
+        '<div class="tts-au-mid"><div class="tts-au-row"><span class="tts-au-label">Listen to Era Lesson</span><span class="tts-au-time">0:00 / –:––</span></div>' +
+        '<input type="range" class="tts-au-seek" min="0" max="1000" value="0" step="1" aria-label="Seek in era lesson"></div>' +
+        '<div class="tts-au-ctrls"><button type="button" class="tts-au-speed" aria-label="Playback speed">' + auSpeedLabel(auPrefs().speed) + '</button>' + auVoiceHtml() + '</div></div>';
+    }
+    function audioListenHtml(b) {
+      return '<button type="button" class="tts-au-listen" data-au-block="' + b.id + '" aria-label="Listen to the guide for ' + readerEsc(b.ref) + '">' + AU_SPK_SVG + '<span>Listen</span></button>';
+    }
+    function audioSecListenHtml(sec, sid, label, cls) {
+      return '<button type="button" class="tts-au-listen tts-au-listen-sec' + (cls ? ' ' + cls : '') + '" data-au-sec="' + sec + '" data-au-seg="' + sid + '" aria-label="' + readerEsc(label) + '">' + AU_SPK_SVG + '<span>Listen</span></button>';
+    }
+    function auMini() {
+      let m = document.getElementById('ttsAuMini');
+      if (!m) {
+        m = document.createElement('div'); m.id = 'ttsAuMini'; m.className = 'tts-au-mini'; m.hidden = true; m.setAttribute('role', 'region'); m.setAttribute('aria-label', 'Reading guide audio');
+        m.innerHTML = '<button type="button" class="tts-au-play" data-au-act="mini" aria-label="Play">' + AU_PLAY_SVG + '</button>' +
+          '<div class="tts-au-mid"><div class="tts-au-row"><span class="tts-au-label tts-au-mini-title"></span><span class="tts-au-time">0:00 / 0:00</span></div>' +
+          '<input type="range" class="tts-au-seek" min="0" max="1000" value="0" step="1" aria-label="Seek in reading guide"></div>' +
+          '<div class="tts-au-ctrls"><button type="button" class="tts-au-speed" aria-label="Playback speed"></button><span class="tts-au-vslot"></span>' +
+          '<button type="button" class="tts-au-close" aria-label="Close audio player">×</button></div>';
+        document.body.appendChild(m);
+      }
+      return m;
+    }
+    function auPaint(root, active) {
+      const a = AU.el, playing = active && a && !a.paused, p = auPrefs();
+      const btn = root.querySelector('.tts-au-play'); if (btn) { btn.innerHTML = playing ? AU_PAUSE_SVG : AU_PLAY_SVG; btn.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + (root.classList.contains('tts-au-bar') ? ' era lesson' : '')); btn.classList.toggle('is-playing', !!playing); }
+      const dur = active ? AU.seg.duration : (root.dataset.auDur ? +root.dataset.auDur : null);
+      const pos = active ? auPos() : 0;
+      const t = root.querySelector('.tts-au-time'); if (t) t.textContent = auFmt(pos) + ' / ' + (dur ? auFmt(dur) : '–:––');
+      const s = root.querySelector('.tts-au-seek'); if (s && document.activeElement !== s) s.value = dur ? Math.round(pos / dur * 1000) : 0;
+      if (s) s.style.setProperty('--p', (dur ? pos / dur * 100 : 0) + '%');
+      const sp = root.querySelector('.tts-au-speed'); if (sp) sp.textContent = auSpeedLabel(p.speed);
+      root.querySelectorAll('.tts-au-v').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.auVoice === p.voice)));
+    }
+    function auRefresh() {
+      const p = auPrefs();
+      document.querySelectorAll('.tts-au-bar').forEach((bar) => {
+        const k = auEraKey(bar.dataset.auEra); const seg = k && auSegOf(p.voice, k, null);
+        if (seg) bar.dataset.auDur = seg.duration;
+        auPaint(bar, AU.mode === 'era' && AU.eraKey === k && !!AU.seg);
+      });
+      document.querySelectorAll('.tts-au-listen').forEach((x) => { const on = x.dataset.auSec ? AU.mode === 'sec' && AU.eraKey === x.dataset.auSec && AU.blockId === x.dataset.auSeg : AU.mode === 'block' && AU.blockId === x.dataset.auBlock; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); });
+      const m = document.getElementById('ttsAuMini');
+      if ((AU.mode === 'block' || AU.mode === 'sec') && AU.seg) {
+        const mm = auMini(); mm.hidden = false;
+        const b = AU.mode === 'block' ? readerBlock(AU.blockId) : null; mm.querySelector('.tts-au-mini-title').textContent = AU.mode === 'sec' ? (AU.seg.title || '') : (b ? b.ref : '');
+        const slot = mm.querySelector('.tts-au-vslot'); if (!slot.firstChild) slot.innerHTML = auVoiceHtml();
+        auPaint(mm, true);
+      } else if (m) m.hidden = true;
+    }
+    function auClick(e) {
+      const t = e.target && e.target.closest ? e.target : null; if (!t) return;
+      const listen = t.closest('.tts-au-listen');
+      if (listen && listen.dataset.auSec) { e.preventDefault(); auLoadManifest().then(() => auStart('sec', listen.dataset.auSec, listen.dataset.auSeg)).catch(() => {}); return; }
+      if (listen) { e.preventDefault(); auLoadManifest().then(() => { const k = auEraKeyOfBlock(listen.dataset.auBlock); if (k) auStart('block', k, listen.dataset.auBlock); }).catch(() => {}); return; }
+      const scope = t.closest('.tts-au-bar, .tts-au-mini'); if (!scope) return;
+      const v = t.closest('.tts-au-v'); if (v) { auSetVoice(v.dataset.auVoice); return; }
+      if (t.closest('.tts-au-speed')) { auCycleSpeed(); return; }
+      if (t.closest('.tts-au-close')) { auStop(); return; }
+      if (t.closest('.tts-au-play')) {
+        if (scope.classList.contains('tts-au-bar')) { const eraId = scope.dataset.auEra; auLoadManifest().then(() => { const k = auEraKey(eraId); if (k) auStart('era', k, null); }).catch(() => {}); }
+        else auToggle();
+      }
+    }
+    function auSeekInput(e) {
+      const s = e.target; if (!s.classList || !s.classList.contains('tts-au-seek') || s.closest('.rdr-audio')) return;
+      const scope = s.closest('.tts-au-bar, .tts-au-mini');
+      const frac = +s.value / 1000;
+      if (scope.classList.contains('tts-au-bar')) {
+        const eraId = scope.dataset.auEra;
+        auLoadManifest().then(() => { const k = auEraKey(eraId); if (!k) return;
+          if (!(AU.mode === 'era' && AU.eraKey === k)) { AU.mode = 'era'; AU.eraKey = k; AU.blockId = null; AU.seg = auSegOf(auPrefs().voice, k, null); }
+          AU.atEnd = false; auSeekTo(frac * AU.seg.duration, AU.el && !AU.el.paused).then(auRefresh); });
+      } else if (AU.seg) { AU.atEnd = false; auSeekTo(frac * AU.seg.duration, AU.el && !AU.el.paused).then(auRefresh); }
+    }
+    (function () { const w = document.getElementById('ttsAuWelcome'); if (w) w.innerHTML = audioSecListenHtml('welcome', 'start', 'Listen to the Start Here welcome'); })();
+    document.addEventListener('click', auClick);
+    document.addEventListener('input', auSeekInput);
+    document.addEventListener('change', auSeekInput);
+    // Only one clip at a time: starting any <audio> pauses the others.
+    document.addEventListener('play', (e) => { document.querySelectorAll('audio').forEach((x) => { if (x !== e.target && !x.paused) x.pause(); }); if (AU.el && e.target !== AU.el) AU.wantPlay = false; }, true);
+    // The era detail is re-rendered on status changes: repaint the bars after each render.
+    // Also the Red Threads and Seminar views (Listen buttons on threads, traditions and word studies).
+    (function () { ['eraDetailContainer', 'threadDetailContainer', 'seminarContentContainer'].forEach((id) => { const c = document.getElementById(id); if (c && window.MutationObserver) new MutationObserver(() => { if (!AU.man) auLoadManifest().catch(() => {}); auRefresh(); }).observe(c, { childList: true }); }); })();
+
+    // ---- Human BSB audio in the reader (66 canonical books; openbible.com, public domain)
+    const BSB_BOOKS = {"genesis":"01_Gen","exodus":"02_Exo","leviticus":"03_Lev","numbers":"04_Num","deuteronomy":"05_Deu","joshua":"06_Jos","judges":"07_Jdg","ruth":"08_Rut","1-samuel":"09_1Sa","2-samuel":"10_2Sa","1-kings":"11_1Ki","2-kings":"12_2Ki","1-chronicles":"13_1Ch","2-chronicles":"14_2Ch","ezra":"15_Ezr","nehemiah":"16_Neh","esther":"17_Est","job":"18_Job","psalms":"19_Psa","proverbs":"20_Pro","ecclesiastes":"21_Ecc","song-of-songs":"22_Sng","isaiah":"23_Isa","jeremiah":"24_Jer","lamentations":"25_Lam","ezekiel":"26_Ezk","daniel":"27_Dan","hosea":"28_Hos","joel":"29_Jol","amos":"30_Amo","obadiah":"31_Oba","jonah":"32_Jon","micah":"33_Mic","nahum":"34_Nam","habakkuk":"35_Hab","zephaniah":"36_Zep","haggai":"37_Hag","zechariah":"38_Zec","malachi":"39_Mal","matthew":"40_Mat","mark":"41_Mrk","luke":"42_Luk","john":"43_Jhn","acts":"44_Act","romans":"45_Rom","1-corinthians":"46_1Co","2-corinthians":"47_2Co","galatians":"48_Gal","ephesians":"49_Eph","philippians":"50_Php","colossians":"51_Col","1-thessalonians":"52_1Th","2-thessalonians":"53_2Th","1-timothy":"54_1Ti","2-timothy":"55_2Ti","titus":"56_Tts","philemon":"57_Phm","hebrews":"58_Heb","james":"59_Jas","1-peter":"60_1Pe","2-peter":"61_2Pe","1-john":"62_1Jn","2-john":"63_2Jn","3-john":"64_3Jn","jude":"65_Jud","revelation":"66_Rev"};
+    const BSB_NARRATORS = [{"id":"gilbert","name":"Jordan Gilbert","dir":"gilbert","suffix":"_G"},{"id":"hays","name":"Barry Hays","dir":"hays","suffix":"_H"},{"id":"souer","name":"Bob Souer","dir":"souer","suffix":""}];
+    const BSB = { el: null, slug: null, chs: [], ch: null, playing: false, name: '' };
+    function bsbUrl(slug, ch, nid) { const b = BSB_BOOKS[slug], n = BSB_NARRATORS.find((x) => x.id === nid) || BSB_NARRATORS[0]; return b ? 'https://openbible.com/audio/' + n.dir + '/BSB_' + b + '_' + String(ch).padStart(3, '0') + n.suffix + '.mp3' : null; }
+    function bsbEl() {
+      if (BSB.el) return BSB.el;
+      const a = new Audio(); a.preload = 'none'; a.className = 'bsb-au-el';
+      a.addEventListener('timeupdate', bsbRefresh); a.addEventListener('play', bsbRefresh); a.addEventListener('pause', bsbRefresh); a.addEventListener('loadedmetadata', bsbRefresh);
+      a.addEventListener('ended', () => { const i = BSB.chs.indexOf(BSB.ch); if (i >= 0 && i < BSB.chs.length - 1) { bsbLoad(BSB.chs[i + 1], true); if (typeof readerJump === 'function') readerJump(BSB.chs[i + 1]); } else bsbRefresh(); });
+      document.body.appendChild(a); BSB.el = a; return a;
+    }
+    function bsbLoad(ch, play) {
+      const a = bsbEl(); BSB.ch = ch; a.pause();
+      a.src = bsbUrl(BSB.slug, ch, auPrefs().narrator); a.playbackRate = auPrefs().speed;
+      if (play) { a.preload = 'auto'; a.play().then(() => { a.playbackRate = auPrefs().speed; }).catch(() => {}); } else { a.preload = 'none'; }
+      bsbRefresh();
+    }
+    function audioReaderShow(p, chs, book) {
+      const box = reader.el && reader.el.querySelector('.rdr-audio'); if (!box) return;
+      if (BSB.el) BSB.el.pause();
+      if (!BSB_BOOKS[p.slug] || book.tr !== 'BSB' || !chs.length) {
+        BSB.slug = null; BSB.chs = []; BSB.ch = null;
+        box.innerHTML = '<p class="rdr-au-note">Human BSB audio covers the 66 canonical books.</p>'; box.hidden = false; return;
+      }
+      BSB.slug = p.slug; BSB.chs = chs.slice(); BSB.name = book.book || p.label;
+      const nar = auPrefs().narrator;
+      box.innerHTML = '<div class="rdr-au-bar">' +
+        '<button type="button" class="tts-au-play" data-bsb-act="play" aria-label="Play chapter audio">' + AU_PLAY_SVG + '</button>' +
+        '<div class="tts-au-mid"><div class="tts-au-row"><span class="tts-au-label rdr-au-ch"></span><span class="tts-au-time">0:00 / –:––</span></div>' +
+        '<input type="range" class="tts-au-seek" min="0" max="1000" value="0" step="1" aria-label="Seek in chapter audio"></div>' +
+        '<div class="tts-au-ctrls"><button type="button" class="tts-au-speed" data-bsb-act="speed" aria-label="Playback speed">' + auSpeedLabel(auPrefs().speed) + '</button>' +
+        (BSB_NARRATORS.length > 1 ? '<select class="rdr-au-nar" aria-label="Narrator">' + BSB_NARRATORS.map((n) => '<option value="' + n.id + '"' + (n.id === nar ? ' selected' : '') + '>' + n.name + '</option>').join('') + '</select>' : '') + '</div></div>' +
+        '<p class="rdr-au-credit">Human audio: Berean Standard Bible, Public Domain</p>';
+      box.hidden = false;
+      bsbLoad(chs[0], false);
+    }
+    function audioReaderClose() { if (BSB.el) { BSB.el.pause(); BSB.el.removeAttribute('src'); BSB.el.load(); } BSB.slug = null; BSB.chs = []; BSB.ch = null; }
+    function bsbRefresh() {
+      const box = reader.el && reader.el.querySelector('.rdr-audio .rdr-au-bar'); if (!box || !BSB.el) return;
+      const a = BSB.el, playing = !a.paused;
+      const btn = box.querySelector('.tts-au-play'); btn.innerHTML = playing ? AU_PAUSE_SVG : AU_PLAY_SVG; btn.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + ' chapter audio'); btn.classList.toggle('is-playing', playing);
+      box.querySelector('.rdr-au-ch').textContent = (BSB.slug === 'psalms' ? 'Psalm ' : BSB.name + ' ') + BSB.ch;
+      const d = isFinite(a.duration) ? a.duration : 0;
+      box.querySelector('.tts-au-time').textContent = auFmt(a.currentTime) + ' / ' + (d ? auFmt(d) : '–:––');
+      const s = box.querySelector('.tts-au-seek'); if (document.activeElement !== s) s.value = d ? Math.round(a.currentTime / d * 1000) : 0; s.style.setProperty('--p', (d ? a.currentTime / d * 100 : 0) + '%');
+      box.querySelector('.tts-au-speed').textContent = auSpeedLabel(auPrefs().speed);
+    }
+    document.addEventListener('click', (e) => {
+      const t = e.target && e.target.closest ? e.target : null; if (!t) return;
+      const box = t.closest('.rdr-audio');
+      if (box && BSB.slug) {
+        if (t.closest('[data-bsb-act="play"]')) { const a = bsbEl(); if (a.paused) { a.preload = 'auto'; a.playbackRate = auPrefs().speed; a.play().catch(() => {}); } else a.pause(); }
+        else if (t.closest('[data-bsb-act="speed"]')) auCycleSpeed();
+        return;
+      }
+      const pill = t.closest('.rdr-pill');  // a chapter pill loads that chapter's audio (keeps playing if it was playing)
+      if (pill && BSB.slug && BSB.el) { const c = +pill.dataset.rdrCh; if (BSB.chs.includes(c) && c !== BSB.ch) bsbLoad(c, !BSB.el.paused); }
+    });
+    document.addEventListener('input', (e) => { const s = e.target; if (s.classList && s.classList.contains('tts-au-seek') && s.closest('.rdr-audio') && BSB.el && isFinite(BSB.el.duration)) { BSB.el.currentTime = +s.value / 1000 * BSB.el.duration; bsbRefresh(); } });
+    document.addEventListener('change', (e) => { const s = e.target; if (s.classList && s.classList.contains('rdr-au-nar') && BSB.slug) { const playing = BSB.el && !BSB.el.paused; const pos = BSB.el ? BSB.el.currentTime : 0; auSave({ narrator: s.value }); bsbLoad(BSB.ch, playing); } });
     function renderEraDetail() {
       const era = ERAS.find((e) => e.id === state.selectedEraId) || ERAS[0];
       const colors = ACCENT_MAP[era.accent] || ACCENT_MAP.slate;
@@ -2931,6 +3320,7 @@
             <div class="flex flex-wrap items-center gap-1.5">
               <p class="text-sm font-semibold text-stone-900">${readerTitleHtml(b)}</p>
               ${canonBadge}
+              ${audioListenHtml(b)}
               ${b.optional ? '<span class="rounded-md border border-stone-300 bg-white px-1.5 py-0.5 text-xs font-semibold text-stone-700">Optional · not counted in progress</span>' : ''}
             </div>
             <p class="mt-1 text-xs leading-relaxed text-stone-600">${b.note}</p>
@@ -2955,14 +3345,10 @@
               <p class="mt-1 text-xs font-medium text-stone-500">Ruling Powers &amp; Setting: <span class="text-stone-700">${era.empires}</span></p>
               <p class="mt-4 text-sm leading-relaxed text-stone-700">${era.overview}</p>
 
+              ${audioEraBarHtml(era)}
               <div class="mt-5 rounded-xl border border-stone-200 bg-stone-50/80 p-4">
                 <h4 class="text-xs font-semibold uppercase tracking-wider text-stone-700">Historical &amp; Cultural Backdrop</h4>
                 <p class="mt-1.5 text-sm leading-relaxed text-stone-700">${era.historicalContext}</p>
-              </div>
-
-              <div class="mt-4 rounded-xl border border-amber-200/90 bg-amber-50/70 p-4">
-                <h4 class="text-xs font-semibold uppercase tracking-wider text-amber-900">What You Might Miss (Chronology &amp; Method Note)</h4>
-                <p class="mt-1.5 text-sm leading-relaxed text-amber-950/90">${era.blindSpotNote}</p>
               </div>
 
               <div class="mt-5">
@@ -2975,6 +3361,11 @@
                     </li>
                   `).join('')}
                 </ul>
+              </div>
+
+              <div class="mt-5 rounded-xl border border-amber-200/90 bg-amber-50/70 p-4">
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-amber-900">What You Might Miss (Chronology &amp; Method Note)</h4>
+                <p class="mt-1.5 text-sm leading-relaxed text-amber-950/90">${era.blindSpotNote}</p>
               </div>
 
               ${renderEraExtras(era)}
@@ -3085,7 +3476,7 @@
           <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="font-serif-display text-2xl font-semibold text-stone-900">${thread.name}</h3>
-              <span class="rounded-full border px-3 py-0.5 text-xs font-semibold ${colors.pill}">${thread.nodes.length} Connected Milestones</span>
+              <span class="tts-au-grp"><span class="rounded-full border px-3 py-0.5 text-xs font-semibold ${colors.pill}">${thread.nodes.length} Connected Milestones</span>${audioSecListenHtml('threads', thread.id, 'Listen to the Red Thread ' + thread.name)}</span>
             </div>
             <p class="mt-1.5 text-sm text-stone-600">${thread.tagline}</p>
 
@@ -3211,6 +3602,7 @@
           <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm lg:col-span-7">
             <p class="text-xs font-semibold uppercase tracking-wider text-indigo-700">Non-Denominational Lens Comparator</p>
             <h4 class="font-serif-display mt-1 text-xl font-semibold text-stone-900">How Different Traditions Read This Era</h4>
+            <div class="tts-au-listen-row">${audioSecListenHtml('lenses', mod.id, 'Listen to how different traditions read ' + mod.pill)}</div>
             <div class="mt-3.5 flex flex-wrap gap-1.5">
               ${mod.traditions.map((t, idx) => `
                 <button type="button" data-trad-idx="${idx}" class="trad-tab rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
@@ -19386,7 +19778,7 @@
           <div class="ws-meta"><span class="ws-orig ${L.cls}" ${L.attrs}>${gdEsc(w.forms)}</span> <span class="ws-sn">${L.label} · Strong’s ${gdEsc(w.sn.join(', '))}${blk ? ` · Reading: ${gdEsc(blk)}` : ''}</span></div>
           <div class="gd-src">Lexicon: ${gdEsc(w.lex)}</div>
           <ul class="gd-list">${items}</ul>
-          <div class="gd-level-foot"><span></span><a class="gd-report" href="${gdReportUrl(eid, 'ws', w.term)}" target="_blank" rel="noopener">Report a possible error</a></div>
+          <div class="gd-level-foot">${audioSecListenHtml('words', eid + '/' + w.id, 'Listen to the word study ' + w.term)}<a class="gd-report" href="${gdReportUrl(eid, 'ws', w.term)}" target="_blank" rel="noopener">Report a possible error</a></div>
         </div>`;
     }
     const WS_GROUP_LABELS = { says: 'The text says', tn: 'Translation notes' };
@@ -19861,7 +20253,320 @@
     renderAll();
     initPromptBuilder();
     initGoDeeper();
+    // =========================================================================
+    // STUDY GUIDE AI (staging only; tools/study_ai.js + tools/study_ai.css, added by tools/build_preview.py behind AI_CHAT_LIVE = False)
+    // Tier 1: instant, free search of this page's verified content + study-ai/qa-bank.json, respecting the canon setting.
+    // Tier 2: live Study Guide AI through the site's relay (api/study-chat.js on Vercel; Groq models with fallback).
+    // Tier 3: grounded prompt launchers (Grok, ChatGPT, Claude), the full seminar prompt, and an optional visitor Groq key kept
+    //         only in this browser (localStorage 'tts_groq_key').
+    // =========================================================================
+    const SAI_ENDPOINT = 'https://chronological-theology-studio.vercel.app/api/study-chat';
+    const SAI_KEY_STORE = 'tts_groq_key';
+    const SAI_MODEL_NAMES = { 'openai/gpt-oss-120b': 'GPT-OSS 120B', 'qwen/qwen3.8-27b': 'Qwen 3.8 27B', 'openai/gpt-oss-20b': 'GPT-OSS 20B', 'llama-3.3-70b-versatile': 'Llama 3.3 70B' };
+    const SAI_STOP = new Set('a an and are as at be but by can did do does for from had has have how i if in into is it its me my of on or our so than that the their them then there these they this to was we were what when where which who whom why will with would you your about tell explain mean means meaning say says bible'.split(' '));
+    const SAI_SYN = { messiah: ['mashiach', 'anointed', 'christ'], mashiach: ['messiah', 'anointed'], christ: ['messiah', 'christos'], covenant: ['berit', 'covenants'], covenants: ['covenant', 'berit'], berit: ['covenant'], deuterocanonical: ['apocrypha', 'deuterocanon'], apocrypha: ['deuterocanonical'], creation: ['created', 'creator', 'create'], created: ['creation'], threads: ['thread'], thread: ['threads'], temple: ['tabernacle', 'sacred'], tabernacle: ['temple'], enoch: ['enochic'], kingdom: ['king', 'kingship'], exile: ['babylon', 'return'], spirit: ['pentecost'], communion: ['supper', 'eucharist'], eucharist: ['supper', 'communion'] };
+    const SAI_BOOKS = 'Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|[12] Samuel|[12] Kings|[12] Chronicles|Ezra|Nehemiah|Esther|Job|Psalms?|Proverbs|Ecclesiastes|Song of Songs|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|Romans|[12] Corinthians|Galatians|Ephesians|Philippians|Colossians|[12] Thessalonians|[12] Timothy|Titus|Philemon|Hebrews|James|[12] Peter|[123] John|Jude|Revelation|Tobit|Judith|[1-4] Maccabees|Wisdom(?: of Solomon)?|Sirach|Baruch|[12] Esdras';
+    const SAI_REF_RX = new RegExp('\\b(' + SAI_BOOKS + ') (\\d{1,3})(?::(\\d{1,3})(?:[-–](\\d{1,3}))?)?', 'g');
+    const sai = { bank: [], status: null, busy: false };
+
+    function saiEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    function saiNorm(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05c7]/g, '').replace(/[’‘]/g, "'").toLowerCase(); }
+    function saiTokens(q) {
+      const base = saiNorm(q).replace(/[^a-z0-9\u0590-\u05ff\u0370-\u03ff' ]+/g, ' ').split(/\s+/).map((t) => t.replace(/^'+|'+$/g, '').replace(/'s$/, '')).filter((t) => t.length > 1 && !SAI_STOP.has(t));
+      const out = [];
+      base.forEach((t) => { if (!out.includes(t)) out.push(t); });
+      return out;
+    }
+    function saiTag(ref) {
+      if (!ref) return '';
+      if (/Enoch|Jubilees|Meqabyan/i.test(ref)) return 'extra';
+      if (DEUTERO_RX.test(ref)) return 'deutero';
+      return '';
+    }
+    function saiTagHtml(kind) {
+      if (kind === 'deutero') return '<span class="sai-ctag sai-ctag-dc">Deuterocanonical</span>';
+      if (kind === 'extra') return '<span class="sai-ctag sai-ctag-ec">Extra-Canonical</span>';
+      return '';
+    }
+    function saiRefLink(ref) {
+      const tag = saiTag(ref);
+      return '<a class="sai-ref" href="' + saiEsc(bgUrl(ref.replace(/–/g, '-'))) + '" target="_blank" rel="noopener">' + saiEsc(ref) + '</a>' + (tag ? ' ' + saiTagHtml(tag) : '');
+    }
+    function saiEraName(id) { const e = ERAS.find((x) => x.id === id); return e ? e.badge + ': ' + e.shortTitle : ''; }
+
+    // ---- Tier 1 index (rebuilt for each search so it follows the canon setting)
+    function saiDocs() {
+      const docs = [];
+      sai.bank.forEach((it) => {
+        if (Array.isArray(it.canon) && !it.canon.includes(CANON)) return;
+        docs.push({ kind: 'Verified Q&A', w: 1.4, title: it.q, text: it.a, tags: (it.tags || []).join(' '), refs: it.refs || [], jump: it.jump || null,
+          tag: it.extra ? 'extra' : it.deutero ? 'deutero' : '', era: it.era });
+      });
+      ERAS.forEach((e) => {
+        docs.push({ kind: 'Era overview', w: 1, title: e.title.replace(/^\d+\.\s*/, '') + ' (' + e.badge + ')', text: [e.overview, e.historicalContext, (e.theologicalAnchors || []).join(' ')].join(' '), tags: e.shortTitle + ' ' + e.dates, refs: [], jump: { tab: 'timeline', era: e.id }, era: e.id });
+        e.blocks.forEach((b) => {
+          const tag = b.canon === 'deuterocanonical' ? 'deutero' : b.canon === 'extra-canonical' ? 'extra' : '';
+          docs.push({ kind: 'Reading block', w: 1, title: b.ref, text: b.note || '', tags: b.ref + ' ' + (b.canon || ''), refs: b.canon === 'extra-canonical' || b.canon === 'historical-context' ? [] : [b.q || b.ref], jump: { tab: 'timeline', era: e.id, block: b.id }, tag, era: e.id });
+        });
+      });
+      THREADS.forEach((t) => {
+        docs.push({ kind: 'Red Thread', w: 1.1, title: t.name, text: [t.tagline, t.coreQuestion, t.nodes.map((n) => n.era + ': ' + n.ref + ' (' + n.detail + ')').join(' ')].join(' '), tags: 'red thread threads ' + t.name, refs: [], jump: { tab: 'threads', thread: t.id } });
+      });
+      Object.values(SEMINAR_MODULES).forEach((m) => {
+        docs.push({ kind: 'Tradition Perspectives', w: 1, title: 'How different traditions read ' + m.pill, text: (m.traditions || []).map((tr) => tr.name + ' (' + tr.focus + '): ' + tr.view).join(' '), tags: 'tradition traditions perspectives lens ' + (m.traditions || []).map((tr) => tr.name).join(' '), refs: [], jump: { tab: 'seminar', era: m.id }, era: m.id });
+        (m.historicalInsights || []).forEach((h) => docs.push({ kind: 'Seminar insight', w: 0.9, title: h.title + ' (' + m.pill + ')', text: h.body, tags: '', refs: [], jump: { tab: 'seminar', era: m.id }, era: m.id }));
+      });
+      Object.keys(WORDS_BY_ERA).forEach((eid) => {
+        WORDS_BY_ERA[eid].forEach((w) => {
+          if (w.block && !canonHas(CANON_BLOCK_BOOK[w.block])) return;
+          const lines = (w.lines || []).filter(canonItem);
+          docs.push({ kind: 'Key Word Study', w: 1.25, title: w.term + ' (“' + w.nlt + '”)', text: [w.lex].concat(lines.map((l) => l.text)).join(' '), tags: 'word study key word ' + w.term + ' ' + w.nlt + ' ' + (w.lemma || ''), refs: [w.compare].concat(...lines.map((l) => l.refs || [])).filter(Boolean).slice(0, 4), jump: { tab: 'seminar', era: eid }, era: eid });
+        });
+      });
+      Object.keys(GO_DEEPER).forEach((bid) => {
+        if (!canonHas(CANON_BLOCK_BOOK[bid])) return;
+        const g = GO_DEEPER[bid];
+        const era = ERAS.find((e) => (e._allBlocks || e.blocks).some((b) => b.id === bid));
+        Object.keys(g.levels || {}).forEach((lv) => {
+          (g.levels[lv].items || []).filter(canonItem).forEach((it) => {
+            if (!it.text) return;
+            docs.push({ kind: 'Go Deeper', w: 0.8, title: g.ref + ' · ' + lv.charAt(0).toUpperCase() + lv.slice(1), text: it.text, tags: '', refs: (it.refs || []).slice(0, 3), jump: { tab: 'gd', era: era ? era.id : '', block: bid }, era: era ? era.id : '' });
+          });
+        });
+      });
+      return docs;
+    }
+    function saiSearch(q, limit) {
+      const toks = saiTokens(q);
+      if (!toks.length) return [];
+      const phrase = saiNorm(q).trim();
+      const hits = [];
+      saiDocs().forEach((d) => {
+        const title = saiNorm(d.title), tags = saiNorm(d.tags), text = saiNorm(d.text);
+        let score = 0, matched = 0;
+        toks.forEach((t) => {
+          const alts = [t].concat(SAI_SYN[t] || []);
+          let best = 0;
+          alts.forEach((a, i) => {
+            const f = i === 0 ? 1 : 0.6;
+            let s = 0;
+            if (title.includes(a)) s += 6;
+            if (tags.includes(a)) s += 5;
+            const n = text.split(a).length - 1;
+            if (n) s += Math.min(3, n) * 1.2;
+            best = Math.max(best, s * f);
+          });
+          if (best > 0) matched += 1;
+          score += best;
+        });
+        if (!matched) return;
+        if (phrase.length > 3 && (title.includes(phrase) || tags.includes(phrase))) score += 8;
+        else if (phrase.length > 3 && text.includes(phrase)) score += 4;
+        score *= d.w * (matched / toks.length);
+        if (score >= 2.5) hits.push({ d, score });
+      });
+      hits.sort((a, b) => b.score - a.score);
+      const out = [], seen = new Set();
+      for (const h of hits) { const k = h.d.kind + '|' + h.d.title; if (seen.has(k)) continue; seen.add(k); out.push(h.d); if (out.length >= (limit || 6)) break; }
+      return out;
+    }
+    function saiSnippet(text, q) {
+      const t = String(text || '');
+      if (t.length <= 300) return t;
+      const toks = saiTokens(q), low = saiNorm(t);
+      let at = -1;
+      for (const k of toks) { const i = low.indexOf(k); if (i >= 0 && (at < 0 || i < at)) at = i; }
+      const st = Math.max(0, at - 90);
+      return (st > 0 ? '… ' : '') + t.slice(st, st + 300).trim() + (st + 300 < t.length ? ' …' : '');
+    }
+    function saiMark(html, q) {
+      const toks = saiTokens(q).filter((t) => t.length > 2 && /^[a-z0-9']+$/.test(t));
+      if (!toks.length) return html;
+      return html.replace(new RegExp('(' + toks.join('|') + ')(?![^<]*>)', 'gi'), '<mark>$1</mark>');
+    }
+    function saiRenderInstant(q, hits) {
+      const box = document.getElementById('saiInstant');
+      if (!box) return;
+      if (!q) { box.innerHTML = ''; return; }
+      if (!hits.length) {
+        box.innerHTML = '<p class="sai-empty">No instant match on this page for “' + saiEsc(q) + '”. Try a key word (for example a book, person or theme), ask the live Study Guide AI below, or open the question in another assistant.</p>';
+        return;
+      }
+      box.innerHTML = '<p class="sai-h">Instant verified answers from this site <span class="sai-pill">' + hits.length + '</span></p><ol class="sai-hits">' + hits.map((d, i) => {
+        const refs = d.refs.length ? '<p class="sai-refs">' + d.refs.map(saiRefLink).join(' · ') + '</p>' : '';
+        const era = d.era && saiEraName(d.era) ? '<span class="sai-era">' + saiEsc(saiEraName(d.era)) + '</span>' : '';
+        return '<li class="sai-hit"><div class="sai-hit-top"><span class="sai-kind">' + saiEsc(d.kind) + '</span>' + era + saiTagHtml(d.tag) + '</div>' +
+          '<p class="sai-hit-title">' + saiMark(saiEsc(d.title), q) + '</p><p class="sai-hit-text">' + saiMark(saiEsc(saiSnippet(d.text, q)), q) + '</p>' + refs +
+          (d.jump ? '<button type="button" class="sai-jump" data-i="' + i + '">Go to this section →</button>' : '') + '</li>';
+      }).join('') + '</ol>';
+      box.querySelectorAll('.sai-jump').forEach((btn) => btn.addEventListener('click', () => saiJump(hits[Number(btn.dataset.i)].jump)));
+    }
+    function saiJump(j) {
+      if (!j) return;
+      if (j.tab === 'timeline') {
+        if (j.era && ERAS.some((e) => e.id === j.era)) state.selectedEraId = j.era;
+        saveState(); goToTab('timeline'); renderEraRail(); renderEraDetail();
+        const row = j.block && document.getElementById('block-' + j.block);
+        if (row) setTimeout(() => { row.scrollIntoView({ behavior: 'smooth', block: 'center' }); row.classList.add('ring-2', 'ring-amber-500'); setTimeout(() => row.classList.remove('ring-2', 'ring-amber-500'), 2200); }, 200);
+      } else if (j.tab === 'seminar') {
+        if (j.era && SEMINAR_MODULES[j.era]) { state.selectedSeminarId = j.era; state.selectedTraditionIdx = 0; }
+        saveState(); goToTab('seminar'); renderSeminarView();
+      } else if (j.tab === 'threads') {
+        goToTab('threads');
+        const pill = j.thread && document.querySelector('.thread-pill[data-thread-id="' + j.thread + '"]');
+        if (pill) pill.click();
+      } else if (j.tab === 'gd') {
+        goToTab('seminar');
+        const es = document.getElementById('gdEraSelect'), bs = document.getElementById('gdBlockSelect');
+        if (es && j.era) { es.value = j.era; es.dispatchEvent(new Event('change')); }
+        if (bs && j.block) { bs.value = j.block; bs.dispatchEvent(new Event('change')); }
+        const sec = document.getElementById('goDeeperSection');
+        if (sec) setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 200);
+      } else if (j.tab === 'start') {
+        goToTab('start');
+      }
+    }
+
+    // ---- context shared by every tier
+    function saiContext() {
+      const es = document.getElementById('promptEraSelect'), bs = document.getElementById('promptBlockSelect');
+      const era = ERAS.find((e) => es && e.id === es.value);
+      const block = era && era.blocks.find((b) => bs && b.id === bs.value);
+      const canon = (CANON_OPTIONS.find((o) => o.id === CANON) || {}).label || 'Protestant (66 books)';
+      return { canonId: CANON, canon, era: era ? era.title.replace(/^\d+\.\s*/, '') + ' (' + era.badge + ')' : '', block: block ? block.ref + (block.canon && block.canon !== 'historical-context' ? ' [' + block.canon + ']' : '') : '' };
+    }
+    function saiQuestion() { const t = document.getElementById('saiQuestion'); return t ? t.value.trim().slice(0, 1000) : ''; }
+    function saiPrompt(q) {
+      const c = saiContext();
+      return [
+        'I am studying the Bible with Theology Timeline Studio (theologytimeline.com), a free, non-denominational, chronological study site.',
+        'Context: canon setting ' + c.canon + (c.era ? '; era ' + c.era : '') + (c.block ? '; reading block ' + c.block : '') + '.',
+        'My question: ' + (q || '(type your question here)'),
+        '',
+        'Please answer as a careful Bible tutor: Scripture first; cite book, chapter and verse (NLT for the 66 books, NRSVUE for deuterocanonical books); label deuterocanonical and extra-canonical texts clearly; separate what the text says, what it implies, and what a tradition teaches; describe Protestant, Catholic, Eastern Orthodox and Ethiopian Orthodox views fairly without ranking them; say plainly when the text is silent; never invent quotations; keep it concise and in plain language.'
+      ].join('\n');
+    }
+    function saiUpdateLaunchers() {
+      const p = encodeURIComponent(saiPrompt(saiQuestion()));
+      const set = (id, url) => { const a = document.getElementById(id); if (a) a.href = url; };
+      set('saiGrok', 'https://grok.com/?q=' + p);
+      set('saiChatGPT', 'https://chatgpt.com/?q=' + p);
+      set('saiClaude', 'https://claude.ai/new?q=' + p);
+      const cl = document.getElementById('saiCanon');
+      if (cl) cl.textContent = saiContext().canon;
+    }
+
+    // ---- Tier 2
+    function saiFormat(txt) {
+      const esc = saiEsc(String(txt || '').trim()).replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+      const linked = esc.replace(SAI_REF_RX, (m, book, ch, v1, v2) => '<a class="sai-ref" href="' + saiEsc(bgUrl(book + ' ' + ch + (v1 ? ':' + v1 + (v2 ? '-' + v2 : '') : ''))) + '" target="_blank" rel="noopener">' + m + '</a>');
+      return linked.split(/\n{2,}/).map((para) => {
+        const lines = para.split('\n');
+        if (lines.every((l) => /^\s*([-*•]|\d+[.)])\s+/.test(l))) return '<ul>' + lines.map((l) => '<li>' + l.replace(/^\s*([-*•]|\d+[.)])\s+/, '') + '</li>').join('') + '</ul>';
+        return '<p>' + lines.join('<br>') + '</p>';
+      }).join('');
+    }
+    function saiGetKey() { try { return localStorage.getItem(SAI_KEY_STORE) || ''; } catch (e) { return ''; } }
+    function saiLiveMsg(kind, html) {
+      const box = document.getElementById('saiLive');
+      box.hidden = false;
+      box.className = 'sai-live sai-live-' + kind;
+      box.innerHTML = html;
+    }
+    async function saiAsk() {
+      const q = saiQuestion();
+      if (q.length < 3) { saiLiveMsg('note', '<p>Type a question first.</p>'); return; }
+      if (sai.busy) return;
+      const hits = saiSearch(q, 6);
+      saiRenderInstant(q, hits);
+      const c = saiContext();
+      const key = saiGetKey();
+      const body = { question: q, canon: c.canonId, era: c.era, block: c.block, context: hits.slice(0, 4).map((d) => ({ title: d.kind + ': ' + d.title, text: String(d.text).slice(0, 600), cite: d.refs.slice(0, 3).join('; ') })) };
+      if (key) body.visitorKey = key;
+      sai.busy = true;
+      const btn = document.getElementById('saiAskBtn');
+      if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); }
+      saiLiveMsg('loading', '<p class="sai-loading"><span class="sai-dots" aria-hidden="true"><i></i><i></i><i></i></span> The Study Guide AI is reading the Scripture for your question…</p>');
+      try {
+        const r = await fetch(SAI_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        let j = null;
+        try { j = await r.json(); } catch (e) { j = null; }
+        if (r.ok && j && j.ok) {
+          const badge = '<span class="sai-model">' + saiEsc(SAI_MODEL_NAMES[j.model] || j.model) + '</span>';
+          const left = j.byok ? '<span class="sai-left">Using your own Groq key</span>' : (typeof j.remaining === 'number' ? '<span class="sai-left" id="saiRemaining">' + j.remaining + ' of ' + j.limit + ' live questions left today</span>' : '');
+          saiLiveMsg('ok', '<div class="sai-live-top"><span class="sai-live-h">Study Guide AI</span>' + badge + left + '</div><div class="sai-answer">' + saiFormat(j.answer) + '</div>' +
+            (j.offTopic ? '' : '<p class="sai-caveat">AI-generated: check every claim against the verses it cites. The instant answers above are pre-written and verified.</p>'));
+        } else if (j && j.code === 'NOT_CONFIGURED') {
+          saiLiveMsg('note', '<p><strong>Live AI is finishing setup.</strong> Instant verified site search and the prompt launchers are ready now.</p><p>Use the instant answers above, the Grok / ChatGPT / Claude launchers below, or add your own free Groq key.</p>');
+        } else if (j && (j.code === 'DAILY_LIMIT' || j.code === 'BAD_KEY')) {
+          saiLiveMsg('note', '<p>' + saiEsc(j.message) + '</p>');
+        } else {
+          saiLiveMsg('note', '<p>' + saiEsc((j && j.message) || 'The live AI could not answer just now.') + ' Instant answers and the launchers below still work.</p>');
+        }
+      } catch (e) {
+        saiLiveMsg('note', '<p>Could not reach the live Study Guide AI (check your connection). Instant answers and the launchers below still work.</p>');
+      } finally {
+        sai.busy = false;
+        if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); }
+      }
+    }
+    async function saiCheckStatus() {
+      const el = document.getElementById('saiStatus');
+      try {
+        const r = await fetch(SAI_ENDPOINT, { method: 'GET' });
+        const j = await r.json();
+        sai.status = j;
+        if (el) { el.textContent = j.configured ? 'Live AI ready · ' + j.limit + ' free questions a day' : (saiGetKey() ? 'Live AI: using your own key' : 'Live AI finishing setup'); el.dataset.state = j.configured || saiGetKey() ? 'ready' : 'setup'; }
+      } catch (e) {
+        if (el) { el.textContent = 'Live AI offline · instant answers ready'; el.dataset.state = 'off'; }
+      }
+    }
+
+    // ---- BYOK (localStorage only)
+    function saiKeyUI() {
+      const st = document.getElementById('saiKeyState');
+      const k = saiGetKey();
+      if (st) st.textContent = k ? 'A key is saved in this browser (ending …' + k.slice(-4) + '). Your questions use it and skip the daily limit.' : 'No key saved. Questions use the site’s free daily allowance.';
+      const clr = document.getElementById('saiKeyClear');
+      if (clr) clr.disabled = !k;
+    }
+
+    function initStudyAi() {
+      const sec = document.getElementById('studyAiSection');
+      if (!sec) return;
+      const q = document.getElementById('saiQuestion');
+      const run = () => { const v = saiQuestion(); saiRenderInstant(v, v ? saiSearch(v, 6) : []); saiUpdateLaunchers(); };
+      let tmr = null;
+      q.addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(run, 220); });
+      q.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); run(); } });
+      document.getElementById('saiSearchBtn').addEventListener('click', run);
+      document.getElementById('saiAskBtn').addEventListener('click', saiAsk);
+      sec.querySelectorAll('.sai-chip').forEach((b) => b.addEventListener('click', () => { q.value = b.dataset.q; run(); }));
+      ['promptEraSelect', 'promptBlockSelect'].forEach((id) => { const el = document.getElementById(id); if (el) el.addEventListener('change', saiUpdateLaunchers); });
+      document.addEventListener('change', (e) => { if (e.target && e.target.classList && e.target.classList.contains('canon-select')) setTimeout(run, 0); });
+      sec.querySelectorAll('.sai-launch a').forEach((a) => a.addEventListener('click', saiUpdateLaunchers));
+      document.getElementById('saiKeySave').addEventListener('click', () => {
+        const inp = document.getElementById('saiKeyInput');
+        const v = inp.value.trim();
+        const msg = document.getElementById('saiKeyMsg');
+        if (!/^gsk_[A-Za-z0-9]{20,}$/.test(v)) { msg.textContent = 'That does not look like a Groq API key (they start with gsk_).'; return; }
+        try { localStorage.setItem(SAI_KEY_STORE, v); msg.textContent = 'Saved in this browser only.'; } catch (e) { msg.textContent = 'This browser blocks storage, so the key could not be saved.'; }
+        inp.value = '';
+        saiKeyUI(); saiCheckStatus();
+      });
+      document.getElementById('saiKeyClear').addEventListener('click', () => {
+        try { localStorage.removeItem(SAI_KEY_STORE); } catch (e) { /* storage blocked */ }
+        document.getElementById('saiKeyMsg').textContent = 'Key cleared from this browser.';
+        saiKeyUI(); saiCheckStatus();
+      });
+      saiKeyUI();
+      saiUpdateLaunchers();
+      fetch('study-ai/qa-bank.json').then((r) => (r.ok ? r.json() : { items: [] })).then((j) => { sai.bank = (j && j.items) || []; if (saiQuestion()) run(); }).catch(() => {});
+      saiCheckStatus();
+    }
+
     canonInit();
+    initStudyAi();
   </script>
 </body>
 </html>
