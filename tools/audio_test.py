@@ -44,10 +44,10 @@ def static_checks():
             total += man[v][str(k)]['bytes']
     rec('audio footprint (18 MP3s)', total > 0, f'{total / 1e6:.2f} MB')
     return man
-SECTIONS = {'welcome': 1, 'words': 109, 'threads': 5, 'lenses': 9}
+SECTIONS = {'welcome': 1, 'words': 109, 'threads': 5, 'lenses': 9, 'reference': 1}  # reference: 5. Reference overview (2026-12-12)
 def section_checks(man):
     S = man.get('sections', {})
-    rec('manifest: 4 narrated sections', sorted(S) == sorted(SECTIONS), list(S))
+    rec('manifest: 5 narrated sections', sorted(S) == sorted(SECTIONS), list(S))
     total = 0; files = set()
     for sec, n in SECTIONS.items():
         for v in ('brian', 'emma'):
