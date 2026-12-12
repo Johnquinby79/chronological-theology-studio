@@ -173,7 +173,10 @@ async def run(b, mode, vpname):
     await pg.click('#tab-start')
     chk(await pg.input_value('#canonPick-start') == mode, 'start picker wrong after reload')
     chk(await pg.evaluate('document.documentElement.scrollWidth') <= VIEWPORTS[vpname]['width'], 'Start Here wider than the screen')
-    # Start Here order: "How to use this studio" list, then the Your canon picker, then the cue and the Begin button
+    # Start Here order: the Your canon picker, then the cue and the Begin button. On staging (since 2026-12-12, START_ORDER_LIVE = False)
+    # the picker comes before the "How to use this studio" list; live still has the list first until that change is released.
+    _so_live = (__import__('re').search(r'^START_ORDER_LIVE = (True|False)', open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'build_preview.py'), encoding='utf-8').read(), __import__('re').M) or [None, 'True'])[1] == 'True'
+    flipped = _so_live or '/preview' in URL
     order = await pg.evaluate("""() => {
       const list = [...document.querySelectorAll('#view-start h3')].find((h) => h.textContent.trim() === 'How to use this studio');
       const box = list ? list.parentElement : null;
@@ -181,10 +184,10 @@ async def run(b, mode, vpname):
       const cue = document.querySelector('.canon-begin .canon-begin-cue');
       const btn = document.querySelector('.canon-begin .guide-jump-btn');
       const after = (a, b) => !!(a && b && (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING));
-      return {boxHasButton: !!(box && box.querySelector('.guide-jump-btn')), listThenPick: after(box, pick), pickThenCue: after(pick, cue), cueThenBtn: after(cue, btn),
+      return {boxHasButton: !!(box && box.querySelector('.guide-jump-btn')), listThenPick: after(box, pick), pickThenList: after(pick, box), pickThenCue: after(pick, cue), cueThenBtn: after(cue, btn),
               cue: cue ? cue.textContent.trim() : '', btnText: btn ? btn.textContent.trim() : '', goto: btn ? btn.dataset.gotoTab : ''};
     }""")
-    chk(not order['boxHasButton'] and order['listThenPick'] and order['pickThenCue'] and order['cueThenBtn'], f'Start Here order wrong: {order}')
+    chk(not order['boxHasButton'] and (order['pickThenList'] if flipped else order['listThenPick']) and order['pickThenCue'] and order['cueThenBtn'], f'Start Here order wrong: {order}')
     chk(order['cue'] == 'Choose your canon, then begin.' and order['btnText'] == 'Begin with Era 1 →' and order['goto'] == 'timeline', f'Begin cue/button wrong: {order}')
     await pg.click('.canon-begin .guide-jump-btn'); await pg.wait_for_timeout(150)
     chk(await pg.evaluate("!document.getElementById('view-timeline').classList.contains('hidden') && document.getElementById('view-start').classList.contains('hidden')"), 'Begin button did not open the Timeline')

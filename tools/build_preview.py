@@ -609,6 +609,26 @@ if (GLOSSARY_TAB_LIVE or not LIVE) and not os.environ.get('TTS_NO_GLOSSARY_TAB')
         '      </div>\n\n' + _cards + '    </section>\n')
     rep('\n  </main>', _intro_g + '\n  </main>')
     rep("const tabs = ['start', 'timeline', 'threads', 'seminar', 'guide'];", "const tabs = ['start', 'timeline', 'threads', 'seminar', 'guide', 'glossary'];")
+# ---- Start Here order (2026-12-12, John [pt199u] "make this change"): inside #view-start, "Your canon" (#canonPickStartWrap) and the
+# "Choose your canon, then begin." + "Begin with Era 1" block (.canon-begin) move directly above the amber "How to use this studio" box, so the
+# top "Choose Your Canon & Begin" CTA lands on the picker right after the three primer cards, and step 1 ("Pick a pace below") sits just above the
+# Pacing Guide. The moved blocks keep their mt-4 spacing.
+# START_ORDER_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
+# TTS_NO_START_ORDER=1: staging without it (tools/seo_geo_test.py compares staging against live).
+START_ORDER_LIVE = False
+if (START_ORDER_LIVE or not LIVE) and not os.environ.get('TTS_NO_START_ORDER'):
+    _sv0 = s.index('<section id="view-start"'); _sv1 = s.index('</section>', _sv0)
+    _sv = s[_sv0:_sv1]
+    _am0 = _sv.index('        <div class="mt-4 rounded-xl border border-amber-200 bg-amber-50/60 p-4">\n          <h3 class="text-sm font-semibold text-amber-950">How to use this studio</h3>')
+    _cp0 = _sv.index('        <div id="canonPickStartWrap" class="canon-pick mt-4"></div>\n')
+    _cb_end_m = '        </div>\n      </div>\n'
+    _cb0 = _sv.index('        <div class="canon-begin mt-4">\n', _cp0)
+    _cp1 = _sv.index(_cb_end_m, _cb0) + len('        </div>\n')
+    assert _am0 < _cp0 < _cb0 < _cp1, 'Start Here: unexpected order before the flip'
+    _amber = _sv[_am0:_cp0]; _canon = _sv[_cp0:_cp1]
+    assert _amber.count('<h3') == 1 and _canon.count('class="canon-begin mt-4"') == 1 and 'Begin with Era 1' in _canon and _amber.endswith('</div>\n')
+    _sv = _sv[:_am0] + _canon + _amber + _sv[_cp1:]
+    s = s[:_sv0] + _sv + s[_sv1:]
 # ---- SEO + GEO package (added 2026-12-11; published live the same day, John approved [pt108u]). tools/seo_geo.py generates, from the data already in
 # the page and docs/CANON_FILTER.md: expanded Schema.org JSON-LD (@graph), a <noscript> text summary after </main> (never shown to visitors
 # with JavaScript), aria-hidden on the decorative header book, and robots.txt / llms.txt / llms-full.txt. No visible change, no content change.
