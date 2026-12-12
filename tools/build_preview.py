@@ -452,7 +452,7 @@ if (AUDIO_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER'):
 # so readers can read along. Single source of truth: WELCOME_PARAS in tools/audio_build_extra.py (the same text Brian and Emma speak).
 # WELCOME_INTRO_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
 # Styling (John [pt179u]): the site's light-green callout colours, border-emerald-200 + bg-emerald-50 with text-emerald-950 (as the Protestant Canon summary box).
-WELCOME_INTRO_LIVE = False
+WELCOME_INTRO_LIVE = True  # live release 2026-12-11, John approved [pt180u]
 if WELCOME_INTRO_LIVE or not LIVE:
     import html as _html
     from audio_build_extra import WELCOME_PARAS

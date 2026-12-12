@@ -5,6 +5,14 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-11
 
+### 8:57 PM CST: LIVE RELEASE: Start Here Welcome block + revised Brian & Emma welcome audio + focus-outline fix
+- **Release (John [pt180u] "publish"):** three approved staging changes are now on the live site (https://theologytimeline.com/).
+  - **Start Here Welcome block** (`#startIntro`, staging `5259299`, `23d9f12`): the revised two-paragraph welcome, the same text Brian and Emma speak, is shown as the first text in Start Here, directly under the Listen button and above the three primer cards, styled in the site's light green with a darker green outline (`border-emerald-200 bg-emerald-50 text-emerald-950`). `WELCOME_INTRO_LIVE = True` in `tools/build_preview.py`.
+  - **Welcome audio** (staging `27ec400`): `audio/welcome-brian.mp3` (55.6 s) and `audio/welcome-emma.mp3` (56.3 s) copied byte-for-byte from `preview/audio/`, with the matching `audio/manifest.json`.
+  - **Focus outline** (staging `1bd41a9`): `.ws-title:focus` (Key Word Studies) and `.qp-legend:focus` (practice quiz) now use `outline: none`, so the orange box no longer appears after "Show two more"; keyboard and screen-reader focus still moves.
+- **Files:** `audio/welcome-brian.mp3`, `audio/welcome-emma.mp3`, `audio/manifest.json`, `tools/build_preview.py`, rebuilt `index.html`, `CHANGELOG.md` (`preview/index.html` unchanged).
+- **Google Drive:** not touched in this release.
+
 ### 8:53 PM CST: STAGING: Start Here welcome block styled light green with a darker green outline (staging only)
 - **Change (John [pt179u] "color the Welcome block the light green with darker green outline that is used throughout the site"):** `#startIntro` in Start Here now uses the site's light-green callout colours: `border border-emerald-200 bg-emerald-50` with `text-emerald-950` (the same pairing as the Protestant Canon summary box in the Seminar Tutor and the Protestant Canon badges). It was `border-stone-200/80 bg-stone-50/50 text-stone-700`. Layout, spacing and wording are unchanged.
 - **Files:** `tools/build_preview.py`, rebuilt `preview/index.html`, `CHANGELOG.md`.
