@@ -31,8 +31,18 @@ const E=eval('('+s.slice(j,k)+')');process.stdout.write(JSON.stringify(E.map(e=>
 CANON_SPOKEN = {'extra-canonical': 'Extra-canonical.', 'deuterocanonical': 'Deuterocanonical.', 'historical-context': 'Historical context.', 'protestant': ''}
 ABBR = [(r'\bDan (\d)', r'Daniel \1'), (r'\b2 Sam (\d)', r'2 Samuel \1'), (r'\b1 Sam (\d)', r'1 Samuel \1'), (r'\bchs?\. ', 'chapters '),
         (r'(\d)(st|nd|rd|th) c\. ', r'\1\2 century '), (r'\bc\. (\d)', r'around \1'), (r'\bvs\. ', 'versus '), (r'\bYr\b', 'Year')]
+# "Era 1" .. "Era 9" (spoken copy only; the displayed text is never changed). The Microsoft Multilingual voices read a standalone "Era 1." as
+# Spanish ("Era uno", "Era dos", ...). Tested with Brian and Emma plus a local speech-to-text (faster-whisper) check: "The first era." is read
+# as clear American English by both voices for every number, so "Era N" is spoken "the <ordinal> era" and "Era N and M" "the <ordinal> and <ordinal> eras".
+ORD = {'1': 'first', '2': 'second', '3': 'third', '4': 'fourth', '5': 'fifth', '6': 'sixth', '7': 'seventh', '8': 'eighth', '9': 'ninth'}
+def _era(m):
+    a, b = m.group(1), m.group(2)
+    body = (ORD[a] + ' and ' + ORD[b] + ' eras') if b else (ORD[a] + ' era')
+    pre = m.string[:m.start()].rstrip()
+    return ('The ' if (pre == '' or pre[-1:] in '.!?:;"”') else 'the ') + body
+def era_words(t): return re.sub(r'(?<![\w-])Era ([1-9])(?: (?:and|&) ([1-9]))?\b', _era, t)
 def speak(t):
-    t = t.replace('&amp;', '&').replace('&', 'and').replace('—', ', ').replace('…', '...')
+    t = era_words(t.replace('&amp;', '&')).replace('&', 'and').replace('—', ', ').replace('…', '...')
     t = re.sub(r'<[^>]+>', '', t)
     for a, b in ABBR: t = re.sub(a, b, t)
     t = re.sub(r'\s*·\s*', ', ', t)
