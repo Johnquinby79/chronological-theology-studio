@@ -15,12 +15,16 @@ TOOLS = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, TOOLS)
 import audio_build as AB
 REPO = AB.REPO; OUTDIR = AB.OUTDIR
 MAX_BYTES = 15_000_000  # one sprite per section and voice unless it would pass ~15 MB
-WELCOME = ('Welcome to Theology Timeline Studio, a beginner’s primer to the Bible in chronological order. '
-    'The Bible is a library, not a single book, composed over more than a thousand years in Hebrew, Aramaic, and Greek. '
-    'Printed Bibles group books by type, not by date; this studio puts them back in story order. '
-    'To begin, pick a pace, or go at your own speed. Open the Timeline and Reading Plan, choose an era, and read its backdrop before you read the Bible text. '
-    'Use Red Threads and the Seminar Tutor to see the big themes and how different Christian traditions read each era. '
-    'The studio starts with the Protestant canon of 66 books. Choose your canon below, then begin with Era 1.')
+# Start Here welcome (revised 2026-12-11, John approved [pt178u]). Single source of truth: the two paragraphs are shown as the
+# first text in Start Here (tools/build_preview.py imports WELCOME_PARAS, see WELCOME_INTRO_LIVE) and spoken word for word by Brian and Emma.
+WELCOME_PARAS = (
+    'Welcome to Theology Timeline Studio, an interactive companion for reading and understanding the Word in chronological order. '
+    'Because printed Bibles group books by type rather than by date, it is easy to lose track of how history, prophecy, poetry, and letters fit together. '
+    'This studio arranges Scripture in story order across nine historical eras, so you can follow the unfolding narrative from Genesis to Revelation without losing the thread.',
+    'Inside, you will find a chronological Timeline and Reading Plan with historical backdrop, in-site Scripture reading, and audio narration; '
+    'Red Threads that trace five major biblical themes from beginning to end; and a Seminar Tutor featuring Key Word Studies in Hebrew, Aramaic, and Greek, '
+    'balanced tradition perspectives, practice checks, and a Scripture-grounded Study Guide AI. Choose your canon and pace below to get started.')
+WELCOME = ' '.join(WELCOME_PARAS)
 EXTRACT = r"""const fs=require('fs');const s=fs.readFileSync(process.argv[1],'utf8');
 function grab(name){const i=s.indexOf(name);if(i<0)throw new Error(name);let j=i+name.length-1,d=0,k=j,q=null;
 for(;k<s.length;k++){const c=s[k];if(q){if(c==='\\'){k++;continue}if(c===q)q=null;continue}if(c==='"'||c==="'"||c==='\x60'){q=c;continue}

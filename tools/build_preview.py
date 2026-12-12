@@ -447,6 +447,20 @@ if (AUDIO_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER'):
     rep('<h4 class="font-serif-display mt-1 text-xl font-semibold text-stone-900">How Different Traditions Read This Era</h4>\n',
         '<h4 class="font-serif-display mt-1 text-xl font-semibold text-stone-900">How Different Traditions Read This Era</h4>\n            <div class="tts-au-listen-row">${audioSecListenHtml(\'lenses\', mod.id, \'Listen to how different traditions read \' + mod.pill)}</div>\n')
 
+# ---- Start Here intro (2026-12-11, John approved [pt178u]): the revised Start Here welcome is also shown as the first text in Start Here,
+# right under the Listen button (#ttsAuWelcome) and above the three primer cards (What the Bible is / How it is organized / Reading a reference),
+# so readers can read along. Single source of truth: WELCOME_PARAS in tools/audio_build_extra.py (the same text Brian and Emma speak).
+# WELCOME_INTRO_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
+WELCOME_INTRO_LIVE = False
+if WELCOME_INTRO_LIVE or not LIVE:
+    import html as _html
+    from audio_build_extra import WELCOME_PARAS
+    _intro = ('        <div id="startIntro" class="mt-4 space-y-2.5 rounded-xl border border-stone-200/80 bg-stone-50/50 p-4 text-sm leading-relaxed text-stone-700">\n'
+              + ''.join('          <p>' + _html.escape(p, quote=False) + '</p>\n' for p in WELCOME_PARAS)
+              + '        </div>\n')
+    rep('        <div class="mt-4 grid gap-4 md:grid-cols-3">\n          <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4">\n            <h3 class="text-sm font-semibold text-stone-900">What the Bible is</h3>',
+        _intro + '        <div class="mt-4 grid gap-4 md:grid-cols-3">\n          <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4">\n            <h3 class="text-sm font-semibold text-stone-900">What the Bible is</h3>')
+
 # ---- Era card order (2026-12-11, John [pt171u]): "Core Theological Turning Points" moves UP, above "What You Might Miss (Chronology & Method Note)".
 # One shared template (renderEraDetail) draws all 9 era cards (Eras 1-8 and the 400-Year Bridge), so one swap covers every era. Order on the card:
 # overview, Listen to Era Lesson, Historical & Cultural Backdrop, Core Theological Turning Points, What You Might Miss, buttons.

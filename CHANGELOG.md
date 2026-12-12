@@ -5,6 +5,14 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-11
 
+### 8:47 PM CST: STAGING: revised Start Here welcome, shown as the first text in Start Here, with matching Brian & Emma audio (staging only)
+- **Change (John [t177u], approved [pt178u] "Awesome! lets get it in staging."):** the Start Here welcome no longer opens like the "What the Bible is" card and then moves to usage steps. It now introduces the studio and sums up what it offers for reading the Bible in chronological order. The same two paragraphs are shown as the first text in Start Here, directly under the Listen button (`#ttsAuWelcome`) and above the three primer cards (What the Bible is / How it is organized / Reading a reference), so readers can read along.
+- **Single source of truth:** `WELCOME_PARAS` (the two paragraphs) and `WELCOME = ' '.join(WELCOME_PARAS)` in `tools/audio_build_extra.py`; `tools/build_preview.py` imports `WELCOME_PARAS` for the on-page block (`#startIntro`), so the screen text and the narration cannot drift apart.
+- **Flag:** `WELCOME_INTRO_LIVE = False` in `tools/build_preview.py` (staging only; a `--live` build does not include the block).
+- **Audio:** only the welcome narration was regenerated (`python3 tools/audio_build_extra.py --only=welcome`): `preview/audio/welcome-brian.mp3` (55.6 s, was 48.0 s) and `preview/audio/welcome-emma.mp3` (56.3 s, was 46.6 s). In `preview/audio/manifest.json` only the welcome durations and sizes changed; the 9 era entries and the words, threads and lenses sections are unchanged.
+- **Files:** `tools/audio_build_extra.py`, `tools/build_preview.py`, `preview/audio/welcome-brian.mp3`, `preview/audio/welcome-emma.mp3`, `preview/audio/manifest.json`, rebuilt `preview/index.html`, `CHANGELOG.md`.
+- **Live (https://theologytimeline.com/):** untouched; `index.html` and `audio/` have zero diff. Google Drive not touched.
+
 ### 8:27 PM CST: STAGING: no orange outline on the new first word in Key Word Studies or the new first question in Practice Quiz (staging only)
 - **Change (John reported [t174u], approved [t175u] "yes"):** after clicking "Show two more", keyboard/screen-reader focus still moves to the new first card (`tabindex="-1"` and `.focus()` unchanged), but the orange focus box that made the heading look clickable is gone. In `tools/gd.css`: `.ws-title:focus` and `.qp-legend:focus` changed from `outline: 3px solid #f59e0b; outline-offset: 2px;` to `outline: none;`. Focus rings on interactive controls (`button`, `a`, `select`, `textarea`, `.sai-q`) are unchanged.
 - **Files:** `tools/gd.css`, rebuilt `preview/index.html` (`python3 tools/build_preview.py`), `CHANGELOG.md`.
