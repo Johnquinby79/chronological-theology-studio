@@ -797,6 +797,27 @@
     .sai-key-row { display: flex; flex-wrap: wrap; gap: .45rem; margin: .55rem 0 .35rem; }
     .sai-key-row input { flex: 1 1 12rem; min-width: 0; border-radius: .55rem; border: 1px solid #57534e; background: #1c1917; color: #fafaf9; padding: .45rem .65rem; font-size: .85rem; }
     @media (max-width: 480px) { .sai-actions .sai-btn { flex: 1 1 100%; } .sai-left { margin-left: 0; width: 100%; } }
+    /* Start Here prominent CTAs (Option 2, canon-first anchor flow) */
+    .tts-cta-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; box-sizing: border-box; width: 100%; min-height: 48px; padding: 0.7rem 1.25rem; border-radius: 0.75rem; border: 1px solid #c26a08; background-color: #F7931A; color: #1c1917; font-size: 0.95rem; font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none; box-shadow: 0 2px 4px rgba(28,25,23,0.18); cursor: pointer; transition: background-color .15s, box-shadow .15s; }
+    .tts-cta-btn:hover { background-color: #ffa940; color: #1c1917; box-shadow: 0 3px 8px rgba(28,25,23,0.22); }
+    .tts-cta-btn:focus-visible { outline: 3px solid #1c1917; outline-offset: 2px; }
+    a.tts-cta-btn, a.tts-cta-btn:visited { color: #1c1917; text-decoration: none; }
+    .tts-cta-top { display: flex; flex-direction: column; align-items: stretch; gap: 0.5rem; margin-top: 1rem; }
+    .tts-cta-note { margin: 0; font-size: 0.8125rem; line-height: 1.4; color: #57534e; text-align: center; }
+    .canon-begin .tts-cta-btn { margin-top: 0.75rem; }
+    #canonPickStartWrap { scroll-margin-top: 150px; }
+    .tts-cta-bottom { text-align: center; }
+    .tts-cta-bottom-row { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-top: 0.9rem; }
+    .tts-cta-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.5rem 1rem; border-radius: 0.75rem; border: 1px solid #d6d3d1; background: #fff; color: #44403c; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+    .tts-cta-link:hover { background: #f5f5f4; color: #1c1917; }
+    .tts-cta-link:focus-visible { outline: 3px solid #1c1917; outline-offset: 2px; }
+    @media (min-width: 640px) {
+      .tts-cta-btn { width: auto; padding-left: 1.75rem; padding-right: 1.75rem; font-size: 1rem; }
+      .tts-cta-top { flex-direction: row; align-items: center; gap: 1rem; }
+      .tts-cta-note { text-align: left; }
+      #canonPickStartWrap { scroll-margin-top: 96px; }
+      .tts-cta-bottom-row { flex-direction: row; justify-content: center; gap: 1rem; }
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-amber-100 selection:text-amber-900">
@@ -864,6 +885,10 @@
           <p>Welcome to Theology Timeline Studio, an interactive companion for reading and understanding the Word in chronological order. Because printed Bibles group books by type rather than by date, it is easy to lose track of how history, prophecy, poetry, and letters fit together. This studio arranges Scripture in story order across nine historical eras, so you can follow the unfolding narrative from Genesis to Revelation without losing the thread.</p>
           <p>Inside, you will find a chronological Timeline and Reading Plan with historical backdrop, in-site Scripture reading, and audio narration; Red Threads that trace five major biblical themes from beginning to end; and a Seminar Tutor featuring Key Word Studies in Hebrew, Aramaic, and Greek, balanced tradition perspectives, practice checks, and a Scripture-grounded Study Guide AI. Choose your canon and pace below to get started.</p>
         </div>
+        <div class="tts-cta-top" id="startCanonCta">
+          <a href="#canonPickStartWrap" class="tts-cta-btn" data-scroll-canon>Choose Your Canon &amp; Begin <span aria-hidden="true">↓</span></a>
+          <p class="tts-cta-note">Defaults to Protestant (66 books).</p>
+        </div>
         <div class="mt-4 grid gap-4 md:grid-cols-3">
           <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4">
             <h3 class="text-sm font-semibold text-stone-900">What the Bible is</h3>
@@ -891,7 +916,7 @@
         <div id="canonPickStartWrap" class="canon-pick mt-4"></div>
         <div class="canon-begin mt-4">
           <p class="canon-begin-cue text-sm font-semibold text-stone-800">Choose your canon, then begin.</p>
-          <button type="button" data-goto-tab="timeline" class="guide-jump-btn mt-3 rounded-lg bg-stone-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-stone-800">Begin with Era 1 →</button>
+          <button type="button" data-goto-tab="timeline" class="guide-jump-btn tts-cta-btn">Begin with Era 1 →</button>
         </div>
       </div>
 
@@ -913,6 +938,13 @@
           <h3 class="font-serif-display text-xl font-semibold text-stone-900">Maps &amp; Places</h3>
           <p class="mt-1 text-xs text-stone-600">Free outside resources (open in a new tab):</p>
           <ul id="mapLinks" class="mt-3 space-y-2.5"></ul>
+        </div>
+      </div>
+      <div class="tts-cta-bottom rounded-2xl border border-stone-200 bg-white p-6 shadow-sm" id="startBottomCta">
+        <h3 class="font-serif-display text-xl font-semibold text-stone-900">Ready to start?</h3>
+        <div class="tts-cta-bottom-row">
+          <button type="button" data-goto-tab="timeline" class="guide-jump-btn tts-cta-btn">Begin with Era 1 →</button>
+          <button type="button" class="tts-cta-link" data-scroll-canon>Change canon <span aria-hidden="true">↑</span></button>
         </div>
       </div>
     </section>
@@ -20087,6 +20119,32 @@
     document.querySelectorAll('.guide-jump-btn').forEach((btn) => {
       btn.addEventListener('click', () => goToTab(btn.dataset.gotoTab));
     });
+    // Start Here CTAs: "Choose Your Canon & Begin" / "Change canon" scroll to the canon picker, keeping its top below the sticky tab bar.
+    (function () {
+      function stickyBottom() {
+        let bottom = 0;
+        document.querySelectorAll('.tts-tabbar').forEach((el) => {
+          const pos = getComputedStyle(el).position;
+          if (pos === 'sticky' || pos === 'fixed') { const r = el.getBoundingClientRect(); bottom = Math.max(bottom, (parseFloat(getComputedStyle(el).top) || 0) + el.offsetHeight); }
+        });
+        return bottom;
+      }
+      function scrollToCanon() {
+        const t = document.getElementById('canonPickStartWrap');
+        if (!t) return;
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const top = Math.max(0, t.getBoundingClientRect().top + window.pageYOffset - stickyBottom() - 16);
+        window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+        const sel = document.getElementById('canonPick-start');
+        if (sel) { try { sel.focus({ preventScroll: true }); } catch (e) { /* older browsers */ } }
+      }
+      document.addEventListener('click', (e) => {
+        const el = e.target && e.target.closest ? e.target.closest('[data-scroll-canon]') : null;
+        if (!el) return;
+        e.preventDefault();
+        scrollToCanon();
+      });
+    })();
 
     document.getElementById('jumpCurrentBtn').addEventListener('click', () => {
       const info = getActiveReadingInfo();

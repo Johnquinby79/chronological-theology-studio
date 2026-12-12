@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-11
 
+### 10:31 PM CST: LIVE RELEASE: prominent Start Here CTAs, Option 2 canon-first anchor flow (mobile + desktop)
+- **Change (John [pt191u] "Number 2 and apply to desktop as well"; published straight to live per the steering update [t192u]):** the three prominent Start Here call-to-action buttons staged at 10:20 PM CST are now on the live page (`START_CTA_LIVE = True`): **Choose Your Canon & Begin ↓** under the Welcome block (smooth-scrolls to the **Your canon** picker below the sticky tab bar, with "Defaults to Protestant (66 books)."), the orange **Begin with Era 1 →** under the canon picker, and a **Ready to start?** card at the bottom of Start Here with **Begin with Era 1 →** and **Change canon ↑**.
+- **Files:** `tools/build_preview.py`, rebuilt `index.html` (`preview/index.html` unchanged), `CHANGELOG.md`.
+- **Google Drive:** not touched in this release.
+
 ### 10:20 PM CST: STAGING: prominent Start Here CTAs, Option 2 canon-first anchor flow (staging only)
 - **Change (John [pt190u] asked for more prominent Start Here CTAs on mobile; chose [pt191u] "Number 2 and apply to desktop as well"):** three prominent call-to-action buttons on the Start Here tab, on mobile and desktop, all using one explicit CSS class `.tts-cta-btn` (Bitcoin orange `#F7931A` background, `#1c1917` bold text, 48 px tall, rounded 0.75rem, `#c26a08` border, full width on mobile, inline on screens 640 px and wider, dark 3 px `:focus-visible` outline):
   1. Right under the Welcome block and above the three primer cards: **Choose Your Canon & Begin ↓**, with the caption "Defaults to Protestant (66 books)." It smooth-scrolls to the **Your canon** picker, stopping with the top of the picker below the sticky tab bar (the sticky bar height is measured in JavaScript, plus `scroll-margin-top`), and moves keyboard focus to the canon select.
