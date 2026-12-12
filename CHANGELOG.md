@@ -3,6 +3,17 @@
 All changes to the Theology Timeline Studio repository (formerly Chronological Theology Studio; the repository keeps its name, `chronological-theology-studio`), newest first. Times are America/Chicago (CST, UTC−6). Commit links point to this repository.
 The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-10 it was https://johnquinby79.github.io/chronological-theology-studio/); the entries below dated before the 10:05 PM CST go-live on 2026-12-09 describe work that was staged at [`/preview/`](https://johnquinby79.github.io/chronological-theology-studio/preview/) first. The pre-go-live page is kept as `archive/v2-index.html`.
 
+## 2026-12-12
+
+### 8:37 AM CST: STAGING: WCAG 2.1 AA accessibility fixes for the 26 audit findings (staging only)
+- **Change (John [pt194u] "fix them in priority of severeness"):** all fixes live in one module, `tools/a11y_fixes.py`, applied by `tools/build_preview.py` behind `A11Y_FIXES_LIVE = False` (staging only). Worked in severity order:
+  - **Serious (10):** "Reading now" button text #1c1917 on amber (8.1:1); "Done" button and ACTIVE era badge on emerald-700 #047857 / amber-700 #b45309 with white text; placeholders #57534e; global focus ring #1c1917 (orange #F7931A kept on the dark header, tab bar, dark panels and banner); label-in-name for Read here, playback speed, A−/A+, Next passage and Previous/Next era buttons; aria-pressed on era cards, Red Thread pills, seminar pills and tradition tabs; reader passage text and the Pacing Guide / Gospel harmony tables are keyboard-focusable regions; Key Word Study lists contain only list items.
+  - **Moderate (11):** era-card dates and counts stone-600; Era 6 dash stone-500 with an sr-only "not recorded"; header Report link hover #FFB454; form control borders #78716c (light) / #a8a29e (dark); role="group" on the legend and example chips; toast role="status" aria-live="polite"; Import panel reflows at 320 px; tab bar inside a nav landmark; reader head/foot no longer banner/contentinfo; "Think it through" parts are groups, not repeated regions; audio seek sliders have aria-valuetext ("0:43 of 1:27") and a 24 px hit area.
+  - **Minor (5):** "Skip to main content" link; progress fill amber-700; 24 px minimum height for small links; global prefers-reduced-motion rule and all smooth scrolls honour it; visually hidden "(opens in a new tab)" on new-tab links.
+- **Verification (local staging):** axe-core 4.14.1 (wcag2a/aa, wcag21a/aa, best-practice) at 1280×800, 390×844, 320×568: 0 violations; custom focus-ring, dialog, live-region and reflow checks pass. Not added: a page footer landmark (a design call; not a WCAG requirement).
+- **Files:** `tools/a11y_fixes.py`, `tools/build_preview.py`, rebuilt `preview/index.html`, `CHANGELOG.md`.
+- **Live (https://theologytimeline.com/):** untouched; `index.html` has zero diff. No IndexNow ping, Google Drive not touched.
+
 ## 2026-12-11
 
 ### 10:31 PM CST: LIVE RELEASE: prominent Start Here CTAs, Option 2 canon-first anchor flow (mobile + desktop)
