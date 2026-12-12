@@ -2,6 +2,7 @@
 # Audio narration builder, part 2 (staging): Brian & Emma narration of four more sections, with the same voice recipe and
 # mastering as tools/audio_build.py (imported from it; the 18 era MP3s are not touched):
 #   welcome  - a short spoken welcome for Start Here, drawn from the Start Here text (WELCOME below)
+#   reference - a short overview of the 5. Reference tab (REFERENCE_PARAS in tools/reference_hub.py)
 #   words    - every Key Word Study card (WORDS_BY_ERA, all 9 eras): term, language, NLT word, reading, and each line in order
 #   threads  - every Red Thread (THREADS): name, tagline, guiding question, each era stop (era, ref, detail) and the spotlight
 #   lenses   - every era's Tradition Perspectives (SEMINAR_MODULES[...].traditions): name, primary emphasis and view
@@ -150,6 +151,9 @@ def build_segments(D):
     eralabel = lambda eid: '400-Year Bridge' if eid == 'era-bridge' else 'Era ' + eid.replace('era-', '')
     secs = {}
     secs['welcome'] = [('start', 'Welcome to the studio', [(say(WELCOME), None)])]
+    # 5. Reference overview (2026-12-12, John [pt200u]): single source of truth REFERENCE_PARAS in tools/reference_hub.py
+    from reference_hub import REFERENCE_PARAS
+    secs['reference'] = [('overview', 'Reference overview', [(say(' '.join(REFERENCE_PARAS)), None)])]
     W = []
     for eid, pool in D['words'].items():
         for w in pool:
