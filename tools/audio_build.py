@@ -25,7 +25,7 @@ def load_eras():
     js = r"""const fs=require('fs');const s=fs.readFileSync(process.argv[1],'utf8');const i=s.indexOf('const ERAS = [');let j=i+13,d=0,k=j,q=null;
 for(;k<s.length;k++){const c=s[k];if(q){if(c==='\\'){k++;continue}if(c===q)q=null;continue}if(c==='"'||c==="'"||c==='\x60'){q=c;continue}
 if(c==='['||c==='{')d++;if(c===']'||c==='}'){d--;if(d===0){k++;break}}}
-const E=eval('('+s.slice(j,k)+')');process.stdout.write(JSON.stringify(E.map(e=>({id:e.id,badge:e.badge,title:e.title,dates:e.dates,overview:e.overview,historicalContext:e.historicalContext,isBridge:!!e.isBridge,blocks:e.blocks.map(b=>({id:b.id,ref:b.ref,note:b.note||'',canon:b.canon||'protestant'}))}))));"""
+const E=eval('('+s.slice(j,k)+')');process.stdout.write(JSON.stringify(E.map(e=>({id:e.id,badge:e.badge,title:e.title,dates:e.dates,overview:e.overview,empires:e.empires||'',historicalContext:e.historicalContext,theologicalAnchors:e.theologicalAnchors||[],isBridge:!!e.isBridge,blocks:e.blocks.map(b=>({id:b.id,ref:b.ref,note:b.note||'',canon:b.canon||'protestant'}))}))));"""
     out = subprocess.run(['node', '-e', js, os.path.join(REPO, 'preview', 'index.html')], capture_output=True, text=True, check=True).stdout
     return json.loads(out)
 CANON_SPOKEN = {'extra-canonical': 'Extra-canonical.', 'deuterocanonical': 'Deuterocanonical.', 'historical-context': 'Historical context.', 'protestant': ''}
@@ -46,6 +46,8 @@ def speak(t):
     t = re.sub(r'<[^>]+>', '', t)
     for a, b in ABBR: t = re.sub(a, b, t)
     t = re.sub(r'\s*·\s*', ', ', t)
+    t = re.sub(r'\s*(?:→|->)\s*', ', then ', t)
+    t = re.sub(r'\s+/\s+', ' or ', t)
     t = re.sub(r'\s*–\s*(?=[\d~])', ' to ', t)
     t = re.sub(r'(\d)-(\d)', r'\1 to \2', t)
     t = re.sub(r'([a-z])–([a-z])', r'\1 to \2', t)
@@ -56,9 +58,15 @@ def speak(t):
     return t
 def end(t): t = t.strip(); return t if t[-1:] in '.!?”"' else t + '.'
 def era_text(e):
+    # Spoken order (the on-screen text is unchanged): era + title, dates, "Ruling Powers & Setting" line, overview, Historical & Cultural Backdrop,
+    # Core Theological Turning Points (heading, then each bullet). Added 2026-12-11 (John [pt171u], [pt172u]).
     title = re.sub(r'^\d+\.\s*', '', e['title'])
     head = title if e['isBridge'] else e['badge'] + '. ' + title
-    return speak(' '.join([end(head), end(e['dates']), end(e['overview']), 'Historical and cultural backdrop.', end(e['historicalContext'])]))
+    parts = [end(head), end(e['dates'])]
+    if e.get('empires'): parts.append(end('Ruling powers and setting: ' + e['empires']))
+    parts += [end(e['overview']), 'Historical and cultural backdrop.', end(e['historicalContext'])]
+    if e.get('theologicalAnchors'): parts += ['Core theological turning points.'] + [end(a) for a in e['theologicalAnchors']]
+    return speak(' '.join(parts))
 def block_text(b):
     parts = [end(b['ref'])]
     if CANON_SPOKEN.get(b['canon']): parts.append(CANON_SPOKEN[b['canon']])

@@ -3353,11 +3353,6 @@
                 <p class="mt-1.5 text-sm leading-relaxed text-stone-700">${era.historicalContext}</p>
               </div>
 
-              <div class="mt-4 rounded-xl border border-amber-200/90 bg-amber-50/70 p-4">
-                <h4 class="text-xs font-semibold uppercase tracking-wider text-amber-900">What You Might Miss (Chronology &amp; Method Note)</h4>
-                <p class="mt-1.5 text-sm leading-relaxed text-amber-950/90">${era.blindSpotNote}</p>
-              </div>
-
               <div class="mt-5">
                 <h4 class="text-xs font-semibold uppercase tracking-wider text-stone-500">Core Theological Turning Points</h4>
                 <ul class="mt-2.5 space-y-2">
@@ -3368,6 +3363,11 @@
                     </li>
                   `).join('')}
                 </ul>
+              </div>
+
+              <div class="mt-5 rounded-xl border border-amber-200/90 bg-amber-50/70 p-4">
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-amber-900">What You Might Miss (Chronology &amp; Method Note)</h4>
+                <p class="mt-1.5 text-sm leading-relaxed text-amber-950/90">${era.blindSpotNote}</p>
               </div>
 
               ${renderEraExtras(era)}

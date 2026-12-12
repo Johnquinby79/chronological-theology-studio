@@ -447,6 +447,19 @@ if (AUDIO_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER'):
     rep('<h4 class="font-serif-display mt-1 text-xl font-semibold text-stone-900">How Different Traditions Read This Era</h4>\n',
         '<h4 class="font-serif-display mt-1 text-xl font-semibold text-stone-900">How Different Traditions Read This Era</h4>\n            <div class="tts-au-listen-row">${audioSecListenHtml(\'lenses\', mod.id, \'Listen to how different traditions read \' + mod.pill)}</div>\n')
 
+# ---- Era card order (2026-12-11, John [pt171u]): "Core Theological Turning Points" moves UP, above "What You Might Miss (Chronology & Method Note)".
+# One shared template (renderEraDetail) draws all 9 era cards (Eras 1-8 and the 400-Year Bridge), so one swap covers every era. Order on the card:
+# overview, Listen to Era Lesson, Historical & Cultural Backdrop, Core Theological Turning Points, What You Might Miss, buttons.
+# ERA_CARD_ORDER_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
+ERA_CARD_ORDER_LIVE = False
+if ERA_CARD_ORDER_LIVE or not LIVE:
+    _a = s.index('              <div class="mt-4 rounded-xl border border-amber-200/90 bg-amber-50/70 p-4">\n                <h4 class="text-xs font-semibold uppercase tracking-wider text-amber-900">What You Might Miss')
+    _b = s.index('              <div class="mt-5">\n                <h4 class="text-xs font-semibold uppercase tracking-wider text-stone-500">Core Theological Turning Points</h4>')
+    _c = s.index('              ' + chr(36) + '{renderEraExtras(era)}')
+    assert s.count('What You Might Miss (Chronology &amp; Method Note)') == 1 and _a < _b < _c
+    _miss, _turn = s[_a:_b], s[_b:_c]
+    s = s[:_a] + _turn + _miss.replace('mt-4 rounded-xl', 'mt-5 rounded-xl', 1) + s[_c:]
+
 # ---- Mobile fix for Era 6 and Era 7 (2026-12-11, John [pt121u]; live since the live release the same day, MOBILE_FIX_LIVE = True, John approved [pt125u]). On a 390 px phone the Era 6 and Era 7 detail
 # panels were 644 px / 564 px wide and the page scrolled sideways. Cause: the detail layout is `grid gap-6 lg:grid-cols-12`, so below 1024 px it is one
 # implicit `auto` column, and a grid item's minimum width is its min-content width; both stops hold a wide table (the 560 px / 480 px `overflow-x-auto`
