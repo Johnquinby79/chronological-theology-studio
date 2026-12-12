@@ -426,7 +426,13 @@ BSB_NARRATORS = [{'id': 'gilbert', 'name': 'Jordan Gilbert', 'dir': 'gilbert', '
 if (AUDIO_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER'):
     assert len(BSB_SLUGS) == len(BSB_CODES) == 66 and all(x in _ridx for x in BSB_SLUGS)
     _bsb = {sl: '%02d_%s' % (i + 1, c) for i, (sl, c) in enumerate(zip(BSB_SLUGS, BSB_CODES))}
-    _au_js = SRC('audio.js').replace('__BSB_BOOKS__', json.dumps(_bsb, separators=(',', ':'))).replace('__BSB_NARRATORS__', json.dumps(BSB_NARRATORS, separators=(',', ':')))
+    # Cache-busting (2026-12-11, John [pt182u]): bake AU_VER = first 8 hex chars of the SHA-256 of this build's manifest.json
+    # (audio/manifest.json for --live, preview/audio/manifest.json for staging) into audio.js, which appends ?v=<AU_VER> to the
+    # manifest and studio MP3 URLs so returning visitors never get a stale cached manifest or clip.
+    import hashlib as _hashlib
+    _man_path = os.path.join(REPO, 'audio' if LIVE else os.path.join('preview', 'audio'), 'manifest.json')
+    au_ver = _hashlib.sha256(open(_man_path, 'rb').read()).hexdigest()[:8]
+    _au_js = SRC('audio.js').replace('__BSB_BOOKS__', json.dumps(_bsb, separators=(',', ':'))).replace('__BSB_NARRATORS__', json.dumps(BSB_NARRATORS, separators=(',', ':'))).replace('__AUDIO_VER__', au_ver)
     rep('    function renderEraDetail() {', _au_js + '    function renderEraDetail() {')
     rep('              ${canonBadge}\n', '              ${canonBadge}\n              ${audioListenHtml(b)}\n')
     rep('              <div class="mt-5 rounded-xl border border-stone-200 bg-stone-50/80 p-4">\n                <h4 class="text-xs font-semibold uppercase tracking-wider text-stone-700">Historical &amp; Cultural Backdrop</h4>',

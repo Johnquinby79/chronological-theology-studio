@@ -9,11 +9,16 @@
     const AU = { man: null, manP: null, el: null, seg: null, mode: null, eraKey: null, blockId: null, wantPlay: false, timer: null };
     const AU_SPEEDS = [0.85, 1, 1.15, 1.25];
     const AU_KEY = 'tts-audio-v1';
+    // Cache-busting (2026-12-11, John [pt182u]): AU_VER is the first 8 hex chars of the SHA-256 of this build's audio/manifest.json,
+    // baked in by tools/build_preview.py, so a changed manifest (and the MP3s it describes) is fetched under a new ?v= URL.
+    // Only same-site studio files are versioned; external URLs (human BSB audio on openbible.com) are left unchanged.
+    const AU_VER = '__AUDIO_VER__';
+    const auUrl = (p) => (AU_VER && !/^https?:/i.test(p) ? `${p}?v=${AU_VER}` : p);
     function auPrefs() { try { const p = JSON.parse(localStorage.getItem(AU_KEY) || '{}'); return { voice: p.voice === 'emma' ? 'emma' : 'brian', speed: AU_SPEEDS.includes(p.speed) ? p.speed : 1, narrator: BSB_NARRATORS.some((n) => n.id === p.narrator) ? p.narrator : BSB_NARRATORS[0].id }; } catch (e) { return { voice: 'brian', speed: 1, narrator: BSB_NARRATORS[0].id }; } }
     function auSave(patch) { const p = Object.assign(auPrefs(), patch); try { localStorage.setItem(AU_KEY, JSON.stringify(p)); } catch (e) {} return p; }
     function auFmt(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
     function auLoadManifest() {
-      if (!AU.manP) AU.manP = fetch('audio/manifest.json').then((r) => { if (!r.ok) throw new Error('manifest ' + r.status); return r.json(); })
+      if (!AU.manP) AU.manP = fetch(auUrl('audio/manifest.json')).then((r) => { if (!r.ok) throw new Error('manifest ' + r.status); return r.json(); })
         .then((m) => { AU.man = m; auRefresh(); return m; }).catch((e) => { AU.manP = null; throw e; });
       return AU.manP;
     }
@@ -51,7 +56,7 @@
     }
     function auSeekTo(sec, play) {  // seconds from the start of the current segment
       const a = auEl(), seg = AU.seg; if (!seg) return Promise.resolve();
-      const url = new URL(seg.file, document.baseURI).href;
+      const url = new URL(auUrl(seg.file), document.baseURI).href;
       const go = () => { a.currentTime = auToRaw(Math.min(Math.max(0, sec), seg.duration - 0.05)); a.playbackRate = auPrefs().speed; if (play) return a.play().catch(() => {}); };
       if (a.src !== url) {
         a.src = url;
