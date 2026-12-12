@@ -507,7 +507,7 @@ if STUDY_AI_IN_BUILD:  # Study Guide AI script and styles (see AI_CHAT_LIVE abov
 #      data-goto-tab="timeline" and .guide-jump-btn, so the existing click handler and tests are unchanged);
 #   3. at the bottom of Start Here, below Glossary / Maps & Places: a "Ready to start?" card with "Begin with Era 1" and "Change canon".
 # START_CTA_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
-START_CTA_LIVE = False
+START_CTA_LIVE = True  # live release 2026-12-11, John approved publishing straight to live [t192u]
 if START_CTA_LIVE or not LIVE:
     _cta_css = '''    /* Start Here prominent CTAs (Option 2, canon-first anchor flow) */
     .tts-cta-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; box-sizing: border-box; width: 100%; min-height: 48px; padding: 0.7rem 1.25rem; border-radius: 0.75rem; border: 1px solid #c26a08; background-color: #F7931A; color: #1c1917; font-size: 0.95rem; font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none; box-shadow: 0 2px 4px rgba(28,25,23,0.18); cursor: pointer; transition: background-color .15s, box-shadow .15s; }
