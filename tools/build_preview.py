@@ -312,6 +312,20 @@ rep('        <span id="currentPositionHint" class="sr-only">Goes to this reading
 start = s.index('      <!-- Ask Gemini Live Prompt Builder -->')
 end = s.index('    </section>', start)
 NEW_HTML = SRC('sections.html')
+# ---- Study Guide AI (added 2026-12-11 on staging only; John chose Choice 2 [pt153u]): replaces the copy-paste Live Chat Companion block with a
+# 3-tier panel (tools/study_ai.html, tools/study_ai.js, tools/study_ai.css; Q&A bank preview/study-ai/qa-bank.json):
+#  Tier 1 instant search of this page's verified content + the Q&A bank (free, unlimited, follows the canon setting);
+#  Tier 2 the live Study Guide AI through the Vercel relay api/study-chat.js (Groq models with fallback, 15 questions a day per visitor);
+#  Tier 3 Grok / ChatGPT / Claude prompt launchers, the existing full seminar prompt (same element ids, so initPromptBuilder is unchanged)
+#  and an optional visitor Groq key kept only in the browser (localStorage 'tts_groq_key').
+# AI_CHAT_LIVE = False: staging only; a --live build is unchanged. A live release also needs preview/study-ai/qa-bank.json copied to study-ai/.
+AI_CHAT_LIVE = False
+STUDY_AI_ENDPOINT = 'https://chronological-theology-studio.vercel.app/api/study-chat'
+STUDY_AI_IN_BUILD = (AI_CHAT_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER')
+if STUDY_AI_IN_BUILD:
+    _m = '      <!-- Live Seminar Prompt (take it with you) -->\n'
+    assert NEW_HTML.count(_m) == 1 and NEW_HTML.rstrip().endswith('</div>'), 'sections.html: Live Seminar Prompt block should be last'
+    NEW_HTML = NEW_HTML[:NEW_HTML.index(_m)] + SRC('study_ai.html')
 
 s = s[:start] + NEW_HTML + s[end:]
 
@@ -447,6 +461,9 @@ sys.path.insert(0, TOOLS)
 import canon_build
 s = canon_build.apply(s)
 print('canon tags:', canon_build.STATS)
+if STUDY_AI_IN_BUILD:  # Study Guide AI script and styles (see AI_CHAT_LIVE above)
+    rep('    canonInit();\n  </script>', SRC('study_ai.js').replace('__SAI_ENDPOINT__', STUDY_AI_ENDPOINT) + '\n    canonInit();\n    initStudyAi();\n  </script>')
+    rep('  </style>\n</head>', SRC('study_ai.css') + '  </style>\n</head>')
 # ---- SEO + GEO package (added 2026-12-11; published live the same day, John approved [pt108u]). tools/seo_geo.py generates, from the data already in
 # the page and docs/CANON_FILTER.md: expanded Schema.org JSON-LD (@graph), a <noscript> text summary after </main> (never shown to visitors
 # with JavaScript), aria-hidden on the decorative header book, and robots.txt / llms.txt / llms-full.txt. No visible change, no content change.

@@ -1,0 +1,66 @@
+    /* ---- Study Guide AI (staging only; tools/study_ai.css) ---- */
+    .sai-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+    .sai-status { font-size: .7rem; font-weight: 600; border-radius: 999px; padding: .15rem .6rem; border: 1px solid #57534e; color: #d6d3d1; }
+    .sai-status[data-state="ready"] { border-color: #b45309; color: #fde68a; background: rgba(180,83,9,.18); }
+    .sai-t { display: inline-flex; align-items: center; justify-content: center; width: 1.15rem; height: 1.15rem; border-radius: 999px; background: #d97706; color: #1c1917; font-size: .68rem; font-weight: 700; }
+    .sai-canon { margin-top: .25rem; padding: .5rem .75rem; border-radius: .5rem; border: 1px dashed #57534e; font-size: .8rem; color: #fde68a; }
+    .sai-q { width: 100%; margin-top: .25rem; min-height: 3.2rem; resize: vertical; border-radius: .6rem; border: 1px solid #57534e; background: #faf6ec; color: #1c1917; padding: .6rem .75rem; font-size: .95rem; line-height: 1.4; }
+    .sai-q:focus { outline: 2px solid #f59e0b; outline-offset: 1px; }
+    .sai-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+    .sai-chip { font-size: .72rem; border-radius: 999px; padding: .2rem .65rem; border: 1px solid #78716c; color: #e7e5e4; background: transparent; }
+    .sai-chip:hover, .sai-chip:focus-visible { border-color: #f59e0b; color: #fde68a; }
+    .sai-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+    .sai-btn { border-radius: .6rem; padding: .5rem .9rem; font-size: .85rem; font-weight: 600; transition: background .15s, border-color .15s; }
+    .sai-btn:disabled { opacity: .55; cursor: not-allowed; }
+    .sai-btn-gold { background: #d97706; color: #1c1917; border: 1px solid #d97706; }
+    .sai-btn-gold:hover:not(:disabled) { background: #f59e0b; }
+    .sai-btn-ghost { background: transparent; color: #f5f5f4; border: 1px solid #78716c; }
+    .sai-btn-ghost:hover:not(:disabled) { border-color: #f59e0b; }
+    .sai-btn:focus-visible, .sai-launch a:focus-visible, .sai-jump:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
+    .sai-instant:not(:empty) { margin-top: .9rem; }
+    .sai-h { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fcd34d; }
+    .sai-h3 { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fcd34d; }
+    .sai-pill { display: inline-block; margin-left: .3rem; padding: 0 .45rem; border-radius: 999px; background: #44403c; color: #fde68a; font-size: .68rem; }
+    .sai-hits { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .55rem; }
+    .sai-hit { background: #faf6ec; color: #292524; border: 1px solid #e7dcc4; border-left: 4px solid #b45309; border-radius: .7rem; padding: .7rem .85rem; min-width: 0; overflow-wrap: anywhere; }
+    .sai-hit-top { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+    .sai-kind { font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #92400e; }
+    .sai-era { font-size: .66rem; color: #57534e; border: 1px solid #d6d3d1; border-radius: 999px; padding: 0 .4rem; }
+    .sai-ctag { font-size: .64rem; font-weight: 700; border-radius: 999px; padding: 0 .45rem; border: 1px solid; }
+    .sai-ctag-dc { color: #6b21a8; border-color: #d8b4fe; background: #faf5ff; }
+    .sai-ctag-ec { color: #9a3412; border-color: #fdba74; background: #fff7ed; }
+    .sai-hit-title { margin-top: .2rem; font-family: Georgia, 'Times New Roman', serif; font-weight: 600; font-size: .98rem; color: #1c1917; }
+    .sai-hit-text { margin-top: .2rem; font-size: .85rem; line-height: 1.5; color: #44403c; }
+    .sai-hit mark, .sai-answer mark { background: #fde68a; color: inherit; padding: 0 .1em; border-radius: .15em; }
+    .sai-refs { margin-top: .3rem; font-size: .78rem; }
+    .sai-ref { color: #92400e; text-decoration: underline; text-underline-offset: 2px; }
+    .sai-live .sai-ref { color: #fcd34d; }
+    .sai-jump { margin-top: .4rem; font-size: .78rem; font-weight: 600; color: #1c1917; background: #fde68a; border-radius: .5rem; padding: .2rem .6rem; }
+    .sai-empty { font-size: .85rem; color: #d6d3d1; }
+    .sai-live { margin-top: .9rem; border-radius: .8rem; padding: .8rem .95rem; border: 1px solid #57534e; background: #292524; font-size: .9rem; line-height: 1.55; overflow-wrap: anywhere; }
+    .sai-live-ok { border-color: #b45309; }
+    .sai-live-note { border-style: dashed; color: #e7e5e4; }
+    .sai-live p + p, .sai-answer p + p, .sai-answer ul { margin-top: .55rem; }
+    .sai-answer ul { padding-left: 1.1rem; list-style: disc; }
+    .sai-live-top { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-bottom: .4rem; }
+    .sai-live-h { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fcd34d; }
+    .sai-model { font-size: .66rem; font-weight: 700; border-radius: 999px; padding: .05rem .5rem; background: #d97706; color: #1c1917; }
+    .sai-left { font-size: .7rem; color: #d6d3d1; margin-left: auto; }
+    .sai-caveat { font-size: .72rem; color: #a8a29e; }
+    .sai-loading { display: flex; align-items: center; gap: .55rem; color: #e7e5e4; }
+    .sai-dots { display: inline-flex; gap: .2rem; }
+    .sai-dots i { width: .4rem; height: .4rem; border-radius: 999px; background: #f59e0b; animation: saiPulse 1s infinite ease-in-out; }
+    .sai-dots i:nth-child(2) { animation-delay: .15s; } .sai-dots i:nth-child(3) { animation-delay: .3s; }
+    @keyframes saiPulse { 0%, 80%, 100% { opacity: .25; transform: scale(.8); } 40% { opacity: 1; transform: scale(1); } }
+    @media (prefers-reduced-motion: reduce) { .sai-dots i { animation: none; opacity: .8; } }
+    .sai-tier3 { margin-top: 1.1rem; padding-top: .9rem; border-top: 1px solid #44403c; }
+    .sai-launch { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .55rem; }
+    .sai-launch a { flex: 1 1 8rem; text-align: center; border-radius: .6rem; padding: .5rem .8rem; font-size: .85rem; font-weight: 600; border: 1px solid #b45309; color: #fde68a; background: rgba(180,83,9,.12); }
+    .sai-launch a:hover { background: rgba(217,119,6,.28); }
+    .sai-byok { margin-top: 1rem; border: 1px solid #44403c; border-radius: .7rem; padding: .6rem .8rem; }
+    .sai-byok summary { cursor: pointer; font-size: .85rem; font-weight: 600; color: #fde68a; }
+    .sai-byok[open] summary { margin-bottom: .45rem; }
+    .sai-byok a { color: #fcd34d; text-decoration: underline; }
+    .sai-key-row { display: flex; flex-wrap: wrap; gap: .45rem; margin: .55rem 0 .35rem; }
+    .sai-key-row input { flex: 1 1 12rem; min-width: 0; border-radius: .55rem; border: 1px solid #57534e; background: #1c1917; color: #fafaf9; padding: .45rem .65rem; font-size: .85rem; }
+    @media (max-width: 480px) { .sai-actions .sai-btn { flex: 1 1 100%; } .sai-left { margin-left: 0; width: 100%; } }
