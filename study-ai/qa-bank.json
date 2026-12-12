@@ -1,0 +1,622 @@
+{
+ "version": 1,
+ "updated": "2026-12-11",
+ "note": "Pre-written, Scripture-checked answers for the Study Guide AI instant search (Tier 1). NLT for canonical books; NRSVUE for deuterocanonical.",
+ "items": [
+  {
+   "id": "q01",
+   "era": "era-1",
+   "topic": "Creation",
+   "q": "What does it mean that humans are made in God's image?",
+   "tags": [
+    "creation",
+    "image of god",
+    "imago dei",
+    "tselem",
+    "genesis"
+   ],
+   "a": "The text says God created human beings “in his own image… male and female he created them” (Genesis 1:27), and gave them responsibility over the rest of creation (Genesis 1:26, 28). Genesis 9:6 still grounds the value of human life in that image after the Flood. The Hebrew word is tselem (see Key Word Studies, Era 1). Traditions describe the image in different ways (reason, relationship, royal stewardship, or, in Orthodox teaching, a calling to grow into God's likeness), but all affirm every person's dignity.",
+   "refs": [
+    "Genesis 1:26-28",
+    "Genesis 9:6"
+   ],
+   "jump": {
+    "tab": "timeline",
+    "era": "era-1"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q02",
+   "era": "era-1",
+   "topic": "Covenant",
+   "q": "What did God promise Abraham?",
+   "tags": [
+    "abraham",
+    "covenant",
+    "berit",
+    "promise",
+    "abrahamic covenant",
+    "genesis 12"
+   ],
+   "a": "The text says God promised to make Abram into a great nation, to bless him, and that “all the families on earth will be blessed through you” (Genesis 12:2-3). God then “made a covenant with Abram” promising the land (Genesis 15:18) and an everlasting covenant with his descendants (Genesis 17:7-8). Paul later reads the promise of blessing for the nations as pointing to the gospel (Galatians 3:8).",
+   "refs": [
+    "Genesis 12:1-3",
+    "Genesis 15:18",
+    "Genesis 17:7-8",
+    "Galatians 3:8"
+   ],
+   "jump": {
+    "tab": "timeline",
+    "era": "era-1"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q03",
+   "era": "era-2",
+   "topic": "Exodus",
+   "q": "Why did God rescue Israel before giving the Ten Commandments?",
+   "tags": [
+    "exodus",
+    "passover",
+    "law",
+    "ten commandments",
+    "sinai",
+    "redemption"
+   ],
+   "a": "The Ten Commandments open with rescue: “I am the LORD your God, who rescued you from the land of Egypt, the place of your slavery” (Exodus 20:2). The text implies that the law is given to a people God has already redeemed, as the shape of life with him, not as the price of being rescued. Passover (Exodus 12:13-14) is the event Israel is told to remember every year.",
+   "refs": [
+    "Exodus 20:1-3",
+    "Exodus 12:13-14"
+   ],
+   "jump": {
+    "tab": "timeline",
+    "era": "era-2"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q04",
+   "era": "era-2",
+   "topic": "Atonement",
+   "q": "What happened on the Day of Atonement?",
+   "tags": [
+    "day of atonement",
+    "yom kippur",
+    "leviticus",
+    "sacrifice",
+    "atonement",
+    "scapegoat"
+   ],
+   "a": "Leviticus 16 describes the yearly day when the high priest entered the Most Holy Place with blood from the sin offering (Leviticus 16:14-15) and placed the people's sins on a live goat sent into the wilderness (Leviticus 16:21-22). The text says: “On that day offerings of purification will be made for you, and you will be purified in the LORD's presence from all your sins” (Leviticus 16:30). Hebrews 9:11-12 reads Christ's work in light of this day.",
+   "refs": [
+    "Leviticus 16:14-16",
+    "Leviticus 16:21-22",
+    "Leviticus 16:29-30",
+    "Hebrews 9:11-12"
+   ],
+   "jump": {
+    "tab": "timeline",
+    "era": "era-2"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q05",
+   "era": "era-3",
+   "topic": "Davidic Covenant",
+   "q": "What is the covenant God made with David?",
+   "tags": [
+    "david",
+    "davidic covenant",
+    "kingdom",
+    "throne",
+    "messiah",
+    "2 samuel 7"
+   ],
+   "a": "Through the prophet Nathan, God promised David that one of his descendants would rule, that God would “secure his royal throne forever” (2 Samuel 7:12-13), and that “your house and your kingdom will continue before me for all time” (2 Samuel 7:16). Psalm 89:3-4 celebrates the promise. The New Testament presents Jesus as the heir of David's throne (Luke 1:32-33). See the Red Thread “Kingdom & Messianic Kingship.”",
+   "refs": [
+    "2 Samuel 7:12-16",
+    "Psalm 89:3-4",
+    "Luke 1:32-33"
+   ],
+   "jump": {
+    "tab": "threads",
+    "thread": "kingdom"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q06",
+   "era": "era-3",
+   "topic": "Key Word",
+   "q": "What does “Messiah” (Mashiach) mean?",
+   "tags": [
+    "mashiach",
+    "messiah",
+    "anointed",
+    "christ",
+    "christos",
+    "key word"
+   ],
+   "a": "The Hebrew mashiach means “anointed one.” It is used of kings anointed with oil, as when David calls Saul “the LORD's anointed one” (1 Samuel 24:6). Daniel 9:25 speaks of an “Anointed One” to come. The Greek equivalent is Christos, which is why John 1:41 explains that “Messiah” means “Christ.” Christians of every tradition confess Jesus as this Anointed King; Jewish tradition continues to await the Messiah.",
+   "refs": [
+    "1 Samuel 24:6",
+    "Daniel 9:25",
+    "John 1:41"
+   ],
+   "jump": {
+    "tab": "seminar",
+    "era": "era-3"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q07",
+   "era": "era-4",
+   "topic": "New Covenant",
+   "q": "What is the “new covenant” Jeremiah promised?",
+   "tags": [
+    "new covenant",
+    "jeremiah 31",
+    "covenant",
+    "heart",
+    "prophets"
+   ],
+   "a": "Jeremiah says the days are coming when God will make “a new covenant with the people of Israel and Judah,” unlike the one they broke, and “I will put my instructions deep within them, and I will write them on their hearts” (Jeremiah 31:31-33). It ends with forgiveness: “I will never again remember their sins” (Jeremiah 31:34). Jesus speaks of “the new covenant” at the Last Supper (Luke 22:20), and Hebrews 8:8-12 quotes Jeremiah in full.",
+   "refs": [
+    "Jeremiah 31:31-34",
+    "Luke 22:20",
+    "Hebrews 8:8-12"
+   ],
+   "jump": {
+    "tab": "threads",
+    "thread": "covenants"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q08",
+   "era": "era-4",
+   "topic": "Tradition Perspectives",
+   "q": "Who is the Suffering Servant in Isaiah 53?",
+   "tags": [
+    "isaiah 53",
+    "suffering servant",
+    "servant",
+    "prophets",
+    "tradition"
+   ],
+   "a": "The text describes a servant who “was pierced for our rebellion, crushed for our sins” (Isaiah 53:5) and who “bore the sins of many” (Isaiah 53:12). In Acts 8:32-35 Philip explains this passage as being about Jesus, and Christian traditions (Protestant, Catholic, Orthodox and Ethiopian) read it that way. Jewish interpreters commonly read the servant as Israel, a reading tied to passages that call Israel God's servant (Isaiah 49:3).",
+   "refs": [
+    "Isaiah 53:4-6",
+    "Isaiah 53:12",
+    "Acts 8:32-35",
+    "Isaiah 49:3"
+   ],
+   "jump": {
+    "tab": "timeline",
+    "era": "era-4"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q09",
+   "era": "era-5",
+   "topic": "Exile & Return",
+   "q": "Why were the Jews allowed to return from exile in Babylon?",
+   "tags": [
+    "exile",
+    "return",
+    "cyrus",
+    "ezra",
+    "babylon",
+    "persia"
+   ],
+   "a": "Ezra says that “the LORD fulfilled the prophecy he had given through Jeremiah” by stirring the heart of Cyrus king of Persia, who decreed that the Jews could return and rebuild the Temple in Jerusalem (Ezra 1:1-4). Isaiah 44:28 names Cyrus as the one who would say of Jerusalem, “It will be rebuilt.” Jeremiah had spoken of seventy years in Babylon (Jeremiah 29:10). Historical background: Cyrus conquered Babylon in 539 BC.",
+   "refs": [
+    "Ezra 1:1-4",
+    "Jeremiah 29:10",
+    "Isaiah 44:28"
+   ],
+   "jump": {
+    "tab": "threads",
+    "thread": "exile"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q10",
+   "era": "era-bridge",
+   "topic": "400-Year Bridge",
+   "q": "What happened in the 400 years between Malachi and Matthew?",
+   "tags": [
+    "400 years",
+    "intertestamental",
+    "silence",
+    "maccabees",
+    "hanukkah",
+    "second temple",
+    "bridge"
+   ],
+   "a": "Historical background: Judea passed from Persian rule to Alexander the Great and his successors, then the Maccabean revolt (about 167-160 BC) and Hasmonean independence, and finally Roman rule from 63 BC. 1 Maccabees (Deuterocanonical) tells how the Temple was rededicated after its defilement (1 Maccabees 4:52-59), the origin of Hanukkah, which John 10:22 calls the Festival of Dedication. Protestants read 1 Maccabees as history, not Scripture; Catholics and Orthodox include it in the Old Testament.",
+   "refs": [
+    "1 Maccabees 4:52-59",
+    "John 10:22"
+   ],
+   "deutero": true,
+   "jump": {
+    "tab": "timeline",
+    "era": "era-bridge"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q11",
+   "era": "era-6",
+   "topic": "Last Supper",
+   "q": "What did Jesus mean by “the new covenant in my blood”?",
+   "tags": [
+    "last supper",
+    "lord's supper",
+    "communion",
+    "eucharist",
+    "new covenant",
+    "luke 22"
+   ],
+   "a": "At the Passover meal Jesus took the cup and said, “This cup is the new covenant between God and his people—an agreement confirmed with my blood, which is poured out as a sacrifice for you” (Luke 22:20), echoing Jeremiah 31:31 and the covenant blood of Exodus 24:8. Traditions describe the meal differently: Catholic and Orthodox teaching affirm Christ's real presence (Catholic doctrine speaks of transubstantiation), Lutherans teach a real sacramental presence, Reformed churches a spiritual presence, and many other Protestants a memorial (1 Corinthians 11:24-26).",
+   "refs": [
+    "Luke 22:19-20",
+    "Exodus 24:8",
+    "Jeremiah 31:31",
+    "1 Corinthians 11:23-26"
+   ],
+   "jump": {
+    "tab": "timeline",
+    "era": "era-6"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q12",
+   "era": "era-6",
+   "topic": "Kingdom of God",
+   "q": "What did Jesus mean by “the Kingdom of God”?",
+   "tags": [
+    "kingdom of god",
+    "kingdom",
+    "gospel",
+    "jesus",
+    "mark 1"
+   ],
+   "a": "Jesus began preaching, “The time promised by God has come at last! The Kingdom of God is near! Repent of your sins and believe the Good News!” (Mark 1:15). He spoke of the Kingdom as already present in his ministry (Luke 11:20; Luke 17:21) and still to come in fullness, teaching his followers to pray “May your Kingdom come soon” (Matthew 6:10). Traditions differ on how the “already” and “not yet” relate, but all read the Kingdom as God's rule through the Messiah.",
+   "refs": [
+    "Mark 1:15",
+    "Luke 11:20",
+    "Luke 17:21",
+    "Matthew 6:10"
+   ],
+   "jump": {
+    "tab": "threads",
+    "thread": "kingdom"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q13",
+   "era": "era-7",
+   "topic": "Pentecost",
+   "q": "What happened at Pentecost?",
+   "tags": [
+    "pentecost",
+    "holy spirit",
+    "acts 2",
+    "church",
+    "joel"
+   ],
+   "a": "The text says the believers were together when a sound like a mighty wind filled the house, tongues like flames appeared, and “everyone present was filled with the Holy Spirit and began speaking in other languages” (Acts 2:1-4). Peter explained it as the fulfillment of Joel's prophecy that God would pour out his Spirit on all people (Acts 2:16-18; Joel 2:28-29). About 3,000 people were baptized that day (Acts 2:41).",
+   "refs": [
+    "Acts 2:1-4",
+    "Acts 2:16-18",
+    "Joel 2:28-29",
+    "Acts 2:41"
+   ],
+   "jump": {
+    "tab": "timeline",
+    "era": "era-7"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q14",
+   "era": "era-7",
+   "topic": "Tradition Perspectives",
+   "q": "How do traditions understand justification by faith?",
+   "tags": [
+    "justification",
+    "faith",
+    "works",
+    "grace",
+    "romans",
+    "james",
+    "tradition"
+   ],
+   "a": "Paul writes that “we are made right with God by placing our faith in Jesus Christ” (Romans 3:22) and “not by obeying the law” (Galatians 2:16); James writes that “we are shown to be right with God by what we do, not by faith alone” (James 2:24). Protestant traditions teach justification by grace through faith alone, with good works as its fruit. Catholic teaching (Council of Trent) describes justification as grace that makes a person righteous within, received in baptism and growing with good works done in grace. Orthodox teaching frames salvation as theosis, growing union with God by grace.",
+   "refs": [
+    "Romans 3:21-26",
+    "Galatians 2:16",
+    "James 2:24",
+    "Ephesians 2:8-10"
+   ],
+   "jump": {
+    "tab": "seminar",
+    "era": "era-7"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q15",
+   "era": "era-8",
+   "topic": "New Creation",
+   "q": "How does the Bible end?",
+   "tags": [
+    "revelation",
+    "new creation",
+    "new heaven",
+    "new earth",
+    "end",
+    "revelation 21"
+   ],
+   "a": "Revelation ends with “a new heaven and a new earth” (Revelation 21:1), echoing Isaiah 65:17, and a loud voice saying, “Look, God's home is now among his people!… He will wipe every tear from their eyes, and there will be no more death or sorrow or crying or pain” (Revelation 21:3-4). The tree of life from Genesis reappears (Revelation 22:2), so the story ends where it began, with God dwelling with his people. Traditions differ on how literally to read Revelation's timeline, but agree on its hope.",
+   "refs": [
+    "Revelation 21:1-5",
+    "Isaiah 65:17",
+    "Revelation 22:1-5",
+    "Genesis 2:9"
+   ],
+   "jump": {
+    "tab": "timeline",
+    "era": "era-8"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q16",
+   "era": "canon",
+   "topic": "Canon",
+   "q": "Why do Catholic and Protestant Bibles have a different number of books?",
+   "tags": [
+    "canon",
+    "deuterocanonical",
+    "apocrypha",
+    "catholic",
+    "protestant",
+    "73",
+    "66",
+    "trent"
+   ],
+   "a": "Historical background: Protestant Bibles follow the books of the Hebrew Bible for the Old Testament (66 books in all). Catholic Bibles have 73, adding Tobit, Judith, 1–2 Maccabees, Wisdom, Sirach and Baruch, plus longer forms of Esther and Daniel. These books (Deuterocanonical) circulated in Greek Jewish collections and were read by the early church. The Reformers set them apart (Luther printed them as an appendix, “Apocrypha”), and the Council of Trent (1546) affirmed them as Scripture for Catholics. The New Testament's 27 books are the same in all these traditions.",
+   "refs": [],
+   "deutero": true,
+   "jump": {
+    "tab": "start"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q17",
+   "era": "canon",
+   "topic": "Canon",
+   "q": "Which books does the Eastern Orthodox Bible include?",
+   "tags": [
+    "orthodox",
+    "canon",
+    "esdras",
+    "3 maccabees",
+    "prayer of manasseh",
+    "psalm 151",
+    "septuagint"
+   ],
+   "a": "Historical background: Eastern Orthodox churches read the Old Testament from the Greek Septuagint tradition. Besides the Catholic deuterocanonical books, Orthodox Bibles generally include 1 Esdras, 3 Maccabees, the Prayer of Manasseh and Psalm 151, with 4 Maccabees often printed as an appendix (all Deuterocanonical for Orthodox readers; not in Protestant Bibles). Exact lists vary a little between Orthodox churches.",
+   "refs": [],
+   "deutero": true,
+   "jump": {
+    "tab": "start"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q18",
+   "era": "canon",
+   "topic": "Canon",
+   "q": "Why does the Ethiopian Orthodox Bible include 1 Enoch?",
+   "tags": [
+    "ethiopian",
+    "1 enoch",
+    "enoch",
+    "jubilees",
+    "canon",
+    "jude",
+    "extra-canonical",
+    "meqabyan"
+   ],
+   "a": "Historical background: the Ethiopian Orthodox Tewahedo Church has the broadest canon, including 1 Enoch and Jubilees (Ethiopian canon; Extra-Canonical for other traditions) and the three books of Meqabyan, which are different works from 1–2 Maccabees. Jude 14-15 quotes a prophecy of “Enoch, who lived in the seventh generation after Adam,” matching 1 Enoch 1:9. Other traditions see Jude citing a known writing without making the whole book Scripture.",
+   "refs": [
+    "Jude 1:14-15",
+    "Genesis 5:21-24"
+   ],
+   "extra": true,
+   "jump": {
+    "tab": "start"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q19",
+   "era": "canon",
+   "topic": "Canon",
+   "q": "What does “deuterocanonical” mean, and is it the same as “Apocrypha”?",
+   "tags": [
+    "deuterocanonical",
+    "apocrypha",
+    "canon",
+    "second canon",
+    "definition"
+   ],
+   "a": "“Deuterocanonical” means “second canon.” Catholic writers began using the term in the 1500s for the Old Testament books and passages whose place in the canon was settled later than the others. Catholic and Orthodox Christians count them as Scripture. Protestants usually call the same books the “Apocrypha” and read them as useful history and devotion, not as Scripture. On this site they are labeled Deuterocanonical and open in the NRSVUE on Bible Gateway, because Bible Gateway's NLT does not include them.",
+   "refs": [],
+   "deutero": true,
+   "jump": {
+    "tab": "start"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q20",
+   "era": "threads",
+   "topic": "Red Threads",
+   "q": "What are the Red Threads?",
+   "tags": [
+    "red thread",
+    "red threads",
+    "themes",
+    "covenants",
+    "sacred space",
+    "temple",
+    "kingdom",
+    "exile",
+    "apocalyptic"
+   ],
+   "a": "The Red Threads are five themes the site traces from Genesis to Revelation: Covenants; Sacred Space (Temple); Kingdom & Messianic Kingship; Exile & Return; and Enoch, Apocalyptic & Cosmic Conflict. Each thread lists its milestones era by era with the passages, so you can see, for example, how God's dwelling in Eden and the Tabernacle (Exodus 40:34) leads to “God's home is now among his people” (Revelation 21:3). Open the Red Threads tab to follow one.",
+   "refs": [
+    "Exodus 40:34",
+    "Revelation 21:3"
+   ],
+   "jump": {
+    "tab": "threads"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  }
+ ]
+}

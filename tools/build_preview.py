@@ -319,7 +319,7 @@ NEW_HTML = SRC('sections.html')
 #  Tier 3 Grok / ChatGPT / Claude prompt launchers, the existing full seminar prompt (same element ids, so initPromptBuilder is unchanged)
 #  and an optional visitor Groq key kept only in the browser (localStorage 'tts_groq_key').
 # AI_CHAT_LIVE = False: staging only; a --live build is unchanged. A live release also needs preview/study-ai/qa-bank.json copied to study-ai/.
-AI_CHAT_LIVE = False
+AI_CHAT_LIVE = True  # live release 2026-12-11, John approved [pt173u]
 STUDY_AI_ENDPOINT = 'https://chronological-theology-studio.vercel.app/api/study-chat'
 STUDY_AI_IN_BUILD = (AI_CHAT_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER')
 if STUDY_AI_IN_BUILD:
@@ -407,7 +407,7 @@ if (READER_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER'):  # TTS_NO_
 #    books, with the narrators whose 1,189 chapter URLs were all checked (HTTP 200, audio/mpeg); other books show a short note instead.
 # AUDIO_LIVE = False: staging only; a --live build is unchanged. The page loads audio/manifest.json relative to itself, so a live release
 # only needs the 19 files copied from preview/audio/ to audio/.
-AUDIO_LIVE = False
+AUDIO_LIVE = True  # live release 2026-12-11, John approved [pt173u]
 BSB_SLUGS = ['genesis', 'exodus', 'leviticus', 'numbers', 'deuteronomy', 'joshua', 'judges', 'ruth', '1-samuel', '2-samuel', '1-kings', '2-kings',
     '1-chronicles', '2-chronicles', 'ezra', 'nehemiah', 'esther', 'job', 'psalms', 'proverbs', 'ecclesiastes', 'song-of-songs', 'isaiah', 'jeremiah',
     'lamentations', 'ezekiel', 'daniel', 'hosea', 'joel', 'amos', 'obadiah', 'jonah', 'micah', 'nahum', 'habakkuk', 'zephaniah', 'haggai', 'zechariah',
@@ -451,7 +451,7 @@ if (AUDIO_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER'):
 # One shared template (renderEraDetail) draws all 9 era cards (Eras 1-8 and the 400-Year Bridge), so one swap covers every era. Order on the card:
 # overview, Listen to Era Lesson, Historical & Cultural Backdrop, Core Theological Turning Points, What You Might Miss, buttons.
 # ERA_CARD_ORDER_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
-ERA_CARD_ORDER_LIVE = False
+ERA_CARD_ORDER_LIVE = True  # live release 2026-12-11, John approved [pt173u]
 if ERA_CARD_ORDER_LIVE or not LIVE:
     _a = s.index('              <div class="mt-4 rounded-xl border border-amber-200/90 bg-amber-50/70 p-4">\n                <h4 class="text-xs font-semibold uppercase tracking-wider text-amber-900">What You Might Miss')
     _b = s.index('              <div class="mt-5">\n                <h4 class="text-xs font-semibold uppercase tracking-wider text-stone-500">Core Theological Turning Points</h4>')
