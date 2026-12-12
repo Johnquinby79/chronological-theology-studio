@@ -498,6 +498,86 @@ print('canon tags:', canon_build.STATS)
 if STUDY_AI_IN_BUILD:  # Study Guide AI script and styles (see AI_CHAT_LIVE above)
     rep('    canonInit();\n  </script>', SRC('study_ai.js').replace('__SAI_ENDPOINT__', STUDY_AI_ENDPOINT) + '\n    canonInit();\n    initStudyAi();\n  </script>')
     rep('  </style>\n</head>', SRC('study_ai.css') + '  </style>\n</head>')
+# ---- Start Here prominent CTAs, Option 2 "canon-first anchor flow" (2026-12-11, John [pt191u] "Number 2 and apply to desktop as well").
+# Three placements on #view-start, all using one explicit CSS class .tts-cta-btn (Bitcoin orange #F7931A, #1c1917 bold text, >= 48 px tall,
+# full width on mobile, inline on desktop >= 640 px):
+#   1. right under #startIntro, above the three primer cards: "Choose Your Canon & Begin" (smooth-scrolls to #canonPickStartWrap, clearing the
+#      sticky tab bar) + the caption "Defaults to Protestant (66 books).";
+#   2. the existing "Begin with Era 1" button under the canon picker, restyled from the small black pill to .tts-cta-btn (same
+#      data-goto-tab="timeline" and .guide-jump-btn, so the existing click handler and tests are unchanged);
+#   3. at the bottom of Start Here, below Glossary / Maps & Places: a "Ready to start?" card with "Begin with Era 1" and "Change canon".
+# START_CTA_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
+START_CTA_LIVE = False
+if START_CTA_LIVE or not LIVE:
+    _cta_css = '''    /* Start Here prominent CTAs (Option 2, canon-first anchor flow) */
+    .tts-cta-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; box-sizing: border-box; width: 100%; min-height: 48px; padding: 0.7rem 1.25rem; border-radius: 0.75rem; border: 1px solid #c26a08; background-color: #F7931A; color: #1c1917; font-size: 0.95rem; font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none; box-shadow: 0 2px 4px rgba(28,25,23,0.18); cursor: pointer; transition: background-color .15s, box-shadow .15s; }
+    .tts-cta-btn:hover { background-color: #ffa940; color: #1c1917; box-shadow: 0 3px 8px rgba(28,25,23,0.22); }
+    .tts-cta-btn:focus-visible { outline: 3px solid #1c1917; outline-offset: 2px; }
+    a.tts-cta-btn, a.tts-cta-btn:visited { color: #1c1917; text-decoration: none; }
+    .tts-cta-top { display: flex; flex-direction: column; align-items: stretch; gap: 0.5rem; margin-top: 1rem; }
+    .tts-cta-note { margin: 0; font-size: 0.8125rem; line-height: 1.4; color: #57534e; text-align: center; }
+    .canon-begin .tts-cta-btn { margin-top: 0.75rem; }
+    #canonPickStartWrap { scroll-margin-top: 150px; }
+    .tts-cta-bottom { text-align: center; }
+    .tts-cta-bottom-row { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-top: 0.9rem; }
+    .tts-cta-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.5rem 1rem; border-radius: 0.75rem; border: 1px solid #d6d3d1; background: #fff; color: #44403c; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+    .tts-cta-link:hover { background: #f5f5f4; color: #1c1917; }
+    .tts-cta-link:focus-visible { outline: 3px solid #1c1917; outline-offset: 2px; }
+    @media (min-width: 640px) {
+      .tts-cta-btn { width: auto; padding-left: 1.75rem; padding-right: 1.75rem; font-size: 1rem; }
+      .tts-cta-top { flex-direction: row; align-items: center; gap: 1rem; }
+      .tts-cta-note { text-align: left; }
+      #canonPickStartWrap { scroll-margin-top: 96px; }
+      .tts-cta-bottom-row { flex-direction: row; justify-content: center; gap: 1rem; }
+    }
+'''
+    rep('  </style>\n</head>', _cta_css + '  </style>\n</head>')
+    _top = ('        <div class="tts-cta-top" id="startCanonCta">\n'
+            '          <a href="#canonPickStartWrap" class="tts-cta-btn" data-scroll-canon>Choose Your Canon &amp; Begin <span aria-hidden="true">↓</span></a>\n'
+            '          <p class="tts-cta-note">Defaults to Protestant (66 books).</p>\n'
+            '        </div>\n')
+    rep('        <div class="mt-4 grid gap-4 md:grid-cols-3">\n          <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4">\n            <h3 class="text-sm font-semibold text-stone-900">What the Bible is</h3>',
+        _top + '        <div class="mt-4 grid gap-4 md:grid-cols-3">\n          <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4">\n            <h3 class="text-sm font-semibold text-stone-900">What the Bible is</h3>')
+    rep('<button type="button" data-goto-tab="timeline" class="guide-jump-btn mt-3 rounded-lg bg-stone-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-stone-800">Begin with Era 1 →</button>\n        </div>\n      </div>\n\n      <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">\n        <h3 class="font-serif-display text-xl font-semibold text-stone-900">Pacing Guide</h3>',
+        '<button type="button" data-goto-tab="timeline" class="guide-jump-btn tts-cta-btn">Begin with Era 1 →</button>\n        </div>\n      </div>\n\n      <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">\n        <h3 class="font-serif-display text-xl font-semibold text-stone-900">Pacing Guide</h3>')
+    _bottom = ('\n      <div class="tts-cta-bottom rounded-2xl border border-stone-200 bg-white p-6 shadow-sm" id="startBottomCta">\n'
+               '        <h3 class="font-serif-display text-xl font-semibold text-stone-900">Ready to start?</h3>\n'
+               '        <div class="tts-cta-bottom-row">\n'
+               '          <button type="button" data-goto-tab="timeline" class="guide-jump-btn tts-cta-btn">Begin with Era 1 →</button>\n'
+               '          <button type="button" class="tts-cta-link" data-scroll-canon>Change canon <span aria-hidden="true">↑</span></button>\n'
+               '        </div>\n'
+               '      </div>')
+    rep('          <ul id="mapLinks" class="mt-3 space-y-2.5"></ul>\n        </div>\n      </div>\n    </section>',
+        '          <ul id="mapLinks" class="mt-3 space-y-2.5"></ul>\n        </div>\n      </div>' + _bottom + '\n    </section>')
+    _cta_js = '''    // Start Here CTAs: "Choose Your Canon & Begin" / "Change canon" scroll to the canon picker, keeping its top below the sticky tab bar.
+    (function () {
+      function stickyBottom() {
+        let bottom = 0;
+        document.querySelectorAll('.tts-tabbar').forEach((el) => {
+          const pos = getComputedStyle(el).position;
+          if (pos === 'sticky' || pos === 'fixed') { const r = el.getBoundingClientRect(); bottom = Math.max(bottom, (parseFloat(getComputedStyle(el).top) || 0) + el.offsetHeight); }
+        });
+        return bottom;
+      }
+      function scrollToCanon() {
+        const t = document.getElementById('canonPickStartWrap');
+        if (!t) return;
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const top = Math.max(0, t.getBoundingClientRect().top + window.pageYOffset - stickyBottom() - 16);
+        window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+        const sel = document.getElementById('canonPick-start');
+        if (sel) { try { sel.focus({ preventScroll: true }); } catch (e) { /* older browsers */ } }
+      }
+      document.addEventListener('click', (e) => {
+        const el = e.target && e.target.closest ? e.target.closest('[data-scroll-canon]') : null;
+        if (!el) return;
+        e.preventDefault();
+        scrollToCanon();
+      });
+    })();
+'''
+    rep('    document.querySelectorAll(\'.guide-jump-btn\').forEach((btn) => {\n      btn.addEventListener(\'click\', () => goToTab(btn.dataset.gotoTab));\n    });\n',
+        '    document.querySelectorAll(\'.guide-jump-btn\').forEach((btn) => {\n      btn.addEventListener(\'click\', () => goToTab(btn.dataset.gotoTab));\n    });\n' + _cta_js)
 # ---- SEO + GEO package (added 2026-12-11; published live the same day, John approved [pt108u]). tools/seo_geo.py generates, from the data already in
 # the page and docs/CANON_FILTER.md: expanded Schema.org JSON-LD (@graph), a <noscript> text summary after </main> (never shown to visitors
 # with JavaScript), aria-hidden on the decorative header book, and robots.txt / llms.txt / llms-full.txt. No visible change, no content change.

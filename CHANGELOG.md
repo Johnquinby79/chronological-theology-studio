@@ -5,6 +5,14 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-11
 
+### 10:20 PM CST: STAGING: prominent Start Here CTAs, Option 2 canon-first anchor flow (staging only)
+- **Change (John [pt190u] asked for more prominent Start Here CTAs on mobile; chose [pt191u] "Number 2 and apply to desktop as well"):** three prominent call-to-action buttons on the Start Here tab, on mobile and desktop, all using one explicit CSS class `.tts-cta-btn` (Bitcoin orange `#F7931A` background, `#1c1917` bold text, 48 px tall, rounded 0.75rem, `#c26a08` border, full width on mobile, inline on screens 640 px and wider, dark 3 px `:focus-visible` outline):
+  1. Right under the Welcome block and above the three primer cards: **Choose Your Canon & Begin ↓**, with the caption "Defaults to Protestant (66 books)." It smooth-scrolls to the **Your canon** picker, stopping with the top of the picker below the sticky tab bar (the sticky bar height is measured in JavaScript, plus `scroll-margin-top`), and moves keyboard focus to the canon select.
+  2. Under the **Your canon** picker: the existing **Begin with Era 1 →** button is restyled from the small black pill to the prominent orange button (same `data-goto-tab="timeline"` and `.guide-jump-btn`, so it still opens Tab 1).
+  3. At the bottom of Start Here, below Glossary and Maps & Places: a **Ready to start?** card with **Begin with Era 1 →** and a secondary **Change canon ↑** button that scrolls back to the canon picker.
+- **Files:** `tools/build_preview.py` (`START_CTA_LIVE = False`), rebuilt `preview/index.html`, `CHANGELOG.md`.
+- **Live (https://theologytimeline.com/):** untouched; `index.html` has zero diff.
+
 ### 9:38 PM CST: LIVE RELEASE: square-crop-safe social card (og-image.png) with cache-busting `?v=2`
 - **Change (John [pt188u] reported Facebook's mobile preview centre-cropping the wide card; approved [pt189u] "Yep, go ahead"):** `og-image.png` is replaced by the redesigned 1200×630 card. It keeps the same `#4A4A4A` background, the Bitcoin-orange (`#F7931A`) open-book icon, the white Newsreader title and the light-grey Inter subtitle and domain, but arranges them as a centred vertical stack (icon, "Theology" / "Timeline" / "Studio", "Free Chronological Bible Study" / "Creation to Revelation", theologytimeline.com). All content sits inside the centre 540×540 safe zone, so Facebook mobile's 630×630 centre square crop shows the whole card with at least 64px of margin on every side.
 - **Cache-busting:** `og:image`, `twitter:image` and the WebSite JSON-LD `image` now point to `https://theologytimeline.com/og-image.png?v=2`, so Facebook and other scrapers fetch the new card instead of a cached copy. The `og:image:alt` / `twitter:image:alt` text now says the icon is "above the site name" (it was "beside").
