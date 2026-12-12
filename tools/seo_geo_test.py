@@ -13,6 +13,7 @@ BASE_URL = URL if URL.endswith('/') else URL + '/'
 ROOT_URL = BASE_URL[:BASE_URL.index('/preview/') + 1] if STAGING else BASE_URL
 READER_LIVE = re.search(r'^READER_LIVE = (True|False)', open(os.path.join(TOOLS, 'build_preview.py'), encoding='utf-8').read(), re.M).group(1) == 'True'
 READER_ON_PAGE = STAGING or READER_LIVE  # the in-site reader (2026-12-11; live since the live release, READER_LIVE = True) is a visible change by design
+GLOSSARY_TAB_LIVE = (re.search(r'^GLOSSARY_TAB_LIVE = (True|False)', open(os.path.join(TOOLS, 'build_preview.py'), encoding='utf-8').read(), re.M) or [None, 'True'])[1] == 'True'
 SEO_GEO_LIVE = re.search(r'^SEO_GEO_LIVE = (True|False)', open(os.path.join(TOOLS, 'build_preview.py'), encoding='utf-8').read(), re.M).group(1) == 'True'
 BASELINE = os.environ.get('SEO_BASELINE', '9756b91')  # the last page before the SEO + GEO package (live release of the era buttons); its preview/index.html or index.html is the baseline
 FULL = STAGING or SEO_GEO_LIVE  # run the full package checks on this page
@@ -89,7 +90,7 @@ async def render_state(b, url, vp):
     pg.on('pageerror', lambda e: errs.append(str(e)))
     await pg.goto(url); await pg.wait_for_timeout(700)
     out = {}
-    for t in ('start', 'timeline', 'threads', 'seminar', 'guide'):
+    for t in ('start', 'timeline', 'threads', 'seminar', 'guide') + (('glossary',) if await pg.locator('#tab-glossary').count() else ()):  # Tab 5 (Glossary & Maps) once it is on the page
         await pg.click('#tab-' + t); await pg.wait_for_timeout(300)
         out[t] = await pg.evaluate("[document.querySelector('#view-%s').innerText, document.documentElement.scrollHeight, document.documentElement.scrollWidth]" % t)
     out['header'] = await pg.evaluate("[document.querySelector('header').innerText, document.querySelector('header').getBoundingClientRect().height]")
@@ -151,12 +152,12 @@ def local_checks():
     if SEO_GEO_LIVE:
         # live and staging differ only in the staging-only parts
         st = open(os.path.join(REPO, 'preview', 'index.html'), encoding='utf-8').read()
-        if not READER_LIVE and ('READER_INDEX' in st or 'READER_BLOCKS' in st):  # staging-only reader: compare a staging build without it
+        if (not READER_LIVE and ('READER_INDEX' in st or 'READER_BLOCKS' in st)) or not GLOSSARY_TAB_LIVE:  # staging-only reader / Tab 5: compare a staging build without them
             t3 = tempfile.mkdtemp()
-            subprocess.run([sys.executable, os.path.join(TOOLS, 'build_preview.py'), '--out=' + t3 + '/index.html'], cwd=REPO, capture_output=True, text=True, env=dict(os.environ, TTS_NO_READER='1'))
+            subprocess.run([sys.executable, os.path.join(TOOLS, 'build_preview.py'), '--out=' + t3 + '/index.html'], cwd=REPO, capture_output=True, text=True, env=dict(os.environ, **({'TTS_NO_READER': '1'} if not READER_LIVE else {}), TTS_NO_GLOSSARY_TAB='1'))
             st = open(t3 + '/index.html', encoding='utf-8').read()
         x = st.replace('<title>STAGING · ', '<title>', 1).replace('  <meta name="robots" content="noindex" />\n', '', 1)
-        x = re.sub(r'  <div class="gd-preview-banner".*?</div>\n', '', x, count=1, flags=re.S)
+        x = re.sub(r'  <(div|aside) class="gd-preview-banner".*?</\1>\n', '', x, count=1, flags=re.S)  # a <div> before the a11y fixes, an <aside> since
         rec('live and staging pages differ only by the title prefix, noindex tag and staging banner', x == live, (len(x), len(live)))
     if SEO_GEO_LIVE and READER_LIVE:
         # the reader and the mobile fix change no SEO/GEO output: JSON-LD @graph, <noscript> summary, head tags and the three text files equal a live build without them

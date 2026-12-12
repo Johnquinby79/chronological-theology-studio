@@ -578,6 +578,37 @@ if START_CTA_LIVE or not LIVE:
 '''
     rep('    document.querySelectorAll(\'.guide-jump-btn\').forEach((btn) => {\n      btn.addEventListener(\'click\', () => goToTab(btn.dataset.gotoTab));\n    });\n',
         '    document.querySelectorAll(\'.guide-jump-btn\').forEach((btn) => {\n      btn.addEventListener(\'click\', () => goToTab(btn.dataset.gotoTab));\n    });\n' + _cta_js)
+# ---- Tab 5 "Glossary & Maps" (2026-12-12, John [pt197u]): the Glossary and Maps & Places cards move out of #view-start into their own tab, placed right
+# after "4. How to Use" (button #tab-glossary, data-tab="glossary", panel #view-glossary). The cards keep their ids (#glossaryList, #mapLinks), so the
+# existing renderer fills them unchanged; the tab bar, arrow-key navigation, saved active tab and ARIA all come from the shared .main-tab code, with
+# 'glossary' added to the saved-tab whitelist. On Start Here the "Ready to start?" card now closes the page right after the Pacing Guide.
+# GLOSSARY_TAB_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
+# TTS_NO_GLOSSARY_TAB=1: staging without it (tools/seo_geo_test.py compares staging against live).
+GLOSSARY_TAB_LIVE = False
+if (GLOSSARY_TAB_LIVE or not LIVE) and not os.environ.get('TTS_NO_GLOSSARY_TAB'):
+    _g0 = s.index('      <div class="grid gap-6 lg:grid-cols-12">\n        <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm lg:col-span-8">\n          <h3 class="font-serif-display text-xl font-semibold text-stone-900">Glossary</h3>')
+    _g1m = '          <ul id="mapLinks" class="mt-3 space-y-2.5"></ul>\n        </div>\n      </div>\n'
+    _g1 = s.index(_g1m, _g0) + len(_g1m)
+    _cards = s[_g0:_g1]
+    assert _cards.count('glossaryList') == 1 and _cards.count('mapLinks') == 1 and _cards.count('<h3') == 2
+    s = s[:_g0] + s[_g1:]
+    rep('        </button>\n      </div></nav>' if False else '          4. How to Use\n        </button>\n',
+        '          4. How to Use\n        </button>\n'
+        '        <button type="button" role="tab" id="tab-glossary" aria-controls="view-glossary" data-tab="glossary" class="main-tab whitespace-nowrap border-b-2 px-3 py-2.5 text-sm font-medium transition sm:px-4">\n'
+        '          5. Glossary &amp; Maps\n'
+        '        </button>\n')
+    _intro_g = ('\n    <!-- VIEW 5: GLOSSARY & MAPS (moved out of Start Here) -->\n'
+        '    <section id="view-glossary" role="tabpanel" aria-labelledby="tab-glossary" tabindex="-1" class="view-section hidden space-y-6 fade-in">\n'
+        '      <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">\n'
+        '        <p class="text-xs font-semibold uppercase tracking-wider text-sky-800">Reference · Look Things Up as You Read</p>\n'
+        '        <h2 class="font-serif-display mt-1 text-2xl font-semibold text-stone-900">Glossary &amp; Maps</h2>\n'
+        '        <p class="mt-1 max-w-3xl text-sm text-stone-600">\n'
+        '          Plain-language definitions for terms you will meet while reading, plus free outside map and place resources. Keep this tab handy while you work through the eras, then return to your reading.\n'
+        '        </p>\n'
+        '        <button type="button" data-goto-tab="timeline" class="guide-jump-btn mt-3 rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 text-xs font-semibold text-stone-800 transition hover:bg-stone-100">Back to 1. Timeline &amp; Reading Plan →</button>\n'
+        '      </div>\n\n' + _cards + '    </section>\n')
+    rep('\n  </main>', _intro_g + '\n  </main>')
+    rep("const tabs = ['start', 'timeline', 'threads', 'seminar', 'guide'];", "const tabs = ['start', 'timeline', 'threads', 'seminar', 'guide', 'glossary'];")
 # ---- SEO + GEO package (added 2026-12-11; published live the same day, John approved [pt108u]). tools/seo_geo.py generates, from the data already in
 # the page and docs/CANON_FILTER.md: expanded Schema.org JSON-LD (@graph), a <noscript> text summary after </main> (never shown to visitors
 # with JavaScript), aria-hidden on the decorative header book, and robots.txt / llms.txt / llms-full.txt. No visible change, no content change.
