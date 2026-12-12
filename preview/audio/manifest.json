@@ -23,38 +23,38 @@
    "title": "1. Beginnings & Patriarchs",
    "blocks": {
     "e1-1": {
-     "start": 50.966,
-     "end": 57.854,
+     "start": 87.974,
+     "end": 94.862,
      "duration": 6.888
     },
     "e1-2": {
-     "start": 58.204,
-     "end": 69.868,
+     "start": 95.212,
+     "end": 106.876,
      "duration": 11.664
     },
     "e1-3": {
-     "start": 70.218,
-     "end": 82.122,
+     "start": 107.226,
+     "end": 119.13,
      "duration": 11.904
     },
     "e1-4": {
-     "start": 82.472,
-     "end": 93.032,
+     "start": 119.48,
+     "end": 130.04,
      "duration": 10.56
     },
     "e1-5": {
-     "start": 93.382,
-     "end": 99.334,
+     "start": 130.39,
+     "end": 136.342,
      "duration": 5.952
     }
    },
    "era": {
     "start": 0.0,
-    "end": 50.616,
-    "duration": 50.616
+    "end": 87.624,
+    "duration": 87.624
    },
-   "duration": 99.384,
-   "bytes": 795264
+   "duration": 136.392,
+   "bytes": 1091328
   },
   "2": {
    "file": "audio/era-2-brian.mp3",
@@ -62,53 +62,53 @@
    "title": "2. Exodus & Promised Land",
    "blocks": {
     "e2-1": {
-     "start": 50.366,
-     "end": 57.398,
+     "start": 88.526,
+     "end": 95.558,
      "duration": 7.032
     },
     "e2-2": {
-     "start": 57.748,
-     "end": 64.228,
+     "start": 95.908,
+     "end": 102.388,
      "duration": 6.48
     },
     "e2-3": {
-     "start": 64.578,
-     "end": 74.25,
+     "start": 102.738,
+     "end": 112.41,
      "duration": 9.672
     },
     "e2-4": {
-     "start": 74.6,
-     "end": 80.816,
+     "start": 112.76,
+     "end": 118.976,
      "duration": 6.216
     },
     "e2-5": {
-     "start": 81.166,
-     "end": 91.006,
+     "start": 119.326,
+     "end": 129.166,
      "duration": 9.84
     },
     "e2-6": {
-     "start": 91.356,
-     "end": 96.804,
+     "start": 129.516,
+     "end": 134.964,
      "duration": 5.448
     },
     "e2-7": {
-     "start": 97.154,
-     "end": 104.258,
+     "start": 135.314,
+     "end": 142.418,
      "duration": 7.104
     },
     "e2-8": {
-     "start": 104.608,
-     "end": 110.776,
+     "start": 142.768,
+     "end": 148.936,
      "duration": 6.168
     }
    },
    "era": {
     "start": 0.0,
-    "end": 50.016,
-    "duration": 50.016
+    "end": 88.176,
+    "duration": 88.176
    },
-   "duration": 110.832,
-   "bytes": 886848
+   "duration": 148.992,
+   "bytes": 1192128
   },
   "3": {
    "file": "audio/era-3-brian.mp3",
@@ -116,73 +116,73 @@
    "title": "3. United Kingdom",
    "blocks": {
     "e3-1": {
-     "start": 46.142,
-     "end": 58.31,
+     "start": 89.534,
+     "end": 101.702,
      "duration": 12.168
     },
     "e3-2": {
-     "start": 58.66,
-     "end": 69.364,
+     "start": 102.052,
+     "end": 112.756,
      "duration": 10.704
     },
     "e3-3": {
-     "start": 69.714,
-     "end": 87.57,
+     "start": 113.106,
+     "end": 130.962,
      "duration": 17.856
     },
     "e3-4": {
-     "start": 87.92,
-     "end": 97.808,
+     "start": 131.312,
+     "end": 141.2,
      "duration": 9.888
     },
     "e3-5": {
-     "start": 98.158,
-     "end": 109.462,
+     "start": 141.55,
+     "end": 152.854,
      "duration": 11.304
     },
     "e3-6": {
-     "start": 109.812,
-     "end": 118.044,
+     "start": 153.204,
+     "end": 161.436,
      "duration": 8.232
     },
     "e3-7": {
-     "start": 118.394,
-     "end": 124.034,
+     "start": 161.786,
+     "end": 167.426,
      "duration": 5.64
     },
     "e3-8": {
-     "start": 124.384,
-     "end": 140.176,
+     "start": 167.776,
+     "end": 183.568,
      "duration": 15.792
     },
     "e3-9": {
-     "start": 140.526,
-     "end": 152.286,
+     "start": 183.918,
+     "end": 195.678,
      "duration": 11.76
     },
     "e3-10": {
-     "start": 152.636,
-     "end": 162.164,
+     "start": 196.028,
+     "end": 205.556,
      "duration": 9.528
     },
     "e3-11": {
-     "start": 162.514,
-     "end": 170.218,
+     "start": 205.906,
+     "end": 213.61,
      "duration": 7.704
     },
     "e3-12": {
-     "start": 170.568,
-     "end": 183.0,
+     "start": 213.96,
+     "end": 226.392,
      "duration": 12.432
     }
    },
    "era": {
     "start": 0.0,
-    "end": 45.792,
-    "duration": 45.792
+    "end": 89.184,
+    "duration": 89.184
    },
-   "duration": 183.048,
-   "bytes": 1464576
+   "duration": 226.44,
+   "bytes": 1811712
   },
   "4": {
    "file": "audio/era-4-brian.mp3",
@@ -190,38 +190,38 @@
    "title": "4. Divided Kingdom & the Prophets",
    "blocks": {
     "e4-1": {
-     "start": 47.27,
-     "end": 65.078,
+     "start": 92.798,
+     "end": 110.606,
      "duration": 17.808
     },
     "e4-2": {
-     "start": 65.428,
-     "end": 79.444,
+     "start": 110.956,
+     "end": 124.972,
      "duration": 14.016
     },
     "e4-3": {
-     "start": 79.794,
-     "end": 102.042,
+     "start": 125.322,
+     "end": 147.57,
      "duration": 22.248
     },
     "e4-4": {
-     "start": 102.392,
-     "end": 123.992,
+     "start": 147.92,
+     "end": 169.52,
      "duration": 21.6
     },
     "e4-5": {
-     "start": 124.342,
-     "end": 145.486,
+     "start": 169.87,
+     "end": 191.014,
      "duration": 21.144
     }
    },
    "era": {
     "start": 0.0,
-    "end": 46.92,
-    "duration": 46.92
+    "end": 92.448,
+    "duration": 92.448
    },
-   "duration": 145.536,
-   "bytes": 1164480
+   "duration": 191.064,
+   "bytes": 1528704
   },
   "5": {
    "file": "audio/era-5-brian.mp3",
@@ -229,38 +229,38 @@
    "title": "5. Exile & Return",
    "blocks": {
     "e5-1": {
-     "start": 42.566,
-     "end": 56.63,
+     "start": 80.246,
+     "end": 94.31,
      "duration": 14.064
     },
     "e5-2": {
-     "start": 56.98,
-     "end": 66.436,
+     "start": 94.66,
+     "end": 104.116,
      "duration": 9.456
     },
     "e5-3": {
-     "start": 66.786,
-     "end": 74.058,
+     "start": 104.466,
+     "end": 111.738,
      "duration": 7.272
     },
     "e5-4": {
-     "start": 74.408,
-     "end": 101.0,
+     "start": 112.088,
+     "end": 138.68,
      "duration": 26.592
     },
     "e5-5": {
-     "start": 101.35,
-     "end": 115.87,
+     "start": 139.03,
+     "end": 153.55,
      "duration": 14.52
     }
    },
    "era": {
     "start": 0.0,
-    "end": 42.216,
-    "duration": 42.216
+    "end": 79.896,
+    "duration": 79.896
    },
-   "duration": 115.92,
-   "bytes": 927552
+   "duration": 153.6,
+   "bytes": 1228992
   },
   "6": {
    "file": "audio/era-6-brian.mp3",
@@ -268,53 +268,53 @@
    "title": "The 400-Year Intertestamental Bridge (Second Temple Period)",
    "blocks": {
     "eb-1": {
-     "start": 80.582,
-     "end": 95.15,
+     "start": 126.854,
+     "end": 141.422,
      "duration": 14.568
     },
     "eb-2": {
-     "start": 95.5,
-     "end": 110.884,
+     "start": 141.772,
+     "end": 157.156,
      "duration": 15.384
     },
     "eb-3a": {
-     "start": 111.234,
-     "end": 124.122,
+     "start": 157.506,
+     "end": 170.394,
      "duration": 12.888
     },
     "eb-3": {
-     "start": 124.472,
-     "end": 136.016,
+     "start": 170.744,
+     "end": 182.288,
      "duration": 11.544
     },
     "eb-4": {
-     "start": 136.366,
-     "end": 149.59,
+     "start": 182.638,
+     "end": 195.862,
      "duration": 13.224
     },
     "eb-5": {
-     "start": 149.94,
-     "end": 163.428,
+     "start": 196.212,
+     "end": 209.7,
      "duration": 13.488
     },
     "eb-6": {
-     "start": 163.778,
-     "end": 176.522,
+     "start": 210.05,
+     "end": 222.794,
      "duration": 12.744
     },
     "eb-7": {
-     "start": 176.872,
-     "end": 192.52,
+     "start": 223.144,
+     "end": 238.792,
      "duration": 15.648
     }
    },
    "era": {
     "start": 0.0,
-    "end": 80.232,
-    "duration": 80.232
+    "end": 126.504,
+    "duration": 126.504
    },
-   "duration": 192.576,
-   "bytes": 1540800
+   "duration": 238.848,
+   "bytes": 1910976
   },
   "7": {
    "file": "audio/era-7-brian.mp3",
@@ -322,33 +322,33 @@
    "title": "6. Life of Jesus (The Gospels)",
    "blocks": {
     "e6-1": {
-     "start": 48.086,
-     "end": 63.59,
+     "start": 84.902,
+     "end": 100.406,
      "duration": 15.504
     },
     "e6-2": {
-     "start": 63.94,
-     "end": 75.892,
+     "start": 100.756,
+     "end": 112.708,
      "duration": 11.952
     },
     "e6-3": {
-     "start": 76.242,
-     "end": 91.338,
+     "start": 113.058,
+     "end": 128.154,
      "duration": 15.096
     },
     "e6-4": {
-     "start": 91.688,
-     "end": 103.472,
+     "start": 128.504,
+     "end": 140.288,
      "duration": 11.784
     }
    },
    "era": {
     "start": 0.0,
-    "end": 47.736,
-    "duration": 47.736
+    "end": 84.552,
+    "duration": 84.552
    },
-   "duration": 103.536,
-   "bytes": 828480
+   "duration": 140.352,
+   "bytes": 1123008
   },
   "8": {
    "file": "audio/era-8-brian.mp3",
@@ -356,48 +356,48 @@
    "title": "7. Early Church & Epistles",
    "blocks": {
     "e7-1": {
-     "start": 45.326,
-     "end": 57.782,
+     "start": 83.462,
+     "end": 95.918,
      "duration": 12.456
     },
     "e7-2": {
-     "start": 58.132,
-     "end": 72.124,
+     "start": 96.268,
+     "end": 110.26,
      "duration": 13.992
     },
     "e7-2b": {
-     "start": 72.474,
-     "end": 90.57,
+     "start": 110.61,
+     "end": 128.706,
      "duration": 18.096
     },
     "e7-3": {
-     "start": 90.92,
-     "end": 108.128,
+     "start": 129.056,
+     "end": 146.264,
      "duration": 17.208
     },
     "e7-4": {
-     "start": 108.478,
-     "end": 126.262,
+     "start": 146.614,
+     "end": 164.398,
      "duration": 17.784
     },
     "e7-4b": {
-     "start": 126.612,
-     "end": 140.724,
+     "start": 164.748,
+     "end": 178.86,
      "duration": 14.112
     },
     "e7-5": {
-     "start": 141.074,
-     "end": 153.53,
+     "start": 179.21,
+     "end": 191.666,
      "duration": 12.456
     }
    },
    "era": {
     "start": 0.0,
-    "end": 44.976,
-    "duration": 44.976
+    "end": 83.112,
+    "duration": 83.112
    },
-   "duration": 153.6,
-   "bytes": 1228992
+   "duration": 191.736,
+   "bytes": 1534080
   },
   "9": {
    "file": "audio/era-9-brian.mp3",
@@ -405,28 +405,28 @@
    "title": "8. The End (Revelation)",
    "blocks": {
     "e8-1": {
-     "start": 49.574,
-     "end": 55.934,
+     "start": 83.366,
+     "end": 89.726,
      "duration": 6.36
     },
     "e8-2": {
-     "start": 56.284,
-     "end": 63.916,
+     "start": 90.076,
+     "end": 97.708,
      "duration": 7.632
     },
     "e8-3": {
-     "start": 64.266,
-     "end": 71.226,
+     "start": 98.058,
+     "end": 105.018,
      "duration": 6.96
     }
    },
    "era": {
     "start": 0.0,
-    "end": 49.224,
-    "duration": 49.224
+    "end": 83.016,
+    "duration": 83.016
    },
-   "duration": 71.28,
-   "bytes": 570432
+   "duration": 105.072,
+   "bytes": 840768
   }
  },
  "emma": {
@@ -436,38 +436,38 @@
    "title": "1. Beginnings & Patriarchs",
    "blocks": {
     "e1-1": {
-     "start": 48.446,
-     "end": 54.278,
+     "start": 84.638,
+     "end": 90.47,
      "duration": 5.832
     },
     "e1-2": {
-     "start": 54.628,
-     "end": 65.644,
+     "start": 90.82,
+     "end": 101.836,
      "duration": 11.016
     },
     "e1-3": {
-     "start": 65.994,
-     "end": 79.194,
+     "start": 102.186,
+     "end": 115.386,
      "duration": 13.2
     },
     "e1-4": {
-     "start": 79.544,
-     "end": 89.336,
+     "start": 115.736,
+     "end": 125.528,
      "duration": 9.792
     },
     "e1-5": {
-     "start": 89.686,
-     "end": 95.71,
+     "start": 125.878,
+     "end": 131.902,
      "duration": 6.024
     }
    },
    "era": {
     "start": 0.0,
-    "end": 48.096,
-    "duration": 48.096
+    "end": 84.288,
+    "duration": 84.288
    },
-   "duration": 95.76,
-   "bytes": 766272
+   "duration": 131.952,
+   "bytes": 1055808
   },
   "2": {
    "file": "audio/era-2-emma.mp3",
@@ -475,53 +475,53 @@
    "title": "2. Exodus & Promised Land",
    "blocks": {
     "e2-1": {
-     "start": 48.782,
-     "end": 55.046,
+     "start": 86.966,
+     "end": 93.23,
      "duration": 6.264
     },
     "e2-2": {
-     "start": 55.396,
-     "end": 61.516,
+     "start": 93.58,
+     "end": 99.7,
      "duration": 6.12
     },
     "e2-3": {
-     "start": 61.866,
-     "end": 70.794,
+     "start": 100.05,
+     "end": 108.978,
      "duration": 8.928
     },
     "e2-4": {
-     "start": 71.144,
-     "end": 77.144,
+     "start": 109.328,
+     "end": 115.328,
      "duration": 6.0
     },
     "e2-5": {
-     "start": 77.494,
-     "end": 86.83,
+     "start": 115.678,
+     "end": 125.014,
      "duration": 9.336
     },
     "e2-6": {
-     "start": 87.18,
-     "end": 92.484,
+     "start": 125.364,
+     "end": 130.668,
      "duration": 5.304
     },
     "e2-7": {
-     "start": 92.834,
-     "end": 99.482,
+     "start": 131.018,
+     "end": 137.666,
      "duration": 6.648
     },
     "e2-8": {
-     "start": 99.832,
-     "end": 105.448,
+     "start": 138.016,
+     "end": 143.632,
      "duration": 5.616
     }
    },
    "era": {
     "start": 0.0,
-    "end": 48.432,
-    "duration": 48.432
+    "end": 86.616,
+    "duration": 86.616
    },
-   "duration": 105.504,
-   "bytes": 844224
+   "duration": 143.688,
+   "bytes": 1149696
   },
   "3": {
    "file": "audio/era-3-emma.mp3",
@@ -529,73 +529,73 @@
    "title": "3. United Kingdom",
    "blocks": {
     "e3-1": {
-     "start": 46.838,
-     "end": 58.622,
+     "start": 88.262,
+     "end": 100.046,
      "duration": 11.784
     },
     "e3-2": {
-     "start": 58.972,
-     "end": 69.052,
+     "start": 100.396,
+     "end": 110.476,
      "duration": 10.08
     },
     "e3-3": {
-     "start": 69.402,
-     "end": 86.394,
+     "start": 110.826,
+     "end": 127.818,
      "duration": 16.992
     },
     "e3-4": {
-     "start": 86.744,
-     "end": 95.672,
+     "start": 128.168,
+     "end": 137.096,
      "duration": 8.928
     },
     "e3-5": {
-     "start": 96.022,
-     "end": 106.798,
+     "start": 137.446,
+     "end": 148.222,
      "duration": 10.776
     },
     "e3-6": {
-     "start": 107.148,
-     "end": 114.876,
+     "start": 148.572,
+     "end": 156.3,
      "duration": 7.728
     },
     "e3-7": {
-     "start": 115.226,
-     "end": 120.506,
+     "start": 156.65,
+     "end": 161.93,
      "duration": 5.28
     },
     "e3-8": {
-     "start": 120.856,
-     "end": 136.0,
+     "start": 162.28,
+     "end": 177.424,
      "duration": 15.144
     },
     "e3-9": {
-     "start": 136.35,
-     "end": 146.334,
+     "start": 177.774,
+     "end": 187.758,
      "duration": 9.984
     },
     "e3-10": {
-     "start": 146.684,
-     "end": 155.972,
+     "start": 188.108,
+     "end": 197.396,
      "duration": 9.288
     },
     "e3-11": {
-     "start": 156.322,
-     "end": 163.81,
+     "start": 197.746,
+     "end": 205.234,
      "duration": 7.488
     },
     "e3-12": {
-     "start": 164.16,
-     "end": 175.536,
+     "start": 205.584,
+     "end": 216.96,
      "duration": 11.376
     }
    },
    "era": {
     "start": 0.0,
-    "end": 46.488,
-    "duration": 46.488
+    "end": 87.912,
+    "duration": 87.912
    },
-   "duration": 175.584,
-   "bytes": 1404864
+   "duration": 217.008,
+   "bytes": 1736256
   },
   "4": {
    "file": "audio/era-4-emma.mp3",
@@ -603,38 +603,38 @@
    "title": "4. Divided Kingdom & the Prophets",
    "blocks": {
     "e4-1": {
-     "start": 44.774,
-     "end": 60.326,
+     "start": 86.342,
+     "end": 101.894,
      "duration": 15.552
     },
     "e4-2": {
-     "start": 60.676,
-     "end": 72.004,
+     "start": 102.244,
+     "end": 113.572,
      "duration": 11.328
     },
     "e4-3": {
-     "start": 72.354,
-     "end": 92.85,
+     "start": 113.922,
+     "end": 134.418,
      "duration": 20.496
     },
     "e4-4": {
-     "start": 93.2,
-     "end": 113.168,
+     "start": 134.768,
+     "end": 154.736,
      "duration": 19.968
     },
     "e4-5": {
-     "start": 113.518,
-     "end": 132.694,
+     "start": 155.086,
+     "end": 174.262,
      "duration": 19.176
     }
    },
    "era": {
     "start": 0.0,
-    "end": 44.424,
-    "duration": 44.424
+    "end": 85.992,
+    "duration": 85.992
    },
-   "duration": 132.744,
-   "bytes": 1062144
+   "duration": 174.312,
+   "bytes": 1394688
   },
   "5": {
    "file": "audio/era-5-emma.mp3",
@@ -642,38 +642,38 @@
    "title": "5. Exile & Return",
    "blocks": {
     "e5-1": {
-     "start": 41.822,
-     "end": 54.278,
+     "start": 77.918,
+     "end": 90.374,
      "duration": 12.456
     },
     "e5-2": {
-     "start": 54.628,
-     "end": 62.908,
+     "start": 90.724,
+     "end": 99.004,
      "duration": 8.28
     },
     "e5-3": {
-     "start": 63.258,
-     "end": 70.386,
+     "start": 99.354,
+     "end": 106.482,
      "duration": 7.128
     },
     "e5-4": {
-     "start": 70.736,
-     "end": 95.24,
+     "start": 106.832,
+     "end": 131.336,
      "duration": 24.504
     },
     "e5-5": {
-     "start": 95.59,
-     "end": 108.142,
+     "start": 131.686,
+     "end": 144.238,
      "duration": 12.552
     }
    },
    "era": {
     "start": 0.0,
-    "end": 41.472,
-    "duration": 41.472
+    "end": 77.568,
+    "duration": 77.568
    },
-   "duration": 108.192,
-   "bytes": 865728
+   "duration": 144.288,
+   "bytes": 1154496
   },
   "6": {
    "file": "audio/era-6-emma.mp3",
@@ -681,53 +681,53 @@
    "title": "The 400-Year Intertestamental Bridge (Second Temple Period)",
    "blocks": {
     "eb-1": {
-     "start": 81.398,
-     "end": 96.326,
+     "start": 127.406,
+     "end": 142.334,
      "duration": 14.928
     },
     "eb-2": {
-     "start": 96.676,
-     "end": 112.9,
+     "start": 142.684,
+     "end": 158.908,
      "duration": 16.224
     },
     "eb-3a": {
-     "start": 113.25,
-     "end": 126.018,
+     "start": 159.258,
+     "end": 172.026,
      "duration": 12.768
     },
     "eb-3": {
-     "start": 126.368,
-     "end": 137.168,
+     "start": 172.376,
+     "end": 183.176,
      "duration": 10.8
     },
     "eb-4": {
-     "start": 137.518,
-     "end": 149.782,
+     "start": 183.526,
+     "end": 195.79,
      "duration": 12.264
     },
     "eb-5": {
-     "start": 150.132,
-     "end": 163.86,
+     "start": 196.14,
+     "end": 209.868,
      "duration": 13.728
     },
     "eb-6": {
-     "start": 164.21,
-     "end": 176.21,
+     "start": 210.218,
+     "end": 222.218,
      "duration": 12.0
     },
     "eb-7": {
-     "start": 176.56,
-     "end": 190.264,
+     "start": 222.568,
+     "end": 236.272,
      "duration": 13.704
     }
    },
    "era": {
     "start": 0.0,
-    "end": 81.048,
-    "duration": 81.048
+    "end": 127.056,
+    "duration": 127.056
    },
-   "duration": 190.32,
-   "bytes": 1522752
+   "duration": 236.328,
+   "bytes": 1890816
   },
   "7": {
    "file": "audio/era-7-emma.mp3",
@@ -735,33 +735,33 @@
    "title": "6. Life of Jesus (The Gospels)",
    "blocks": {
     "e6-1": {
-     "start": 44.75,
-     "end": 57.302,
+     "start": 79.118,
+     "end": 91.67,
      "duration": 12.552
     },
     "e6-2": {
-     "start": 57.652,
-     "end": 68.644,
+     "start": 92.02,
+     "end": 103.012,
      "duration": 10.992
     },
     "e6-3": {
-     "start": 68.994,
-     "end": 83.706,
+     "start": 103.362,
+     "end": 118.074,
      "duration": 14.712
     },
     "e6-4": {
-     "start": 84.056,
-     "end": 95.168,
+     "start": 118.424,
+     "end": 129.536,
      "duration": 11.112
     }
    },
    "era": {
     "start": 0.0,
-    "end": 44.4,
-    "duration": 44.4
+    "end": 78.768,
+    "duration": 78.768
    },
-   "duration": 95.232,
-   "bytes": 762048
+   "duration": 129.6,
+   "bytes": 1036992
   },
   "8": {
    "file": "audio/era-8-emma.mp3",
@@ -769,48 +769,48 @@
    "title": "7. Early Church & Epistles",
    "blocks": {
     "e7-1": {
-     "start": 44.654,
-     "end": 54.878,
+     "start": 79.502,
+     "end": 89.726,
      "duration": 10.224
     },
     "e7-2": {
-     "start": 55.228,
-     "end": 68.5,
+     "start": 90.076,
+     "end": 103.348,
      "duration": 13.272
     },
     "e7-2b": {
-     "start": 68.85,
-     "end": 83.802,
+     "start": 103.698,
+     "end": 118.65,
      "duration": 14.952
     },
     "e7-3": {
-     "start": 84.152,
-     "end": 98.744,
+     "start": 119.0,
+     "end": 133.592,
      "duration": 14.592
     },
     "e7-4": {
-     "start": 99.094,
-     "end": 114.262,
+     "start": 133.942,
+     "end": 149.11,
      "duration": 15.168
     },
     "e7-4b": {
-     "start": 114.612,
-     "end": 125.916,
+     "start": 149.46,
+     "end": 160.764,
      "duration": 11.304
     },
     "e7-5": {
-     "start": 126.266,
-     "end": 138.914,
+     "start": 161.114,
+     "end": 173.762,
      "duration": 12.648
     }
    },
    "era": {
     "start": 0.0,
-    "end": 44.304,
-    "duration": 44.304
+    "end": 79.152,
+    "duration": 79.152
    },
-   "duration": 138.984,
-   "bytes": 1112064
+   "duration": 173.832,
+   "bytes": 1390848
   },
   "9": {
    "file": "audio/era-9-emma.mp3",
@@ -818,28 +818,28 @@
    "title": "8. The End (Revelation)",
    "blocks": {
     "e8-1": {
-     "start": 45.518,
-     "end": 51.494,
+     "start": 77.846,
+     "end": 83.822,
      "duration": 5.976
     },
     "e8-2": {
-     "start": 51.844,
-     "end": 57.988,
+     "start": 84.172,
+     "end": 90.316,
      "duration": 6.144
     },
     "e8-3": {
-     "start": 58.338,
-     "end": 65.418,
+     "start": 90.666,
+     "end": 97.746,
      "duration": 7.08
     }
    },
    "era": {
     "start": 0.0,
-    "end": 45.168,
-    "duration": 45.168
+    "end": 77.496,
+    "duration": 77.496
    },
-   "duration": 65.472,
-   "bytes": 523968
+   "duration": 97.8,
+   "bytes": 782592
   }
  },
  "sections": {
