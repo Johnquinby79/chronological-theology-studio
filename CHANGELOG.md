@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-11
 
+### 8:03 PM CST: STAGING: Study Guide AI "How it works" no longer mentions a Groq key (staging only)
+- **Change (John [t170u]):** in the Study Guide AI panel's **How it works:** note, item 3 now reads "**Take it further** in another AI assistant." (was "...in another AI assistant, or use your own free Groq key."). The "Bring your own free Groq API key" option itself is unchanged.
+- **Files:** `tools/study_ai.html`, rebuilt `preview/index.html`. `tools/study_ai_test.py` has no assertion on that fragment and is unchanged.
+- **Live (https://theologytimeline.com/):** untouched; `index.html` has zero diff (`AI_CHAT_LIVE = False`, `AUDIO_LIVE = False`, `ERA_CARD_ORDER_LIVE = False`).
+
 ### 7:55 PM CST: STAGING: Core Theological Turning Points moved up on every era card; Era Lesson audio now also speaks Ruling Powers & Setting and the Turning Points (staging only)
 - **Era cards (John [pt171u]):** on all 9 era cards (Eras 1-8 and the 400-Year Bridge; one shared template) **Core Theological Turning Points** now sits directly under **Historical & Cultural Backdrop** and above **What You Might Miss (Chronology & Method Note)**. Card order: overview, Listen to Era Lesson, Historical & Cultural Backdrop, Core Theological Turning Points, What You Might Miss, buttons. On-screen text is unchanged. Gated by `ERA_CARD_ORDER_LIVE = False` in `tools/build_preview.py` (staging only).
 - **Audio (John [pt171u], [pt172u]):** Brian and Emma's Era Lesson (all 9 eras) now speaks, after the title and dates, the **Ruling Powers & Setting** line ("Ruling powers and setting: ..."), then the overview and Historical & Cultural Backdrop as before, then "Core theological turning points." and each bullet. Spoken copy only (`tools/audio_build.py`: `load_eras()` reads `empires` and `theologicalAnchors`; `era_text()`; "→" is spoken "then" and " / " "or"). The English-locked "the first era" ... "the eighth era" wording is intact.
