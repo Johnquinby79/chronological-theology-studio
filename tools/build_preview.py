@@ -629,6 +629,16 @@ if (START_ORDER_LIVE or not LIVE) and not os.environ.get('TTS_NO_START_ORDER'):
     assert _amber.count('<h3') == 1 and _canon.count('class="canon-begin mt-4"') == 1 and 'Begin with Era 1' in _canon and _amber.endswith('</div>\n')
     _sv = _sv[:_am0] + _canon + _amber + _sv[_cp1:]
     s = s[:_sv0] + _sv + s[_sv1:]
+# ---- 5. Reference hub (2026-12-12, John [pt200u] "start building it"): Tab 5 becomes "5. Reference" (tools/reference_hub.py): jump pills, Kings & Prophets
+# chart, Weights, Measures & Money + Quick Converter, Brian & Emma Reference overview (manifest section "reference"), Study Guide AI quick-ask chips and
+# Reference docs in the AI search/context, Reference notes in both AI prompts, Era 1/3/4/5/6 and 4. How to Use cross-references. Needs the Tab 5 block above.
+# REFERENCE_HUB_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True (with GLOSSARY_TAB_LIVE) to include it in the live build;
+# a live release also needs preview/audio/reference-*.mp3 + the manifest "reference" section copied to audio/.
+# TTS_NO_REFERENCE=1 (or TTS_NO_GLOSSARY_TAB=1): staging without it (tools/seo_geo_test.py compares staging against live).
+REFERENCE_HUB_LIVE = False
+if (REFERENCE_HUB_LIVE or not LIVE) and (GLOSSARY_TAB_LIVE or not LIVE) and STUDY_AI_IN_BUILD and not os.environ.get('TTS_NO_REFERENCE') and not os.environ.get('TTS_NO_GLOSSARY_TAB'):
+    import reference_hub
+    s = reference_hub.apply(s)
 # ---- SEO + GEO package (added 2026-12-11; published live the same day, John approved [pt108u]). tools/seo_geo.py generates, from the data already in
 # the page and docs/CANON_FILTER.md: expanded Schema.org JSON-LD (@graph), a <noscript> text summary after </main> (never shown to visitors
 # with JavaScript), aria-hidden on the decorative header book, and robots.txt / llms.txt / llms-full.txt. No visible change, no content change.
