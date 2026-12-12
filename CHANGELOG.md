@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-12
 
+### 12:38 PM CST: LIVE RELEASE: BSB human audio credit line notes occasional phrasing variation
+- **Change (John [pt207u] "The phrasing looks good, published that."):** the muted credit-line note staged at 11:56 AM CST (`4759da1`) is now on the live page. The line under the in-site reader's BSB human audio bar reads "Human audio: Berean Standard Bible, Public Domain · Occasional phrasing may vary slightly from the updated text."
+- **Stays staging-only:** the Tab 5 / 5. Reference work. `GLOSSARY_TAB_LIVE = False` and `REFERENCE_HUB_LIVE = False` are unchanged, so live `index.html` still has no `view-glossary` tab or Reference hub.
+- **Files:** rebuilt `index.html`, `CHANGELOG.md`. `preview/index.html` unchanged.
+- **Google Drive:** not touched in this release.
+
 ### 11:56 AM CST: STAGING: BSB human audio credit line notes occasional phrasing variation (staging only)
 - **Change (John [pt206u] "Yes, do this"):** the muted credit line under the in-site reader's BSB human audio bar now reads "Human audio: Berean Standard Bible, Public Domain · Occasional phrasing may vary slightly from the updated text." The human narrator recordings (Jordan Gilbert, Barry Hays, Bob Souer) can differ slightly from the current BSB text, which has been revised since they were recorded.
 - **Tests (local staging):** `tools/audio_test.py` 220/221, the only failure being the known pre-existing 390 px Era 6 Gospel harmony overflow (`scrollWidth` 606); all three BSB audio bar credit-line checks pass. `tools/ui_test.py` passed with 0 errors.
