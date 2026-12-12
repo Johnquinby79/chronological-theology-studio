@@ -595,7 +595,7 @@ if SEO_GEO_IN_BUILD:
 # ---- Accessibility fixes (2026-12-12, John [pt194u]): the 26 WCAG 2.1 AA findings of the audit of 2026-12-12, in tools/a11y_fixes.py
 # (status colours, focus ring, label-in-name, selected state, keyboard scroll regions, landmarks, toast, reflow, skip link, reduced motion, ...).
 # A11Y_FIXES_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include them in the live build.
-A11Y_FIXES_LIVE = False
+A11Y_FIXES_LIVE = True
 if A11Y_FIXES_LIVE or not LIVE:
     import a11y_fixes
     s = a11y_fixes.apply(s)
