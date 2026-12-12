@@ -847,8 +847,8 @@
    "brian": {
     "files": {
      "audio/welcome-brian.mp3": {
-      "duration": 48.048,
-      "bytes": 384576
+      "duration": 55.632,
+      "bytes": 445248
      }
     },
     "segments": {
@@ -856,16 +856,16 @@
       "file": "audio/welcome-brian.mp3",
       "title": "Welcome to the studio",
       "start": 0.0,
-      "end": 48.0,
-      "duration": 48.0
+      "end": 55.584,
+      "duration": 55.584
      }
     }
    },
    "emma": {
     "files": {
      "audio/welcome-emma.mp3": {
-      "duration": 46.632,
-      "bytes": 373248
+      "duration": 56.328,
+      "bytes": 450816
      }
     },
     "segments": {
@@ -873,8 +873,8 @@
       "file": "audio/welcome-emma.mp3",
       "title": "Welcome to the studio",
       "start": 0.0,
-      "end": 46.584,
-      "duration": 46.584
+      "end": 56.28,
+      "duration": 56.28
      }
     }
    }
