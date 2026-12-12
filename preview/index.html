@@ -819,10 +819,45 @@
       #canonPickStartWrap { scroll-margin-top: 96px; }
       .tts-cta-bottom-row { flex-direction: row; justify-content: center; gap: 1rem; }
     }
+    /* ===== Accessibility fixes (tools/a11y_fixes.py) ===== */
+    .a11y-st-reading { color: #1c1917 !important; }
+    .a11y-st-done { background-color: #047857 !important; border-color: #047857 !important; }
+    .a11y-active { background-color: #b45309 !important; }
+    /* S5: dark focus ring on light surfaces; orange on the dark header, tab bar and dark panels */
+    button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 3px solid #1c1917 !important; outline-offset: 2px; }
+    .tts-brand :focus-visible, .tts-tabbar :focus-visible, .bg-stone-900 :focus-visible, .bg-stone-800 :focus-visible, .tts-au-mini :focus-visible, .tts-au-bar :focus-visible, .rdr-au-bar :focus-visible, .sai-key-row :focus-visible, .lp-textarea:focus-visible, .gd-preview-banner :focus-visible { outline-color: #F7931A !important; }
+    .rdr-body:focus-visible, .a11y-scroll:focus-visible { outline: 3px solid #1c1917; outline-offset: -3px; }
+    #mainContent:focus { outline: none; }
+    /* S4: placeholders */
+    #importText::placeholder, .sai-q::placeholder { color: #57534e; opacity: 1; }
+    /* M3: header report link hover */
+    .tts-brand .gd-header-report:hover { color: #FFB454 !important; }
+    /* M4: form control borders */
+    #importText, .gd-controls select, .sai-q { border-color: #78716c !important; }
+    #promptEraSelect, #promptBlockSelect, #promptModeSelect, .lp-textarea, .sai-key-row input, .rdr-au-nar { border-color: #a8a29e !important; }
+    /* M7: reflow */
+    .a11y-fit { max-width: 100%; min-width: 0; box-sizing: border-box; }
+    #importBox, #importBox * { min-width: 0; }
+    #importFile { width: 100%; }
+    .tts-tabbar [role="tablist"] { justify-content: center; }
+    /* M11 / m3: bigger hit areas without changing the look */
+    .tts-au-seek { box-sizing: content-box; padding: 9px 0; background-clip: content-box; margin-top: 0; margin-bottom: 0; }
+    .rdr-title-btn, a.rdr-ext, a.gd-report, a.gd-header-report { display: inline-block; min-height: 24px; line-height: 24px; }
+    /* m1: skip link */
+    .a11y-skip { position: absolute; left: 0.75rem; top: -4rem; z-index: 100; padding: 0.6rem 1rem; border-radius: 0.5rem; background: #1c1917; color: #fff; font-weight: 600; font-size: 0.9rem; text-decoration: none; }
+    .a11y-skip:focus { top: 0.75rem; }
+    /* m2: progress fill */
+    .a11y-prog { background-color: #b45309 !important; }
+    /* m4: reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
   </style>
+  <script>function ttsMotion() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }</script>
 </head>
 <body class="min-h-screen antialiased selection:bg-amber-100 selection:text-amber-900">
-  <div class="gd-preview-banner" role="note">Staging copy: changes are tried here before they go to the live site. It is not indexed and may be ahead of, or different from, the live page at <a href="https://theologytimeline.com/" target="_blank" rel="noopener">theologytimeline.com</a>. <a href="https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform" target="_blank" rel="noopener">Report a possible error</a></div>
+  <a href="#mainContent" class="a11y-skip">Skip to main content</a>
+  <aside class="gd-preview-banner" aria-label="Staging notice">Staging copy: changes are tried here before they go to the live site. It is not indexed and may be ahead of, or different from, the live page at <a href="https://theologytimeline.com/" target="_blank" rel="noopener">theologytimeline.com<span class="sr-only"> (opens in a new tab)</span></a>. <a href="https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform" target="_blank" rel="noopener">Report a possible error<span class="sr-only"> (opens in a new tab)</span></a></aside>
   <!-- Top Navigation Header -->
   <header class="tts-brand">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
@@ -844,7 +879,7 @@
           <span id="currentPositionBadge">Start: Era 1 · Genesis 1–11</span>
         </button>
         <span id="currentPositionHint" class="sr-only">Goes to this reading block in the Timeline</span>
-        <a id="headerReportLink" class="gd-header-report" href="https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform" target="_blank" rel="noopener">Report a possible error</a>
+        <a id="headerReportLink" class="gd-header-report" href="https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform" target="_blank" rel="noopener">Report a possible error<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
     </div>
 
@@ -853,7 +888,7 @@
   <!-- Primary Tab Bar (sticky grey bar) -->
   <div class="tts-tabbar">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <nav class="flex flex-wrap gap-x-1 pb-0" role="tablist" aria-label="Primary Views">
+      <nav aria-label="Primary"><div class="flex flex-wrap gap-x-1 pb-0" role="tablist" aria-label="Primary Views">
         <button type="button" role="tab" id="tab-start" aria-controls="view-start" data-tab="start" class="main-tab whitespace-nowrap border-b-2 px-3 py-2.5 text-sm font-medium transition sm:px-4">
           Start Here
         </button>
@@ -869,13 +904,13 @@
         <button type="button" role="tab" id="tab-guide" aria-controls="view-guide" data-tab="guide" class="main-tab whitespace-nowrap border-b-2 px-3 py-2.5 text-sm font-medium transition sm:px-4">
           4. How to Use
         </button>
-      </nav>
+      </div></nav>
 
     </div>
   </div>
 
   <!-- Main Workspace -->
-  <main class="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+  <main id="mainContent" tabindex="-1" class="mx-auto max-w-6xl px-4 py-6 sm:px-6">
 
     <!-- VIEW 0: START HERE -->
     <section id="view-start" role="tabpanel" aria-labelledby="tab-start" class="view-section hidden space-y-6 fade-in">
@@ -923,9 +958,9 @@
       </div>
 
       <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-        <h3 class="font-serif-display text-xl font-semibold text-stone-900">Pacing Guide</h3>
+        <h3 id="pacingGuideH" class="font-serif-display text-xl font-semibold text-stone-900">Pacing Guide</h3>
         <p id="pacingSummary" class="mt-1 text-sm text-stone-600"></p>
-        <div class="mt-3 overflow-x-auto">
+        <div class="mt-3 overflow-x-auto a11y-scroll" tabindex="0" role="region" aria-labelledby="pacingGuideH">
           <table id="pacingTable" class="w-full min-w-[560px] text-left text-xs text-stone-700"></table>
         </div>
         <p class="mt-2 text-xs text-stone-500">Day ranges spread chapters evenly; some chapters are much longer than others, so treat these as rough targets. Missing a day is fine—pick up where you left off.</p>
@@ -969,7 +1004,7 @@
               <span id="progressStatsText" class="font-semibold text-stone-900">0 / 0 (0%)</span>
             </div>
             <div id="progressBarTrack" class="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-stone-200" role="progressbar" aria-labelledby="progressLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-              <div id="progressBarFill" class="h-full rounded-full bg-amber-600 transition-all duration-300" style="width: 0%"></div>
+              <div id="progressBarFill" class="a11y-prog h-full rounded-full bg-amber-600 transition-all duration-300" style="width: 0%"></div>
             </div>
             <p class="mt-2.5 text-xs text-stone-500">Use the status buttons on each reading block: Not started · Reading now · Done.</p>
             <div class="mt-3 flex flex-wrap gap-2">
@@ -991,10 +1026,10 @@
             </div>
             <div id="importBox" class="mt-3 hidden">
               <label for="importText" class="block text-xs font-semibold text-stone-700">Paste a progress code or the contents of a progress file:</label>
-              <textarea id="importText" rows="3" class="mt-1 w-full rounded-md border border-stone-300 bg-white p-2 font-mono text-xs text-stone-800" placeholder="CTS2-…"></textarea>
+              <textarea id="importText" rows="3" class="a11y-fit mt-1 w-full rounded-md border border-stone-300 bg-white p-2 font-mono text-xs text-stone-800" placeholder="CTS2-…"></textarea>
               <div class="mt-2 flex flex-wrap items-center gap-2">
                 <button id="importApplyBtn" type="button" class="rounded-md bg-stone-900 px-2.5 py-1 text-xs font-semibold text-white hover:bg-stone-800">Restore from code</button>
-                <label class="text-xs text-stone-700">or upload a file: <input id="importFile" type="file" accept=".json,application/json,text/plain" class="text-xs" /></label>
+                <label class="text-xs text-stone-700">or upload a file: <input id="importFile" type="file" accept=".json,application/json,text/plain" class="a11y-fit text-xs" /></label>
               </div>
               <p id="importMessage" class="mt-2 text-xs" role="status" aria-live="polite"></p>
             </div>
@@ -1055,10 +1090,10 @@
         <h3 class="font-serif-display mt-0.5 text-xl font-semibold text-stone-900">Walk a Reading Block Layer by Layer</h3>
         <div class="gd-cap" role="note"><strong>What this does:</strong> a pre-written, reviewed guided discussion for this reading. It works on any device and offline once the page loads, and it never generates new answers. Every statement points back to the Scripture it comes from.</div>
         <p class="mt-2 text-xs leading-relaxed text-stone-600">Start with <strong>Observe</strong>, then tap <strong>Go Deeper</strong> to open the next layer: Understand, Interpret, Connect, and Reflect. “Go deeper” branches inside a layer open extra detail. Each statement is labeled by type:</p>
-        <div class="gd-legend" aria-label="Statement types">
+        <div class="gd-legend" role="group" aria-label="Statement types">
           <span class="gd-badge gd-b-says">The text says</span><span class="gd-badge gd-b-implies">The text implies</span><span class="gd-badge gd-b-silent">The text is silent</span><span class="gd-badge gd-b-tn">Translation note</span><span class="gd-badge gd-b-trad">Tradition</span><span class="gd-badge gd-b-bg">Historical background</span><span class="gd-badge gd-b-q">Question</span>
         </div>
-        <p class="mt-2 text-xs leading-relaxed text-stone-500">Every statement was checked against open Bible texts and, for tradition statements, that tradition’s own official sources. See the <a class="underline" href="https://github.com/Johnquinby79/chronological-theology-studio/tree/main/docs/verification" target="_blank" rel="noopener">verification logs</a> (one per era). Statements about books outside the Protestant canon are labeled <strong>Deuterocanonical</strong> or <strong>Extra-Canonical</strong>; deuterocanonical references open in the NRSVUE on Bible Gateway, since Bible Gateway’s NLT does not include those books.</p>
+        <p class="mt-2 text-xs leading-relaxed text-stone-500">Every statement was checked against open Bible texts and, for tradition statements, that tradition’s own official sources. See the <a class="underline" href="https://github.com/Johnquinby79/chronological-theology-studio/tree/main/docs/verification" target="_blank" rel="noopener">verification logs<span class="sr-only"> (opens in a new tab)</span></a> (one per era). Statements about books outside the Protestant canon are labeled <strong>Deuterocanonical</strong> or <strong>Extra-Canonical</strong>; deuterocanonical references open in the NRSVUE on Bible Gateway, since Bible Gateway’s NLT does not include those books.</p>
         <div class="gd-controls">
           <div><label for="gdEraSelect">Era</label><select id="gdEraSelect"></select></div>
           <div><label for="gdBlockSelect">Reading block</label><select id="gdBlockSelect"></select></div>
@@ -1091,7 +1126,7 @@
         </div>
         <label for="saiQuestion" class="mt-3 block text-xs font-medium text-stone-300">Your question</label>
         <textarea id="saiQuestion" class="sai-q" rows="2" maxlength="1000" placeholder="For example: What does “Messiah” mean?"></textarea>
-        <div class="sai-chips" aria-label="Example questions">
+        <div class="sai-chips" role="group" aria-label="Example questions">
           <button type="button" class="sai-chip" data-q="Mashiach">Mashiach</button><button type="button" class="sai-chip" data-q="covenant">Covenant</button><button type="button" class="sai-chip" data-q="deuterocanonical">Deuterocanonical</button><button type="button" class="sai-chip" data-q="creation">Creation</button><button type="button" class="sai-chip" data-q="Red Thread">Red Threads</button>
         </div>
         <div class="sai-actions">
@@ -1104,7 +1139,7 @@
           <p class="sai-h3">Take it further · unlimited</p>
           <p class="text-xs text-stone-300">Opens your question, with this reading’s context and the study’s ground rules, in an assistant you already use. The conversation happens there, so this site can’t check its answers.</p>
           <div class="sai-launch">
-            <a id="saiGrok" href="https://grok.com/" target="_blank" rel="noopener">Ask Grok ↗</a><a id="saiChatGPT" href="https://chatgpt.com/" target="_blank" rel="noopener">Ask ChatGPT ↗</a><a id="saiClaude" href="https://claude.ai/new" target="_blank" rel="noopener">Ask Claude ↗</a>
+            <a id="saiGrok" href="https://grok.com/" target="_blank" rel="noopener">Ask Grok ↗<span class="sr-only"> (opens in a new tab)</span></a><a id="saiChatGPT" href="https://chatgpt.com/" target="_blank" rel="noopener">Ask ChatGPT ↗<span class="sr-only"> (opens in a new tab)</span></a><a id="saiClaude" href="https://claude.ai/new" target="_blank" rel="noopener">Ask Claude ↗<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
           <p class="sai-h3 mt-4">Or copy a full seminar prompt for this reading block</p>
           <div class="mt-1 max-w-xs">
@@ -1127,7 +1162,7 @@
           </div>
           <details id="saiByok" class="sai-byok">
             <summary>Bring your own free Groq API key</summary>
-            <p class="text-xs text-stone-300">With your own free key from <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>, live questions are not limited by the site’s daily allowance. <strong>Privacy:</strong> the key is saved only in this browser (localStorage). It is sent with each question to the site’s relay, which passes it to Groq for that one answer and never stores or logs it. Clear it any time.</p>
+            <p class="text-xs text-stone-300">With your own free key from <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys<span class="sr-only"> (opens in a new tab)</span></a>, live questions are not limited by the site’s daily allowance. <strong>Privacy:</strong> the key is saved only in this browser (localStorage). It is sent with each question to the site’s relay, which passes it to Groq for that one answer and never stores or logs it. Clear it any time.</p>
             <div class="sai-key-row">
               <label for="saiKeyInput" class="sr-only">Groq API key</label>
               <input id="saiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="gsk_…" />
@@ -1521,7 +1556,7 @@
 </noscript>
 
   <!-- Toast Notification -->
-  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-4 rounded-xl bg-stone-900 px-4 py-2.5 text-xs font-medium text-white opacity-0 shadow-lg transition-all duration-200"></div>
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true" class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-4 rounded-xl bg-stone-900 px-4 py-2.5 text-xs font-medium text-white opacity-0 shadow-lg transition-all duration-200"></div>
 
   <script>
     // =========================================================================
@@ -2529,7 +2564,7 @@
       state.activeTab = tab;
       saveState();
       renderTabs();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: ttsMotion() });
     }
 
     // =========================================================================
@@ -2543,7 +2578,7 @@
         const completedCount = era.blocks.filter((b) => state.blockStatuses[b.id] === 'completed').length;
         const colors = ACCENT_MAP[era.accent] || ACCENT_MAP.slate;
         return `
-          <button type="button" data-era-id="${era.id}" class="era-card group relative flex min-w-[180px] max-w-[215px] shrink-0 flex-col justify-between rounded-xl border p-3.5 text-left transition ${
+          <button type="button" data-era-id="${era.id}" aria-pressed="${isSelected ? 'true' : 'false'}" class="era-card group relative flex min-w-[180px] max-w-[215px] shrink-0 flex-col justify-between rounded-xl border p-3.5 text-left transition ${
             isSelected
               ? `${colors.ring} shadow-sm ring-1 ring-inset ring-black/5`
               : 'border-stone-200 bg-white hover:border-stone-300 hover:bg-stone-50/70'
@@ -2553,12 +2588,12 @@
                 <span class="inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-semibold ${colors.pill}">
                   ${era.badge}
                 </span>
-                ${hasReading ? '<span class="rounded-full bg-amber-600 px-1.5 py-0.5 text-xs font-semibold text-white">ACTIVE</span>' : ''}
+                ${hasReading ? '<span class="a11y-active rounded-full bg-amber-600 px-1.5 py-0.5 text-xs font-semibold text-white">ACTIVE</span>' : ''}
               </div>
               <p class="mt-2 text-sm font-semibold leading-snug text-stone-900">${era.shortTitle}</p>
-              <p class="mt-0.5 text-xs text-stone-500">${era.dates}</p>
+              <p class="mt-0.5 text-xs text-stone-600">${era.dates}</p>
             </div>
-            <div class="mt-3 flex items-center justify-between border-t border-stone-200/70 pt-2 text-xs text-stone-500">
+            <div class="mt-3 flex items-center justify-between border-t border-stone-200/70 pt-2 text-xs text-stone-600">
               <span>${completedCount}/${era.blocks.length} done</span>
               ${era.isBridge ? '<span class="font-medium text-purple-700">Bridge</span>' : '<span>Plan</span>'}
             </div>
@@ -2586,12 +2621,12 @@
 
     function renderEraExtras(era) {
       if (era.id === 'era-6') {
-        const cell = (v) => `<td class="border-t border-stone-200 px-2 py-1.5 align-top">${v ? `<a class="text-amber-800 underline decoration-amber-300 underline-offset-2 hover:text-amber-950" href="${bgUrl(v.replace(/[()*]/g, '').replace(/–/g, '-'))}" target="_blank" rel="noopener noreferrer">${v}</a>` : '<span class="text-stone-400" aria-label="not recorded">—</span>'}</td>`;
+        const cell = (v) => `<td class="border-t border-stone-200 px-2 py-1.5 align-top">${v ? `<a class="text-amber-800 underline decoration-amber-300 underline-offset-2 hover:text-amber-950" href="${bgUrl(v.replace(/[()*]/g, '').replace(/–/g, '-'))}" target="_blank" rel="noopener noreferrer">${v}<span class="sr-only"> (opens in a new tab)</span></a>` : '<span class="text-stone-500" aria-hidden="true">—</span><span class="sr-only">not recorded</span>'}</td>`;
         return `
           <div class="mt-5 rounded-xl border border-stone-200 bg-white p-4">
             <h4 class="text-xs font-semibold uppercase tracking-wider text-stone-700">Side-by-Side Gospel Harmony (Selected Events)</h4>
             <p class="mt-1 text-xs leading-relaxed text-stone-600">The order below follows a common harmony; the Gospels sometimes arrange events thematically, so harmonies differ in places. A dash means that Gospel does not record the event. Links open the NLT on Bible Gateway.</p>
-            <div class="mt-3 overflow-x-auto">
+            <div class="mt-3 overflow-x-auto a11y-scroll" tabindex="0" role="region" aria-label="Gospel harmony table">
               <table class="w-full min-w-[560px] text-left text-xs text-stone-700">
                 <caption class="sr-only">Gospel harmony: where each event appears in Matthew, Mark, Luke and John</caption>
                 <thead><tr class="text-stone-900"><th scope="col" class="px-2 py-1.5">Event</th><th scope="col" class="px-2 py-1.5">Matthew</th><th scope="col" class="px-2 py-1.5">Mark</th><th scope="col" class="px-2 py-1.5">Luke</th><th scope="col" class="px-2 py-1.5">John</th></tr></thead>
@@ -2651,11 +2686,11 @@
       const prevHtml = prev ? `
           <button type="button" class="era-nav-btn era-nav-prev" data-era-nav="${prev.id}" aria-label="Previous era: ${eraNavPlain(prev)}">
             <span class="era-nav-arrow" aria-hidden="true">←</span>
-            <span class="era-nav-text"><span class="era-nav-kicker">Previous era</span><span class="era-nav-name">${eraNavLabel(prev)}</span></span>
+            <span class="era-nav-text"><span class="era-nav-kicker">Previous era</span> <span class="era-nav-name">${eraNavLabel(prev)}</span></span>
           </button>` : '';
       const nextHtml = next ? `
           <button type="button" class="era-nav-btn era-nav-next" data-era-nav="${next.id}" aria-label="Next era: ${eraNavPlain(next)}">
-            <span class="era-nav-text"><span class="era-nav-kicker">Next era</span><span class="era-nav-name">${eraNavLabel(next)}</span></span>
+            <span class="era-nav-text"><span class="era-nav-kicker">Next era</span> <span class="era-nav-name">${eraNavLabel(next)}</span></span>
             <span class="era-nav-arrow" aria-hidden="true">→</span>
           </button>` : '<p class="era-nav-end">You\'ve reached the end of the reading plan.</p>';
       return `
@@ -2757,7 +2792,7 @@
     }
     function readerLinksHtml(b, linksHtml) {
       if (!readerPassages(b)) return linksHtml;
-      const btn = `<button type="button" class="rdr-open" data-rdr="${b.id}" aria-haspopup="dialog" aria-label="Read ${readerEsc(b.ref)} here">${READER_BOOK_SVG}<span>Read here</span></button>`;
+      const btn = `<button type="button" class="rdr-open" data-rdr="${b.id}" aria-haspopup="dialog" aria-label="Read here: ${readerEsc(b.ref)}">${READER_BOOK_SVG}<span>Read here</span></button>`;
       const muted = (b.links || []).map((l) => `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="rdr-ext">${readerExtLabel(l)}<span class="sr-only"> (opens in a new tab)</span></a>`).join('');
       return `<div class="rdr-actions">${btn}${muted ? `<div class="rdr-ext-row">${muted}</div>` : ''}</div>`;
     }
@@ -2901,7 +2936,7 @@
       const row = reader.el.querySelector('.rdr-foot-btns'), n = reader.passages.length, i = Math.max(0, reader.idx);
       if (i < n - 1) {
         const nx = reader.passages[i + 1];
-        row.innerHTML = `<button type="button" class="rdr-next" data-rdr-p="${i + 1}" aria-label="Next passage: ${readerEsc(nx.label)}"><span class="rdr-next-t">Next: ${readerEsc(nx.label)} →</span></button><button type="button" class="rdr-close" data-rdr-close>Close</button>`;
+        row.innerHTML = `<button type="button" class="rdr-next" data-rdr-p="${i + 1}" ><span class="rdr-next-t">Next: ${readerEsc(nx.label)} <span aria-hidden="true">→</span></span></button><button type="button" class="rdr-close" data-rdr-close>Close</button>`;
       } else {
         row.innerHTML = '<button type="button" class="rdr-done" aria-pressed="false">Mark Completed</button><button type="button" class="rdr-close" data-rdr-close>Close</button>';
         readerStatusBtn();
@@ -2930,12 +2965,12 @@
       wrap.innerHTML = `
         <div class="rdr-backdrop" data-rdr-close></div>
         <div class="rdr-panel" role="dialog" aria-modal="true" aria-labelledby="rdr-title">
-          <header class="rdr-head">
+          <div class="rdr-head">
             <div class="rdr-head-top">
               <h2 class="rdr-title" id="rdr-title">${readerEsc(b.ref)}</h2>
               <div class="rdr-tools">
-                <button type="button" class="rdr-font" data-rdr-font="-1" aria-label="Smaller text">A−</button>
-                <button type="button" class="rdr-font" data-rdr-font="1" aria-label="Larger text">A+</button>
+                <button type="button" class="rdr-font" data-rdr-font="-1" aria-label="A− smaller text">A−</button>
+                <button type="button" class="rdr-font" data-rdr-font="1" aria-label="A+ larger text">A+</button>
                 <button type="button" class="rdr-x" data-rdr-close aria-label="Close reader">×</button>
               </div>
             </div>
@@ -2944,16 +2979,16 @@
             ${passages.length > 1 ? `<nav class="rdr-books" aria-label="Passages in this reading">${passages.map((p, i) => `<button type="button" class="rdr-book" data-rdr-p="${i}" aria-current="false">${readerEsc(p.label)}</button>`).join('')}</nav>` : ''}
             <nav class="rdr-pills" aria-label="Jump to chapter"></nav>
             <div class="rdr-audio" hidden></div>
-          </header>
-          <div class="rdr-body" tabindex="-1"><p class="rdr-loading">Loading ${readerEsc(b.ref)}…</p></div>
-          <footer class="rdr-foot">
+          </div>
+          <div class="rdr-body" tabindex="0" role="region" aria-label="Passage text"><p class="rdr-loading">Loading ${readerEsc(b.ref)}…</p></div>
+          <div class="rdr-foot">
             <div class="rdr-prog">
               <div class="rdr-prog-row"><span class="rdr-prog-label"></span><span class="rdr-prog-pct"></span></div>
               <div class="rdr-prog-track" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="rdr-prog-fill"></div></div>
             </div>
             <div class="rdr-foot-btns"></div>
             <p class="rdr-live sr-only" role="status" aria-live="polite"></p>
-          </footer>
+          </div>
         </div>`;
       document.body.appendChild(wrap);
       reader.el = wrap;
@@ -3175,7 +3210,7 @@
         '<button type="button" class="tts-au-play" data-au-act="era" aria-label="Play era lesson">' + AU_PLAY_SVG + '</button>' +
         '<div class="tts-au-mid"><div class="tts-au-row"><span class="tts-au-label">Listen to Era Lesson</span><span class="tts-au-time">0:00 / –:––</span></div>' +
         '<input type="range" class="tts-au-seek" min="0" max="1000" value="0" step="1" aria-label="Seek in era lesson"></div>' +
-        '<div class="tts-au-ctrls"><button type="button" class="tts-au-speed" aria-label="Playback speed">' + auSpeedLabel(auPrefs().speed) + '</button>' + auVoiceHtml() + '</div></div>';
+        '<div class="tts-au-ctrls"><button type="button" class="tts-au-speed" aria-label="' + auSpeedLabel(auPrefs().speed) + ' playback speed">' + auSpeedLabel(auPrefs().speed) + '</button>' + auVoiceHtml() + '</div></div>';
     }
     function audioListenHtml(b) {
       return '<button type="button" class="tts-au-listen" data-au-block="' + b.id + '" aria-label="Listen to the guide for ' + readerEsc(b.ref) + '">' + AU_SPK_SVG + '<span>Listen</span></button>';
@@ -3190,7 +3225,7 @@
         m.innerHTML = '<button type="button" class="tts-au-play" data-au-act="mini" aria-label="Play">' + AU_PLAY_SVG + '</button>' +
           '<div class="tts-au-mid"><div class="tts-au-row"><span class="tts-au-label tts-au-mini-title"></span><span class="tts-au-time">0:00 / 0:00</span></div>' +
           '<input type="range" class="tts-au-seek" min="0" max="1000" value="0" step="1" aria-label="Seek in reading guide"></div>' +
-          '<div class="tts-au-ctrls"><button type="button" class="tts-au-speed" aria-label="Playback speed"></button><span class="tts-au-vslot"></span>' +
+          '<div class="tts-au-ctrls"><button type="button" class="tts-au-speed" aria-label="1× playback speed"></button><span class="tts-au-vslot"></span>' +
           '<button type="button" class="tts-au-close" aria-label="Close audio player">×</button></div>';
         document.body.appendChild(m);
       }
@@ -3203,8 +3238,9 @@
       const pos = active ? auPos() : 0;
       const t = root.querySelector('.tts-au-time'); if (t) t.textContent = auFmt(pos) + ' / ' + (dur ? auFmt(dur) : '–:––');
       const s = root.querySelector('.tts-au-seek'); if (s && document.activeElement !== s) s.value = dur ? Math.round(pos / dur * 1000) : 0;
+      if (s) s.setAttribute('aria-valuetext', auFmt(pos) + ' of ' + (dur ? auFmt(dur) : 'unknown length'));
       if (s) s.style.setProperty('--p', (dur ? pos / dur * 100 : 0) + '%');
-      const sp = root.querySelector('.tts-au-speed'); if (sp) sp.textContent = auSpeedLabel(p.speed);
+      const sp = root.querySelector('.tts-au-speed'); if (sp) { sp.textContent = auSpeedLabel(p.speed); sp.setAttribute('aria-label', auSpeedLabel(p.speed) + ' playback speed'); }
       root.querySelectorAll('.tts-au-v').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.auVoice === p.voice)));
     }
     function auRefresh() {
@@ -3289,7 +3325,7 @@
         '<button type="button" class="tts-au-play" data-bsb-act="play" aria-label="Play chapter audio">' + AU_PLAY_SVG + '</button>' +
         '<div class="tts-au-mid"><div class="tts-au-row"><span class="tts-au-label rdr-au-ch"></span><span class="tts-au-time">0:00 / –:––</span></div>' +
         '<input type="range" class="tts-au-seek" min="0" max="1000" value="0" step="1" aria-label="Seek in chapter audio"></div>' +
-        '<div class="tts-au-ctrls"><button type="button" class="tts-au-speed" data-bsb-act="speed" aria-label="Playback speed">' + auSpeedLabel(auPrefs().speed) + '</button>' +
+        '<div class="tts-au-ctrls"><button type="button" class="tts-au-speed" data-bsb-act="speed" aria-label="' + auSpeedLabel(auPrefs().speed) + ' playback speed">' + auSpeedLabel(auPrefs().speed) + '</button>' +
         (BSB_NARRATORS.length > 1 ? '<select class="rdr-au-nar" aria-label="Narrator">' + BSB_NARRATORS.map((n) => '<option value="' + n.id + '"' + (n.id === nar ? ' selected' : '') + '>' + n.name + '</option>').join('') + '</select>' : '') + '</div></div>' +
         '<p class="rdr-au-credit">Human audio: Berean Standard Bible, Public Domain</p>';
       box.hidden = false;
@@ -3303,8 +3339,8 @@
       box.querySelector('.rdr-au-ch').textContent = (BSB.slug === 'psalms' ? 'Psalm ' : BSB.name + ' ') + BSB.ch;
       const d = isFinite(a.duration) ? a.duration : 0;
       box.querySelector('.tts-au-time').textContent = auFmt(a.currentTime) + ' / ' + (d ? auFmt(d) : '–:––');
-      const s = box.querySelector('.tts-au-seek'); if (document.activeElement !== s) s.value = d ? Math.round(a.currentTime / d * 1000) : 0; s.style.setProperty('--p', (d ? a.currentTime / d * 100 : 0) + '%');
-      box.querySelector('.tts-au-speed').textContent = auSpeedLabel(auPrefs().speed);
+      const s = box.querySelector('.tts-au-seek'); if (document.activeElement !== s) s.value = d ? Math.round(a.currentTime / d * 1000) : 0; s.setAttribute('aria-valuetext', auFmt(a.currentTime) + ' of ' + (d ? auFmt(d) : 'unknown length')); s.style.setProperty('--p', (d ? a.currentTime / d * 100 : 0) + '%');
+      { const sp2 = box.querySelector('.tts-au-speed'); sp2.textContent = auSpeedLabel(auPrefs().speed); sp2.setAttribute('aria-label', auSpeedLabel(auPrefs().speed) + ' playback speed'); }
     }
     document.addEventListener('click', (e) => {
       const t = e.target && e.target.closest ? e.target : null; if (!t) return;
@@ -3350,8 +3386,8 @@
 
         const statusBtns = VALID_STATUSES.map((st) => {
           const on = st === status;
-          const onStyle = st === 'completed' ? 'border-emerald-600 bg-emerald-600 text-white'
-            : st === 'reading' ? 'border-amber-500 bg-amber-500 text-white'
+          const onStyle = st === 'completed' ? 'border-emerald-600 bg-emerald-600 text-white a11y-st-done'
+            : st === 'reading' ? 'border-amber-500 bg-amber-500 text-white a11y-st-reading'
             : 'border-stone-500 bg-stone-600 text-white';
           return `<button type="button" class="status-btn rounded-md border px-2.5 py-1 text-xs font-semibold transition ${on ? onStyle : 'border-stone-300 bg-white text-stone-700 hover:bg-stone-100'}" data-block-id="${b.id}" data-status="${st}" aria-pressed="${on ? 'true' : 'false'}">${STATUS_LABELS[st]}</button>`;
         }).join('');
@@ -3494,7 +3530,7 @@
         const active = t.id === state.selectedThreadId;
         const colors = ACCENT_MAP[t.color] || ACCENT_MAP.amber;
         return `
-          <button type="button" data-thread-id="${t.id}" class="thread-pill rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
+          <button type="button" data-thread-id="${t.id}" aria-pressed="${active ? 'true' : 'false'}" class="thread-pill rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
             active ? `${colors.pill} shadow-sm` : 'border-stone-200 bg-stone-50 text-stone-600 hover:bg-stone-100'
           }">
             ${t.name}
@@ -3583,7 +3619,7 @@
         const active = m.id === state.selectedSeminarId;
         const isBridge = m.id === 'era-bridge';
         return `
-          <button type="button" data-sem-id="${m.id}" class="sem-pill rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
+          <button type="button" data-sem-id="${m.id}" aria-pressed="${active ? 'true' : 'false'}" class="sem-pill rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
             active
               ? (isBridge ? 'border-purple-700 bg-purple-700 text-white' : 'border-stone-900 bg-stone-900 text-white')
               : (isBridge ? 'border-purple-200 bg-purple-50 text-purple-800 hover:bg-purple-100' : 'border-stone-200 bg-stone-50 text-stone-700 hover:bg-stone-100')
@@ -3648,7 +3684,7 @@
             <div class="tts-au-listen-row">${audioSecListenHtml('lenses', mod.id, 'Listen to how different traditions read ' + mod.pill)}</div>
             <div class="mt-3.5 flex flex-wrap gap-1.5">
               ${mod.traditions.map((t, idx) => `
-                <button type="button" data-trad-idx="${idx}" class="trad-tab rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+                <button type="button" data-trad-idx="${idx}" aria-pressed="${idx === tradIdx ? 'true' : 'false'}" class="trad-tab rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
                   idx === tradIdx
                     ? 'border-indigo-600 bg-indigo-50 text-indigo-900'
                     : 'border-stone-200 bg-white text-stone-600 hover:bg-stone-50'
@@ -19496,11 +19532,11 @@
       const meta = GD_TYPE_LABELS[it.t] || GD_TYPE_LABELS.says;
       const label = it.t === 'trad' ? `Tradition · ${gdEsc(it.tradition)}` : meta.text;
       const tag = it.tag ? gdTagBadge(it.tag) : '';
-      const refs = (it.refs || []).map((r) => `<a class="gd-ref" href="${bgUrl(r)}" target="_blank" rel="noopener">${gdEsc(gdRefLabel(r))}</a>`).join(' ');
-      const src = it.src ? `<div class="gd-src">Source: <a href="${gdEsc(it.src.url)}" target="_blank" rel="noopener">${gdEsc(it.src.label)}</a></div>` : '';
+      const refs = (it.refs || []).map((r) => `<a class="gd-ref" href="${bgUrl(r)}" target="_blank" rel="noopener">${gdEsc(gdRefLabel(r))}<span class="sr-only"> (opens in a new tab)</span></a>`).join(' ');
+      const src = it.src ? `<div class="gd-src">Source: <a href="${gdEsc(it.src.url)}" target="_blank" rel="noopener">${gdEsc(it.src.label)}<span class="sr-only"> (opens in a new tab)</span></a></div>` : '';
       const tn = it.t === 'tn' ? `
           ${it.lex ? `<div class="gd-src">Lexicon: ${gdEsc(it.lex)}</div>` : ''}
-          <div class="gd-src">Compare side by side: ${['NLT', 'KJV', 'YLT'].map((v) => `<a href="${bgUrl(it.compare, v)}" target="_blank" rel="noopener">${gdEsc(gdRefLabel(it.compare))} (${v})</a>`).join(' · ')}</div>` : '';
+          <div class="gd-src">Compare side by side: ${['NLT', 'KJV', 'YLT'].map((v) => `<a href="${bgUrl(it.compare, v)}" target="_blank" rel="noopener">${gdEsc(gdRefLabel(it.compare))} (${v})<span class="sr-only"> (opens in a new tab)</span></a>`).join(' · ')}</div>` : '';
       return `
         <li class="gd-item"${it.bk ? ` data-bk="${it.bk}"` : ''}>
           <div class="gd-item-head"><span class="gd-badge ${meta.cls}">${label}</span>${tag}</div>
@@ -19570,7 +19606,7 @@
               ${branches}
               <div class="gd-level-foot">
                 ${next && data.levels[next.key] ? `<button type="button" class="gd-next-btn" data-next="${next.key}">Go Deeper → ${next.label}</button>` : '<span class="gd-done">End of this guided seminar.</span>'}
-                <a class="gd-report" href="${gdReportUrl(era.id, 'gd', `${block.ref} · ${lv.label}`)}" target="_blank" rel="noopener">Report a possible error</a>
+                <a class="gd-report" href="${gdReportUrl(era.id, 'gd', `${block.ref} · ${lv.label}`)}" target="_blank" rel="noopener">Report a possible error<span class="sr-only"> (opens in a new tab)</span></a>
               </div>
             </div>
           </section>`;
@@ -19588,7 +19624,7 @@
       body.querySelectorAll('.gd-next-btn').forEach((btn) => btn.addEventListener('click', () => {
         const k = btn.dataset.next; gd.open[k] = true; renderGoDeeper();
         const target = document.querySelector(`.gd-level-btn[data-level="${k}"]`);
-        if (target) { target.focus(); target.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+        if (target) { target.focus(); target.scrollIntoView({ behavior: ttsMotion(), block: 'nearest' }); }
       }));
       body.querySelectorAll('.gd-thread-btn').forEach((btn) => btn.addEventListener('click', () => {
         state.selectedThreadId = btn.dataset.threadId; saveState(); renderThreadsView(); goToTab('threads');
@@ -19638,11 +19674,11 @@
         const items = (g.parts[p.key] || []).filter(canonItem);
         if (!items.length) return '';
         return `
-          <section class="ti-part" aria-labelledby="ti-h-${idx}-${p.key}">
+          <div class="ti-part" role="group" aria-labelledby="ti-h-${idx}-${p.key}">
             <h5 id="ti-h-${idx}-${p.key}" class="ti-part-h"><span class="ti-n">${p.n}</span> ${gdEsc(p.title)}</h5>
             <p class="ti-part-note">${gdEsc(p.note)}</p>
             <ul class="gd-list">${items.map((it) => gdItemHtml(it, lbl)).join('')}</ul>
-          </section>`;
+          </div>`;
       }).join('');
       return `
         <div class="ti-wrap">
@@ -19652,7 +19688,7 @@
           <div id="ti-panel-${idx}" class="ti-panel" ${open ? '' : 'hidden'}>
             <p class="ti-intro">This is a guide, not an answer. It shows what the text says, where it pulls in different directions, how traditions have approached it, and what is left open.</p>
             ${parts}
-            <div class="gd-level-foot"><span></span><a class="gd-report" href="${gdReportUrl(lbl, 'ti', g.q.slice(0, 70))}" target="_blank" rel="noopener">Report a possible error</a></div>
+            <div class="gd-level-foot"><span></span><a class="gd-report" href="${gdReportUrl(lbl, 'ti', g.q.slice(0, 70))}" target="_blank" rel="noopener">Report a possible error<span class="sr-only"> (opens in a new tab)</span></a></div>
           </div>
         </div>`;
     }
@@ -19704,8 +19740,8 @@
             <span class="qp-letter" aria-hidden="true">${'ABC'[j]}</span><span>${gdEsc(o)}</span>${done && j === q.ok ? '<span class="qp-tag"> (correct answer)</span>' : ''}${done && j === chosen && j !== q.ok ? '<span class="qp-tag"> (your answer)</span>' : ''}
           </button>`;
       }).join('');
-      const refs = q.refs.map((r) => `<a class="gd-ref" href="${bgUrl(r)}" target="_blank" rel="noopener">${gdEsc(gdRefLabel(r))}</a>`).join(' ');
-      const src = q.src ? ` <span class="gd-src">Source: <a href="${gdEsc(q.src.url)}" target="_blank" rel="noopener">${gdEsc(q.src.label)}</a></span>` : '';
+      const refs = q.refs.map((r) => `<a class="gd-ref" href="${bgUrl(r)}" target="_blank" rel="noopener">${gdEsc(gdRefLabel(r))}<span class="sr-only"> (opens in a new tab)</span></a>`).join(' ');
+      const src = q.src ? ` <span class="gd-src">Source: <a href="${gdEsc(q.src.url)}" target="_blank" rel="noopener">${gdEsc(q.src.label)}<span class="sr-only"> (opens in a new tab)</span></a></span>` : '';
       const fb = done ? `
         <div class="qp-feedback" role="group" aria-label="Answer explanation">
           <p><strong>${chosen === q.ok ? 'Correct.' : 'Not quite.'}</strong> ${gdEsc(q.expl)}</p>
@@ -19820,8 +19856,8 @@
           </div>
           <div class="ws-meta"><span class="ws-orig ${L.cls}" ${L.attrs}>${gdEsc(w.forms)}</span> <span class="ws-sn">${L.label} · Strong’s ${gdEsc(w.sn.join(', '))}${blk ? ` · Reading: ${gdEsc(blk)}` : ''}</span></div>
           <div class="gd-src">Lexicon: ${gdEsc(w.lex)}</div>
-          <ul class="gd-list">${items}</ul>
-          <div class="gd-level-foot">${audioSecListenHtml('words', eid + '/' + w.id, 'Listen to the word study ' + w.term)}<a class="gd-report" href="${gdReportUrl(eid, 'ws', w.term)}" target="_blank" rel="noopener">Report a possible error</a></div>
+          <div class="gd-list">${items}</div>
+          <div class="gd-level-foot">${audioSecListenHtml('words', eid + '/' + w.id, 'Listen to the word study ' + w.term)}<a class="gd-report" href="${gdReportUrl(eid, 'ws', w.term)}" target="_blank" rel="noopener">Report a possible error<span class="sr-only"> (opens in a new tab)</span></a></div>
         </div>`;
     }
     const WS_GROUP_LABELS = { says: 'The text says', tn: 'Translation notes' };
@@ -20155,11 +20191,11 @@
       renderEraRail();
       renderEraDetail();
       const card = document.querySelector(`.era-card[data-era-id="${info.eraId}"]`);
-      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      if (card) card.scrollIntoView({ behavior: ttsMotion(), block: 'nearest', inline: 'center' });
       const row = info.blockId && document.getElementById(`block-${info.blockId}`);
       if (row) {
         setTimeout(() => {
-          row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          row.scrollIntoView({ behavior: ttsMotion(), block: 'center' });
           row.focus({ preventScroll: true });
           row.classList.add('ring-2', 'ring-amber-500');
           setTimeout(() => row.classList.remove('ring-2', 'ring-amber-500'), 2200);
@@ -20359,7 +20395,7 @@
     }
     function saiRefLink(ref) {
       const tag = saiTag(ref);
-      return '<a class="sai-ref" href="' + saiEsc(bgUrl(ref.replace(/–/g, '-'))) + '" target="_blank" rel="noopener">' + saiEsc(ref) + '</a>' + (tag ? ' ' + saiTagHtml(tag) : '');
+      return '<a class="sai-ref" href="' + saiEsc(bgUrl(ref.replace(/–/g, '-'))) + '" target="_blank" rel="noopener">' + saiEsc(ref) + '<span class="sr-only"> (opens in a new tab)</span></a>' + (tag ? ' ' + saiTagHtml(tag) : '');
     }
     function saiEraName(id) { const e = ERAS.find((x) => x.id === id); return e ? e.badge + ': ' + e.shortTitle : ''; }
 
@@ -20476,7 +20512,7 @@
         if (j.era && ERAS.some((e) => e.id === j.era)) state.selectedEraId = j.era;
         saveState(); goToTab('timeline'); renderEraRail(); renderEraDetail();
         const row = j.block && document.getElementById('block-' + j.block);
-        if (row) setTimeout(() => { row.scrollIntoView({ behavior: 'smooth', block: 'center' }); row.classList.add('ring-2', 'ring-amber-500'); setTimeout(() => row.classList.remove('ring-2', 'ring-amber-500'), 2200); }, 200);
+        if (row) setTimeout(() => { row.scrollIntoView({ behavior: ttsMotion(), block: 'center' }); row.classList.add('ring-2', 'ring-amber-500'); setTimeout(() => row.classList.remove('ring-2', 'ring-amber-500'), 2200); }, 200);
       } else if (j.tab === 'seminar') {
         if (j.era && SEMINAR_MODULES[j.era]) { state.selectedSeminarId = j.era; state.selectedTraditionIdx = 0; }
         saveState(); goToTab('seminar'); renderSeminarView();
@@ -20490,7 +20526,7 @@
         if (es && j.era) { es.value = j.era; es.dispatchEvent(new Event('change')); }
         if (bs && j.block) { bs.value = j.block; bs.dispatchEvent(new Event('change')); }
         const sec = document.getElementById('goDeeperSection');
-        if (sec) setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 200);
+        if (sec) setTimeout(() => sec.scrollIntoView({ behavior: ttsMotion(), block: 'start' }), 200);
       } else if (j.tab === 'start') {
         goToTab('start');
       }
@@ -20528,7 +20564,7 @@
     // ---- Tier 2
     function saiFormat(txt) {
       const esc = saiEsc(String(txt || '').trim()).replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
-      const linked = esc.replace(SAI_REF_RX, (m, book, ch, v1, v2) => '<a class="sai-ref" href="' + saiEsc(bgUrl(book + ' ' + ch + (v1 ? ':' + v1 + (v2 ? '-' + v2 : '') : ''))) + '" target="_blank" rel="noopener">' + m + '</a>');
+      const linked = esc.replace(SAI_REF_RX, (m, book, ch, v1, v2) => '<a class="sai-ref" href="' + saiEsc(bgUrl(book + ' ' + ch + (v1 ? ':' + v1 + (v2 ? '-' + v2 : '') : ''))) + '" target="_blank" rel="noopener">' + m + '<span class="sr-only"> (opens in a new tab)</span></a>');
       return linked.split(/\n{2,}/).map((para) => {
         const lines = para.split('\n');
         if (lines.every((l) => /^\s*([-*•]|\d+[.)])\s+/.test(l))) return '<ul>' + lines.map((l) => '<li>' + l.replace(/^\s*([-*•]|\d+[.)])\s+/, '') + '</li>').join('') + '</ul>';

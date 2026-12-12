@@ -592,6 +592,13 @@ if SEO_GEO_IN_BUILD:
         _p = os.path.join(os.path.dirname(OUT), _name)
         open(_p, 'w', encoding='utf-8', newline='\n').write(_txt)
         print('wrote', _p, len(_txt))
+# ---- Accessibility fixes (2026-12-12, John [pt194u]): the 26 WCAG 2.1 AA findings of the audit of 2026-12-12, in tools/a11y_fixes.py
+# (status colours, focus ring, label-in-name, selected state, keyboard scroll regions, landmarks, toast, reflow, skip link, reduced motion, ...).
+# A11Y_FIXES_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include them in the live build.
+A11Y_FIXES_LIVE = False
+if A11Y_FIXES_LIVE or not LIVE:
+    import a11y_fixes
+    s = a11y_fixes.apply(s)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))
