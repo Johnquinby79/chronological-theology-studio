@@ -584,7 +584,7 @@ if START_CTA_LIVE or not LIVE:
 # 'glossary' added to the saved-tab whitelist. On Start Here the "Ready to start?" card now closes the page right after the Pacing Guide.
 # GLOSSARY_TAB_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
 # TTS_NO_GLOSSARY_TAB=1: staging without it (tools/seo_geo_test.py compares staging against live).
-GLOSSARY_TAB_LIVE = False
+GLOSSARY_TAB_LIVE = True  # live release 2026-12-12, John approved [pt228u]
 if (GLOSSARY_TAB_LIVE or not LIVE) and not os.environ.get('TTS_NO_GLOSSARY_TAB'):
     _g0 = s.index('      <div class="grid gap-6 lg:grid-cols-12">\n        <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm lg:col-span-8">\n          <h3 class="font-serif-display text-xl font-semibold text-stone-900">Glossary</h3>')
     _g1m = '          <ul id="mapLinks" class="mt-3 space-y-2.5"></ul>\n        </div>\n      </div>\n'
