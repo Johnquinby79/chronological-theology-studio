@@ -144,13 +144,24 @@ def jsonld_block(data, desc):
     json.loads(txt)
     return '<script type="application/ld+json">\n  ' + txt.replace('\n', '\n  ') + '\n  </script>'
 
+# Study tools added since the first SEO + GEO package (audit polish, 2026-12-12; tools/build_preview.py AUDIT_POLISH_LIVE). Only used with polish=True.
+POLISH_TOOLS = [
+    'Read here: every reading block opens its text on the page itself (Berean Standard Bible for the 66 books, World English Bible for 1\u20132 Maccabees and Wisdom of Solomon, public-domain translations for 1\u20132 Enoch), with a Bible Gateway (NLT) link as an option.',
+    'Scripture Search: look up a reference or search words and phrases across the 66 books, 1\u20132 Maccabees, Wisdom of Solomon, and 1\u20132 Enoch.',
+    'Sync (optional): sign in with an email link, no password, to keep reading progress across devices. Progress otherwise saves in the browser and can be exported as a backup.',
+    '5. References & Tools: Scripture Search, a glossary, maps and places, a Kings & Prophets chart (Eras 3\u20135), and biblical weights, measures and money with a quick converter.',
+]
+
 # ---------------------------------------------------------------- <noscript>
-def noscript(data, title, subtitle, desc):
+def noscript(data, title, subtitle, desc, polish=False):
     o = ['<noscript>', '  <article id="static-summary">',
          f'    <h1>{esc(SITE_NAME)}</h1>', f'    <p>{esc(subtitle)}</p>', f'    <p>{esc(desc)}</p>',
          '    <p>This page is an interactive study that needs JavaScript. A plain-text summary follows.</p>',
          '    <h2>Key facts</h2>', '    <ul>'] + [f'      <li>{esc(k)}</li>' for k in KEY_FACTS] + ['    </ul>',
          '    <h2>Choose your canon</h2>', f'    <p>{esc(data["canon_intro"])}</p>', '    <ul>']
+    if polish:
+        _i = o.index('    <h2>Choose your canon</h2>')
+        o[_i:_i] = ['    <h2>Study tools</h2>', '    <ul>'] + [f'      <li>{esc(k)}</li>' for k in POLISH_TOOLS] + ['    </ul>']
     for c in data['canons']:
         o.append(f'      <li><strong>{esc(c["label"])}</strong>. Adds to the 66 books: {esc(c["adds"])}. Readings on this site shown: {esc(c["shown"])}. Reading plan in this setting: {fmt(c["chapters"])} chapters (each psalm counts as one).</li>')
     o += ['    </ul>', '    <h2>The nine chronological stops</h2>']
@@ -177,10 +188,10 @@ def robots_txt(): return 'User-agent: *\nAllow: /\nSitemap: ' + SITE_URL + 'site
 
 def _stop_line(e): return f'{e["title"]} ({e["dates"]})'
 
-def llms_txt(data, desc):
+def llms_txt(data, desc, polish=False):
     o = [f'# {SITE_NAME}', '', f'> {desc}', '', f'Site: {SITE_URL}',
          'A single-page interactive study: a beginner\u2019s primer, a chronological reading plan with progress tracking, five \u201cRed Threads\u201d that trace themes through every era, and a seminar tutor that compares how Christian traditions read each era.', '',
-         '## Key facts', ''] + [f'- {k}' for k in KEY_FACTS] + ['', '## Canon options', '']
+         '## Key facts', ''] + [f'- {k}' for k in KEY_FACTS] + ([''] + ['## Study tools', ''] + [f'- {k}' for k in POLISH_TOOLS] if polish else []) + ['', '## Canon options', '']
     for c in data['canons']:
         o.append(f'- [{c["label"]}]({SITE_URL}): adds to the 66 books: {c["adds"]}. Reading plan in this setting: {fmt(c["chapters"])} chapters.')
     o += ['', '## Chronological stops', '']
@@ -190,8 +201,9 @@ def llms_txt(data, desc):
           f'- [Accuracy standard]({DOCS_URL}): how every statement is checked against Scripture', f'- [Verification logs]({LOGS_URL}): the check behind each era', '']
     return '\n'.join(o)
 
-def llms_full_txt(data, desc):
+def llms_full_txt(data, desc, polish=False):
     o = [f'# {SITE_NAME} \u2013 full reference', '', f'> {desc}', '', f'Site: {SITE_URL}', '', '## Key facts', ''] + [f'- {k}' for k in KEY_FACTS] + ['']
+    if polish: o += ['## Study tools', ''] + [f'- {k}' for k in POLISH_TOOLS] + ['']
     o += ['## Start here: a beginner\u2019s primer', '']
     for t, p in data['primer']: o += [f'### {t}', '', p, '']
     o += ['## Choose your canon', '', data['canon_intro'], '']
@@ -214,7 +226,7 @@ def llms_full_txt(data, desc):
     return '\n'.join(o)
 
 # ---------------------------------------------------------------- apply to the built page
-def apply(s, staging_title, subtitle, desc):
+def apply(s, staging_title, subtitle, desc, polish=False):
     """Returns (new page text, {file name: text}). The caller decides where the files go."""
     data = build_data(s)
     m = re.findall(r'<script type="application/ld\+json">.*?</script>', s, re.S)
@@ -224,6 +236,6 @@ def apply(s, staging_title, subtitle, desc):
     assert s.count(old) == 1
     s = s.replace(old, '<svg aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke="#F7931A" stroke-width="1.5">')
     assert s.count('  </main>\n') == 1
-    s = s.replace('  </main>\n', '  </main>\n\n  <!-- Plain-text summary for crawlers that do not run JavaScript (generated by tools/seo_geo.py; never shown to visitors with JavaScript) -->\n' + noscript(data, staging_title, subtitle, desc), 1)
-    files = {'robots.txt': robots_txt(), 'llms.txt': llms_txt(data, desc), 'llms-full.txt': llms_full_txt(data, desc)}
+    s = s.replace('  </main>\n', '  </main>\n\n  <!-- Plain-text summary for crawlers that do not run JavaScript (generated by tools/seo_geo.py; never shown to visitors with JavaScript) -->\n' + noscript(data, staging_title, subtitle, desc, polish), 1)
+    files = {'robots.txt': robots_txt(), 'llms.txt': llms_txt(data, desc, polish), 'llms-full.txt': llms_full_txt(data, desc, polish)}
     return s, files, data

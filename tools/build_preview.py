@@ -147,6 +147,13 @@ tq_js += ('    // Key Word Studies pools: generated from tools/content_words_<er
 CSS = SRC('gd.css')
 rep('  </style>\n</head>', CSS + '  </style>\n</head>')
 
+# ---- Audit polish (2026-12-12, John [pt234u]-[pt235u] "Reconcile all high and medium level issues"): the 14 High and Medium copy/UX items of the
+# full-site audit (tools/audit_polish.py; no-JS summary + llms files in tools/seo_geo.py; staging narration in tools/audio_build_extra.py).
+# AUDIT_POLISH_LIVE = False: staging only; a --live build is unchanged (index.html, llms.txt and llms-full.txt have zero diff). Set True to include it in the live build
+# (a live release then also copies preview/audio/welcome-*.mp3, reference-*.mp3 and the manifest "sections" welcome/reference entries to audio/).
+# TTS_NO_AUDIT_POLISH=1: staging without it (tools/seo_geo_test.py compares staging against live).
+AUDIT_POLISH_LIVE = False
+AUDIT_POLISH = (AUDIT_POLISH_LIVE or not LIVE) and not os.environ.get('TTS_NO_AUDIT_POLISH')
 # ---- search engines (SEO): title, description, canonical, social cards, structured data, verification placeholder
 # Added here, in the build, so every rebuild of preview/index.html and index.html keeps them. archive/v2-index.html stays read only.
 SITE_URL = 'https://theologytimeline.com/'
@@ -462,6 +469,8 @@ WELCOME_INTRO_LIVE = True  # live release 2026-12-11, John approved [pt180u]
 if WELCOME_INTRO_LIVE or not LIVE:
     import html as _html
     from audio_build_extra import WELCOME_PARAS
+    if AUDIT_POLISH:
+        from audit_polish import WELCOME_PARAS_V2 as WELCOME_PARAS
     _intro = ('        <div id="startIntro" class="mt-4 space-y-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm leading-relaxed text-emerald-950">\n'
               + ''.join('          <p>' + _html.escape(p, quote=False) + '</p>\n' for p in WELCOME_PARAS)
               + '        </div>\n')
@@ -646,9 +655,11 @@ if (REFERENCE_HUB_LIVE or not LIVE) and (GLOSSARY_TAB_LIVE or not LIVE) and STUD
 # the repo root (https://theologytimeline.com/robots.txt, /llms.txt, /llms-full.txt). With False, only staging gets them.
 SEO_GEO_LIVE = True
 SEO_GEO_IN_BUILD = SEO_GEO_LIVE or not LIVE
+if AUDIT_POLISH:  # page copy first, so the no-JS summary and llms files below read the revised text
+    import audit_polish; audit_polish.apply_pre(rep)
 if SEO_GEO_IN_BUILD:
     import seo_geo
-    s, _seo_files, _seo_data = seo_geo.apply(s, SEO_TITLE, 'Free Chronological Bible Study · Creation to Revelation · Choose Your Canon', SEO_DESC)
+    s, _seo_files, _seo_data = seo_geo.apply(s, SEO_TITLE, 'Free Chronological Bible Study · Creation to Revelation · Choose Your Canon', SEO_DESC, polish=AUDIT_POLISH)
     for _name, _txt in _seo_files.items():
         _p = os.path.join(os.path.dirname(OUT), _name)
         open(_p, 'w', encoding='utf-8', newline='\n').write(_txt)
@@ -731,6 +742,8 @@ rep("      const last = state.lastExport ? ` Last backup: ${new Date(state.lastE
     "      const last = state.lastExport ? ` Last backup: ${new Date(state.lastExport).toLocaleString()}.` : '';\n      const synced = window.CTS_SYNC_SIGNED_IN === true;")
 rep('        el.innerHTML = `Progress saves automatically in this browser. Export a backup to move it to another device or browser.${last}`;',
     '        el.innerHTML = synced\n          ? `Progress saves automatically and syncs across your devices.${last}`\n          : `Progress saves automatically in this browser. Use <strong>Sync progress</strong> to keep it across devices, or export an offline backup anytime.${last}`;')
+if AUDIT_POLISH:
+    import audit_polish; audit_polish.apply_post(rep)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))

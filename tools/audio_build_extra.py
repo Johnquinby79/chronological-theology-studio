@@ -25,7 +25,9 @@ WELCOME_PARAS = (
     'Inside, you will find a chronological Timeline and Reading Plan with historical backdrop, in-site Scripture reading, and audio narration; '
     'Red Threads that trace five major biblical themes from beginning to end; and a Seminar Tutor featuring Key Word Studies in Hebrew, Aramaic, and Greek, '
     'balanced tradition perspectives, practice checks, and a Scripture-grounded Study Guide AI. Choose your canon and pace below to get started.')
-WELCOME = ' '.join(WELCOME_PARAS)
+# Staging narration (audit polish, 2026-12-12; AUDIT_POLISH_LIVE in tools/build_preview.py): the revised script is in tools/audit_polish.py. WELCOME_PARAS above stays the live text.
+from audit_polish import WELCOME_PARAS_V2
+WELCOME = ' '.join(WELCOME_PARAS_V2)
 EXTRACT = r"""const fs=require('fs');const s=fs.readFileSync(process.argv[1],'utf8');
 function grab(name){const i=s.indexOf(name);if(i<0)throw new Error(name);let j=i+name.length-1,d=0,k=j,q=null;
 for(;k<s.length;k++){const c=s[k];if(q){if(c==='\\'){k++;continue}if(c===q)q=null;continue}if(c==='"'||c==="'"||c==='\x60'){q=c;continue}
@@ -152,8 +154,8 @@ def build_segments(D):
     secs = {}
     secs['welcome'] = [('start', 'Welcome to the studio', [(say(WELCOME), None)])]
     # 5. Reference overview (2026-12-12, John [pt200u]): single source of truth REFERENCE_PARAS in tools/reference_hub.py
-    from reference_hub import REFERENCE_PARAS
-    secs['reference'] = [('overview', 'Reference overview', [(say(' '.join(REFERENCE_PARAS)), None)])]
+    from audit_polish import REFERENCE_PARAS_V2  # revised 2026-12-12 (audit polish); reference_hub.REFERENCE_PARAS stays the live text
+    secs['reference'] = [('overview', 'References & Tools overview', [(say(' '.join(REFERENCE_PARAS_V2)), None)])]
     W = []
     for eid, pool in D['words'].items():
         for w in pool:
