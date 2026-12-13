@@ -5,6 +5,13 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-12
 
+### 10:11 PM CST: STAGING: Kings & Prophets “Era 3/4/5 in the Timeline →” buttons removed (staging only)
+- **Change (John [pt231u] “This set of links should be removed. It takes the viewer away from the page…”):** the three amber pill buttons **Era 3 in the Timeline →**, **Era 4 in the Timeline →** and **Era 5 in the Timeline →**, and their now-empty `<div class="ref-eras">` wrapper, are removed from the top of the **Kings & Prophets** card in **5. References & Tools** on staging. The intro paragraph is now followed directly by the chart filter buttons (All / United Monarchy / Israel / Judah / Exile & Return).
+- **Source:** one line removed from `kings_html()` in `tools/reference_hub.py`; staging rebuilt with `python3 tools/build_preview.py`. The unused `.ref-era` styles and the click handler for `[data-ref-era]` are left in place (inert, nothing renders them now). No other Tab 5 card had “Era X in the Timeline →” buttons.
+- **Tests (local staging):** `tools/ui_test.py` passed (no errors), `tools/search_test.py` 158/158, `tools/canon_test.py` ALL PASS, `tools/study_ai_test.py` 91/91. A desktop/mobile check confirms 0 `.ref-era` buttons, 0 “Era X in the Timeline” text, all 5 filter buttons present, 51 chart rows, the Israel filter still works, and 0 console errors. No test expected the removed buttons.
+- **Files:** `tools/reference_hub.py`, rebuilt `preview/index.html`, `CHANGELOG.md`.
+- **Live (https://theologytimeline.com/):** untouched; `index.html` has zero diff.
+
 ### 09:50 PM CST: STAGING: Scripture Search across every canon + Tab 5 renamed "5. References & Tools" (staging only)
 - **Change (John [pt229u]–[pt230u] "option 1 ... make the tab name change to References & Tools"):** new **Scripture Search** (`tools/scripture_search.js` + `tools/scripture_search.css`, applied by `tools/build_preview.py` behind `SEARCH_LIVE = False`; `TTS_NO_SEARCH=1` builds staging without it). Option 1 placement: a **Search Scripture** button in a slim bar at the top of **1. Timeline & Reading Plan** (opens a focused dialog; **Ctrl/Cmd+K** opens it from any tab when not typing in a field; Escape, backdrop and Close all close it and return focus) and an embedded **Scripture Search** card at the top of Tab 5, right under its header (new jump pill **Scripture Search**). The header and tab bar have no search control.
 - **Tab 5 rename (staging):** the tab, its heading, jump-pill label, the 4. How to Use card, the era cross-reference label and the Study Guide AI prompt text now say **5. References & Tools**. The live tab stays "5. Glossary & Maps". The Brian & Emma Reference overview audio still says "Reference tab" (re-record when this goes live).

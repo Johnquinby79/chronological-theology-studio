@@ -139,7 +139,6 @@ def kings_html():
         '<p class="text-xs font-semibold uppercase tracking-wider text-amber-800">Reference · Eras 3–5</p>\n'
         '<h3 id="refKingsH" class="font-serif-display mt-1 text-xl font-semibold text-stone-900">Kings &amp; Prophets</h3>\n'
         '<p class="mt-1 max-w-3xl text-sm text-stone-600">The rulers of the united and divided kingdoms, how Scripture evaluates each reign (the “did right” / “did evil” verdicts of 1–2 Kings and 2 Chronicles), and the prophets active in their day. Open any reading on Bible Gateway (NLT).</p>\n'
-        '<div class="ref-eras mt-2">' + era_badge('era-3', '3') + era_badge('era-4', '4') + era_badge('era-5', '5') + '</div>\n'
         '<div class="ref-filter mt-3" role="group" aria-label="Filter the Kings &amp; Prophets chart">'
         + ''.join('<button type="button" class="ref-fbtn" data-ref-kf="' + k + '" aria-pressed="' + ('true' if k == 'all' else 'false') + '">' + E(l) + '</button>' for k, l in filt) + '</div>\n'
         '<p id="refKingsStatus" class="sr-only" role="status" aria-live="polite"></p>\n'
