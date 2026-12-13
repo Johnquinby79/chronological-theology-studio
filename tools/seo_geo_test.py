@@ -15,6 +15,7 @@ READER_LIVE = re.search(r'^READER_LIVE = (True|False)', open(os.path.join(TOOLS,
 READER_ON_PAGE = STAGING or READER_LIVE  # the in-site reader (2026-12-11; live since the live release, READER_LIVE = True) is a visible change by design
 GLOSSARY_TAB_LIVE = (re.search(r'^GLOSSARY_TAB_LIVE = (True|False)', open(os.path.join(TOOLS, 'build_preview.py'), encoding='utf-8').read(), re.M) or [None, 'True'])[1] == 'True'
 REFERENCE_HUB_LIVE = (re.search(r'^REFERENCE_HUB_LIVE = (True|False)', open(os.path.join(TOOLS, 'build_preview.py'), encoding='utf-8').read(), re.M) or [None, 'True'])[1] == 'True'
+AUDIT_POLISH_LIVE = (re.search(r'^AUDIT_POLISH_LIVE = (True|False)', open(os.path.join(TOOLS, 'build_preview.py'), encoding='utf-8').read(), re.M) or [None, 'True'])[1] == 'True'
 SYNC_LIVE = (re.search(r'^SYNC_LIVE = (True|False)', open(os.path.join(TOOLS, 'build_preview.py'), encoding='utf-8').read(), re.M) or [None, 'True'])[1] == 'True'
 SEARCH_LIVE = (re.search(r'^SEARCH_LIVE = (True|False)', open(os.path.join(TOOLS, 'build_preview.py'), encoding='utf-8').read(), re.M) or [None, 'True'])[1] == 'True'
 START_ORDER_LIVE = (re.search(r'^START_ORDER_LIVE = (True|False)', open(os.path.join(TOOLS, 'build_preview.py'), encoding='utf-8').read(), re.M) or [None, 'True'])[1] == 'True'
@@ -156,18 +157,18 @@ def local_checks():
     if SEO_GEO_LIVE:
         # live and staging differ only in the staging-only parts
         st = open(os.path.join(REPO, 'preview', 'index.html'), encoding='utf-8').read()
-        if (not READER_LIVE and ('READER_INDEX' in st or 'READER_BLOCKS' in st)) or not GLOSSARY_TAB_LIVE or not REFERENCE_HUB_LIVE or not START_ORDER_LIVE or not SYNC_LIVE or not SEARCH_LIVE:  # staging-only reader / Tab 5 / 5. Reference / Start Here order / Sync / Scripture Search: compare a staging build without them
+        if (not READER_LIVE and ('READER_INDEX' in st or 'READER_BLOCKS' in st)) or not GLOSSARY_TAB_LIVE or not REFERENCE_HUB_LIVE or not START_ORDER_LIVE or not SYNC_LIVE or not SEARCH_LIVE or not AUDIT_POLISH_LIVE:  # staging-only audit polish (AUDIT_POLISH_LIVE) /  reader / Tab 5 / 5. Reference / Start Here order / Sync / Scripture Search: compare a staging build without them
             t3 = tempfile.mkdtemp()
             # Tab 5 Glossary & Maps live but 5. Reference still staging-only: drop only the Reference hub (TTS_NO_REFERENCE); Tab 5 not live: drop Tab 5 (TTS_NO_GLOSSARY_TAB)
-            subprocess.run([sys.executable, os.path.join(TOOLS, 'build_preview.py'), '--out=' + t3 + '/index.html'], cwd=REPO, capture_output=True, text=True, env=dict(os.environ, **({'TTS_NO_READER': '1'} if not READER_LIVE else {}), **({'TTS_NO_GLOSSARY_TAB': '1'} if not GLOSSARY_TAB_LIVE else ({'TTS_NO_REFERENCE': '1'} if not REFERENCE_HUB_LIVE else {})), **({'TTS_NO_START_ORDER': '1'} if not START_ORDER_LIVE else {}), **({'TTS_NO_SYNC': '1'} if not SYNC_LIVE else {}), **({'TTS_NO_SEARCH': '1'} if not SEARCH_LIVE else {})))
+            subprocess.run([sys.executable, os.path.join(TOOLS, 'build_preview.py'), '--out=' + t3 + '/index.html'], cwd=REPO, capture_output=True, text=True, env=dict(os.environ, **({'TTS_NO_READER': '1'} if not READER_LIVE else {}), **({'TTS_NO_GLOSSARY_TAB': '1'} if not GLOSSARY_TAB_LIVE else ({'TTS_NO_REFERENCE': '1'} if not REFERENCE_HUB_LIVE else {})), **({'TTS_NO_START_ORDER': '1'} if not START_ORDER_LIVE else {}), **({'TTS_NO_SYNC': '1'} if not SYNC_LIVE else {}), **({'TTS_NO_SEARCH': '1'} if not SEARCH_LIVE else {}), **({'TTS_NO_AUDIT_POLISH': '1'} if not AUDIT_POLISH_LIVE else {})))
             st = open(t3 + '/index.html', encoding='utf-8').read()
         x = st.replace('<title>STAGING · ', '<title>', 1).replace('  <meta name="robots" content="noindex" />\n', '', 1)
         x = re.sub(r'  <(div|aside) class="gd-preview-banner".*?</\1>\n', '', x, count=1, flags=re.S)  # a <div> before the a11y fixes, an <aside> since
-        if GLOSSARY_TAB_LIVE and not REFERENCE_HUB_LIVE:  # the staging-only Reference overview audio is in preview/audio/manifest.json, so the baked audio cache-buster AU_VER differs by design
+        if (GLOSSARY_TAB_LIVE and not REFERENCE_HUB_LIVE) or not AUDIT_POLISH_LIVE:  # the staging-only Reference overview audio (and, with AUDIT_POLISH_LIVE = False, the re-recorded welcome/reference audio) is in preview/audio/manifest.json, so the baked audio cache-buster AU_VER differs by design
             _au = lambda h: re.sub(r"const AU_VER = '[0-9a-f]+';", "const AU_VER = '<manifest hash>';", h)
             x, live_cmp = _au(x), _au(live)
         else: live_cmp = live
-        rec('live and staging pages differ only by the title prefix, noindex tag and staging banner' + (' (and the staging-only Reference audio cache-buster AU_VER)' if GLOSSARY_TAB_LIVE and not REFERENCE_HUB_LIVE else ''), x == live_cmp, (len(x), len(live_cmp)))
+        rec('live and staging pages differ only by the title prefix, noindex tag and staging banner' + (' (and the staging-only audio cache-buster AU_VER)' if (GLOSSARY_TAB_LIVE and not REFERENCE_HUB_LIVE) or not AUDIT_POLISH_LIVE else ''), x == live_cmp, (len(x), len(live_cmp)))
     if SEO_GEO_LIVE and READER_LIVE:
         # the reader and the mobile fix change no SEO/GEO output: JSON-LD @graph, <noscript> summary, head tags and the three text files equal a live build without them
         t4 = tempfile.mkdtemp()
