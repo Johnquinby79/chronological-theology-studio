@@ -172,9 +172,9 @@ CHAPTER_SWIPE = (CHAPTER_SWIPE_LIVE or not LIVE) and not os.environ.get('TTS_NO_
 # ---- Reader space-savers (2026-12-13, John [t244u]-[t245u]): tools/reader_slim.js + .css. In the reader: (1) the black chapter-audio player is collapsed behind a "Listen" pill in the
 # title row (open/closed remembered in localStorage tts-reader-listen-v1); (2) the passage tabs and the chapter pills become ONE horizontally scrolling pill row; (3) the header folds to one slim
 # bar (current chapter, Listen pill, close) while the reading area is scrolled down and unfolds on scroll up / at the top. Badges, expect line, swipe hint and footer are unchanged.
-# READER_SLIM_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
+# READER_SLIM_LIVE = True since the 2026-12-13 live release (was False: staging only). Set True to include it in the live build.
 # TTS_NO_READER_SLIM=1: staging without it (tools/seo_geo_test.py compares staging against live).
-READER_SLIM_LIVE = False
+READER_SLIM_LIVE = True  # live release 2026-12-13, John approved [t246u]
 READER_SLIM = (READER_SLIM_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER_SLIM') and not os.environ.get('TTS_NO_READER')
 # ---- search engines (SEO): title, description, canonical, social cards, structured data, verification placeholder
 # Added here, in the build, so every rebuild of preview/index.html and index.html keeps them. archive/v2-index.html stays read only.

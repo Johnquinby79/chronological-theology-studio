@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-# Reader space-savers test (staging only while READER_SLIM_LIVE = False). Usage: python3 tools/reader_slim_test.py <page URL, e.g. https://theologytimeline.com/preview/ or https://theologytimeline.com/>
+# Reader space-savers test (live and staging since the live release; was staging only while READER_SLIM_LIVE = False). Usage: python3 tools/reader_slim_test.py <page URL, e.g. https://theologytimeline.com/preview/ or https://theologytimeline.com/>
 # John [t244u]-[t245u]: (1) the black chapter-audio player is collapsed by default behind a "Listen" pill in the title row (open/closed remembered; audio still follows the chapter);
 # (2) passage tabs + chapter pills are ONE horizontally scrolling pill row (check marks, current highlight, active pill scrolled into view; single- and multi-passage blocks);
 # (3) the header folds to one slim bar (current chapter, Listen pill, close) when the reading area scrolls down and unfolds on scroll up / at the top, with no layout jump or
 # oscillation, and scrolling never completes anything. Covered: e3-6 (2 Samuel 16-18 + Psalms 5, 25, 41, 69) at 390x844 with real touch, Genesis 1-11 (single passage), Job (42 pills),
-# the plain reader (Scripture Search "Read here", one-chapter block), desktop 1440x900, 360x800 overflow, axe, 0 console errors, and the live page left without the feature.
+# the plain reader (Scripture Search "Read here", one-chapter block), desktop 1440x900, 360x800 overflow, axe, 0 console errors, and the live page carrying the feature once READER_SLIM_LIVE = True.
 import asyncio, os, sys, re, json, subprocess
 from playwright.async_api import async_playwright
 URL = next(a for a in sys.argv[1:] if a.startswith('http'))
@@ -337,7 +337,10 @@ async def main():
         if root.startswith('http://127.0.0.1') or root.startswith('http://localhost'):
             st = subprocess.run(['git', 'diff', '--stat', '--', 'index.html'], cwd=REPO, capture_output=True, text=True).stdout.strip()
             lv = subprocess.run(['git', 'show', 'HEAD:index.html'], cwd=REPO, capture_output=True, text=True).stdout
-            rec('local: live index.html has zero diff and carries no reader_slim code (READER_SLIM_LIVE = %s)' % SLIM_LIVE, st == '' and (SLIM_LIVE or ('readerSlim' not in lv and 'rs-fold' not in lv)), st)
+            if SLIM_LIVE:  # live release: the committed live page carries the reader space-savers
+                rec('local: live index.html carries the reader space-savers and matches the committed index.html', 'readerSlim' in lv and 'rs-fold' in lv and open(os.path.join(REPO, 'index.html'), encoding='utf-8').read() == lv and st == '', st)
+            else:
+                rec('local: live index.html has zero diff and carries no reader_slim code (READER_SLIM_LIVE = %s)' % SLIM_LIVE, st == '' and (SLIM_LIVE or ('readerSlim' not in lv and 'rs-fold' not in lv)), st)
             out = subprocess.run([sys.executable, 'tools/build_preview.py', '--live', '--out=/tmp/slim_live_check.html'], cwd=REPO, capture_output=True, text=True)
             rec('local: a --live rebuild is byte-identical to the committed index.html', out.returncode == 0 and open('/tmp/slim_live_check.html', encoding='utf-8').read() == open(os.path.join(REPO, 'index.html'), encoding='utf-8').read(), out.stderr[-200:])
         r = await ctx.request.get(root + '/'); body = await r.text()
