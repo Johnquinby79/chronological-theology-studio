@@ -201,15 +201,15 @@
           '<form id="ctsSyncForm" novalidate><label for="ctsSyncEmail" class="cts-sync-label">Email address</label>' +
           '<input id="ctsSyncEmail" class="cts-sync-input" type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required aria-describedby="ctsSyncStatus">' +
           '<label class="cts-sync-check"><input type="checkbox" id="ctsSyncOptOut"> <span>Send occasional Theology Timeline Studio updates (optional)</span></label>' +
-          '<button type="submit" class="cts-sync-primary" id="ctsSyncSend">Send sign-in link</button></form>' +
-          '<p class="cts-sync-privacy">Your email is used only to sign you in and sync your progress. We never sell or share it, and any personal Groq key stays only in this browser.</p></div>' +
+          '<div class="cts-sync-actions"><button type="submit" class="cts-sync-primary" id="ctsSyncSend">Send sign-in link</button><button type="button" class="cts-sync-secondary" id="ctsSyncNotNow" hidden>Not now</button></div></form>' +
+          '<p id="ctsSyncPrivacy" class="cts-sync-privacy">Your email is used only to sign you in and sync your progress. We never sell or share it, and any personal Groq key stays only in this browser.</p></div>' +
           '<div id="ctsSyncIn" hidden><p id="ctsSyncDescIn" class="cts-sync-p">Signed in as <strong id="ctsSyncWho"></strong>. Your reading progress, reader position, canon, and audio preferences sync automatically.</p>' +
           '<label class="cts-sync-check"><input type="checkbox" id="ctsSyncOptIn"> <span>Send occasional Theology Timeline Studio updates (optional)</span></label>' +
           '<div class="cts-sync-row"><button type="button" class="cts-sync-primary" id="ctsSyncNow">Sync now</button><button type="button" class="cts-sync-secondary" id="ctsSyncSignOut">Sign out</button></div>' +
           '<p class="cts-sync-privacy">Signing out stops syncing on this device; your progress stays in this browser.</p></div>' +
           '<p id="ctsSyncStatus" class="cts-sync-status" role="status" aria-live="polite"></p></div>';
         document.body.appendChild(overlay);
-        ['ctsSyncOut', 'ctsSyncIn', 'ctsSyncWho', 'ctsSyncStatus', 'ctsSyncEmail', 'ctsSyncOptOut', 'ctsSyncOptIn', 'ctsSyncSend', 'ctsSyncNow', 'ctsSyncSignOut', 'ctsSyncForm'].forEach(function (id) { els[id] = document.getElementById(id); });
+        ['ctsSyncTitle', 'ctsSyncDescOut', 'ctsSyncNotNow', 'ctsSyncPrivacy', 'ctsSyncOut', 'ctsSyncIn', 'ctsSyncWho', 'ctsSyncStatus', 'ctsSyncEmail', 'ctsSyncOptOut', 'ctsSyncOptIn', 'ctsSyncSend', 'ctsSyncNow', 'ctsSyncSignOut', 'ctsSyncForm'].forEach(function (id) { els[id] = document.getElementById(id); });
         els.dialog = overlay.firstChild;
         overlay.querySelector('.cts-sync-x').addEventListener('click', close);
         overlay.addEventListener('mousedown', function (e) { if (e.target === overlay) close(); });
@@ -222,6 +222,8 @@
           else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
         });
         els.ctsSyncForm.addEventListener('submit', sendLink);
+        els.ctsSyncNotNow.addEventListener('click', close);
+        els.dialog.setAttribute('tabindex', '-1');
         els.ctsSyncNow.addEventListener('click', function () { syncNow(false); });
         els.ctsSyncSignOut.addEventListener('click', async function () {
           try { if (sb) await sb.auth.signOut({ scope: 'local' }); } catch (e) { /* offline: the local session is cleared anyway */ }
@@ -240,6 +242,7 @@
           await loadSb();
           var r = await sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true, data: { updates_opt_in: !!els.ctsSyncOptOut.checked } } });
           if (r.error) throw r.error;
+          promptMarkUsed();
           setStatus('sent', 'Check your inbox at ' + email + ' and tap the sign-in link on this or any device. You can close this window.');
         } catch (err) {
           setStatus('formerr', 'The sign-in link couldn’t be sent (' + ((err && err.message) || 'network error') + '). Please try again in a few minutes.');
@@ -249,10 +252,25 @@
         var on = !!user;
         document.querySelectorAll('[data-cts-sync]').forEach(function (b) {
           b.classList.toggle('is-on', on);
-          if (b.id === 'ctsSyncBtn') b.setAttribute('aria-label', on ? 'Sync progress across devices: signed in' : 'Sync progress across devices');
+          if (b.id === 'ctsSyncBtn2') {
+            b.setAttribute('aria-label', on ? 'Synced: sync progress across devices, signed in' : 'Sync progress across devices');
+            var dot = b.querySelector('.cts-sync-dot');
+            b.textContent = ''; b.appendChild(document.createTextNode(on ? 'Synced' : 'Sync progress')); if (dot) b.appendChild(dot);
+          }
+          if (b.id === 'ctsSyncStartLink') {
+            b.textContent = '';
+            if (on) { var d = document.createElement('span'); d.className = 'cts-sync-dot'; d.setAttribute('aria-hidden', 'true'); b.appendChild(d); }
+            b.appendChild(document.createTextNode(on ? 'Progress synced' : 'Returning reader? Sync your progress'));
+          }
         });
         if (!overlay) return;
         els.ctsSyncOut.hidden = on; els.ctsSyncIn.hidden = !on;
+        var ap = autoMode && !on;
+        els.dialog.classList.toggle('is-prompt', ap);
+        els.ctsSyncTitle.textContent = ap ? AUTO_TITLE : 'Sync across devices';
+        els.ctsSyncDescOut.textContent = ap ? AUTO_BODY : MANUAL_BODY;
+        els.ctsSyncPrivacy.textContent = ap ? AUTO_PRIVACY : MANUAL_PRIVACY;
+        els.ctsSyncNotNow.hidden = !ap;
         els.dialog.setAttribute('aria-describedby', on ? 'ctsSyncDescIn' : 'ctsSyncDescOut');
         if (on) { els.ctsSyncWho.textContent = user.email || 'your account'; els.ctsSyncOptIn.checked = pendingOptIn !== null ? pendingOptIn : optIn; els.ctsSyncNow.disabled = busy; }
         var t = hashError || statusText();
@@ -260,6 +278,7 @@
         els.ctsSyncStatus.className = 'cts-sync-status' + ((statusKind === 'error' || statusKind === 'offline' || hashError || (statusKind === 'formerr' && /valid|couldn|offline/.test(statusMsg))) ? ' is-warn' : (statusKind === 'ok' || statusKind === 'sent' ? ' is-ok' : ''));
       }
       function open(e) {
+        autoMode = false; pendingShow = false; promptMarkUsed();
         trigger = (e && e.currentTarget) || document.activeElement;
         if (!overlay) build();
         overlay.hidden = false; document.documentElement.classList.add('cts-sync-lock');
@@ -270,11 +289,118 @@
       }
       function close() {
         if (!overlay || overlay.hidden) return;
+        if (autoMode) { autoMode = false; if (!user) promptDismiss(); }
         overlay.hidden = true; document.documentElement.classList.remove('cts-sync-lock'); hashError = '';
         if (trigger && typeof trigger.focus === 'function') trigger.focus();
       }
 
+      // ---- Sync prompt (automatic nudge; John [t223u]-[t224u]): benefit-first dialog once the visitor has engaged with reading on Tab 1.
+      // Visit cadence in localStorage tts_sync_prompt_state { visits, dismissals, lastPromptVisit, used }: visit 1 eligible, visit 2 skipped,
+      // visit 3 (visits >= 3) eligible once more if dismissed once; after a 2nd dismissal it never auto-prompts again on this browser.
+      // Never auto-prompts when signed in or after the visitor opened / submitted Sync manually. Triggers: a reading block status button,
+      // closing the Read here reader, or 20 s after the first lesson/era/block interaction on Tab 1; deferred while the reader is open,
+      // while any <audio> plays, or while another tab is showing.
+      var PROMPT_KEY = 'tts_sync_prompt_state', VISIT_FLAG = 'tts_sync_visit_counted', SHOWN_FLAG = 'tts_sync_prompt_shown', ENGAGE_MS = 20000;
+      var AUTO_TITLE = 'Save your reading progress across devices';
+      var AUTO_BODY = 'You\u2019re making real progress\u2014want to keep your place across your phone, tablet, and computer? Sign in with a free 1-click email link (no password needed) so your completed readings, reader position, canon, and audio preferences stay synced automatically.';
+      var AUTO_PRIVACY = 'Your email is used only to send your sign-in link and sync your progress\u2014never sold or shared. Any personal Groq key stays strictly in this browser.';
+      var MANUAL_BODY = 'Sign in with a 1-click email link\u2014no password needed\u2014to keep your reading progress, reader position, canon, and audio preferences synced across all your devices.';
+      var MANUAL_PRIVACY = 'Your email is used only to sign you in and sync your progress. We never sell or share it, and any personal Groq key stays only in this browser.';
+      var autoMode = false, pendingShow = false, engageTimer = 0, engageArmed = false, readerWasOpen = false, promptReady = false, playing = [];
+      function pstate() { var s = readJSON(PROMPT_KEY); if (!s || typeof s !== 'object') s = {}; return { visits: +s.visits || 0, dismissals: +s.dismissals || 0, lastPromptVisit: +s.lastPromptVisit || 0, used: !!s.used }; }
+      function psave(s) { rawSet(PROMPT_KEY, JSON.stringify(s)); }
+      function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+      function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+      function promptMarkUsed() { if (!promptReady) return; var s = pstate(); if (!s.used) { s.used = true; psave(s); } }
+      function promptDismiss() { var s = pstate(); s.dismissals += 1; s.lastPromptVisit = s.visits; psave(s); }
+      function promptSignedIn() { return !!user || !!rawGet(SB_STORE); }
+      function promptEligible() {
+        var s = pstate();
+        if (promptSignedIn() || s.used || s.dismissals >= 2) return false;
+        if (ssGet(SHOWN_FLAG) === '1') return false;
+        if (s.visits === 1) return s.dismissals === 0;
+        if (s.visits === 2) return false;
+        return s.visits >= 3 && (s.dismissals === 1 || (s.dismissals === 0 && s.lastPromptVisit === 0));
+      }
+      function onTimeline() { var v = document.getElementById('view-timeline'); return !!(v && !v.classList.contains('hidden')); }
+      function readerOpen() { return !!document.querySelector('.rdr-overlay') || document.documentElement.classList.contains('rdr-lock'); }
+      function audioBusy() {
+        playing = playing.filter(function (a) { return !a.paused && !a.ended; });
+        if (playing.length) return true;
+        var all = document.querySelectorAll('audio');
+        for (var i = 0; i < all.length; i++) if (!all[i].paused && !all[i].ended) return true;
+        return false;
+      }
+      function otherDialogOpen() { return !!document.querySelector('[aria-modal="true"]:not(.cts-sync-dialog):not(.rdr-panel)'); }
+      function promptTryShow() {
+        if (!pendingShow || !promptReady) return;
+        if (!promptEligible()) { pendingShow = false; return; }
+        if (!onTimeline() || readerOpen() || audioBusy() || otherDialogOpen()) return;
+        if (overlay && !overlay.hidden) return;
+        pendingShow = false;
+        openPrompt();
+      }
+      function promptArm(why) { if (!promptEligible()) return; pendingShow = true; setTimeout(promptTryShow, why === 'reader' ? 60 : 250); }
+      function promptEngage() {
+        if (engageArmed || !promptEligible() || !onTimeline()) return;
+        engageArmed = true;
+        engageTimer = setTimeout(function () { promptArm('timer'); }, ENGAGE_MS);
+      }
+      function openPrompt() {
+        if (!overlay) build();
+        trigger = document.activeElement && document.activeElement !== document.body ? document.activeElement : document.getElementById('ctsSyncBtn');
+        autoMode = true;
+        ssSet(SHOWN_FLAG, '1');
+        if (statusKind === 'formerr' || statusKind === 'sent') setStatus('', '');
+        overlay.hidden = false; document.documentElement.classList.add('cts-sync-lock');
+        render();
+        setTimeout(function () { els.dialog.focus(); }, 0);
+        loadSb().then(function () { if (user && autoMode) { autoMode = false; close(); } }).catch(function () { /* offline: the prompt still explains Sync */ });
+      }
+      function promptInit() {
+        var s = pstate();
+        if (ssGet(VISIT_FLAG) !== '1') { s.visits += 1; psave(s); ssSet(VISIT_FLAG, '1'); }
+        promptReady = true;
+        document.addEventListener('click', function (e) {
+          var t = e.target; if (!t || !t.closest) return;
+          if (t.closest('.cts-sync-overlay') || t.closest('[data-cts-sync]')) return;
+          if (t.closest('.rdr-overlay')) return;
+          if (!onTimeline()) return;
+          var st = t.closest('.status-btn');
+          if (st) { if (st.getAttribute('data-status') !== 'upcoming') promptArm('status'); else promptEngage(); return; }
+          if (t.closest('#view-timeline')) promptEngage();
+        }, true);
+        document.addEventListener('play', function (e) { if (e.target && e.target.tagName === 'AUDIO' && playing.indexOf(e.target) < 0) playing.push(e.target); }, true);
+        ['pause', 'ended'].forEach(function (ev) { document.addEventListener(ev, function (e) { if (e.target && e.target.tagName === 'AUDIO') { playing = playing.filter(function (a) { return a !== e.target; }); setTimeout(promptTryShow, 300); } }, true); });
+        var mo = new MutationObserver(function () {
+          var open = readerOpen();
+          if (readerWasOpen && !open) promptArm('reader');
+          readerWasOpen = open;
+          if (!open) promptTryShow();
+        });
+        mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+        mo.observe(document.body, { childList: true, subtree: false });
+        var tv = document.getElementById('view-timeline');
+        if (tv) new MutationObserver(function () { promptTryShow(); }).observe(tv, { attributes: true, attributeFilter: ['class'] });
+        readerWasOpen = readerOpen();
+      }
+
+      // Placement (John [t225u]-[t226u]): no Sync button in the header; the prominent "Sync progress" pill lives on the Tab 1 Progress Card
+      // (the former "Sync across devices" button), plus a quiet "Returning reader? Sync your progress" link under "Begin with Era 1" on Start Here.
+      function placeButtons() {
+        var hb = document.getElementById('ctsSyncBtn'); if (hb) hb.remove();
+        var b2 = document.getElementById('ctsSyncBtn2');
+        if (b2) { b2.className = 'cts-sync-btn2 cts-sync-pill'; }
+        var begin = document.querySelector('#view-start .canon-begin');
+        if (begin && !document.getElementById('ctsSyncStartLink')) {
+          var p = document.createElement('p'); p.className = 'cts-sync-start';
+          var a = document.createElement('button'); a.type = 'button'; a.id = 'ctsSyncStartLink'; a.className = 'cts-sync-link';
+          a.setAttribute('data-cts-sync', ''); a.setAttribute('aria-haspopup', 'dialog');
+          p.appendChild(a); begin.appendChild(p);
+        }
+      }
       function init() {
+        placeButtons();
         document.querySelectorAll('[data-cts-sync]').forEach(function (b) { b.addEventListener('click', open); });
         var h = location.hash || '';
         if (/error_description=/.test(h)) {
@@ -288,6 +414,7 @@
         window.addEventListener('offline', function () { if (user) setStatus('offline'); });
         document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && user && Date.now() - lastPull > 30000) syncNow(false); });
         render();
+        try { promptInit(); } catch (e) { /* the prompt is optional */ }
       }
       try { init(); } catch (e) { /* sync is optional: never break the page */ }
     })();

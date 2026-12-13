@@ -35,3 +35,16 @@
     .cts-sync-status.is-ok { color: #166534; }
     .cts-sync-status.is-warn { color: #9f1239; }
     @media (max-width: 480px) { .cts-sync-overlay { padding-top: 1rem; } .cts-sync-dialog { padding: 1rem; } }
+    /* Placement (John [t225u]-[t226u]): prominent "Sync progress" pill on the Tab 1 Progress Card; quiet returning-reader link on Start Here */
+    .cts-sync-pill { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 34px; padding: 0.35rem 0.95rem; border-radius: 9999px; border: 1.5px solid #b45309; background: #fff7ed; color: #7c2d12; font-size: 0.8rem; font-weight: 700; line-height: 1; cursor: pointer; white-space: nowrap; box-shadow: 0 0 0 2px rgba(247,147,26,0.15); transition: background-color 0.15s; }
+    .cts-sync-pill:hover { background: #ffedd5; }
+    .cts-sync-pill.is-on { border-color: #15803d; background: #f0fdf4; color: #14532d; box-shadow: none; }
+    .cts-sync-pill .cts-sync-dot { background: #16a34a; }
+    .cts-sync-start { margin: 0.6rem 0 0; font-size: 0.82rem; line-height: 1.4; }
+    .cts-sync-link { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0; border: 0; background: none; color: #57534e; font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .cts-sync-link:hover { color: #1c1917; }
+    .cts-sync-link .cts-sync-dot { display: inline-block; background: #16a34a; }
+    .cts-sync-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    #ctsSyncForm .cts-sync-actions .cts-sync-primary { width: auto; flex: 1 1 10rem; }
+    .cts-sync-actions .cts-sync-secondary { flex: 1 1 6rem; }
+    .cts-sync-dialog.is-prompt { border-top: 4px solid #F7931A; }
