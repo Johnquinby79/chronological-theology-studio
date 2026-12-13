@@ -879,6 +879,42 @@
     }
    }
   },
+  "reference": {
+   "brian": {
+    "files": {
+     "audio/reference-brian.mp3": {
+      "duration": 43.152,
+      "bytes": 345408
+     }
+    },
+    "segments": {
+     "overview": {
+      "file": "audio/reference-brian.mp3",
+      "title": "Reference overview",
+      "start": 0.0,
+      "end": 43.104,
+      "duration": 43.104
+     }
+    }
+   },
+   "emma": {
+    "files": {
+     "audio/reference-emma.mp3": {
+      "duration": 43.152,
+      "bytes": 345408
+     }
+    },
+    "segments": {
+     "overview": {
+      "file": "audio/reference-emma.mp3",
+      "title": "Reference overview",
+      "start": 0.0,
+      "end": 43.104,
+      "duration": 43.104
+     }
+    }
+   }
+  },
   "words": {
    "brian": {
     "files": {
