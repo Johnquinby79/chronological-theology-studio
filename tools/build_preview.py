@@ -169,6 +169,13 @@ FUNNEL_STREAMLINE = (FUNNEL_STREAMLINE_LIVE or not LIVE) and not os.environ.get(
 # TTS_NO_CHAPTER_SWIPE=1: staging without it (tools/seo_geo_test.py compares staging against live).
 CHAPTER_SWIPE_LIVE = True  # live release 2026-12-13, John approved [t245u]
 CHAPTER_SWIPE = (CHAPTER_SWIPE_LIVE or not LIVE) and not os.environ.get('TTS_NO_CHAPTER_SWIPE') and not os.environ.get('TTS_NO_READER')
+# ---- Reader space-savers (2026-12-13, John [t244u]-[t245u]): tools/reader_slim.js + .css. In the reader: (1) the black chapter-audio player is collapsed behind a "Listen" pill in the
+# title row (open/closed remembered in localStorage tts-reader-listen-v1); (2) the passage tabs and the chapter pills become ONE horizontally scrolling pill row; (3) the header folds to one slim
+# bar (current chapter, Listen pill, close) while the reading area is scrolled down and unfolds on scroll up / at the top. Badges, expect line, swipe hint and footer are unchanged.
+# READER_SLIM_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
+# TTS_NO_READER_SLIM=1: staging without it (tools/seo_geo_test.py compares staging against live).
+READER_SLIM_LIVE = False
+READER_SLIM = (READER_SLIM_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER_SLIM') and not os.environ.get('TTS_NO_READER')
 # ---- search engines (SEO): title, description, canonical, social cards, structured data, verification placeholder
 # Added here, in the build, so every rebuild of preview/index.html and index.html keeps them. archive/v2-index.html stays read only.
 SITE_URL = 'https://theologytimeline.com/'
@@ -770,6 +777,11 @@ if CHAPTER_SWIPE:  # after everything else: only appends CSS/JS and lets Sync me
         rep("        return Object.assign({}, further, { done: done, frac: frac });\n",
             "        var cd = {}; [x.chDone, y.chDone].forEach(function (o) { if (o && typeof o === 'object') Object.keys(o).forEach(function (k) { if (Array.isArray(o[k])) cd[k] = (cd[k] || []).concat(o[k]).filter(function (c, j, a) { return Number.isInteger(c) && a.indexOf(c) === j; }).sort(function (a, b) { return a - b; }); }); });\n"
             "        var out = Object.assign({}, further, { done: done, frac: frac }); if (Object.keys(cd).length) out.chDone = cd; return out;\n")
+if READER_SLIM:  # after the chapter swipe: it wraps the swipe's open/close hooks and moves the swipe's pills and hint
+    _css_anchor2 = '  </style>\n  <script>function ttsMotion()'
+    rep(_css_anchor2, SRC('reader_slim.css') + _css_anchor2)
+    _end4 = '  </' + 'script>\n</body>'
+    rep(_end4, SRC('reader_slim.js') + _end4)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))
