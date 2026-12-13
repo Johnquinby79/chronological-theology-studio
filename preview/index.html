@@ -1142,57 +1142,44 @@
       .fn-hero .canon-begin { margin-top: 0.55rem; }
       .fn-hero .canon-begin .tts-cta-btn { margin-top: 0.4rem; }
     }
-    /* Chapter-check prototypes (tools/chapter_check_proto.css; staging only until CHAPTER_CHECK_PROTO_LIVE = True) */
-    .gd-preview-banner .ccp-banner-row { display: block; margin-top: 4px; font-weight: 600; }
-    .gd-preview-banner .ccp-banner-row a { margin-left: 8px; }
-    .ccp-proto { margin: 0.45rem 0 0; padding: 0.3rem 0.6rem; border: 1px solid #f59e0b; border-radius: 0.5rem; background: #fef3c7; color: #78350f; font-size: 0.74rem; font-weight: 700; line-height: 1.35; }
-    .rdr-pill.ccp-done::before { content: '✓ '; font-weight: 800; color: #047857; }
+    /* Chapter swipe (tools/chapter_swipe.css; staging only until CHAPTER_SWIPE_LIVE = True): one chapter/psalm per screen in every multi-chapter reading block */
+    .rdr-pill.csw-done::before { content: '✓ '; font-weight: 800; color: #047857; }
     .rdr-foot { position: relative; }
-    .ccp-toast { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, 6px); margin-bottom: 0.5rem; max-width: calc(100% - 2rem); padding: 0.45rem 0.9rem; border-radius: 9999px; background: #1c1917; color: #fff; font-size: 0.85rem; font-weight: 700; line-height: 1.3; text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease; z-index: 3; }
-    .ccp-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
-    .ccp-toast.ccp-ok { background: #064e3b; }
-    /* Option B: manual check bar at the end of each chapter / psalm */
-    .ccp-bar { margin: 0.5rem 0 1rem; }
-    .ccp-check { display: flex; align-items: center; gap: 0.7rem; width: 100%; min-height: 3.1rem; padding: 0.55rem 0.9rem; border: 2px solid #57534e; border-radius: 0.8rem; background: #fff; color: #1c1917; font: inherit; font-size: 0.95rem; font-weight: 700; text-align: left; cursor: pointer; }
-    .ccp-check:hover { background: #fff7ed; border-color: #1c1917; }
-    .ccp-box { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border: 2px solid #57534e; border-radius: 0.4rem; background: #fff; color: #fff; font-size: 1.05rem; font-weight: 800; line-height: 1; }
-    .ccp-check-t { flex: 1 1 auto; min-width: 0; }
-    .ccp-undo { flex: none; font-size: 0.75rem; font-weight: 600; color: #ecfdf5; }
-    .ccp-undo[hidden] { display: none; }
-    .ccp-check.is-on { background: #047857; border-color: #047857; color: #fff; }
-    .ccp-check.is-on:hover { background: #065f46; border-color: #065f46; }
-    .ccp-check.is-on .ccp-box { background: #fff; border-color: #fff; color: #047857; }
-    /* Option A: one chapter at a time, swipe to complete */
-    .ccp-hidden { display: none !important; }
-    .ccp-a .rdr-body { touch-action: pan-y; overflow-x: hidden; }
-    .ccp-a .rdr-ch { transition: transform 0.18s ease; }
-    .ccp-a .rdr-ch.ccp-drag { transition: none; }
-    .ccp-a .rdr-ch.ccp-in-fwd { animation: ccp-in-fwd 0.24s ease-out; }
-    .ccp-a .rdr-ch.ccp-in-back { animation: ccp-in-back 0.24s ease-out; }
-    @keyframes ccp-in-fwd { from { transform: translateX(36px); opacity: 0; } to { transform: none; opacity: 1; } }
-    @keyframes ccp-in-back { from { transform: translateX(-36px); opacity: 0; } to { transform: none; opacity: 1; } }
-    .ccp-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 0.4rem; }
-    .ccp-prev, .ccp-next { min-height: 2.8rem; padding: 0.45rem 0.9rem; border-radius: 0.75rem; font: inherit; font-size: 0.875rem; font-weight: 700; cursor: pointer; }
-    .ccp-prev { flex: 0 1 auto; border: 2px solid #57534e; background: #fff; color: #1c1917; }
-    .ccp-prev:disabled { opacity: 0.45; cursor: default; }
-    .ccp-next { flex: 1 1 11rem; border: 1px solid #F7931A; background: #F7931A; color: #1c1917; }
-    .ccp-next:hover { background: #e8850d; border-color: #e8850d; }
-    .ccp-keys { margin: 0 0 1rem; font-size: 0.74rem; line-height: 1.4; color: #57534e; }
-    .ccp-hint { position: absolute; top: 50%; z-index: 4; max-width: 70%; padding: 0.5rem 0.8rem; border-radius: 0.8rem; background: #1c1917; color: #fde68a; font-size: 0.85rem; font-weight: 700; line-height: 1.25; opacity: 0; pointer-events: none; transform: translateY(-50%); transition: opacity 0.12s ease, background 0.12s ease; }
-    .ccp-hint-l { left: 0.5rem; }
-    .ccp-hint-r { right: 0.5rem; }
-    .ccp-hint.is-on { opacity: 0.85; }
-    .ccp-hint.is-ready { opacity: 1; background: #047857; color: #fff; }
+    .csw-hint { margin: 0.4rem 0 0; font-size: 0.74rem; line-height: 1.35; color: #57534e; }
+    .csw-h-touch { display: none; }
+    @media (hover: none), (pointer: coarse) { .csw-h-touch { display: inline; } .csw-h-key { display: none; } }
+    .csw-toast { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, 6px); margin-bottom: 0.5rem; max-width: calc(100% - 2rem); padding: 0.45rem 0.9rem; border-radius: 9999px; background: #1c1917; color: #fff; font-size: 0.85rem; font-weight: 700; line-height: 1.3; text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease; z-index: 3; }
+    .csw-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+    .csw-toast.csw-ok { background: #064e3b; }
+    .csw-hidden { display: none !important; }
+    .csw-on .rdr-body { touch-action: pan-y; overflow-x: hidden; }
+    .csw-on .rdr-ch { transition: transform 0.18s ease; }
+    .csw-on .rdr-ch.csw-drag { transition: none; }
+    .csw-on .rdr-ch.csw-in-fwd { animation: csw-in-fwd 0.24s ease-out; }
+    .csw-on .rdr-ch.csw-in-back { animation: csw-in-back 0.24s ease-out; }
+    @keyframes csw-in-fwd { from { transform: translateX(36px); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes csw-in-back { from { transform: translateX(-36px); opacity: 0; } to { transform: none; opacity: 1; } }
+    .csw-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 1rem; }
+    .csw-prev, .csw-next { min-height: 2.8rem; padding: 0.45rem 0.9rem; border-radius: 0.75rem; font: inherit; font-size: 0.875rem; font-weight: 700; cursor: pointer; }
+    .csw-prev { flex: 0 1 auto; border: 2px solid #57534e; background: #fff; color: #1c1917; }
+    .csw-prev:disabled { opacity: 0.45; cursor: default; }
+    .csw-next { flex: 1 1 11rem; border: 1px solid #F7931A; background: #F7931A; color: #1c1917; }
+    .csw-next:hover { background: #e8850d; border-color: #e8850d; }
+    .csw-edge { position: absolute; top: 50%; z-index: 4; max-width: 70%; padding: 0.5rem 0.8rem; border-radius: 0.8rem; background: #1c1917; color: #fde68a; font-size: 0.85rem; font-weight: 700; line-height: 1.25; opacity: 0; pointer-events: none; transform: translateY(-50%); transition: opacity 0.12s ease, background 0.12s ease; }
+    .csw-edge-l { left: 0.5rem; }
+    .csw-edge-r { right: 0.5rem; }
+    .csw-edge.is-on { opacity: 0.85; }
+    .csw-edge.is-ready { opacity: 1; background: #047857; color: #fff; }
     @media (prefers-reduced-motion: reduce) {
-      .ccp-a .rdr-ch, .ccp-toast, .ccp-hint { transition: none; }
-      .ccp-a .rdr-ch.ccp-in-fwd, .ccp-a .rdr-ch.ccp-in-back { animation: none; }
+      .csw-on .rdr-ch, .csw-toast, .csw-edge { transition: none; }
+      .csw-on .rdr-ch.csw-in-fwd, .csw-on .rdr-ch.csw-in-back { animation: none; }
     }
   </style>
   <script>function ttsMotion() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }</script>
 </head>
 <body class="min-h-screen antialiased selection:bg-amber-100 selection:text-amber-900">
   <a href="#mainContent" class="a11y-skip">Skip to main content</a>
-  <aside class="gd-preview-banner" aria-label="Staging notice">Staging copy: changes are tried here before they go to the live site. It is not indexed and may be ahead of, or different from, the live page at <a href="https://theologytimeline.com/" target="_blank" rel="noopener">theologytimeline.com<span class="sr-only"> (opens in a new tab)</span></a>. <a href="https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform" target="_blank" rel="noopener">Report a possible error<span class="sr-only"> (opens in a new tab)</span></a><span class="ccp-banner-row">Compare chapter checks: <a href="#chapter-check-a" data-ccp-go="a">Try Option A (Swipe)</a> · <a href="#chapter-check-b" data-ccp-go="b">Try Option B (Manual check)</a></span></aside>
+  <aside class="gd-preview-banner" aria-label="Staging notice">Staging copy: changes are tried here before they go to the live site. It is not indexed and may be ahead of, or different from, the live page at <a href="https://theologytimeline.com/" target="_blank" rel="noopener">theologytimeline.com<span class="sr-only"> (opens in a new tab)</span></a>. <a href="https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform" target="_blank" rel="noopener">Report a possible error<span class="sr-only"> (opens in a new tab)</span></a></aside>
   <!-- Top Navigation Header -->
   <header class="tts-brand">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
@@ -22333,79 +22320,111 @@
       window.ttsFunnel = { refresh: fnRefresh, showTool: fnT5Show, info: fnInfo };
     })();
     // =========================================================================
-    // CHAPTER-CHECK PROTOTYPES (tools/chapter_check_proto.js + tools/chapter_check_proto.css; STAGING ONLY until CHAPTER_CHECK_PROTO_LIVE = True in tools/build_preview.py)
-    // John [t239u]-[t241u]: per-chapter / per-psalm completion inside the reader, tried two ways on two neighbouring Era 3 blocks so he can compare them and choose:
-    //   Option A (block e3-6, 2 Samuel 16–18; Psalms 5, 25, 41, 69): ONE chapter/psalm per screen. A deliberate swipe left completes it and moves on; a swipe right goes
-    //     back and unchecks the chapter it returns to. Buttons and the Left/Right arrow keys do the same. Nothing is checked by scrolling.
-    //   Option B (block e3-5, 2 Samuel 13–15; Psalms 3, 4, 12, 13, 28, 55): the usual stacked vertical reading, with a "Mark Ch 13 done" button at the end of every chapter/psalm.
-    // Per-chapter completion lives in the reader's own record (tts-reader-progress-v1): chDone: { "<passage index>": [chapter numbers] } next to done / frac / last / pos.
-    // A passage is Done when all of its chapters are checked; the block is Done when all of its passages are. Marking the block Done on its card checks everything;
-    // Not started clears it (the reader already clears the whole record). Every other block is untouched. The two banner links open each prototype in one tap
-    // (also #chapter-check-a and #chapter-check-b).
+    // CHAPTER SWIPE (tools/chapter_swipe.js + tools/chapter_swipe.css; gated by CHAPTER_SWIPE_LIVE in tools/build_preview.py; staging only until John gives the live go-ahead)
+    // John [t239u]-[t243u]: inside the reader, every reading block with more than one chapter/psalm in total (all canons) shows ONE chapter/psalm per screen, so scrolling can
+    // never run into the next one, and completion takes a small deliberate act:
+    //   swipe left (|dx| >= 60 px and |dx| > 1.5 x |dy|), the "Complete & Next" button or the Right arrow = check this chapter off and move on (into the next passage at the end
+    //     of a passage; on the last chapter of the last passage the block becomes Done);
+    //   swipe right, the "Previous" button or the Left arrow = step back and UNCHECK the chapter you return to (a Done block goes back to "Reading now");
+    //   the pills at the top only jump/peek: they never check or uncheck anything.
+    // Blocks with a single chapter (e.g. Obadiah) keep the plain reader. Per-chapter completion is chDone: { "<passage index>": [chapter numbers] } in the block's record in
+    // tts-reader-progress-v1 (beside done / frac / last / pos). A passage is Done when all its chapters are checked, the block when all its passages are. Marking the block Done
+    // checks everything; Not started clears it; a block that is already Done (or a passage already finished by scrolling) starts out checked. chDone is part of the progress
+    // export / import (blocks that are not Done) and Sync keeps the union of the chapters checked on each device (tools/build_preview.py).
     // =========================================================================
-    (function chapterCheckProto() {
+    (function chapterSwipe() {
       'use strict';
-      const CC = { 'e3-6': 'a', 'e3-5': 'b' };
-      const BANNER = {
-        a: 'Prototype A · Swipe left to complete &amp; advance · Swipe right to go back &amp; uncheck',
-        b: 'Prototype B · Manual check button at the end of each chapter'
-      };
-      const mode = () => (reader.el && reader.blockId && CC[reader.blockId]) || null;
+      const swipeCache = {};
+      const passagesOf = (id) => { const b = readerBlock(id); return b ? readerPassages(b) : null; };
+      function isSwipe(id) {  // more than one chapter/psalm in total; never the one-off "Read here" blocks opened from Scripture Search (scr-...)
+        if (!id || /^scr-/.test(id)) return false;
+        if (id in swipeCache) return swipeCache[id];
+        const ps = passagesOf(id);
+        return (swipeCache[id] = !!ps && ps.reduce((n, p) => n + p.chs.length, 0) > 1);
+      }
+      const on = () => !!(reader.el && reader.blockId && reader.cs && isSwipe(reader.blockId));
       const lbl = (p, c) => (p.psalms ? 'Ps ' : 'Ch ') + c;
+      const fullLbl = (p, c) => p.psalms ? 'Ps ' + c : p.label.replace(/\s+\d+(?:\s*[–-]\s*\d+)?$/, '') + ' ' + c;  // across a passage boundary the book name matters
+      const sortNum = (a) => a.sort((x, y) => x - y);
       const cdOf = () => (reader.prog && reader.prog.chDone) || {};
       const ccIs = (i, c) => (cdOf()[i] || []).includes(c);
-      const full = (i) => (cdOf()[i] || []).length === reader.passages[i].chs.length;
-      const allDone = () => reader.passages.every((p, i) => full(i));
+      const fullIn = (cd, ps, i) => (cd[i] || []).length === ps[i].chs.length;
+      const fullPassages = (cd, ps) => ps.map((q, i) => i).filter((i) => fullIn(cd, ps, i));
+      const allIn = (cd, ps) => ps.every((q, i) => fullIn(cd, ps, i));
+      const full = (i) => fullIn(cdOf(), reader.passages, i);
+      const allDone = () => allIn(cdOf(), reader.passages);
       function ccCount() { let t = 0, c = 0; reader.passages.forEach((p, i) => { t += p.chs.length; c += (cdOf()[i] || []).length; }); return [c, t]; }
-      const sortNum = (a) => a.sort((x, y) => x - y);
+      function cleanCd(raw, ps) {  // only real chapters of real passages, no duplicates, sorted
+        const cd = {};
+        if (raw && typeof raw === 'object') Object.keys(raw).forEach((k) => {
+          const i = +k;
+          if (Number.isInteger(i) && i >= 0 && i < ps.length && Array.isArray(raw[k])) {
+            const a = sortNum(raw[k].filter((c, j, arr) => ps[i].chs.includes(c) && arr.indexOf(c) === j));
+            if (a.length) cd[i] = a;
+          }
+        });
+        return cd;
+      }
+      const fillCd = (ps) => { const cd = {}; ps.forEach((q, i) => { cd[i] = q.chs.slice(); }); return cd; };
+      function trimLast(cd, ps) {  // block no longer Done: the last chapter of the last passage is open again
+        const i = ps.length - 1, a = (cd[i] || []).slice(0, -1);
+        if (a.length) cd[i] = a; else delete cd[i];
+      }
+      // the record of a block: what is checked, given its status (Done = everything; not Done = never everything)
+      function normalize(id, ps, raw) {
+        raw = raw || {};
+        const cd = cleanCd(raw.chDone, ps);
+        (Array.isArray(raw.done) ? raw.done : []).forEach((i) => {  // passages already finished by scrolling (before chapters were checked one by one) or on a device without this feature
+          if (Number.isInteger(i) && i >= 0 && i < ps.length) cd[i] = ps[i].chs.slice();
+        });
+        if (state.blockStatuses[id] === 'completed') return fillCd(ps);
+        if (allIn(cd, ps)) trimLast(cd, ps);
+        return cd;
+      }
 
       // ---- storage: chDone rides along in the block's progress record
       const prevLoad = readerProgLoad;
       readerProgLoad = function (id, n) {
         const p = prevLoad.apply(this, arguments);
-        if (!CC[id]) return p;
-        const b = readerBlock(id), ps = b && readerPassages(b); if (!ps) return p;
-        const raw = readerProgAll()[id] || {}, cd = {};
-        if (raw.chDone && typeof raw.chDone === 'object') {
-          Object.keys(raw.chDone).forEach((k) => {
-            const i = +k;
-            if (Number.isInteger(i) && i >= 0 && i < ps.length && Array.isArray(raw.chDone[k])) {
-              const a = sortNum(raw.chDone[k].filter((c, j, arr) => ps[i].chs.includes(c) && arr.indexOf(c) === j));
-              if (a.length) cd[i] = a;
-            }
-          });
-        } else p.done.forEach((i) => { cd[i] = ps[i].chs.slice(); });  // first time: passages already finished by scrolling count as checked
-        if (state.blockStatuses[id] === 'completed' && !Object.keys(cd).length) ps.forEach((q, i) => { cd[i] = q.chs.slice(); });
-        p.chDone = cd;
-        p.done = ps.map((q, i) => i).filter((i) => (cd[i] || []).length === ps[i].chs.length);
+        if (!isSwipe(id)) return p;
+        const ps = passagesOf(id); if (!ps) return p;
+        const cd = normalize(id, ps, readerProgAll()[id]);
+        p.chDone = cd; p.done = fullPassages(cd, ps);
+        if (state.blockStatuses[id] !== 'completed') {  // resume at the first passage that still has an unchecked chapter
+          const k = ps.findIndex((q, i) => !fullIn(cd, ps, i));
+          if (k >= 0) { p.last = k; p.pos = 0; }
+        }
         return p;
       };
-      // the whole block marked Done on its card (or in the reader footer) checks every chapter; Not started clears them
-      function ccFillAll(id) {
-        const b = readerBlock(id), ps = b && readerPassages(b); if (!ps) return;
-        const cd = {}; ps.forEach((q, i) => { cd[i] = q.chs.slice(); });
-        const idx = ps.map((q, i) => i);
-        if (reader.el && reader.blockId === id && reader.prog) { reader.prog.chDone = cd; reader.prog.done = idx; readerProgSave(); ccRefresh(); return; }
-        try { const a = readerProgAll(), o = a[id] || {}; o.chDone = cd; o.done = idx; a[id] = o; localStorage.setItem(READER_PROG_KEY, JSON.stringify(a)); } catch (e) { /* storage blocked */ }
+      function ccWrite(id, mut) {  // change a block's saved record while its reader is closed
+        try { const a = readerProgAll(), o = a[id] || {}; mut(o); a[id] = o; localStorage.setItem(READER_PROG_KEY, JSON.stringify(a)); } catch (e) { /* storage blocked */ }
       }
+      const reading = (id) => reader.el && reader.blockId === id && reader.prog;
       const prevSet = setBlockStatus;
       setBlockStatus = function (id, next) {
+        const was = state.blockStatuses[id];
         const r = prevSet.apply(this, arguments);
-        if (CC[id] && next === 'completed') ccFillAll(id);
-        else if (CC[id] && next === 'upcoming') {
-          if (reader.el && reader.blockId === id && reader.prog) { reader.prog.chDone = {}; reader.prog.done = []; ccRefresh(); } else readerProgClear(id);
+        if (!isSwipe(id)) return r;
+        const ps = passagesOf(id);
+        if (next === 'completed') {  // the whole block marked Done (card or reader footer): every chapter checked
+          const cd = fillCd(ps), idx = ps.map((q, i) => i);
+          if (reading(id)) { reader.prog.chDone = cd; reader.prog.done = idx; readerProgSave(); ccRefresh(); } else ccWrite(id, (o) => { o.chDone = cd; o.done = idx; });
+        } else if (next === 'upcoming') {  // Not started: start over
+          if (reading(id)) { reader.prog.chDone = {}; reader.prog.done = []; ccRefresh(); } else readerProgClear(id);
+        } else if (next === 'reading' && was === 'completed') {  // Done undone (card or reader footer): not everything stays checked
+          if (reading(id)) { if (allDone()) { trimLast(reader.prog.chDone, ps); reader.prog.done = fullPassages(reader.prog.chDone, ps); readerProgSave(); } ccRefresh(); }
+          else ccWrite(id, (o) => { const cd = cleanCd(o.chDone, ps); if (allIn(cd, ps)) { trimLast(cd, ps); o.chDone = cd; o.done = fullPassages(cd, ps); } });
         }
         return r;
       };
-      function ccSave() { clearTimeout(reader.saveT); readerProgSave(); }
-      function ccSet(i, c, on) {
+      function ccSet(i, c, v) {
         const cd = reader.prog.chDone, a = (cd[i] || []).filter((x) => x !== c);
-        if (on) a.push(c);
+        if (v) a.push(c);
         sortNum(a);
         if (a.length) cd[i] = a; else delete cd[i];
-        reader.prog.done = reader.passages.map((q, k) => k).filter((k) => full(k));
+        reader.prog.done = fullPassages(cd, reader.passages);
         reader.prog.frac[i] = a.length / reader.passages[i].chs.length;
-        ccSave();
+        clearTimeout(reader.saveT); readerProgSave();
       }
       // block Done follows the chapters: all checked -> Done; a chapter unchecked in a Done block -> back to "Reading now"
       function ccSettle() {
@@ -22414,14 +22433,41 @@
         return '';
       }
 
+      // ---- backup: chDone goes into the progress export (blocks that are not Done; Done blocks are implied) and comes back with the import
+      const prevExport = buildExportObject;
+      buildExportObject = function () {
+        const o = prevExport.apply(this, arguments), all = readerProgAll(), out = {};
+        Object.keys(all).forEach((id) => {
+          if (!isSwipe(id) || state.blockStatuses[id] === 'completed' || !all[id] || !all[id].chDone) return;
+          const cd = cleanCd(all[id].chDone, passagesOf(id)); if (Object.keys(cd).length) out[id] = cd;
+        });
+        if (Object.keys(out).length) o.chDone = out;
+        return o;
+      };
+      const prevImport = applyImport;
+      applyImport = function (text) {
+        let obj = null; try { obj = decodeInput(text); } catch (e) { obj = null; }
+        const r = prevImport.apply(this, arguments);
+        if (obj) {  // the import replaces the saved chapters of every multi-chapter block (Done blocks are filled in when their reader opens)
+          const imp = obj.chDone && typeof obj.chDone === 'object' ? obj.chDone : {}, all = readerProgAll();
+          new Set(Object.keys(all).concat(Object.keys(imp))).forEach((id) => {
+            if (!isSwipe(id)) return;
+            const ps = passagesOf(id), cd = cleanCd(imp[id], ps);
+            if (!all[id] && !Object.keys(cd).length) return;
+            ccWrite(id, (o) => { o.chDone = cd; o.done = fullPassages(cd, ps); });
+          });
+        }
+        return r;
+      };
+
       // ---- progress bar: chapters checked, not scroll position
       const prevUI = readerProgUI;
       readerProgUI = function () {
         prevUI.apply(this, arguments);
-        if (!mode() || !reader.prog || !reader.prog.chDone) return;
+        if (!on() || !reader.prog || !reader.prog.chDone) return;
         const done = readerIsDone(), c = ccCount(), pct = done ? 100 : Math.round(c[0] / c[1] * 100);
         const p = reader.passages[reader.idx] || reader.passages[0];
-        const label = done ? 'Completed ✓' : p.label + ' · ' + c[0] + ' of ' + c[1] + ' checked';
+        const label = done ? 'Completed ✓' : (reader.passages.length > 1 ? p.label + ' · ' : '') + c[0] + ' of ' + c[1] + ' checked';
         reader.el.querySelector('.rdr-prog').classList.toggle('is-done', done);
         reader.el.querySelector('.rdr-prog-label').textContent = label;
         reader.el.querySelector('.rdr-prog-pct').textContent = pct + '%';
@@ -22432,7 +22478,7 @@
       // scrolling only remembers where you were: it never checks a chapter, a passage or the block
       const prevScroll = readerOnScroll;
       readerOnScroll = function () {
-        if (!mode()) return prevScroll.apply(this, arguments);
+        if (!on()) return prevScroll.apply(this, arguments);
         if (!reader.prog || reader.loading || reader.idx < 0) return;
         const body = reader.el.querySelector('.rdr-body'), max = body.scrollHeight - body.clientHeight;
         reader.prog.last = reader.idx; reader.prog.pos = max > 2 ? Math.min(1, Math.max(0, body.scrollTop / max)) : 0;
@@ -22440,121 +22486,102 @@
         readerProgUI();
       };
 
-      // ---- toast, hints, pills, per-chapter controls
+      // ---- toast, pills, per-chapter controls
       function ccToast(msg, tone) {
         if (!reader.el) return;
-        const t = reader.el.querySelector('.ccp-toast');
-        if (t) { t.textContent = msg; t.className = 'ccp-toast is-on' + (tone ? ' ccp-' + tone : ''); clearTimeout(reader.ccp.tt); reader.ccp.tt = setTimeout(() => t.classList.remove('is-on'), 1900); }
+        const t = reader.el.querySelector('.csw-toast');
+        if (t) { t.textContent = msg; t.className = 'csw-toast is-on' + (tone ? ' csw-' + tone : ''); clearTimeout(reader.cs.tt); reader.cs.tt = setTimeout(() => t.classList.remove('is-on'), 1900); }
         const live = reader.el.querySelector('.rdr-live'); if (live) live.textContent = msg;
-      }
-      function ccBtnState(btn, on) {
-        const p = reader.passages[reader.idx], c = +btn.dataset.ccpCh;
-        btn.classList.toggle('is-on', on);
-        btn.querySelector('.ccp-box').textContent = on ? '✓' : '';
-        btn.querySelector('.ccp-check-t').textContent = on ? lbl(p, c) + ' done' : 'Mark ' + lbl(p, c) + ' done';
-        btn.querySelector('.ccp-undo').hidden = !on;
       }
       function ccRefresh() {
         if (!reader.el || !reader.prog) return;
-        if (!reader.loading && mode()) {
+        if (!reader.loading && on()) {
           const i = reader.idx, p = reader.passages[i];
-          if (p) {
-            reader.el.querySelectorAll('.rdr-pill').forEach((x) => {
-              const c = +x.dataset.rdrCh, d = ccIs(i, c);
-              x.classList.toggle('ccp-done', d);
-              if (d) x.setAttribute('aria-label', lbl(p, c) + ' (checked)'); else x.removeAttribute('aria-label');
-            });
-            reader.el.querySelectorAll('.ccp-check').forEach((b) => ccBtnState(b, ccIs(i, +b.dataset.ccpCh)));
-          }
+          if (p) reader.el.querySelectorAll('.rdr-pill').forEach((x) => {
+            const c = +x.dataset.rdrCh, d = ccIs(i, c);
+            x.classList.toggle('csw-done', d);
+            if (d) x.setAttribute('aria-label', lbl(p, c) + ' (checked)'); else x.removeAttribute('aria-label');
+          });
         }
         readerProgUI();
       }
-      const chsShown = () => Array.from(reader.el.querySelectorAll('.rdr-body .rdr-ch')).map((s) => +s.dataset.ccpCh || +s.id.replace('rdr-ch-', ''));
-
-      function barB(p, c) {
-        return '<div class="ccp-bar"><button type="button" class="ccp-check" data-ccp-ch="' + c + '"><span class="ccp-box" aria-hidden="true"></span><span class="ccp-check-t"></span><span class="ccp-undo" hidden>Tap to undo</span></button></div>';
-      }
-      function navA(i, p, c, chs) {
+      const chsShown = () => Array.from(reader.el.querySelectorAll('.rdr-body .rdr-ch')).map((s) => +s.dataset.cswCh || +s.id.replace('rdr-ch-', ''));
+      function navHtml(i, p, c, chs) {
         const k = chs.indexOf(c), last = k === chs.length - 1 && i === reader.passages.length - 1;
         let next;
         if (last) next = 'Complete final chapter ✓';
         else if (k < chs.length - 1) next = 'Complete &amp; Next: ' + lbl(p, chs[k + 1]) + ' →';
-        else { const q = reader.passages[i + 1]; next = 'Complete &amp; Next: ' + readerEsc(lbl(q, q.chs[0])) + ' →'; }
+        else { const q = reader.passages[i + 1]; next = 'Complete &amp; Next: ' + readerEsc(fullLbl(q, q.chs[0])) + ' →'; }
         const first = k === 0 && i === 0;
-        return '<div class="ccp-nav"><button type="button" class="ccp-prev" data-ccp-act="back"' + (first ? ' disabled' : '') + '>← Previous (uncheck)</button>' +
-          '<button type="button" class="ccp-next" data-ccp-act="fwd">' + next + '</button></div>' +
-          '<p class="ccp-keys">Swipe left or press → to complete &amp; advance · swipe right or press ← to go back &amp; uncheck</p>';
+        return '<div class="csw-nav"><button type="button" class="csw-prev" data-csw-act="back" aria-label="Previous chapter (unchecks it)"' + (first ? ' disabled' : '') + '>← Previous</button>' +
+          '<button type="button" class="csw-next" data-csw-act="fwd">' + next + '</button></div>';
       }
       function ccDecorate(body) {
-        const m = mode(); if (!m || !reader.prog || !reader.prog.chDone) return;
-        const secs = Array.from(body.querySelectorAll('.rdr-ch')); if (!secs.length || secs[0].dataset.ccp) return;
+        if (!on() || !reader.prog || !reader.prog.chDone) return;
+        const secs = Array.from(body.querySelectorAll('.rdr-ch')); if (!secs.length || secs[0].dataset.csw) return;
         const i = reader.idx, p = reader.passages[i];
         const chs = secs.map((s) => +s.id.replace('rdr-ch-', ''));
-        secs.forEach((sec, k) => {
-          sec.dataset.ccp = m; sec.dataset.ccpCh = String(chs[k]);
-          sec.insertAdjacentHTML('beforeend', m === 'b' ? barB(p, chs[k]) : navA(i, p, chs[k], chs));
-        });
-        if (m === 'a') {
-          let want = reader.ccp.want; reader.ccp.want = null;
-          if (want === 'last') want = chs[chs.length - 1];
-          if (!chs.includes(want)) want = chs.find((c) => !ccIs(i, c)); if (want === undefined) want = chs[0];
-          ccpActivate(want, 0);
-        }
+        secs.forEach((sec, k) => { sec.dataset.csw = '1'; sec.dataset.cswCh = String(chs[k]); sec.insertAdjacentHTML('beforeend', navHtml(i, p, chs[k], chs)); });
+        let want = reader.cs.want; reader.cs.want = null;
+        if (want === 'last') want = chs[chs.length - 1];
+        if (!chs.includes(want)) want = chs.find((c) => !ccIs(i, c));
+        if (want === undefined) want = chs[0];
+        cswActivate(want, 0);
         ccRefresh();
       }
 
-      // ---- Option A: one chapter at a time
-      function ccpActivate(c, dir) {
+      // ---- one chapter at a time
+      function cswActivate(c, dir) {
         const body = reader.el.querySelector('.rdr-body');
         body.querySelectorAll('.rdr-ch').forEach((s) => {
-          const on = +s.dataset.ccpCh === c;
-          s.classList.toggle('ccp-hidden', !on); s.classList.remove('ccp-in-fwd', 'ccp-in-back'); s.style.transform = '';
-          if (on && dir) { void s.offsetWidth; s.classList.add(dir > 0 ? 'ccp-in-fwd' : 'ccp-in-back'); }
+          const shown = +s.dataset.cswCh === c;
+          s.classList.toggle('csw-hidden', !shown); s.classList.remove('csw-in-fwd', 'csw-in-back'); s.style.transform = '';
+          if (shown && dir) { void s.offsetWidth; s.classList.add(dir > 0 ? 'csw-in-fwd' : 'csw-in-back'); }
         });
-        reader.ccp.active = c;
+        reader.cs.active = c;
         const nav = reader.el.querySelector('.rdr-pills');
         reader.el.querySelectorAll('.rdr-pill').forEach((x) => {
-          const on = +x.dataset.rdrCh === c; x.setAttribute('aria-current', on ? 'true' : 'false');
-          if (on && nav) nav.scrollLeft = Math.max(0, x.offsetLeft - nav.clientWidth / 2 + x.offsetWidth / 2);
+          const cur = +x.dataset.rdrCh === c; x.setAttribute('aria-current', cur ? 'true' : 'false');
+          if (cur && nav) nav.scrollLeft = Math.max(0, x.offsetLeft - nav.clientWidth / 2 + x.offsetWidth / 2);
         });
         body.scrollTop = 0;
+        try { if (BSB.slug && BSB.chs.includes(c) && c !== BSB.ch) bsbLoad(c, !!(BSB.el && !BSB.el.paused)); } catch (e) { /* chapter audio follows the chapter on screen */ }
       }
-      function ccpFwd() {
-        if (mode() !== 'a' || reader.loading || reader.ccp.active == null) return;
-        const i = reader.idx, p = reader.passages[i], c = reader.ccp.active, chs = chsShown(), k = chs.indexOf(c);
+      function cswFwd() {
+        if (!on() || reader.loading || reader.cs.active == null) return;
+        const i = reader.idx, p = reader.passages[i], c = reader.cs.active, chs = chsShown(), k = chs.indexOf(c);
         ccSet(i, c, true);
         let msg = '✓ ' + lbl(p, c) + ' completed';
-        if (k < chs.length - 1) ccpActivate(chs[k + 1], 1);
-        else if (i < reader.passages.length - 1) { reader.ccp.want = 'first'; readerShow(i + 1); }
-        const fin = ccSettle();
-        if (fin === 'done') msg += ' · Reading complete 🎉';
+        if (k < chs.length - 1) cswActivate(chs[k + 1], 1);
+        else if (i < reader.passages.length - 1) { reader.cs.want = 'first'; readerShow(i + 1); }
+        if (ccSettle() === 'done') msg += ' · Reading complete 🎉';
         ccRefresh(); ccToast(msg, 'ok');
       }
-      function ccpBack() {
-        if (mode() !== 'a' || reader.loading || reader.ccp.active == null) return;
-        const i = reader.idx, p = reader.passages[i], c = reader.ccp.active, chs = chsShown(), k = chs.indexOf(c);
+      function cswBack() {
+        if (!on() || reader.loading || reader.cs.active == null) return;
+        const i = reader.idx, p = reader.passages[i], c = reader.cs.active, chs = chsShown(), k = chs.indexOf(c);
         let msg;
-        if (k > 0) { ccSet(i, chs[k - 1], false); ccpActivate(chs[k - 1], -1); msg = lbl(p, chs[k - 1]) + ' unchecked'; }
+        if (k > 0) { ccSet(i, chs[k - 1], false); cswActivate(chs[k - 1], -1); msg = lbl(p, chs[k - 1]) + ' unchecked'; }
         else if (i > 0) {
           const q = reader.passages[i - 1], pc = q.chs[q.chs.length - 1];
-          ccSet(i - 1, pc, false); reader.ccp.want = 'last'; readerShow(i - 1); msg = lbl(q, pc) + ' unchecked';
+          ccSet(i - 1, pc, false); reader.cs.want = 'last'; readerShow(i - 1); msg = lbl(q, pc) + ' unchecked';
         } else { ccToast('Start of this reading', ''); return; }
         ccSettle(); ccRefresh(); ccToast(msg, 'undo');
       }
       const prevJump = readerJump;
       readerJump = function (c) {
-        if (mode() !== 'a') return prevJump.apply(this, arguments);
+        if (!on()) return prevJump.apply(this, arguments);
         if (reader.loading) return;
         const cc = +c, chs = chsShown(); if (!chs.includes(cc)) return;
-        const k0 = chs.indexOf(reader.ccp.active), k1 = chs.indexOf(cc);
-        if (k0 !== k1) ccpActivate(cc, k1 > k0 ? 1 : -1);  // peeking never checks or unchecks anything
+        const k0 = chs.indexOf(reader.cs.active), k1 = chs.indexOf(cc);
+        if (k0 !== k1) cswActivate(cc, k1 > k0 ? 1 : -1);  // peeking never checks or unchecks anything
       };
-      function ccpSwipe(body) {
+      function cswSwipe(body) {
         let g = null;
-        const sec = () => body.querySelector('.rdr-ch:not(.ccp-hidden)');
-        const hints = () => reader.el && reader.el.querySelectorAll('.ccp-hint');
+        const sec = () => body.querySelector('.rdr-ch:not(.csw-hidden)');
+        const hints = () => reader.el && reader.el.querySelectorAll('.csw-edge');
         function clear() {
-          const s = sec(); if (s) { s.classList.remove('ccp-drag'); s.style.transform = ''; }
+          const s = sec(); if (s) { s.classList.remove('csw-drag'); s.style.transform = ''; }
           const h = hints(); if (h) h.forEach((x) => x.classList.remove('is-on', 'is-ready'));
           g = null;
         }
@@ -22562,15 +22589,15 @@
           const s = sec(), p = reader.passages[reader.idx]; if (!s || !p) return;
           const ok = Math.abs(g.dx) > 10 && Math.abs(g.dx) > 1.5 * Math.abs(g.dy);
           const hs = hints();
-          if (!ok) { s.classList.remove('ccp-drag'); s.style.transform = ''; hs.forEach((x) => x.classList.remove('is-on', 'is-ready')); return; }
-          s.classList.add('ccp-drag'); s.style.transform = 'translateX(' + Math.max(-90, Math.min(90, g.dx * 0.6)) + 'px)';
-          const ready = Math.abs(g.dx) >= 60, fwd = g.dx < 0, c = reader.ccp.active, chs = chsShown(), k = chs.indexOf(c);
-          const hr = reader.el.querySelector('.ccp-hint-r'), hl = reader.el.querySelector('.ccp-hint-l');
+          if (!ok) { s.classList.remove('csw-drag'); s.style.transform = ''; hs.forEach((x) => x.classList.remove('is-on', 'is-ready')); return; }
+          s.classList.add('csw-drag'); s.style.transform = 'translateX(' + Math.max(-90, Math.min(90, g.dx * 0.6)) + 'px)';
+          const ready = Math.abs(g.dx) >= 60, fwd = g.dx < 0, c = reader.cs.active, chs = chsShown(), k = chs.indexOf(c);
+          const hr = reader.el.querySelector('.csw-edge-r'), hl = reader.el.querySelector('.csw-edge-l');
           hr.classList.toggle('is-on', fwd); hr.classList.toggle('is-ready', fwd && ready);
           hl.classList.toggle('is-on', !fwd); hl.classList.toggle('is-ready', !fwd && ready);
           hr.textContent = '✓ Complete ' + lbl(p, c) + ' →';
           let back = 'Start of this reading';
-          if (k > 0) back = '← Uncheck ' + lbl(p, chs[k - 1]); else if (reader.idx > 0) { const q = reader.passages[reader.idx - 1]; back = '← Uncheck ' + lbl(q, q.chs[q.chs.length - 1]); }
+          if (k > 0) back = '← Uncheck ' + lbl(p, chs[k - 1]); else if (reader.idx > 0) { const q = reader.passages[reader.idx - 1]; back = '← Uncheck ' + fullLbl(q, q.chs[q.chs.length - 1]); }
           hl.textContent = back;
         }
         body.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' || !e.isPrimary || reader.loading) return; g = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0 }; });
@@ -22578,7 +22605,7 @@
         body.addEventListener('pointerup', (e) => {
           if (!g || e.pointerId !== g.id) return;
           const dx = g.dx, dy = g.dy; clear();
-          if (Math.abs(dx) >= 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) { if (dx < 0) ccpFwd(); else ccpBack(); }  // deliberate horizontal drag only
+          if (Math.abs(dx) >= 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) { if (dx < 0) cswFwd(); else cswBack(); }  // deliberate horizontal drag only
         });
         body.addEventListener('pointercancel', clear);
       }
@@ -22587,72 +22614,49 @@
       const prevOpen = readerOpen;
       readerOpen = function (id) {
         const r = prevOpen.apply(this, arguments);
-        const m = CC[id]; if (!m || !reader.el || reader.blockId !== id) return r;
-        reader.ccp = { active: null, want: null, tt: 0, mo: null };
+        if (!isSwipe(id) || !reader.el || reader.blockId !== id) return r;
+        reader.cs = { active: null, want: null, tt: 0, mo: null };
         const panel = reader.el.querySelector('.rdr-panel'), body = reader.el.querySelector('.rdr-body');
-        panel.classList.add('ccp-on', 'ccp-' + m);
-        reader.el.querySelector('.rdr-meta').insertAdjacentHTML('afterend', '<p class="ccp-proto" data-ccp-banner="' + m + '">' + BANNER[m] + '</p>');
-        reader.el.querySelector('.rdr-foot').insertAdjacentHTML('afterbegin', '<div class="ccp-toast" aria-hidden="true"></div>');
-        if (m === 'a') panel.insertAdjacentHTML('beforeend', '<div class="ccp-hint ccp-hint-l" aria-hidden="true"></div><div class="ccp-hint ccp-hint-r" aria-hidden="true"></div>');
-        reader.ccp.mo = new MutationObserver(() => ccDecorate(body)); reader.ccp.mo.observe(body, { childList: true });
-        if (m === 'a') ccpSwipe(body);
+        panel.classList.add('csw-on');
+        reader.el.querySelector('.rdr-pills').insertAdjacentHTML('afterend', '<p class="csw-hint" id="cswHint"><span class="csw-h-touch">Swipe left to complete &amp; advance · Swipe right to go back</span><span class="csw-h-key">Press → or Complete &amp; Next to complete &amp; advance · ← or Previous to go back</span></p>');
+        body.setAttribute('aria-describedby', 'cswHint');
+        reader.el.querySelector('.rdr-foot').insertAdjacentHTML('afterbegin', '<div class="csw-toast" aria-hidden="true"></div>');
+        panel.insertAdjacentHTML('beforeend', '<div class="csw-edge csw-edge-l" aria-hidden="true"></div><div class="csw-edge csw-edge-r" aria-hidden="true"></div>');
+        reader.cs.mo = new MutationObserver(() => ccDecorate(body)); reader.cs.mo.observe(body, { childList: true });
+        cswSwipe(body);
         ccDecorate(body);
         return r;
       };
       const prevClose = readerClose;
       readerClose = function () {
-        if (reader.ccp) { if (reader.ccp.mo) reader.ccp.mo.disconnect(); clearTimeout(reader.ccp.tt); reader.ccp = null; }
+        if (reader.cs) { if (reader.cs.mo) reader.cs.mo.disconnect(); clearTimeout(reader.cs.tt); reader.cs = null; }
         return prevClose.apply(this, arguments);
       };
 
-      // ---- clicks (capture: Next on these blocks must not mark the passage done) and keys
+      // ---- clicks (capture: the footer's Next on these blocks must not mark the passage done) and keys
       document.addEventListener('click', (e) => {
-        const t = e.target && e.target.closest ? e.target : null; if (!t || !mode() || !reader.el.contains(t)) return;
+        const t = e.target && e.target.closest ? e.target : null; if (!t || !on() || !reader.el.contains(t)) return;
         const nx = t.closest('.rdr-next');
         if (nx) {
           e.stopImmediatePropagation(); e.preventDefault();
-          const n = parseInt(nx.dataset.rdrP, 10); if (mode() === 'a') reader.ccp.want = 'first';
+          const n = parseInt(nx.dataset.rdrP, 10); reader.cs.want = 'first';
           readerShow(n); readerProgSave();
           const pill = reader.el.querySelector('.rdr-book[data-rdr-p="' + n + '"]'); (pill || reader.el.querySelector('.rdr-body')).focus({ preventScroll: true });
         }
       }, true);
       document.addEventListener('click', (e) => {
-        const t = e.target && e.target.closest ? e.target : null; if (!t || !mode() || !reader.el.contains(t)) return;
-        const ck = t.closest('.ccp-check');
-        if (ck) {
-          const c = +ck.dataset.ccpCh, i = reader.idx, p = reader.passages[i], on = !ccIs(i, c);
-          ccSet(i, c, on);
-          const fin = ccSettle(); ccRefresh();
-          ccToast(on ? '✓ ' + lbl(p, c) + ' done' + (fin === 'done' ? ' · Reading complete 🎉' : '') : lbl(p, c) + ' unchecked', on ? 'ok' : 'undo');
-          return;
-        }
-        const act = t.closest('[data-ccp-act]');
-        if (act) { if (act.dataset.ccpAct === 'fwd') ccpFwd(); else ccpBack(); }
+        const t = e.target && e.target.closest ? e.target : null; if (!t || !on() || !reader.el.contains(t)) return;
+        const act = t.closest('[data-csw-act]');
+        if (act) { if (act.dataset.cswAct === 'fwd') cswFwd(); else cswBack(); }
       });
       document.addEventListener('keydown', (e) => {
-        if (mode() !== 'a' || e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+        if (!on() || e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
         if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
         const a = document.activeElement, tag = a && a.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (a && a.isContentEditable)) return;
         e.preventDefault();
-        if (e.key === 'ArrowRight') ccpFwd(); else ccpBack();
+        if (e.key === 'ArrowRight') cswFwd(); else cswBack();
       });
-
-      // ---- staging banner links: one tap opens each prototype
-      function ccpGo(m) {
-        const id = Object.keys(CC).find((k) => CC[k] === m), era = ERAS.find((x) => (x._allBlocks || x.blocks).some((b) => b.id === id));
-        if (!id || !era) return;
-        if (reader.el) readerClose(false);
-        state.selectedEraId = era.id; goToTab('timeline'); renderEraRail(); renderEraDetail();
-        readerOpen(id, document.querySelector('.rdr-open[data-rdr="' + id + '"]'));
-      }
-      document.addEventListener('click', (e) => {
-        const a = e.target && e.target.closest ? e.target.closest('[data-ccp-go]') : null; if (!a) return;
-        e.preventDefault(); ccpGo(a.dataset.ccpGo);
-      });
-      const fromHash = () => { const h = (location.hash.match(/^#chapter-check-([ab])$/) || [])[1]; if (h) ccpGo(h); };
-      window.addEventListener('hashchange', fromHash);
-      setTimeout(fromHash, 60);
     })();
   </script>
 </body>
