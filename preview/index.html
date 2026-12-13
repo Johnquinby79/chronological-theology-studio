@@ -22112,7 +22112,7 @@
     document.addEventListener('keydown', (e) => {
       const modalOpen = SCR.modal && !SCR.modal.hidden, readerOn = typeof reader !== 'undefined' && reader.el;
       if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (e.key === 'k' || e.key === 'K')) {
-        if (modalOpen || readerOn || scrTyping(document.activeElement) || document.querySelector('[aria-modal="true"]:not(.scr-panel)')) return;
+        if (modalOpen || readerOn || scrTyping(document.activeElement) || Array.from(document.querySelectorAll('[aria-modal="true"]:not(.scr-panel):not([hidden])')).some((m) => !m.closest('[hidden]'))) return;
         e.preventDefault(); scrOpenModal(document.querySelector('#scrOpenBtn')); return;
       }
       if (!modalOpen || readerOn) return;

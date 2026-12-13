@@ -13,6 +13,13 @@ A single-page interactive study: a beginner’s primer, a chronological reading 
 - Deuterocanonical and extra-canonical readings (for example 1 Maccabees, Wisdom of Solomon, 1–3 Enoch) are always tagged.
 - Readers choose a canon (Protestant is the default); the setting only changes which readings are shown.
 
+## Study tools
+
+- Read here: every reading block opens its text on the page itself (Berean Standard Bible for the 66 books, World English Bible for 1–2 Maccabees and Wisdom of Solomon, public-domain translations for 1–2 Enoch), with a Bible Gateway (NLT) link as an option.
+- Scripture Search: look up a reference or search words and phrases across the 66 books, 1–2 Maccabees, Wisdom of Solomon, and 1–2 Enoch.
+- Sync (optional): sign in with an email link, no password, to keep reading progress across devices. Progress otherwise saves in the browser and can be exported as a backup.
+- 5. References & Tools: Scripture Search, a glossary, maps and places, a Kings & Prophets chart (Eras 3–5), and biblical weights, measures and money with a quick converter.
+
 ## Canon options
 
 - [Protestant (66 books)](https://theologytimeline.com/): adds to the 66 books: none. Reading plan in this setting: 1,189 chapters.
