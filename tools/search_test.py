@@ -190,6 +190,14 @@ async def main():
             await pg.keyboard.press('Control+k'); await pg.wait_for_timeout(250)
             rec(P('Ctrl+K works from any tab (Start Here)'), await pg.evaluate("!document.querySelector('.scr-overlay').hidden"))
             await pg.click('.scr-x'); await pg.wait_for_timeout(150)
+            # regression (2026-12-13): the hidden Sync dialog (aria-modal inside overlay[hidden]) must not block Ctrl+K after Sync was opened and closed
+            if await pg.locator('[data-cts-sync]:visible').count() > 0:
+                await pg.locator('[data-cts-sync]:visible').first.click(); await pg.wait_for_timeout(300)
+                await pg.evaluate("document.querySelector('.cts-sync-x').click()"); await pg.wait_for_timeout(250)
+                await pg.evaluate("document.activeElement && document.activeElement.blur()")
+                await pg.keyboard.press('Control+k'); await pg.wait_for_timeout(250)
+                rec(P('Ctrl+K still opens the modal after Sync was opened and closed'), await pg.evaluate("!document.querySelector('.scr-overlay').hidden && document.querySelector('.cts-sync-overlay').hidden"))
+                await pg.click('.scr-x'); await pg.wait_for_timeout(150)
             await pg.click('#tab-timeline'); await pg.wait_for_timeout(150)
             await pg.click('#scrOpenBtn'); await pg.wait_for_timeout(200)
             M = '.scr-overlay'

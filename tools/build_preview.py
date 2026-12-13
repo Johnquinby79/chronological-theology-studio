@@ -152,14 +152,14 @@ rep('  </style>\n</head>', CSS + '  </style>\n</head>')
 # AUDIT_POLISH_LIVE = False: staging only; a --live build is unchanged (index.html, llms.txt and llms-full.txt have zero diff). Set True to include it in the live build
 # (a live release then also copies preview/audio/welcome-*.mp3, reference-*.mp3 and the manifest "sections" welcome/reference entries to audio/).
 # TTS_NO_AUDIT_POLISH=1: staging without it (tools/seo_geo_test.py compares staging against live).
-AUDIT_POLISH_LIVE = False
+AUDIT_POLISH_LIVE = True  # live release 2026-12-13, John approved [t238u]
 AUDIT_POLISH = (AUDIT_POLISH_LIVE or not LIVE) and not os.environ.get('TTS_NO_AUDIT_POLISH')
 # ---- Study-funnel streamlining (2026-12-12/13, John [t235u]-[t237u], "Yes" to recommendations #1-#4): tools/funnel_streamline.py (+ .css, .js).
 # Tab 1: compact Progress Bar card (Sync progress pill + one "Backup / Reset" menu), a one-line Scripture search bar and an "Up Next" card;
 # Start Here: hero launchpad with the secondary orientation in closed drawers; Tab 5: the five jump pills become sub-tabs (one tool at a time).
 # FUNNEL_STREAMLINE_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
 # TTS_NO_FUNNEL=1: staging without it (the older tests and tools/seo_geo_test.py compare against that page).
-FUNNEL_STREAMLINE_LIVE = False
+FUNNEL_STREAMLINE_LIVE = True  # live release 2026-12-13, John approved [t238u]
 FUNNEL_STREAMLINE = (FUNNEL_STREAMLINE_LIVE or not LIVE) and not os.environ.get('TTS_NO_FUNNEL')
 # ---- search engines (SEO): title, description, canonical, social cards, structured data, verification placeholder
 # Added here, in the build, so every rebuild of preview/index.html and index.html keeps them. archive/v2-index.html stays read only.
