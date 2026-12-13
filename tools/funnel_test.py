@@ -33,8 +33,6 @@ async def overflow(pg, label, vp):
     w = await pg.evaluate('document.documentElement.scrollWidth')
     rec(label + ': no horizontal overflow (%d <= %d)' % (w, vp['width']), w <= vp['width'], w)
 async def vis(pg, sel): return await pg.evaluate("(s) => { const e = document.querySelector(s); if (!e) return false; const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' && !e.closest('[hidden]') && !e.closest('details:not([open]) > :not(summary)') }", sel)
-# the staging-only chapter-check banner row (tools/chapter_check_proto.js) pushes the page down; the fold checks measure the page as it is without it
-async def bx(pg): return await pg.evaluate("(() => { const e = document.querySelector('.ccp-banner-row'); return e ? e.getBoundingClientRect().height + 4 : 0 })()")
 async def txt(pg, sel): return re.sub(r'\s+', ' ', await pg.evaluate("(s) => [...document.querySelectorAll(s)].map(e => e.textContent).join(' | ')", sel)).strip()
 async def run(b, tag, vp, shots):
     mobile = vp['width'] < 700
@@ -56,7 +54,6 @@ async def run(b, tag, vp, shots):
     syn = await txt(pg, '#fnHero #ctsSyncStartLink')
     rec(P('Start Here: quiet "Returning reader? Sync your progress" link under the CTA (id ctsSyncStartLink)'), syn == 'Returning reader? Sync your progress' and await vis(pg, '#fnHero #ctsSyncStartLink'), syn)
     box = await pg.evaluate("(() => { const c = document.querySelector('#fnHero .canon-begin .tts-cta-btn').getBoundingClientRect(); return {top: c.top, bottom: c.bottom, vh: innerHeight} })()")
-    box['bottom'] -= await bx(pg)
     rec(P('Start Here: primary CTA reachable on the first screen (bottom %d vs %d)' % (box['bottom'], box['vh'] + (60 if mobile else 0))), box['bottom'] <= box['vh'] + (60 if mobile else 0), box)
     nd = await pg.evaluate("[...document.querySelectorAll('#view-start details.fn-drawer')].map(d => [d.id, d.open])")
     rec(P('Start Here: 4 secondary drawers, all closed by default'), len(nd) == 4 and not any(o for _, o in nd), nd)
@@ -85,7 +82,6 @@ async def run(b, tag, vp, shots):
     top = await pg.evaluate("(() => { const r = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null }; const t = r('#fnTop'), s = r('#scrOpenBtn'), u = r('#fnUpNext'), rail = r('#eraRail'); return {topH: t.height, searchH: s.height, searchTop: s.top, upTop: u.top, upBottom: u.bottom, railTop: rail.top, vh: innerHeight} })()")
     rec(P('Tab 1: compact Progress Bar card (height %d px, was ~330+)' % top['topH']), top['topH'] < (320 if mobile else 230), top)
     rec(P('Tab 1: Scripture search is one line (button height %d px)' % top['searchH']), top['searchH'] <= 56, top)
-    top['upTop'] -= await bx(pg)
     rec(P('Tab 1: Up Next card starts above the fold (top %d < %d)' % (top['upTop'], top['vh'])), top['upTop'] < top['vh'], top)
     if not mobile: rec(P('Tab 1 desktop: Up Next card and the Era rail (Era 1) are above the fold (rail top %d < %d)' % (top['railTop'], top['vh'])), top['upBottom'] < top['vh'] and top['railTop'] < top['vh'], top)
     pst = await txt(pg, '#progressStatsText')
