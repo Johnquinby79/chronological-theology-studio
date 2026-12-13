@@ -847,8 +847,8 @@
    "brian": {
     "files": {
      "audio/welcome-brian.mp3": {
-      "duration": 55.632,
-      "bytes": 445248
+      "duration": 59.352,
+      "bytes": 475008
      }
     },
     "segments": {
@@ -856,16 +856,16 @@
       "file": "audio/welcome-brian.mp3",
       "title": "Welcome to the studio",
       "start": 0.0,
-      "end": 55.584,
-      "duration": 55.584
+      "end": 59.304,
+      "duration": 59.304
      }
     }
    },
    "emma": {
     "files": {
      "audio/welcome-emma.mp3": {
-      "duration": 56.328,
-      "bytes": 450816
+      "duration": 59.76,
+      "bytes": 478272
      }
     },
     "segments": {
@@ -873,8 +873,8 @@
       "file": "audio/welcome-emma.mp3",
       "title": "Welcome to the studio",
       "start": 0.0,
-      "end": 56.28,
-      "duration": 56.28
+      "end": 59.712,
+      "duration": 59.712
      }
     }
    }
@@ -883,34 +883,34 @@
    "brian": {
     "files": {
      "audio/reference-brian.mp3": {
-      "duration": 43.152,
-      "bytes": 345408
+      "duration": 55.608,
+      "bytes": 445056
      }
     },
     "segments": {
      "overview": {
       "file": "audio/reference-brian.mp3",
-      "title": "Reference overview",
+      "title": "References & Tools overview",
       "start": 0.0,
-      "end": 43.104,
-      "duration": 43.104
+      "end": 55.56,
+      "duration": 55.56
      }
     }
    },
    "emma": {
     "files": {
      "audio/reference-emma.mp3": {
-      "duration": 43.152,
-      "bytes": 345408
+      "duration": 54.504,
+      "bytes": 436224
      }
     },
     "segments": {
      "overview": {
       "file": "audio/reference-emma.mp3",
-      "title": "Reference overview",
+      "title": "References & Tools overview",
       "start": 0.0,
-      "end": 43.104,
-      "duration": 43.104
+      "end": 54.456,
+      "duration": 54.456
      }
     }
    }

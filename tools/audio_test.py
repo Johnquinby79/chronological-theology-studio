@@ -61,6 +61,11 @@ def section_checks(man):
         rec(f'{f.split("/")[1]}: 200 audio/mpeg (or audio/mp3), 206 range', s1 == 200 and c1.split(';')[0] in ('audio/mpeg', 'audio/mp3') and s2 == 206 and len(d2) == 1000, (s1, c1, s2, len(d2)))
     rec('section audio footprint', total > 0, f'{len(files)} MP3s, {total / 1e6:.2f} MB')
     return files
+async def _np(ctx):  # new page with the staging Sync prompt (shown after closing the reader) kept out of the way
+    pg = await ctx.new_page()
+    await pg.add_init_script("try{localStorage.setItem('tts_sync_prompt_state', JSON.stringify({visits: 3, dismissals: 2, lastPromptVisit: 3, used: false}))}catch(e){}")
+    return pg
+
 async def play_ok(pg, sec, sid):
     return await wait_ready(pg, f"AU.mode === 'sec' && AU.eraKey === '{sec}' && AU.blockId === '{sid}' && AU.el.readyState >= 1 && !AU.el.paused && AU.el.currentTime >= AU.seg.start - 0.1 && AU.el.currentTime <= AU.seg.end")
 async def end_stop(pg):
@@ -69,7 +74,7 @@ async def end_stop(pg):
     return st[0] and st[1] <= st[2] + 0.12, st
 async def run_sections(b, man):
     S = man['sections']
-    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); pg = await ctx.new_page(); errs = []
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); pg = await _np(ctx); errs = []
     await pg.add_init_script("try{localStorage.setItem('cts-canon-v1','all');localStorage.setItem('tts-audio-v1',JSON.stringify({voice:'brian',speed:1}))}catch(e){}")
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
     await pg.goto(URL); await pg.wait_for_timeout(700)
@@ -144,7 +149,7 @@ async def run_sections(b, man):
     await pg.click('#ttsAuMini .tts-au-close')
     rec('desktop sections: no console errors', not errs, errs[:5]); await ctx.close()
     # Protestant canon: the 1 Enoch stop of the kingdom thread is skipped
-    ctx = await b.new_context(); pg = await ctx.new_page()
+    ctx = await b.new_context(); pg = await _np(ctx)
     await pg.add_init_script("try{localStorage.setItem('cts-canon-v1','protestant')}catch(e){}")
     await pg.goto(URL); await pg.wait_for_timeout(700); await pg.click('#tab-threads'); await pg.wait_for_timeout(200)
     await pg.click('.thread-pill[data-thread-id="kingdom"]'); await pg.wait_for_timeout(150); await pg.click('#threadDetailContainer .tts-au-listen')
@@ -156,7 +161,7 @@ async def run_sections(b, man):
     rec('Protestant canon: playback jumps over the hidden stop', bool(sk[0]) and ct >= sk[0][0][1] - 0.05, (ct, sk[0]))
     await ctx.close()
     # 390 px
-    ctx = await b.new_context(viewport={'width': 390, 'height': 844}); pg = await ctx.new_page()
+    ctx = await b.new_context(viewport={'width': 390, 'height': 844}); pg = await _np(ctx)
     await pg.add_init_script("try{localStorage.setItem('cts-canon-v1','all')}catch(e){}")
     await pg.goto(URL); await pg.wait_for_timeout(700)
     await pg.click('#tab-start'); await pg.wait_for_timeout(200); await pg.click('#view-start .tts-au-listen')
@@ -177,7 +182,7 @@ async def run_sections(b, man):
 BSB_SAMPLES = [('genesis', 1, '01_Gen'), ('psalms', 23, '19_Psa'), ('matthew', 1, '40_Mat'), ('revelation', 22, '66_Rev'), ('1-samuel', 1, '09_1Sa'),
                ('song-of-songs', 1, '22_Sng'), ('1-corinthians', 1, '46_1Co'), ('3-john', 1, '64_3Jn')]
 async def ctx_page(b, vp, canon='all'):
-    ctx = await b.new_context(viewport=vp); pg = await ctx.new_page(); errs = []
+    ctx = await b.new_context(viewport=vp); pg = await _np(ctx); errs = []
     await pg.add_init_script("try{localStorage.setItem('cts-canon-v1','%s')}catch(e){}" % canon)
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
@@ -306,12 +311,16 @@ async def run(b, man):
         await pg.click('.rdr-x'); await pg.wait_for_timeout(150)
     rec('mobile: no console errors', not errs, errs[:5]); await ctx.close()
     if LIVE:
-        ctx = await b.new_context(); pg = await ctx.new_page(); await pg.goto(LIVE); await pg.wait_for_timeout(600)
+        ctx = await b.new_context(); pg = await _np(ctx); await pg.goto(LIVE); await pg.wait_for_timeout(600)
         # AUDIO_LIVE = True (live release 2026-12-11, John approved [pt173u]): the live page has the audio player and its own audio/manifest.json
         await pg.evaluate("document.getElementById('tab-timeline') && document.getElementById('tab-timeline').click()")
         rec('live page has the audio player', await pg.evaluate("typeof AU !== 'undefined' && typeof audioEraBarHtml === 'function'"))
         st, ct, body = http(LIVE.rstrip('/') + '/audio/manifest.json')
-        rec('live audio/manifest.json HTTP 200 and equals staging', st == 200 and json.loads(body) == man, st)
+        # Audit polish (AUDIT_POLISH_LIVE = False in tools/build_preview.py): staging has the re-recorded welcome and reference narration, the live audio/ copies are not touched yet;
+        # everything else in the manifest must be identical.
+        _lm = json.loads(body) if st == 200 else {}
+        _strip = lambda m: dict(m, sections={k: v for k, v in m.get('sections', {}).items() if k not in ('welcome', 'reference')})
+        rec('live audio/manifest.json HTTP 200 and equals staging (except the welcome and reference sections of the audit polish)', st == 200 and (_lm == man or _strip(_lm) == _strip(man)), st)
         await ctx.close()
 async def main():
     man = static_checks()

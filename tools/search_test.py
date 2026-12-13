@@ -125,7 +125,13 @@ async def main():
             rec(P('HTML in the query is never injected'), await pg.evaluate("!window.__xss && !document.querySelector('#scriptureSearchCard img, #scriptureSearchCard script, #scriptureSearchCard b')"))
             # unavailable books
             await search(pg, E, 'Sirach 2')
-            rec(P('Sirach (not in the built-in text) gets an honest message'), 'not in the Studio' in await pg.inner_text(E + ' .scr-msg'))
+            _m = await pg.inner_text(E + ' .scr-msg')
+            rec(P('Sirach (not in the built-in text) gets an honest message'), ("isn\u2019t in the built-in text yet" in _m or 'not in the Studio' in _m) and 'Bible Gateway' not in _m and 'reading cards' not in _m, _m)
+            for _bk in ('Tobit 1', 'Jubilees 1', '3 Enoch 1'):  # audit polish item 7: no claim of Timeline cards / Bible Gateway links for books that are not built in
+                await search(pg, E, _bk)
+                _m = await pg.inner_text(E + ' .scr-msg')
+                rec(P(_bk + ': honest not-built-in message, no Bible Gateway claim' + (', Era 7 card only for 3 Enoch')), 'Bible Gateway' not in _m and 'reading cards' not in _m and (('Era 7' in _m) == _bk.startswith('3 Enoch') or 'not in the Studio' in _m), _m)
+            await search(pg, E, 'Sirach 2')
             await pg.select_option(E + ' select[data-scr-f=scope]', 'current')
             # reference matrix
             cases = [('Psalm 23', 'The LORD is my shepherd', None), ('Ps 23:1', 'shepherd', None), ('1 Cor 13:4', 'Love is patient', None), ('Gen 1:1-5', 'In the beginning', 'Genesis 1:1–5'),
