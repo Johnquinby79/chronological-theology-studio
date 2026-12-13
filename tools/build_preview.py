@@ -161,6 +161,13 @@ AUDIT_POLISH = (AUDIT_POLISH_LIVE or not LIVE) and not os.environ.get('TTS_NO_AU
 # TTS_NO_FUNNEL=1: staging without it (the older tests and tools/seo_geo_test.py compare against that page).
 FUNNEL_STREAMLINE_LIVE = True  # live release 2026-12-13, John approved [t238u]
 FUNNEL_STREAMLINE = (FUNNEL_STREAMLINE_LIVE or not LIVE) and not os.environ.get('TTS_NO_FUNNEL')
+# ---- Chapter-check prototypes (2026-12-13, John [t239u]-[t241u]): per-chapter completion tried two ways so he can compare them. tools/chapter_check_proto.js + .css.
+# Option A (swipe, one chapter at a time) on block e3-6 (2 Samuel 16-18; Psalms 5, 25, 41, 69); Option B (manual check button at the end of each chapter) on block e3-5
+# (2 Samuel 13-15; Psalms 3, 4, 12, 13, 28, 55). Two links in the staging banner open each one. Per-chapter completion is stored as chDone in tts-reader-progress-v1.
+# CHAPTER_CHECK_PROTO_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
+# TTS_NO_CHAPTER_PROTO=1: staging without it (tools/seo_geo_test.py compares staging against live).
+CHAPTER_CHECK_PROTO_LIVE = False
+CHAPTER_CHECK_PROTO = (CHAPTER_CHECK_PROTO_LIVE or not LIVE) and not os.environ.get('TTS_NO_CHAPTER_PROTO') and not os.environ.get('TTS_NO_READER')
 # ---- search engines (SEO): title, description, canonical, social cards, structured data, verification placeholder
 # Added here, in the build, so every rebuild of preview/index.html and index.html keeps them. archive/v2-index.html stays read only.
 SITE_URL = 'https://theologytimeline.com/'
@@ -753,6 +760,18 @@ if AUDIT_POLISH:
     import audit_polish; audit_polish.apply_post(rep)
 if FUNNEL_STREAMLINE:  # last: it rearranges markup that every step above has finished with
     import funnel_streamline; s = funnel_streamline.apply(s)
+if CHAPTER_CHECK_PROTO:  # after everything else: only appends CSS/JS, adds two banner links and lets Sync merge chDone
+    _css_anchor = '  </style>\n  <script>function ttsMotion()'
+    rep(_css_anchor, SRC('chapter_check_proto.css') + _css_anchor)
+    _end3 = '  </' + 'script>\n</body>'
+    rep(_end3, SRC('chapter_check_proto.js') + _end3)
+    _b0 = s.index('class="gd-preview-banner"')
+    _b1 = min(i for i in (s.find('</aside>', _b0), s.find('</div>', _b0)) if i >= 0)
+    s = s[:_b1] + '<span class="ccp-banner-row">Compare chapter checks: <a href="#chapter-check-a" data-ccp-go="a">Try Option A (Swipe)</a> · <a href="#chapter-check-b" data-ccp-go="b">Try Option B (Manual check)</a></span>' + s[_b1:]
+    if 'function mergeProg(x, y)' in s:  # Sync keeps the union of the chapters checked on each device (like the passages already done)
+        rep("        return Object.assign({}, further, { done: done, frac: frac });\n",
+            "        var cd = {}; [x.chDone, y.chDone].forEach(function (o) { if (o && typeof o === 'object') Object.keys(o).forEach(function (k) { if (Array.isArray(o[k])) cd[k] = (cd[k] || []).concat(o[k]).filter(function (c, j, a) { return Number.isInteger(c) && a.indexOf(c) === j; }).sort(function (a, b) { return a - b; }); }); });\n"
+            "        var out = Object.assign({}, further, { done: done, frac: frac }); if (Object.keys(cd).length) out.chDone = cd; return out;\n")
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))
