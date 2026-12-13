@@ -678,6 +678,51 @@ if (SYNC_LIVE or not LIVE) and not os.environ.get('TTS_NO_SYNC'):
     rep('  </style>\n  <script>function ttsMotion()', SRC('sync.css') + '  </style>\n  <script>function ttsMotion()')
     _END = '  </' + 'script>\n</body>'
     rep(_END, SRC('sync.js') + _END)
+# ---- Scripture Search + Tab 5 "5. References & Tools" (2026-12-12, John [pt229u]-[pt230u] "option 1 ... make the tab name change to References & Tools"):
+# full-text and reference search across all 11 bundles in scripture/<bundle>.json (tools/scripture_search.js + tools/scripture_search.css). Option 1 placement:
+# a "Search Scripture" button in a slim bar at the top of Tab 1 (opens a focused search dialog; Ctrl/Cmd+K also opens it) and an embedded Scripture Search card
+# at the top of Tab 5. The header stays clean. Both views share one engine and the reader's in-memory bundle cache; nothing is fetched until the first search.
+# Tab 5 is renamed "5. References & Tools" (tab button, heading, jump pills, How to Use card, cross-reference label and the Study Guide AI prompt text) on the
+# staging page, which has the 5. Reference hub (REFERENCE_HUB_LIVE = False); the live tab stays "5. Glossary & Maps".
+# SEARCH_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build (needs READER_LIVE).
+# TTS_NO_SEARCH=1: staging without it (tools/seo_geo_test.py compares staging against live).
+SEARCH_LIVE = False
+if (SEARCH_LIVE or not LIVE) and not os.environ.get('TTS_NO_SEARCH') and not os.environ.get('TTS_NO_READER') and (GLOSSARY_TAB_LIVE or not LIVE) and not os.environ.get('TTS_NO_GLOSSARY_TAB'):
+    _MAG = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
+    rep('      <!-- Horizontal Era Timeline Rail -->\n',
+        '      <!-- Scripture Search trigger (tools/scripture_search.js) -->\n'
+        '      <div class="scr-bar" id="scrBar">\n'
+        '        <button type="button" id="scrOpenBtn" class="scr-open" data-scr-open aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">' + _MAG + '<span>Search Scripture</span></button>\n'
+        '        <p class="scr-bar-hint"><strong>Find any verse, chapter or word</strong> in the 66 books, the deuterocanonical books and the extra-canonical texts. It searches your canon setting (<span id="scrBarCanon">Protestant</span>) first; switch to All canons inside.<span class="scr-kbd-wrap"> Shortcut: <kbd class="scr-kbd">Ctrl</kbd> + <kbd class="scr-kbd">K</kbd></span></p>\n'
+        '      </div>\n\n'
+        '      <!-- Horizontal Era Timeline Rail -->\n')
+    _v5 = s.index('id="view-glossary"')
+    _g5 = s.index('      <div class="grid gap-6 lg:grid-cols-12">\n', _v5)
+    s = s[:_g5] + (
+        '      <!-- Scripture Search (tools/scripture_search.js) -->\n'
+        '      <div id="scriptureSearchCard" tabindex="-1" class="ref-sec rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">\n'
+        '        <p class="text-xs font-semibold uppercase tracking-wider text-amber-700">Scripture Search · Every Canon</p>\n'
+        '        <h3 class="font-serif-display mt-1 text-xl font-semibold text-stone-900">Search Scripture</h3>\n'
+        '        <p class="mt-1 max-w-3xl text-sm text-stone-600">Look up a verse or chapter, or search words and phrases across the 66 books, the deuterocanonical books and the extra-canonical texts in this studio. Results start with your canon setting; Read here opens the text in the reader, and Timeline jumps to its reading block.</p>\n'
+        '        <div id="scrEmbed" class="mt-3"></div>\n'
+        '      </div>\n\n') + s[_g5:]
+    if '          5. Reference\n' in s:  # the staging-only 5. Reference hub is on the page: rename it
+        rep('          5. Reference\n', '          5. References &amp; Tools\n')
+        rep('Reference · Look Things Up as You Read</p>\n        <h2 class="font-serif-display mt-1 text-2xl font-semibold text-stone-900">Reference</h2>',
+            'References &amp; Tools · Look Things Up as You Read</p>\n        <h2 class="font-serif-display mt-1 text-2xl font-semibold text-stone-900">References &amp; Tools</h2>')
+        rep('Your study desk: plain-language definitions,', 'Your study desk: Scripture search across every canon, plain-language definitions,')
+        rep('<nav class="ref-pills mt-3" aria-label="Jump to a Reference section"><button type="button" class="ref-pill" data-ref-jump="glossaryCard">',
+            '<nav class="ref-pills mt-3" aria-label="Jump to a section of References &amp; Tools"><button type="button" class="ref-pill" data-ref-jump="scriptureSearchCard">Scripture Search</button><button type="button" class="ref-pill" data-ref-jump="glossaryCard">')
+        rep('<h3 class="font-serif-display mt-2 text-xl font-semibold text-stone-900">Reference</h3>', '<h3 class="font-serif-display mt-2 text-xl font-semibold text-stone-900">References &amp; Tools</h3>')
+        rep('Your lookup desk alongside Tabs 1–4: the <strong>Glossary</strong>', 'Your lookup desk alongside Tabs 1–4: <strong>Scripture Search</strong> across every canon (also on the Search Scripture button in Tab 1), the <strong>Glossary</strong>')
+        rep('<div class="ref-xrefs"><button type="button" class="ref-xref" data-ref-jump="refKings">Kings &amp; Prophets chart →</button><button type="button" class="ref-xref" data-ref-jump="refMeasures">Weights, Measures &amp; Money →</button><button type="button" class="ref-xref" data-ref-jump="glossaryCard">Glossary →</button></div>',
+            '<div class="ref-xrefs"><button type="button" class="ref-xref" data-ref-jump="scriptureSearchCard">Scripture Search →</button><button type="button" class="ref-xref" data-ref-jump="refKings">Kings &amp; Prophets chart →</button><button type="button" class="ref-xref" data-ref-jump="refMeasures">Weights, Measures &amp; Money →</button><button type="button" class="ref-xref" data-ref-jump="glossaryCard">Glossary →</button></div>')
+        rep('<span class="ref-xrefs-l">5. Reference</span>', '<span class="ref-xrefs-l">5. References &amp; Tools</span>')
+        assert s.count('5. Reference tab') >= 1
+        s = s.replace('5. Reference tab', '5. References & Tools tab')
+    rep('  </style>\n  <script>function ttsMotion()', SRC('scripture_search.css') + '  </style>\n  <script>function ttsMotion()')
+    _END2 = '  </' + 'script>\n</body>'
+    rep(_END2, SRC('scripture_search.js') + _END2)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))
