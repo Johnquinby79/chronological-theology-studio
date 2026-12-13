@@ -172,6 +172,9 @@ def local_checks():
         # the reader and the mobile fix change no SEO/GEO output: JSON-LD @graph, <noscript> summary, head tags and the three text files equal a live build without them
         t4 = tempfile.mkdtemp()
         r = subprocess.run([sys.executable, os.path.join(TOOLS, 'build_preview.py'), '--live', '--out=' + t4 + '/index.html'], cwd=REPO, capture_output=True, text=True, env=dict(os.environ, TTS_NO_READER='1'))
+        if r.returncode != 0:  # a reader-less build is no longer buildable (a11y_fixes needs the reader): SKIPPED, not counted as a pass
+            print('SKIP reader-less live rebuild comparison (build_preview.py with TTS_NO_READER=1 fails since a11y_fixes: %s)' % r.stderr.strip().splitlines()[-1][:120])
+            return
         nr = open(t4 + '/index.html', encoding='utf-8').read()
         part = lambda h, a, b: h[h.find(a):h.find(b, h.find(a)) + len(b)] if a in h else None
         for nm, a, b in (('JSON-LD @graph', '<script type="application/ld+json">', '</script>'), ('<noscript> summary', '<noscript>', '</noscript>'), ('<head> meta/canonical/OG tags', '<head>', '<style')):

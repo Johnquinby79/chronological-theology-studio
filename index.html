@@ -818,6 +818,42 @@
       #canonPickStartWrap { scroll-margin-top: 96px; }
       .tts-cta-bottom-row { flex-direction: row; justify-content: center; gap: 1rem; }
     }
+    /* 5. Reference hub (tools/reference_hub.py) */
+    .ref-pills, .ref-filter, .ref-eras, .ref-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .ref-pill, .ref-fbtn, .ref-era, .ref-chip, .ref-xref { display: inline-flex; align-items: center; min-height: 36px; padding: 0.35rem 0.85rem; border-radius: 9999px; border: 1px solid #78716c; background: #fff; color: #1c1917; font-size: 0.8125rem; font-weight: 600; line-height: 1.2; cursor: pointer; text-align: left; }
+    .ref-pill:hover, .ref-fbtn:hover, .ref-era:hover, .ref-chip:hover, .ref-xref:hover { background: #f5f5f4; }
+    .ref-pill { border-color: #c26a08; background: #fff7ed; }
+    .ref-fbtn[aria-pressed="true"] { background: #1c1917; border-color: #1c1917; color: #fff; }
+    .ref-era { border-color: #b45309; color: #78350f; background: #fffbeb; min-height: 32px; }
+    .ref-chip { border-color: #4338ca; color: #312e81; background: #eef2ff; font-weight: 500; }
+    .ref-xrefs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; align-items: center; }
+    .ref-xrefs-l { font-size: 0.75rem; font-weight: 600; color: #57534e; text-transform: uppercase; letter-spacing: 0.05em; }
+    .ref-xref { min-height: 32px; border-color: #b45309; color: #78350f; background: #fffbeb; font-size: 0.75rem; }
+    .ref-sec { scroll-margin-top: 150px; }
+    .ref-sec:focus { outline: none; }
+    .ref-h4 { margin-top: 1rem; font-size: 0.8125rem; font-weight: 700; color: #292524; text-transform: uppercase; letter-spacing: 0.04em; }
+    .ref-scroll { position: relative; overflow-x: auto; margin-top: 0.5rem; border: 1px solid #e7e5e4; border-radius: 0.75rem; }
+    .ref-table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 0.8125rem; color: #292524; }
+    .ref-table.ref-mt { min-width: 480px; }
+    .ref-table th, .ref-table td { padding: 0.45rem 0.6rem; border-top: 1px solid #e7e5e4; text-align: left; vertical-align: top; }
+    .ref-table thead th { border-top: 0; background: #f5f5f4; font-size: 0.75rem; color: #44403c; }
+    .ref-table tbody th { font-weight: 600; }
+    .ref-n, .ref-none { color: #57534e; }
+    .ref-note { display: block; font-size: 0.75rem; font-weight: 400; color: #57534e; }
+    .ref-sl { display: inline-block; min-height: 24px; line-height: 24px; color: #92400e; text-decoration: underline; text-underline-offset: 2px; }
+    .ref-ev { display: inline-block; white-space: nowrap; padding: 0.1rem 0.5rem; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; }
+    .ref-ev-right { background: #d1fae5; color: #064e3b; } .ref-ev-evil { background: #fee2e2; color: #7f1d1d; } .ref-ev-mixed { background: #fef3c7; color: #78350f; } .ref-ev-none { background: #e7e5e4; color: #292524; }
+    .ref-split { display: grid; gap: 0 1rem; }
+    .ref-split > *, .ref-sec, .ref-block, #view-glossary .grid > * { min-width: 0; }
+    .ref-conv-row label { flex: 0 0 auto; }
+    .ref-callout { border: 1px solid #fde68a; background: #fffbeb; color: #451a03; border-radius: 0.75rem; padding: 0.85rem 1rem; font-size: 0.8125rem; line-height: 1.55; }
+    .ref-conv { border: 1px solid #d6d3d1; background: #fafaf9; border-radius: 0.75rem; padding: 0.85rem 1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+    .ref-conv .ref-h4 { margin-top: 0; }
+    .ref-conv-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .ref-conv-row label { min-width: 6.5rem; font-size: 0.8125rem; font-weight: 600; color: #292524; }
+    .ref-conv-row input, .ref-conv-row select { flex: 1 1 10rem; width: 100%; min-width: 0; max-width: 100%; min-height: 40px; box-sizing: border-box; padding: 0.35rem 0.6rem; border: 1px solid #78716c; border-radius: 0.5rem; background: #fff; color: #1c1917; font-size: 0.9rem; }
+    .ref-conv-out { display: block; font-size: 0.95rem; font-weight: 700; color: #1c1917; }
+    .ref-hidden { display: none !important; }
     /* ===== Accessibility fixes (tools/a11y_fixes.py) ===== */
     .a11y-st-reading { color: #1c1917 !important; }
     .a11y-st-done { background-color: #047857 !important; border-color: #047857 !important; }
@@ -853,6 +889,153 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
     }
+    /* Cross-device progress sync (tools/sync.css; staging only until SYNC_LIVE = True) */
+    .cts-sync-btn { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 32px; padding: 0.3rem 0.8rem; border-radius: 9999px; border: 1px solid #a8a29e; background: transparent; color: #ffffff; font-size: 0.75rem; font-weight: 600; line-height: 1; cursor: pointer; transition: background-color 0.15s; }
+    .cts-sync-btn:hover { background-color: rgba(255,255,255,0.12); }
+    .cts-sync-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .cts-sync-dot { display: none; width: 8px; height: 8px; border-radius: 9999px; background: #4ade80; }
+    .cts-sync-btn.is-on .cts-sync-dot, .cts-sync-btn2.is-on .cts-sync-dot { display: inline-block; }
+    .cts-sync-btn2 { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .cts-sync-btn2 .cts-sync-dot { background: #15803d; }
+    html.cts-sync-lock { overflow: hidden; }
+    .cts-sync-overlay { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: flex-start; justify-content: center; padding: 4.5rem 1rem 1rem; overflow-y: auto; background: rgba(28,25,23,0.62); }
+    .cts-sync-overlay[hidden] { display: none !important; }
+    .cts-sync-dialog { width: 100%; max-width: 28rem; box-sizing: border-box; background: #ffffff; color: #1c1917; border-radius: 1rem; padding: 1.25rem 1.25rem 1rem; box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
+    .cts-sync-dialog:focus { outline: none; }
+    .cts-sync-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.5rem; }
+    .cts-sync-head h2 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 1.25rem; font-weight: 600; color: #1c1917; }
+    .cts-sync-x { width: 2.25rem; height: 2.25rem; flex-shrink: 0; border: 1px solid #d6d3d1; border-radius: 9999px; background: #ffffff; color: #1c1917; font-size: 1.35rem; line-height: 1; cursor: pointer; }
+    .cts-sync-x:hover { background: #f5f5f4; }
+    .cts-sync-p { margin: 0 0 0.85rem; font-size: 0.9rem; line-height: 1.5; color: #292524; overflow-wrap: anywhere; }
+    .cts-sync-label { display: block; margin-bottom: 0.3rem; font-size: 0.85rem; font-weight: 600; color: #1c1917; }
+    .cts-sync-input { display: block; width: 100%; box-sizing: border-box; min-height: 2.75rem; padding: 0.55rem 0.75rem; border: 1px solid #78716c; border-radius: 0.5rem; background: #ffffff; color: #1c1917; font-size: 16px; }
+    .cts-sync-input[aria-invalid="true"] { border-color: #9f1239; }
+    .cts-sync-check { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0.8rem 0; font-size: 0.85rem; line-height: 1.4; color: #292524; cursor: pointer; }
+    .cts-sync-check input { width: 1.1rem; height: 1.1rem; margin-top: 0.1rem; flex-shrink: 0; accent-color: #b45309; }
+    .cts-sync-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .cts-sync-primary, .cts-sync-secondary { min-height: 2.75rem; padding: 0.55rem 1.1rem; border-radius: 0.5rem; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+    .cts-sync-primary { border: 1px solid #b45309; background: #b45309; color: #ffffff; }
+    #ctsSyncForm .cts-sync-primary { width: 100%; }
+    .cts-sync-primary:hover { background: #92400e; border-color: #92400e; }
+    .cts-sync-primary:disabled { opacity: 0.7; cursor: progress; }
+    .cts-sync-secondary { border: 1px solid #78716c; background: #ffffff; color: #1c1917; }
+    .cts-sync-secondary:hover { background: #f5f5f4; }
+    .cts-sync-privacy { margin: 0.8rem 0 0; font-size: 0.78rem; line-height: 1.45; color: #57534e; }
+    .cts-sync-status { margin: 0.75rem 0 0; font-size: 0.82rem; line-height: 1.45; color: #44403c; overflow-wrap: anywhere; }
+    .cts-sync-status:empty { display: none; }
+    .cts-sync-status.is-ok { color: #166534; }
+    .cts-sync-status.is-warn { color: #9f1239; }
+    @media (max-width: 480px) { .cts-sync-overlay { padding-top: 1rem; } .cts-sync-dialog { padding: 1rem; } }
+    /* Placement (John [t225u]-[t226u]): prominent "Sync progress" pill on the Tab 1 Progress Card; quiet returning-reader link on Start Here */
+    .cts-sync-pill { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 34px; padding: 0.35rem 0.95rem; border-radius: 9999px; border: 1.5px solid #b45309; background: #fff7ed; color: #7c2d12; font-size: 0.8rem; font-weight: 700; line-height: 1; cursor: pointer; white-space: nowrap; box-shadow: 0 0 0 2px rgba(247,147,26,0.15); transition: background-color 0.15s; }
+    .cts-sync-pill:hover { background: #ffedd5; }
+    .cts-sync-pill.is-on { border-color: #15803d; background: #f0fdf4; color: #14532d; box-shadow: none; }
+    .cts-sync-pill .cts-sync-dot { background: #16a34a; }
+    .cts-sync-start { margin: 0.6rem 0 0; font-size: 0.82rem; line-height: 1.4; }
+    .cts-sync-link { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0; border: 0; background: none; color: #57534e; font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .cts-sync-link:hover { color: #1c1917; }
+    .cts-sync-link .cts-sync-dot { display: inline-block; background: #16a34a; }
+    .cts-sync-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    #ctsSyncForm .cts-sync-actions .cts-sync-primary { width: auto; flex: 1 1 10rem; }
+    .cts-sync-actions .cts-sync-secondary { flex: 1 1 6rem; }
+    .cts-sync-dialog.is-prompt { border-top: 4px solid #F7931A; }
+    /* Scripture Search (tools/scripture_search.css; staging only until SEARCH_LIVE = True) */
+    .scr-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; padding: 0.6rem 0.8rem; border: 1px solid #e7e5e4; border-radius: 1rem; background: #fff; box-shadow: 0 1px 2px rgba(28,25,23,.05); }
+    .scr-open { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.5rem 1rem; border: 1px solid #c26a08; border-radius: 0.75rem; background: #F7931A; color: #1c1917; font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    .scr-open:hover { background: #e8850f; }
+    .scr-open svg { width: 1.1rem; height: 1.1rem; flex: none; }
+    .scr-bar-hint { margin: 0; flex: 1 1 14rem; font-size: 0.8125rem; line-height: 1.45; color: #44403c; }
+    .scr-bar-hint strong { color: #1c1917; }
+    .scr-kbd { display: inline-block; padding: 0.05rem 0.4rem; border: 1px solid #a8a29e; border-bottom-width: 2px; border-radius: 0.35rem; background: #fafaf9; color: #292524; font: inherit; font-size: 0.72rem; font-weight: 600; }
+    @media (max-width: 639px) { .scr-kbd-wrap { display: none; } .scr-open { width: 100%; justify-content: center; } }
+    html.scr-lock, html.scr-lock body { overflow: hidden; }
+    .scr-overlay { position: fixed; inset: 0; z-index: 900; display: flex; align-items: flex-start; justify-content: center; padding: 5vh 1rem 1rem; }
+    .scr-overlay[hidden] { display: none; }
+    .scr-backdrop { position: absolute; inset: 0; background: rgba(28,25,23,0.55); }
+    .scr-panel { position: relative; display: flex; flex-direction: column; width: 100%; max-width: 780px; max-height: 90vh; border-radius: 1rem; background: #fffdf8; color: #1c1917; box-shadow: 0 20px 50px rgba(0,0,0,.3); overflow: hidden; }
+    .scr-panel-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.75rem 1.1rem; border-bottom: 1px solid #e7e5e4; background: #fffdf8; }
+    .scr-panel-title { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 1.3rem; font-weight: 700; }
+    .scr-x { min-height: 40px; padding: 0.35rem 0.8rem; border: 1px solid #a8a29e; border-radius: 0.6rem; background: #fff; color: #292524; font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .scr-x:hover { background: #f5f5f4; }
+    .scr-panel-body { flex: 1 1 auto; overflow-y: auto; padding: 0.9rem 1.1rem 1.25rem; overscroll-behavior: contain; }
+    .scr-panel-body:focus-visible { outline: 3px solid #1c1917; outline-offset: -3px; }
+    @media (max-width: 639px) { .scr-overlay { padding: 0; } .scr-panel { max-width: none; height: 100%; max-height: none; border-radius: 0; } }
+    .scr-form, .scr-out, .scr-status { min-width: 0; }
+    .scr-lbl, .scr-f label, .scr-f legend { display: block; margin: 0 0 0.2rem; padding: 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; color: #44403c; }
+    .scr-inrow { display: flex; gap: 0.5rem; }
+    .scr-input { flex: 1 1 auto; min-width: 0; min-height: 46px; box-sizing: border-box; padding: 0.5rem 0.8rem; border: 1px solid #78716c; border-radius: 0.7rem; background: #fff; color: #1c1917; font: inherit; font-size: 1rem; }
+    .scr-input:focus-visible, .scr-f select:focus-visible { outline: 3px solid #1c1917; outline-offset: 2px; }
+    .scr-go { flex: none; min-height: 46px; padding: 0.5rem 1.15rem; border: 1px solid #c26a08; border-radius: 0.7rem; background: #F7931A; color: #1c1917; font: inherit; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+    .scr-go:hover { background: #e8850f; }
+    .scr-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 0.6rem 0.75rem; margin-top: 0.75rem; align-items: end; }
+    .scr-f { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .scr-f select { width: 100%; min-width: 0; min-height: 40px; box-sizing: border-box; padding: 0.35rem 0.5rem; border: 1px solid #78716c; border-radius: 0.55rem; background: #fff; color: #1c1917; font: inherit; font-size: 0.875rem; }
+    .scr-mode { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.9rem; }
+    .scr-mode legend { flex: 0 0 100%; }
+    .scr-mode label { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 32px; margin: 0; font-size: 0.875rem; font-weight: 600; color: #1c1917; cursor: pointer; }
+    .scr-mode input { width: 1.05rem; height: 1.05rem; accent-color: #c26a08; }
+    .scr-hint { margin: 0.6rem 0 0; font-size: 0.78rem; line-height: 1.5; color: #57534e; }
+        .scr-status { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }  /* live region for screen readers; the count is also shown in the results */
+    .scr-out { margin-top: 0.75rem; }
+    .scr-intro .scr-try { margin: 0 0 0.6rem; font-size: 0.8125rem; font-weight: 600; color: #44403c; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    .scr-ex, .scr-chnum { min-height: 34px; padding: 0.25rem 0.75rem; border: 1px solid #b45309; border-radius: 9999px; background: #fffbeb; color: #78350f; font: inherit; font-size: 0.8125rem; font-weight: 600; cursor: pointer; }
+    .scr-ex:hover, .scr-chnum:hover { background: #fef3c7; }
+    .scr-cover, .scr-fine, .scr-shown, .scr-trname { margin: 0.5rem 0 0; font-size: 0.75rem; line-height: 1.5; color: #57534e; }
+    .scr-loading, .scr-msg { margin: 0.5rem 0; padding: 0.75rem 0.9rem; border: 1px dashed #d6d3d1; border-radius: 0.75rem; background: #fafaf9; font-size: 0.875rem; line-height: 1.55; color: #292524; }
+    .scr-linkbtn { padding: 0.15rem 0; border: 0; background: none; color: #92400e; font: inherit; font-size: 0.8125rem; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; min-height: 24px; }
+    .scr-count { margin: 0 0 0.5rem; font-size: 0.875rem; color: #292524; }
+    .scr-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
+    .scr-chip { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0.3rem; min-height: 34px; padding: 0.25rem 0.7rem; border: 1px solid #78716c; border-radius: 9999px; background: #fff; color: #1c1917; font: inherit; font-size: 0.8125rem; font-weight: 600; cursor: pointer; text-align: left; }
+    .scr-chip:hover { background: #f5f5f4; }
+    .scr-chip[aria-pressed="true"] { background: #1c1917; border-color: #1c1917; color: #fff; }
+    .scr-chip-n { padding: 0 0.4rem; border-radius: 9999px; background: #e7e5e4; color: #1c1917; font-size: 0.72rem; font-weight: 700; }
+    .scr-chip[aria-pressed="true"] .scr-chip-n { background: #fff; }
+    .scr-chip-all, .scr-chip-more { border-color: #b45309; background: #fffbeb; color: #78350f; }
+    .scr-chip-d { border-color: #c2410c; background: #fff7ed; }
+    .scr-chip-x { border-color: #a21caf; background: #fdf4ff; }
+    .scr-chip-d[aria-pressed="true"], .scr-chip-x[aria-pressed="true"] { background: #1c1917; }
+    .scr-chip-tag { font-size: 0.68rem; font-weight: 700; color: #7c2d12; }
+    .scr-chip-x .scr-chip-tag { color: #701a75; }
+    .scr-chip[aria-pressed="true"] .scr-chip-tag { color: #fed7aa; }
+    .scr-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.6rem; }
+    .scr-item { padding: 0.7rem 0.85rem; border: 1px solid #e7e5e4; border-radius: 0.8rem; background: #fff; }
+    .scr-item:focus-visible { outline: 3px solid #1c1917; outline-offset: 2px; }
+    .scr-item-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; }
+    .scr-item-ref { font-family: Georgia, 'Times New Roman', serif; font-size: 0.95rem; font-weight: 700; color: #1c1917; }
+    .scr-item-text { margin: 0.3rem 0 0; font-size: 0.9375rem; line-height: 1.6; color: #292524; overflow-wrap: anywhere; }
+    .scr-item mark, .scr-passage mark { padding: 0 0.1em; border-radius: 0.2em; background: #fde68a; color: #1c1917; }
+    .scr-badge { display: inline-flex; align-items: center; padding: 0.1rem 0.45rem; border-radius: 0.4rem; border: 1px solid; font-size: 0.72rem; font-weight: 700; line-height: 1.4; white-space: nowrap; }
+    .scr-b-deutero { border-color: #fdba74; background: #ffedd5; color: #7c2d12; }
+    .scr-b-extra { border-color: #f0abfc; background: #fae8ff; color: #701a75; }
+    .scr-tr { display: inline-flex; align-items: center; padding: 0.1rem 0.45rem; border-radius: 0.4rem; background: #4A4A4A; color: #fff; font-size: 0.7rem; font-weight: 700; line-height: 1.4; }
+    .scr-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.55rem; }
+    .scr-btn { display: inline-flex; align-items: center; min-height: 36px; padding: 0.3rem 0.9rem; border: 1px solid #78716c; border-radius: 0.6rem; background: #fff; color: #1c1917; font: inherit; font-size: 0.8125rem; font-weight: 700; cursor: pointer; }
+    .scr-btn:hover { background: #f5f5f4; }
+    .scr-btn-primary { border-color: #c26a08; background: #F7931A; }
+    .scr-btn-primary:hover { background: #e8850f; }
+    .scr-btn:focus-visible, .scr-chip:focus-visible, .scr-ex:focus-visible, .scr-chnum:focus-visible, .scr-linkbtn:focus-visible, .scr-open:focus-visible, .scr-go:focus-visible, .scr-x:focus-visible, .scr-mode input:focus-visible { outline: 3px solid #1c1917; outline-offset: 2px; }
+    .scr-morerow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin-top: 0.75rem; }
+    .scr-morerow .scr-shown { margin: 0; }
+    .scr-passage { padding: 0.9rem 1rem; border: 1px solid #fcd34d; border-left: 4px solid #F7931A; border-radius: 0.9rem; background: #fffbeb; }
+    .scr-passage-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; }
+    .scr-passage-t { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 1.25rem; font-weight: 700; color: #1c1917; }
+    .scr-trname { margin-top: 0.2rem; }
+    .scr-pbody { margin-top: 0.5rem; font-size: 1rem; line-height: 1.75; color: #1c1917; overflow-wrap: anywhere; }
+    .scr-pbody.is-clamped { max-height: 15.5em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+    .scr-ph { margin: 0.6rem 0 0.2rem; font-family: Georgia, 'Times New Roman', serif; font-size: 1.05rem; font-weight: 700; color: #292524; }
+    .scr-ptext, .scr-para { margin: 0 0 0.6rem; }
+    .scr-vn { margin-right: 0.15rem; font-size: 0.65em; font-weight: 700; color: #92400e; vertical-align: super; line-height: 0; }
+    .scr-note { margin: 0.5rem 0 0; padding: 0.45rem 0.7rem; border-radius: 0.6rem; background: #fff; border: 1px solid #e7e5e4; font-size: 0.78rem; line-height: 1.5; color: #44403c; }
+    .scr-details { margin-top: 0.5rem; font-size: 0.78rem; color: #44403c; }
+    .scr-details summary { cursor: pointer; font-weight: 700; min-height: 24px; }
+    .scr-bookcard { margin: 0 0 0.75rem; padding: 0.7rem 0.85rem; border: 1px solid #e7e5e4; border-radius: 0.8rem; background: #fafaf9; }
+    .scr-bookcard-t { margin: 0 0 0.5rem; font-size: 0.85rem; color: #292524; }
+    .scr-chnums { display: flex; flex-wrap: wrap; gap: 0.3rem; max-height: 9rem; overflow: hidden; }
+    .scr-chnum { min-width: 2.4rem; padding: 0.2rem 0.4rem; }
+    .scr-flash { box-shadow: 0 0 0 4px #F7931A !important; transition: box-shadow 0.6s ease; }
+    .rdr-v.scr-vhit { background: #fde68a; border-radius: 0.25em; box-shadow: 0 0 0 3px #fde68a; }
+    @media (prefers-reduced-motion: no-preference) { .rdr-v.scr-vhit { transition: background 1.5s ease 3s; } }
+    #scriptureSearchCard .scr-form { max-width: 56rem; }
   </style>
   <script>function ttsMotion() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }</script>
 </head>
@@ -879,6 +1062,7 @@
           <span id="currentPositionBadge">Start: Era 1 · Genesis 1–11</span>
         </button>
         <span id="currentPositionHint" class="sr-only">Goes to this reading block in the Timeline</span>
+        <button id="ctsSyncBtn" type="button" class="cts-sync-btn" data-cts-sync aria-haspopup="dialog" aria-label="Sync progress across devices"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/></svg><span>Sync</span><span class="cts-sync-dot" aria-hidden="true"></span></button>
         <a id="headerReportLink" class="gd-header-report" href="https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform" target="_blank" rel="noopener">Report a possible error<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
     </div>
@@ -905,7 +1089,7 @@
           4. How to Use
         </button>
         <button type="button" role="tab" id="tab-glossary" aria-controls="view-glossary" data-tab="glossary" class="main-tab whitespace-nowrap border-b-2 px-3 py-2.5 text-sm font-medium transition sm:px-4">
-          5. Glossary &amp; Maps
+          5. References &amp; Tools
         </button>
       </div></nav>
 
@@ -1003,6 +1187,7 @@
               <button id="exportDownloadBtn" type="button" class="rounded-md border border-stone-300 bg-white px-2.5 py-1 text-xs font-semibold text-stone-800 transition hover:bg-stone-100">Export progress (file)</button>
               <button id="exportCopyBtn" type="button" class="rounded-md border border-stone-300 bg-white px-2.5 py-1 text-xs font-semibold text-stone-800 transition hover:bg-stone-100">Copy progress code</button>
               <button id="importToggleBtn" type="button" class="rounded-md border border-stone-300 bg-white px-2.5 py-1 text-xs font-semibold text-stone-800 transition hover:bg-stone-100" aria-controls="importBox">Import progress</button>
+              <button id="ctsSyncBtn2" type="button" class="cts-sync-btn2 rounded-md border border-stone-300 bg-white px-2.5 py-1 text-xs font-semibold text-stone-800 transition hover:bg-stone-100" data-cts-sync aria-haspopup="dialog">Sync across devices<span class="cts-sync-dot" aria-hidden="true"></span></button>
               <button id="resetProgressBtn" type="button" class="rounded-md border border-stone-300 bg-white px-2.5 py-1 text-xs font-medium text-stone-600 transition hover:bg-stone-100 hover:text-stone-900">Reset</button>
             </div>
             <div id="resetConfirm" class="mt-3 hidden rounded-lg border border-rose-300 bg-rose-50 p-3 text-xs text-rose-950" role="alert">
@@ -1028,6 +1213,12 @@
             <div id="storageNotice" class="mt-3" role="status"></div>
           </div>
         </div>
+      </div>
+
+      <!-- Scripture Search trigger (tools/scripture_search.js) -->
+      <div class="scr-bar" id="scrBar">
+        <button type="button" id="scrOpenBtn" class="scr-open" data-scr-open aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search Scripture</span></button>
+        <p class="scr-bar-hint"><strong>Find any verse, chapter or word</strong> in the 66 books, the deuterocanonical books and the extra-canonical texts. It searches your canon setting (<span id="scrBarCanon">Protestant</span>) first; switch to All canons inside.<span class="scr-kbd-wrap"> Shortcut: <kbd class="scr-kbd">Ctrl</kbd> + <kbd class="scr-kbd">K</kbd></span></p>
       </div>
 
       <!-- Horizontal Era Timeline Rail -->
@@ -1237,6 +1428,14 @@
         </div>
       </div>
 
+      <!-- 5. Reference (tools/reference_hub.py) -->
+      <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+        <span class="inline-flex rounded-md bg-sky-100 px-2.5 py-0.5 text-xs font-semibold text-sky-900">Tab 5</span>
+        <h3 class="font-serif-display mt-2 text-xl font-semibold text-stone-900">References &amp; Tools</h3>
+        <p class="mt-2 text-sm leading-relaxed text-stone-600">Your lookup desk alongside Tabs 1–4: <strong>Scripture Search</strong> across every canon (also on the Search Scripture button in Tab 1), the <strong>Glossary</strong>, <strong>Maps &amp; Places</strong>, a <strong>Kings &amp; Prophets</strong> chart (Eras 3–5, with approximate dates, Scripture’s evaluation of each reign, and the prophets of the day), and <strong>Weights, Measures &amp; Money</strong> with a quick converter. Era cards in Tab 1 link straight to it, and its quick-ask chips open the Study Guide AI in Tab 3.</p>
+        <div class="ref-xrefs"><button type="button" class="ref-xref" data-ref-jump="scriptureSearchCard">Scripture Search →</button><button type="button" class="ref-xref" data-ref-jump="refKings">Kings &amp; Prophets chart →</button><button type="button" class="ref-xref" data-ref-jump="refMeasures">Weights, Measures &amp; Money →</button><button type="button" class="ref-xref" data-ref-jump="glossaryCard">Glossary →</button></div>
+      </div>
+
       <!-- Recommended 4-Step Study Routine -->
       <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
         <p class="text-xs font-semibold uppercase tracking-wider text-stone-500">Recommended Workflow</p>
@@ -1291,25 +1490,167 @@
     <!-- VIEW 5: GLOSSARY & MAPS (moved out of Start Here) -->
     <section id="view-glossary" role="tabpanel" aria-labelledby="tab-glossary" tabindex="-1" class="view-section hidden space-y-6 fade-in">
       <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-        <p class="text-xs font-semibold uppercase tracking-wider text-sky-800">Reference · Look Things Up as You Read</p>
-        <h2 class="font-serif-display mt-1 text-2xl font-semibold text-stone-900">Glossary &amp; Maps</h2>
+        <p class="text-xs font-semibold uppercase tracking-wider text-sky-800">References &amp; Tools · Look Things Up as You Read</p>
+        <h2 class="font-serif-display mt-1 text-2xl font-semibold text-stone-900">References &amp; Tools</h2>
+        <div class="tts-au-listen-row" id="ttsAuReference"></div>
         <p class="mt-1 max-w-3xl text-sm text-stone-600">
-          Plain-language definitions for terms you will meet while reading, plus free outside map and place resources. Keep this tab handy while you work through the eras, then return to your reading.
+          Your study desk: Scripture search across every canon, plain-language definitions, free map and place resources, a Kings &amp; Prophets chart for Eras 3–5, and biblical weights, measures and money with modern equivalents. Keep this tab handy while you work through the eras, then return to your reading.
         </p>
+        <nav class="ref-pills mt-3" aria-label="Jump to a section of References &amp; Tools"><button type="button" class="ref-pill" data-ref-jump="scriptureSearchCard">Scripture Search</button><button type="button" class="ref-pill" data-ref-jump="glossaryCard">Glossary</button><button type="button" class="ref-pill" data-ref-jump="mapsCard">Maps &amp; Places</button><button type="button" class="ref-pill" data-ref-jump="refKings">Kings &amp; Prophets</button><button type="button" class="ref-pill" data-ref-jump="refMeasures">Weights &amp; Measures</button></nav>
+        <div class="mt-4 rounded-xl border border-indigo-200 bg-indigo-50 p-3">
+          <p class="text-xs font-semibold text-indigo-950">Ask the Study Guide AI (opens 3. Seminar Tutor with your question filled in)</p>
+          <div class="ref-chips mt-2" role="group" aria-label="Ask the Study Guide AI"><button type="button" class="ref-chip" data-ref-ask="Compare the prophets of Israel vs. Judah">Compare the prophets of Israel vs. Judah</button><button type="button" class="ref-chip" data-ref-ask="Explain the talent vs. denarius in Matthew 18">Explain the talent vs. denarius in Matthew 18</button><button type="button" class="ref-chip" data-ref-ask="How do the divided kingdom dates line up?">How do the divided kingdom dates line up?</button><button type="button" class="ref-chip" data-ref-ask="How big was a cubit in Noah’s ark?">How big was a cubit in Noah’s ark?</button></div>
+        </div>
         <button type="button" data-goto-tab="timeline" class="guide-jump-btn mt-3 rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 text-xs font-semibold text-stone-800 transition hover:bg-stone-100">Back to 1. Timeline &amp; Reading Plan →</button>
       </div>
 
+      <!-- Scripture Search (tools/scripture_search.js) -->
+      <div id="scriptureSearchCard" tabindex="-1" class="ref-sec rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+        <p class="text-xs font-semibold uppercase tracking-wider text-amber-700">Scripture Search · Every Canon</p>
+        <h3 class="font-serif-display mt-1 text-xl font-semibold text-stone-900">Search Scripture</h3>
+        <p class="mt-1 max-w-3xl text-sm text-stone-600">Look up a verse or chapter, or search words and phrases across the 66 books, the deuterocanonical books and the extra-canonical texts in this studio. Results start with your canon setting; Read here opens the text in the reader, and Timeline jumps to its reading block.</p>
+        <div id="scrEmbed" class="mt-3"></div>
+      </div>
+
       <div class="grid gap-6 lg:grid-cols-12">
-        <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm lg:col-span-8">
+        <div id="glossaryCard" tabindex="-1" class="ref-sec rounded-2xl border border-stone-200 bg-white p-6 shadow-sm lg:col-span-8">
           <h3 class="font-serif-display text-xl font-semibold text-stone-900">Glossary</h3>
           <dl id="glossaryList" class="mt-3 grid gap-3 sm:grid-cols-2"></dl>
+          <p class="mt-4 flex flex-wrap items-center gap-2 text-xs text-stone-600">See also: <button type="button" class="ref-xref" data-ref-jump="refKings">Kings &amp; Prophets →</button><button type="button" class="ref-xref" data-ref-jump="refMeasures">Weights, Measures &amp; Money →</button></p>
         </div>
-        <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm lg:col-span-4">
+        <div id="mapsCard" tabindex="-1" class="ref-sec rounded-2xl border border-stone-200 bg-white p-6 shadow-sm lg:col-span-4">
           <h3 class="font-serif-display text-xl font-semibold text-stone-900">Maps &amp; Places</h3>
           <p class="mt-1 text-xs text-stone-600">Free outside resources (open in a new tab):</p>
           <ul id="mapLinks" class="mt-3 space-y-2.5"></ul>
+          <p class="mt-4 flex flex-wrap items-center gap-2 text-xs text-stone-600">Placing a king or prophet? <button type="button" class="ref-xref" data-ref-jump="refKings">Kings &amp; Prophets →</button></p>
         </div>
       </div>
+<div id="refKings" class="ref-sec rounded-2xl border border-stone-200 bg-white p-5 shadow-sm" tabindex="-1" role="region" aria-labelledby="refKingsH">
+<p class="text-xs font-semibold uppercase tracking-wider text-amber-800">Reference · Eras 3–5</p>
+<h3 id="refKingsH" class="font-serif-display mt-1 text-xl font-semibold text-stone-900">Kings &amp; Prophets</h3>
+<p class="mt-1 max-w-3xl text-sm text-stone-600">The rulers of the united and divided kingdoms, how Scripture evaluates each reign (the “did right” / “did evil” verdicts of 1–2 Kings and 2 Chronicles), and the prophets active in their day. Open any reading on Bible Gateway (NLT).</p>
+<div class="ref-filter mt-3" role="group" aria-label="Filter the Kings &amp; Prophets chart"><button type="button" class="ref-fbtn" data-ref-kf="all" aria-pressed="true">All</button><button type="button" class="ref-fbtn" data-ref-kf="united" aria-pressed="false">United Monarchy</button><button type="button" class="ref-fbtn" data-ref-kf="israel" aria-pressed="false">Israel (North)</button><button type="button" class="ref-fbtn" data-ref-kf="judah" aria-pressed="false">Judah (South)</button><button type="button" class="ref-fbtn" data-ref-kf="exile" aria-pressed="false">Exile &amp; Return</button></div>
+<p id="refKingsStatus" class="sr-only" role="status" aria-live="polite"></p>
+<div class="ref-block" data-ref-grp="united">
+<h4 class="ref-h4">United Monarchy · ~1050–930 BCE · Era 3</h4>
+<div class="ref-scroll a11y-scroll" tabindex="0" role="region" aria-label="United Monarchy table"><table class="ref-table"><thead><tr><th scope="col">#</th><th scope="col">Ruler</th><th scope="col">Reign (BCE, approx.)</th><th scope="col">Scripture’s evaluation</th><th scope="col">Prophets of the day</th><th scope="col">Read (NLT)</th></tr></thead><tbody>
+<tr><td class="ref-n">1</td><th scope="row">Saul <span class="ref-note">Began well; rejected for disobedience (1 Samuel 15).</span></th><td>~1050–1010</td><td><span class="ref-ev ref-ev-mixed">Mixed</span></td><td>Samuel</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=1%20Samuel%209-31&amp;version=NLT" target="_blank" rel="noopener">1 Samuel 9–31<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">2</td><th scope="row">David <span class="ref-note">The standard later kings are measured against (1 Kings 15:5).</span></th><td>~1010–970</td><td><span class="ref-ev ref-ev-right">Did right</span></td><td>Samuel, Nathan, Gad</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Samuel%201-24&amp;version=NLT" target="_blank" rel="noopener">2 Samuel 1–24<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=1%20Chronicles%2011-29&amp;version=NLT" target="_blank" rel="noopener">1 Chronicles 11–29<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">3</td><th scope="row">Solomon <span class="ref-note">Built the Temple; later “did what was evil” (1 Kings 11:6).</span></th><td>~970–930</td><td><span class="ref-ev ref-ev-mixed">Mixed</span></td><td>Nathan, Ahijah</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=1%20Kings%201-11&amp;version=NLT" target="_blank" rel="noopener">1 Kings 1–11<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Chronicles%201-9&amp;version=NLT" target="_blank" rel="noopener">2 Chronicles 1–9<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+</tbody></table></div>
+</div>
+<div class="ref-split">
+<div class="ref-block" data-ref-grp="israel">
+<h4 class="ref-h4">Israel · Northern Kingdom · 19 kings · 931–722 BCE</h4>
+<div class="ref-scroll a11y-scroll" tabindex="0" role="region" aria-label="Israel, Northern Kingdom table"><table class="ref-table"><thead><tr><th scope="col">#</th><th scope="col">Ruler</th><th scope="col">Reign (BCE, approx.)</th><th scope="col">Scripture’s evaluation</th><th scope="col">Prophets of the day</th><th scope="col">Read (NLT)</th></tr></thead><tbody>
+<tr><td class="ref-n">1</td><th scope="row">Jeroboam I</th><td>931–910</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td>Ahijah</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=1%20Kings%2012%3A25-14%3A20&amp;version=NLT" target="_blank" rel="noopener">1 Kings 12:25–14:20<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">2</td><th scope="row">Nadab</th><td>910–909</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td><span class="ref-none">None named</span></td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=1%20Kings%2015%3A25-31&amp;version=NLT" target="_blank" rel="noopener">1 Kings 15:25–31<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">3</td><th scope="row">Baasha</th><td>909–886</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td>Jehu son of Hanani</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=1%20Kings%2015%3A33-16%3A7&amp;version=NLT" target="_blank" rel="noopener">1 Kings 15:33–16:7<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">4</td><th scope="row">Elah</th><td>886–885</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td><span class="ref-none">None named</span></td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=1%20Kings%2016%3A8-14&amp;version=NLT" target="_blank" rel="noopener">1 Kings 16:8–14<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">5</td><th scope="row">Zimri</th><td>885 (7 days)</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td><span class="ref-none">None named</span></td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=1%20Kings%2016%3A15-20&amp;version=NLT" target="_blank" rel="noopener">1 Kings 16:15–20<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">6</td><th scope="row">Omri</th><td>885–874</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td><span class="ref-none">None named</span></td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=1%20Kings%2016%3A21-28&amp;version=NLT" target="_blank" rel="noopener">1 Kings 16:21–28<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">7</td><th scope="row">Ahab</th><td>874–853</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td>Elijah, Micaiah</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=1%20Kings%2016%3A29-22%3A40&amp;version=NLT" target="_blank" rel="noopener">1 Kings 16:29–22:40<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">8</td><th scope="row">Ahaziah</th><td>853–852</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td>Elijah</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=1%20Kings%2022%3A51-2%20Kings%201%3A18&amp;version=NLT" target="_blank" rel="noopener">1 Kings 22:51–2 Kings 1:18<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">9</td><th scope="row">Joram (Jehoram)</th><td>852–841</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td>Elisha</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%203%3A1-9%3A26&amp;version=NLT" target="_blank" rel="noopener">2 Kings 3:1–9:26<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">10</td><th scope="row">Jehu</th><td>841–814</td><td><span class="ref-ev ref-ev-mixed">Mixed</span></td><td>Elisha</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%209-10&amp;version=NLT" target="_blank" rel="noopener">2 Kings 9–10<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">11</td><th scope="row">Jehoahaz</th><td>814–798</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td>Elisha</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%2013%3A1-9&amp;version=NLT" target="_blank" rel="noopener">2 Kings 13:1–9<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">12</td><th scope="row">Jehoash (Joash)</th><td>798–782</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td>Elisha</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%2013%3A10-25&amp;version=NLT" target="_blank" rel="noopener">2 Kings 13:10–25<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">13</td><th scope="row">Jeroboam II</th><td>793–753</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td>Jonah, Amos, Hosea</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%2014%3A23-29&amp;version=NLT" target="_blank" rel="noopener">2 Kings 14:23–29<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">14</td><th scope="row">Zechariah</th><td>753 (6 months)</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td>Hosea</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%2015%3A8-12&amp;version=NLT" target="_blank" rel="noopener">2 Kings 15:8–12<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">15</td><th scope="row">Shallum</th><td>752 (1 month)</td><td><span class="ref-ev ref-ev-none">No evaluation given</span></td><td>Hosea</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%2015%3A13-15&amp;version=NLT" target="_blank" rel="noopener">2 Kings 15:13–15<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">16</td><th scope="row">Menahem</th><td>752–742</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td>Hosea</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%2015%3A16-22&amp;version=NLT" target="_blank" rel="noopener">2 Kings 15:16–22<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">17</td><th scope="row">Pekahiah</th><td>742–740</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td>Hosea</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%2015%3A23-26&amp;version=NLT" target="_blank" rel="noopener">2 Kings 15:23–26<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">18</td><th scope="row">Pekah</th><td>752–732</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td>Hosea, Oded</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%2015%3A27-31&amp;version=NLT" target="_blank" rel="noopener">2 Kings 15:27–31<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">19</td><th scope="row">Hoshea</th><td>732–722</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td>Hosea</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%2017%3A1-6&amp;version=NLT" target="_blank" rel="noopener">2 Kings 17:1–6<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+</tbody></table></div>
+</div>
+<div class="ref-block" data-ref-grp="judah">
+<h4 class="ref-h4">Judah · Southern Kingdom · 20 rulers · 931–586 BCE</h4>
+<div class="ref-scroll a11y-scroll" tabindex="0" role="region" aria-label="Judah, Southern Kingdom table"><table class="ref-table"><thead><tr><th scope="col">#</th><th scope="col">Ruler</th><th scope="col">Reign (BCE, approx.)</th><th scope="col">Scripture’s evaluation</th><th scope="col">Prophets of the day</th><th scope="col">Read (NLT)</th></tr></thead><tbody>
+<tr><td class="ref-n">1</td><th scope="row">Rehoboam</th><td>931–913</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td>Shemaiah</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=1%20Kings%2014%3A21-31&amp;version=NLT" target="_blank" rel="noopener">1 Kings 14:21–31<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Chronicles%2010-12&amp;version=NLT" target="_blank" rel="noopener">2 Chronicles 10–12<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">2</td><th scope="row">Abijah (Abijam)</th><td>913–911</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td>Iddo</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=1%20Kings%2015%3A1-8&amp;version=NLT" target="_blank" rel="noopener">1 Kings 15:1–8<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Chronicles%2013&amp;version=NLT" target="_blank" rel="noopener">2 Chronicles 13<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">3</td><th scope="row">Asa</th><td>911–870</td><td><span class="ref-ev ref-ev-right">Did right</span></td><td>Azariah son of Oded, Hanani</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=1%20Kings%2015%3A9-24&amp;version=NLT" target="_blank" rel="noopener">1 Kings 15:9–24<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Chronicles%2014-16&amp;version=NLT" target="_blank" rel="noopener">2 Chronicles 14–16<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">4</td><th scope="row">Jehoshaphat</th><td>872–848</td><td><span class="ref-ev ref-ev-right">Did right</span></td><td>Jehu son of Hanani, Jahaziel, Micaiah</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=1%20Kings%2022%3A41-50&amp;version=NLT" target="_blank" rel="noopener">1 Kings 22:41–50<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Chronicles%2017-20&amp;version=NLT" target="_blank" rel="noopener">2 Chronicles 17–20<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">5</td><th scope="row">Jehoram</th><td>853–841</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td>Elijah (letter), Obadiah (date debated)</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%208%3A16-24&amp;version=NLT" target="_blank" rel="noopener">2 Kings 8:16–24<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Chronicles%2021&amp;version=NLT" target="_blank" rel="noopener">2 Chronicles 21<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">6</td><th scope="row">Ahaziah</th><td>841</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td><span class="ref-none">None named</span></td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%208%3A25-29&amp;version=NLT" target="_blank" rel="noopener">2 Kings 8:25–29<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Chronicles%2022%3A1-9&amp;version=NLT" target="_blank" rel="noopener">2 Chronicles 22:1–9<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">7</td><th scope="row">Athaliah (queen)</th><td>841–835</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td><span class="ref-none">None named</span></td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%2011&amp;version=NLT" target="_blank" rel="noopener">2 Kings 11<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Chronicles%2024%3A7&amp;version=NLT" target="_blank" rel="noopener">2 Chronicles 24:7<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">8</td><th scope="row">Joash (Jehoash)</th><td>835–796</td><td><span class="ref-ev ref-ev-mixed">Mixed</span></td><td>Joel (date debated), Zechariah son of Jehoiada</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%2012&amp;version=NLT" target="_blank" rel="noopener">2 Kings 12<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Chronicles%2024&amp;version=NLT" target="_blank" rel="noopener">2 Chronicles 24<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">9</td><th scope="row">Amaziah</th><td>796–767</td><td><span class="ref-ev ref-ev-mixed">Mixed</span></td><td><span class="ref-none">None named</span></td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%2014%3A1-22&amp;version=NLT" target="_blank" rel="noopener">2 Kings 14:1–22<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Chronicles%2025&amp;version=NLT" target="_blank" rel="noopener">2 Chronicles 25<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">10</td><th scope="row">Uzziah (Azariah)</th><td>792–740</td><td><span class="ref-ev ref-ev-right">Did right</span></td><td>Isaiah, Amos, Hosea</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%2015%3A1-7&amp;version=NLT" target="_blank" rel="noopener">2 Kings 15:1–7<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Chronicles%2026&amp;version=NLT" target="_blank" rel="noopener">2 Chronicles 26<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">11</td><th scope="row">Jotham</th><td>750–732</td><td><span class="ref-ev ref-ev-right">Did right</span></td><td>Isaiah, Micah, Hosea</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%2015%3A32-38&amp;version=NLT" target="_blank" rel="noopener">2 Kings 15:32–38<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Chronicles%2027&amp;version=NLT" target="_blank" rel="noopener">2 Chronicles 27<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">12</td><th scope="row">Ahaz</th><td>735–715</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td>Isaiah, Micah, Hosea</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%2016&amp;version=NLT" target="_blank" rel="noopener">2 Kings 16<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Isaiah%207&amp;version=NLT" target="_blank" rel="noopener">Isaiah 7<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">13</td><th scope="row">Hezekiah</th><td>715–686</td><td><span class="ref-ev ref-ev-right">Did right</span></td><td>Isaiah, Micah</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%2018-20&amp;version=NLT" target="_blank" rel="noopener">2 Kings 18–20<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Chronicles%2029-32&amp;version=NLT" target="_blank" rel="noopener">2 Chronicles 29–32<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">14</td><th scope="row">Manasseh</th><td>697–642</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td>Nahum (date debated)</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%2021%3A1-18&amp;version=NLT" target="_blank" rel="noopener">2 Kings 21:1–18<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Chronicles%2033%3A1-20&amp;version=NLT" target="_blank" rel="noopener">2 Chronicles 33:1–20<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">15</td><th scope="row">Amon</th><td>642–640</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td><span class="ref-none">None named</span></td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%2021%3A19-26&amp;version=NLT" target="_blank" rel="noopener">2 Kings 21:19–26<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">16</td><th scope="row">Josiah</th><td>640–609</td><td><span class="ref-ev ref-ev-right">Did right</span></td><td>Jeremiah, Zephaniah, Huldah</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%2022%3A1-23%3A30&amp;version=NLT" target="_blank" rel="noopener">2 Kings 22:1–23:30<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Chronicles%2034-35&amp;version=NLT" target="_blank" rel="noopener">2 Chronicles 34–35<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">17</td><th scope="row">Jehoahaz</th><td>609 (3 months)</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td>Jeremiah</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%2023%3A31-34&amp;version=NLT" target="_blank" rel="noopener">2 Kings 23:31–34<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">18</td><th scope="row">Jehoiakim</th><td>609–598</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td>Jeremiah, Habakkuk, Uriah</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%2023%3A36-24%3A7&amp;version=NLT" target="_blank" rel="noopener">2 Kings 23:36–24:7<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Jeremiah%2036&amp;version=NLT" target="_blank" rel="noopener">Jeremiah 36<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">19</td><th scope="row">Jehoiachin</th><td>598–597</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td>Jeremiah, Ezekiel</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%2024%3A8-17&amp;version=NLT" target="_blank" rel="noopener">2 Kings 24:8–17<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%2025%3A27-30&amp;version=NLT" target="_blank" rel="noopener">2 Kings 25:27–30<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><td class="ref-n">20</td><th scope="row">Zedekiah</th><td>597–586</td><td><span class="ref-ev ref-ev-evil">Did evil</span></td><td>Jeremiah, Ezekiel</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Kings%2024%3A18-25%3A7&amp;version=NLT" target="_blank" rel="noopener">2 Kings 24:18–25:7<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Jeremiah%2052&amp;version=NLT" target="_blank" rel="noopener">Jeremiah 52<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="ref-block" data-ref-grp="exile">
+<h4 class="ref-h4">Exile &amp; Return · 586–~430 BCE · Era 5</h4>
+<div class="ref-scroll a11y-scroll" tabindex="0" role="region" aria-label="Exile and Return table"><table class="ref-table"><thead><tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Dates (BCE, approx.)</th><th scope="col">In brief</th><th scope="col">Read (NLT)</th></tr></thead><tbody>
+<tr><th scope="row">Jeremiah</th><td>prophet</td><td>~627–580s</td><td>Warned Judah, stayed after the fall of Jerusalem, later taken to Egypt.</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Jeremiah%2039-44&amp;version=NLT" target="_blank" rel="noopener">Jeremiah 39–44<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Lamentations%201&amp;version=NLT" target="_blank" rel="noopener">Lamentations 1<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Daniel</th><td>prophet</td><td>~605–536</td><td>Served in the Babylonian and Persian courts.</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Daniel%201&amp;version=NLT" target="_blank" rel="noopener">Daniel 1<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Daniel%206&amp;version=NLT" target="_blank" rel="noopener">Daniel 6<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Ezekiel</th><td>prophet</td><td>~593–571</td><td>Priest-prophet among the exiles in Babylon.</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Ezekiel%201&amp;version=NLT" target="_blank" rel="noopener">Ezekiel 1<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Ezekiel%2037&amp;version=NLT" target="_blank" rel="noopener">Ezekiel 37<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Zerubbabel &amp; Joshua</th><td>governor &amp; high priest</td><td>538–~515</td><td>Led the first return under Cyrus; Temple rebuilt 520–516.</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Ezra%201-6&amp;version=NLT" target="_blank" rel="noopener">Ezra 1–6<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Haggai</th><td>prophet</td><td>520</td><td>Urged the returned community to finish the Temple.</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Haggai%201-2&amp;version=NLT" target="_blank" rel="noopener">Haggai 1–2<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Zechariah</th><td>prophet</td><td>520–~518</td><td>Visions of restoration and the coming king.</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Zechariah%201&amp;version=NLT" target="_blank" rel="noopener">Zechariah 1<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Zechariah%209&amp;version=NLT" target="_blank" rel="noopener">Zechariah 9<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Ezra</th><td>priest &amp; scribe</td><td>458</td><td>Taught the Law to the returned community.</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Ezra%207-10&amp;version=NLT" target="_blank" rel="noopener">Ezra 7–10<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Nehemiah%208&amp;version=NLT" target="_blank" rel="noopener">Nehemiah 8<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Nehemiah</th><td>governor</td><td>445–~432</td><td>Rebuilt Jerusalem’s walls and led reforms.</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Nehemiah%201-13&amp;version=NLT" target="_blank" rel="noopener">Nehemiah 1–13<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Malachi</th><td>prophet</td><td>~430s</td><td>The last Old Testament prophet in the Protestant order.</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Malachi%201-4&amp;version=NLT" target="_blank" rel="noopener">Malachi 1–4<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+</tbody></table></div>
+</div>
+<div class="ref-callout mt-4" role="note"><strong>Why reign dates differ.</strong> The Bible dates reigns relative to one another (“in the third year of Asa…”), not in BCE years. Chronologists anchor them to Assyrian and Babylonian records, but they reckon differently: some kingdoms counted a king’s first partial year as year one (non-accession reckoning) while others did not (accession reckoning), and some reigns overlapped as co-regencies (for example Uzziah and Jotham). Edwin Thiele’s widely used system dates the division of the kingdom to about 931/930 BCE; W. F. Albright’s to about 922 BCE, with other scholars in between. The dates here follow a Thiele-style reckoning and are approximate; overlapping dates usually reflect co-regencies. Israel falls to Assyria in 722 BCE and Jerusalem to Babylon in 586 BCE. Placement of a few prophets (Obadiah, Joel, Nahum) is debated.</div>
+</div>
+<div id="refMeasures" class="ref-sec rounded-2xl border border-stone-200 bg-white p-5 shadow-sm" tabindex="-1" role="region" aria-labelledby="refMeasuresH">
+<p class="text-xs font-semibold uppercase tracking-wider text-amber-800">Reference · Old &amp; New Testament</p>
+<h3 id="refMeasuresH" class="font-serif-display mt-1 text-xl font-semibold text-stone-900">Biblical Weights, Measures &amp; Money</h3>
+<p class="mt-1 max-w-3xl text-sm text-stone-600">Modern equivalents are <strong>scholarly approximations</strong>: cubits, ephahs, shekels and coins varied by region and period (for example the common and the royal cubit). Money is shown in days of a laborer’s wage, which is how the Gospels’ numbers make sense.</p>
+<div class="ref-filter mt-3" role="group" aria-label="Filter Weights, Measures &amp; Money"><button type="button" class="ref-fbtn" data-ref-mf="all" aria-pressed="true">All</button><button type="button" class="ref-fbtn" data-ref-mf="length" aria-pressed="false">Length</button><button type="button" class="ref-fbtn" data-ref-mf="volume" aria-pressed="false">Volume (Dry &amp; Liquid)</button><button type="button" class="ref-fbtn" data-ref-mf="weight" aria-pressed="false">Weight</button><button type="button" class="ref-fbtn" data-ref-mf="money" aria-pressed="false">Money</button></div>
+<div class="ref-conv mt-4" role="group" aria-labelledby="refConvH"><h4 id="refConvH" class="ref-h4">Quick Converter</h4><div class="ref-conv-row"><label for="refConvQty">Quantity</label><input id="refConvQty" type="number" inputmode="decimal" min="0" step="any" value="1"></div><div class="ref-conv-row"><label for="refConvUnit">Biblical unit</label><select id="refConvUnit"><optgroup label="Length"><option value="0">Finger</option><option value="1">Handbreadth</option><option value="2">Span</option><option value="3">Cubit</option><option value="4">Royal (long) cubit</option><option value="5">Fathom</option><option value="6">Stadion (stadium)</option><option value="7">Roman mile</option><option value="8">Sabbath day’s journey</option></optgroup><optgroup label="Volume (Dry &amp; Liquid)"><option value="9">Log (liquid)</option><option value="10">Omer (dry)</option><option value="11">Hin (liquid)</option><option value="12">Seah (dry)</option><option value="13">Ephah (dry)</option><option value="14">Bath (liquid)</option><option value="15">Homer / kor (dry)</option></optgroup><optgroup label="Weight"><option value="16">Gerah</option><option value="17">Beka</option><option value="18">Shekel</option><option value="19">Mina</option><option value="20">Talent</option></optgroup><optgroup label="Money"><option value="21">Lepton (“widow’s mite”)</option><option value="22">Quadrans</option><option value="23">Assarion</option><option value="24">Drachma</option><option value="25">Denarius</option><option value="26">Didrachma (two drachmas)</option><option value="27">Stater / shekel (four drachmas)</option><option value="28">Mina (Greek)</option><option value="29">Talent</option></optgroup></select></div><output id="refConvOut" class="ref-conv-out" for="refConvQty refConvUnit" aria-live="polite"></output><p class="ref-note">Approximate: ancient standards varied by region and era. Wages assume a laborer earned about one denarius a day and worked about 300 days a year.</p></div>
+<div class="ref-block" data-ref-mcat="length"><h4 class="ref-h4">Length</h4><div class="ref-scroll a11y-scroll" tabindex="0" role="region" aria-label="Length table"><table class="ref-table ref-mt"><thead><tr><th scope="col">Unit</th><th scope="col">Approximate equivalent</th><th scope="col">Notable passages (NLT)</th></tr></thead><tbody>
+<tr><th scope="row">Finger</th><td>about ¾ in · 1.9 cm</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Jeremiah%2052%3A21&amp;version=NLT" target="_blank" rel="noopener">Jeremiah 52:21 — Temple pillars<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Handbreadth</th><td>about 3 in · 7.5 cm</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Exodus%2025%3A25&amp;version=NLT" target="_blank" rel="noopener">Exodus 25:25 — Table rim<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Psalm%2039%3A5&amp;version=NLT" target="_blank" rel="noopener">Psalm 39:5 — Life “no longer than the width of my hand”<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Span</th><td>about 9 in · 23 cm (half a cubit)</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=1%20Samuel%2017%3A4&amp;version=NLT" target="_blank" rel="noopener">1 Samuel 17:4 — Goliath: six cubits and a span<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Cubit</th><td>about 18 in · 45 cm</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Genesis%206%3A15&amp;version=NLT" target="_blank" rel="noopener">Genesis 6:15 — Noah’s ark: 300 × 50 × 30 cubits<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Royal (long) cubit</th><td>about 20.6 in · 52 cm</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Ezekiel%2040%3A5&amp;version=NLT" target="_blank" rel="noopener">Ezekiel 40:5 — Ezekiel’s measuring rod<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Fathom</th><td>about 6 ft · 1.8 m</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Acts%2027%3A28&amp;version=NLT" target="_blank" rel="noopener">Acts 27:28 — Sounding the sea<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Stadion (stadium)</th><td>about 607 ft · 185 m</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Luke%2024%3A13&amp;version=NLT" target="_blank" rel="noopener">Luke 24:13 — Emmaus: 60 stadia<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=John%206%3A19&amp;version=NLT" target="_blank" rel="noopener">John 6:19 — Rowing 25–30 stadia<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Roman mile</th><td>about 4,860 ft · 1.48 km (1,000 paces)</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Matthew%205%3A41&amp;version=NLT" target="_blank" rel="noopener">Matthew 5:41 — Go the extra mile<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Sabbath day’s journey</th><td>about ⅔ mile · 1 km (2,000 cubits)</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Acts%201%3A12&amp;version=NLT" target="_blank" rel="noopener">Acts 1:12 — Mount of Olives to Jerusalem<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+</tbody></table></div></div>
+<div class="ref-block" data-ref-mcat="volume"><h4 class="ref-h4">Volume (Dry &amp; Liquid)</h4><div class="ref-scroll a11y-scroll" tabindex="0" role="region" aria-label="Volume (Dry &amp; Liquid) table"><table class="ref-table ref-mt"><thead><tr><th scope="col">Unit</th><th scope="col">Approximate equivalent</th><th scope="col">Notable passages (NLT)</th></tr></thead><tbody>
+<tr><th scope="row">Log (liquid)</th><td>about ⅔ pint · 0.3 L</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Leviticus%2014%3A10&amp;version=NLT" target="_blank" rel="noopener">Leviticus 14:10 — Olive oil offering<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Omer (dry)</th><td>about 2 quarts · 2.2 L (1/10 ephah)</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Exodus%2016%3A16&amp;version=NLT" target="_blank" rel="noopener">Exodus 16:16 — Daily manna per person<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Hin (liquid)</th><td>about 1 gallon · 3.7 L</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Exodus%2029%3A40&amp;version=NLT" target="_blank" rel="noopener">Exodus 29:40 — Oil and wine offering<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Seah (dry)</th><td>about 7 quarts · 7.3 L (1/3 ephah)</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=1%20Kings%2018%3A32&amp;version=NLT" target="_blank" rel="noopener">1 Kings 18:32 — Elijah’s trench<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Matthew%2013%3A33&amp;version=NLT" target="_blank" rel="noopener">Matthew 13:33 — Three measures of flour<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Ephah (dry)</th><td>about ½ bushel · 22 L</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Ruth%202%3A17&amp;version=NLT" target="_blank" rel="noopener">Ruth 2:17 — Ruth’s barley<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Ezekiel%2045%3A11&amp;version=NLT" target="_blank" rel="noopener">Ezekiel 45:11 — Ephah equals bath<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Bath (liquid)</th><td>about 6 gallons · 22 L</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=1%20Kings%207%3A26&amp;version=NLT" target="_blank" rel="noopener">1 Kings 7:26 — Bronze Sea<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Isaiah%205%3A10&amp;version=NLT" target="_blank" rel="noopener">Isaiah 5:10 — A poor vineyard’s yield<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Homer / kor (dry)</th><td>about 6 bushels · 220 L (10 ephahs)</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Ezekiel%2045%3A11&amp;version=NLT" target="_blank" rel="noopener">Ezekiel 45:11 — The standard measure<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=1%20Kings%204%3A22&amp;version=NLT" target="_blank" rel="noopener">1 Kings 4:22 — Solomon’s daily provisions<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+</tbody></table></div></div>
+<div class="ref-block" data-ref-mcat="weight"><h4 class="ref-h4">Weight</h4><div class="ref-scroll a11y-scroll" tabindex="0" role="region" aria-label="Weight table"><table class="ref-table ref-mt"><thead><tr><th scope="col">Unit</th><th scope="col">Approximate equivalent</th><th scope="col">Notable passages (NLT)</th></tr></thead><tbody>
+<tr><th scope="row">Gerah</th><td>about 0.02 oz · 0.57 g (1/20 shekel)</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Exodus%2030%3A13&amp;version=NLT" target="_blank" rel="noopener">Exodus 30:13 — Shekel of 20 gerahs<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Beka</th><td>about 0.2 oz · 5.7 g (half shekel)</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Exodus%2038%3A26&amp;version=NLT" target="_blank" rel="noopener">Exodus 38:26 — Half–shekel census tax<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Genesis%2024%3A22&amp;version=NLT" target="_blank" rel="noopener">Genesis 24:22 — Rebekah’s gold ring<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Shekel</th><td>about 0.4 oz · 11.4 g</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Genesis%2023%3A16&amp;version=NLT" target="_blank" rel="noopener">Genesis 23:16 — Abraham buys a field<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=2%20Samuel%2014%3A26&amp;version=NLT" target="_blank" rel="noopener">2 Samuel 14:26 — Absalom’s hair<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Mina</th><td>about 1¼ lb · 570 g (50–60 shekels)</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Ezekiel%2045%3A12&amp;version=NLT" target="_blank" rel="noopener">Ezekiel 45:12 — Shekels to a mina<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Talent</th><td>about 75 lb · 34 kg (3,000 shekels)</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=1%20Kings%2010%3A14&amp;version=NLT" target="_blank" rel="noopener">1 Kings 10:14 — Solomon’s 666 talents of gold<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Revelation%2016%3A21&amp;version=NLT" target="_blank" rel="noopener">Revelation 16:21 — Hailstones<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+</tbody></table></div></div>
+<div class="ref-block" data-ref-mcat="money"><h4 class="ref-h4">Money</h4><div class="ref-scroll a11y-scroll" tabindex="0" role="region" aria-label="Money table"><table class="ref-table ref-mt"><thead><tr><th scope="col">Unit</th><th scope="col">Approximate equivalent</th><th scope="col">Notable passages (NLT)</th></tr></thead><tbody>
+<tr><th scope="row">Lepton (“widow’s mite”)</th><td>1/128 denarius · a few minutes’ wage</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Mark%2012%3A42&amp;version=NLT" target="_blank" rel="noopener">Mark 12:42 — The widow’s two small coins<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Quadrans</th><td>1/64 denarius (two lepta)</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Matthew%205%3A26&amp;version=NLT" target="_blank" rel="noopener">Matthew 5:26 — The last penny<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Mark%2012%3A42&amp;version=NLT" target="_blank" rel="noopener">Mark 12:42 — Two lepta make a quadrans<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Assarion</th><td>1/16 denarius</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Matthew%2010%3A29&amp;version=NLT" target="_blank" rel="noopener">Matthew 10:29 — Two sparrows for a copper coin<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Drachma</th><td>about 1 denarius · 1 day’s wage</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Luke%2015%3A8&amp;version=NLT" target="_blank" rel="noopener">Luke 15:8 — The lost coin<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Denarius</th><td>about 1 day’s wage for a laborer</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Matthew%2020%3A2&amp;version=NLT" target="_blank" rel="noopener">Matthew 20:2 — Vineyard workers’ daily pay<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=John%206%3A7&amp;version=NLT" target="_blank" rel="noopener">John 6:7 — 200 denarii would not feed the crowd<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Didrachma (two drachmas)</th><td>about 2 days’ wage · the yearly Temple tax</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Matthew%2017%3A24&amp;version=NLT" target="_blank" rel="noopener">Matthew 17:24 — The Temple tax<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Stater / shekel (four drachmas)</th><td>about 4 days’ wage</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Matthew%2017%3A27&amp;version=NLT" target="_blank" rel="noopener">Matthew 17:27 — Coin in the fish’s mouth<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Matthew%2026%3A15&amp;version=NLT" target="_blank" rel="noopener">Matthew 26:15 — Thirty pieces of silver<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Mina (Greek)</th><td>about 100 denarii · ~100 days’ wage</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Luke%2019%3A13&amp;version=NLT" target="_blank" rel="noopener">Luke 19:13 — Parable of the ten servants<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+<tr><th scope="row">Talent</th><td>about 6,000 denarii · ~20 years’ wage</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Matthew%2018%3A24&amp;version=NLT" target="_blank" rel="noopener">Matthew 18:24 — 10,000 talents vs. 100 denarii (18:28)<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Matthew%2025%3A15&amp;version=NLT" target="_blank" rel="noopener">Matthew 25:15 — Parable of the talents<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+</tbody></table></div></div>
+</div>
     </section>
 
   </main>
@@ -2635,7 +2976,8 @@
     };
     const STATUS_LABELS = { upcoming: 'Not started', reading: 'Reading now', completed: 'Done' };
 
-    function renderEraExtras(era) {
+    function renderEraExtras(era) { return refXrefHtml(era) + renderEraExtras0(era); }
+    function renderEraExtras0(era) {
       if (era.id === 'era-6') {
         const cell = (v) => `<td class="border-t border-stone-200 px-2 py-1.5 align-top">${v ? `<a class="text-amber-800 underline decoration-amber-300 underline-offset-2 hover:text-amber-950" href="${bgUrl(v.replace(/[()*]/g, '').replace(/–/g, '-'))}" target="_blank" rel="noopener noreferrer">${v}<span class="sr-only"> (opens in a new tab)</span></a>` : '<span class="text-stone-500" aria-hidden="true">—</span><span class="sr-only">not recorded</span>'}</td>`;
         return `
@@ -3139,7 +3481,7 @@
     // Cache-busting (2026-12-11, John [pt182u]): AU_VER is the first 8 hex chars of the SHA-256 of this build's audio/manifest.json,
     // baked in by tools/build_preview.py, so a changed manifest (and the MP3s it describes) is fetched under a new ?v= URL.
     // Only same-site studio files are versioned; external URLs (human BSB audio on openbible.com) are left unchanged.
-    const AU_VER = '15255ac0';
+    const AU_VER = '1c970a1f';
     const auUrl = (p) => (AU_VER && !/^https?:/i.test(p) ? `${p}?v=${AU_VER}` : p);
     function auPrefs() { try { const p = JSON.parse(localStorage.getItem(AU_KEY) || '{}'); return { voice: p.voice === 'emma' ? 'emma' : 'brian', speed: AU_SPEEDS.includes(p.speed) ? p.speed : 1, narrator: BSB_NARRATORS.some((n) => n.id === p.narrator) ? p.narrator : BSB_NARRATORS[0].id }; } catch (e) { return { voice: 'brian', speed: 1, narrator: BSB_NARRATORS[0].id }; } }
     function auSave(patch) { const p = Object.assign(auPrefs(), patch); try { localStorage.setItem(AU_KEY, JSON.stringify(p)); } catch (e) {} return p; }
@@ -3818,6 +4160,7 @@
         `Please lead a seminar-style Bible study with me on ${ref} (${era.title.replace(/^\d+\.\s*/, '')}).`,
         canonNote,
         `Focus: ${focus}`,
+        ['era-3', 'era-4', 'era-5'].includes(era.id) ? 'Companion on the study site: its 5. References & Tools tab has a Kings & Prophets chart (approximate reign dates, Scripture’s evaluation of each reign, the prophets of the day) and Biblical Weights, Measures & Money. Reign dates vary slightly among chronologists (accession vs. non-accession reckoning, co-regencies), so treat dates as approximate.' : 'Companion on the study site: its 5. References & Tools tab has a Glossary, Maps & Places, and Biblical Weights, Measures & Money (approximate modern equivalents).',
         '',
         'Ground rules for you:',
         '1. Treat the biblical text as the primary source. Everything else is secondary.',
@@ -20455,6 +20798,7 @@
           });
         });
       });
+      if (typeof refSaiDocs === 'function') refSaiDocs().forEach((d) => docs.push(d));
       return docs;
     }
     function saiSearch(q, limit) {
@@ -20545,6 +20889,8 @@
         if (sec) setTimeout(() => sec.scrollIntoView({ behavior: ttsMotion(), block: 'start' }), 200);
       } else if (j.tab === 'start') {
         goToTab('start');
+      } else if (j.tab === 'ref') {
+        refJump(j.sec);
       }
     }
 
@@ -20561,7 +20907,7 @@
       const c = saiContext();
       return [
         'I am studying the Bible with Theology Timeline Studio (theologytimeline.com), a free, non-denominational, chronological study site.',
-        'Context: canon setting ' + c.canon + (c.era ? '; era ' + c.era : '') + (c.block ? '; reading block ' + c.block : '') + '.',
+        'Context: canon setting ' + c.canon + (c.era ? '; era ' + c.era : '') + (c.block ? '; reading block ' + c.block : '') + '. The site also has a 5. References & Tools tab (Glossary, Maps & Places, a Kings & Prophets chart of the united and divided kingdoms and the exile, and Biblical Weights, Measures & Money); its dates and measures are approximate.',
         'My question: ' + (q || '(type your question here)'),
         '',
         'Please answer as a careful Bible tutor: Scripture first; cite book, chapter and verse (NLT for the 66 books, NRSVUE for deuterocanonical books); label deuterocanonical and extra-canonical texts clearly; separate what the text says, what it implies, and what a tradition teaches; describe Protestant, Catholic, Eastern Orthodox and Ethiopian Orthodox views fairly without ranking them; say plainly when the text is silent; never invent quotations; keep it concise and in plain language.'
@@ -20686,8 +21032,968 @@
       saiCheckStatus();
     }
 
+    // ---- 5. Reference hub (tools/reference_hub.py)
+    const REF_CONV = [{"c": "length", "u": "Finger", "v": 1.875}, {"c": "length", "u": "Handbreadth", "v": 7.5}, {"c": "length", "u": "Span", "v": 22.5}, {"c": "length", "u": "Cubit", "v": 45}, {"c": "length", "u": "Royal (long) cubit", "v": 52}, {"c": "length", "u": "Fathom", "v": 183}, {"c": "length", "u": "Stadion (stadium)", "v": 18500}, {"c": "length", "u": "Roman mile", "v": 148000}, {"c": "length", "u": "Sabbath day’s journey", "v": 90000}, {"c": "volume", "u": "Log (liquid)", "v": 0.3}, {"c": "volume", "u": "Omer (dry)", "v": 2.2}, {"c": "volume", "u": "Hin (liquid)", "v": 3.7}, {"c": "volume", "u": "Seah (dry)", "v": 7.3}, {"c": "volume", "u": "Ephah (dry)", "v": 22}, {"c": "volume", "u": "Bath (liquid)", "v": 22}, {"c": "volume", "u": "Homer / kor (dry)", "v": 220}, {"c": "weight", "u": "Gerah", "v": 0.57}, {"c": "weight", "u": "Beka", "v": 5.7}, {"c": "weight", "u": "Shekel", "v": 11.4}, {"c": "weight", "u": "Mina", "v": 570}, {"c": "weight", "u": "Talent", "v": 34200}, {"c": "money", "u": "Lepton (“widow’s mite”)", "v": 0.0078125}, {"c": "money", "u": "Quadrans", "v": 0.015625}, {"c": "money", "u": "Assarion", "v": 0.0625}, {"c": "money", "u": "Drachma", "v": 1}, {"c": "money", "u": "Denarius", "v": 1}, {"c": "money", "u": "Didrachma (two drachmas)", "v": 2}, {"c": "money", "u": "Stater / shekel (four drachmas)", "v": 4}, {"c": "money", "u": "Mina (Greek)", "v": 100}, {"c": "money", "u": "Talent", "v": 6000}];
+    const REF_DOCS = [{"t": "Saul (United Monarchy, ~1050–1010 BCE)", "x": "Kings & Prophets chart. United Monarchy: Saul, reigned about ~1050–1010 BCE. Scripture’s evaluation: Mixed. Prophets of the day: Samuel. Began well; rejected for disobedience (1 Samuel 15).", "r": ["1 Samuel 9–31"], "s": "refKings"}, {"t": "David (United Monarchy, ~1010–970 BCE)", "x": "Kings & Prophets chart. United Monarchy: David, reigned about ~1010–970 BCE. Scripture’s evaluation: Did right. Prophets of the day: Samuel, Nathan, Gad. The standard later kings are measured against (1 Kings 15:5).", "r": ["2 Samuel 1–24", "1 Chronicles 11–29"], "s": "refKings"}, {"t": "Solomon (United Monarchy, ~970–930 BCE)", "x": "Kings & Prophets chart. United Monarchy: Solomon, reigned about ~970–930 BCE. Scripture’s evaluation: Mixed. Prophets of the day: Nathan, Ahijah. Built the Temple; later “did what was evil” (1 Kings 11:6).", "r": ["1 Kings 1–11", "2 Chronicles 1–9"], "s": "refKings"}, {"t": "Jeroboam I (Israel (North), 931–910 BCE)", "x": "Kings & Prophets chart. Israel (North): Jeroboam I, reigned about 931–910 BCE. Scripture’s evaluation: Did evil. Prophets of the day: Ahijah.", "r": ["1 Kings 12:25–14:20"], "s": "refKings"}, {"t": "Nadab (Israel (North), 910–909 BCE)", "x": "Kings & Prophets chart. Israel (North): Nadab, reigned about 910–909 BCE. Scripture’s evaluation: Did evil. Prophets of the day: none named.", "r": ["1 Kings 15:25–31"], "s": "refKings"}, {"t": "Baasha (Israel (North), 909–886 BCE)", "x": "Kings & Prophets chart. Israel (North): Baasha, reigned about 909–886 BCE. Scripture’s evaluation: Did evil. Prophets of the day: Jehu son of Hanani.", "r": ["1 Kings 15:33–16:7"], "s": "refKings"}, {"t": "Elah (Israel (North), 886–885 BCE)", "x": "Kings & Prophets chart. Israel (North): Elah, reigned about 886–885 BCE. Scripture’s evaluation: Did evil. Prophets of the day: none named.", "r": ["1 Kings 16:8–14"], "s": "refKings"}, {"t": "Zimri (Israel (North), 885 (7 days) BCE)", "x": "Kings & Prophets chart. Israel (North): Zimri, reigned about 885 (7 days) BCE. Scripture’s evaluation: Did evil. Prophets of the day: none named.", "r": ["1 Kings 16:15–20"], "s": "refKings"}, {"t": "Omri (Israel (North), 885–874 BCE)", "x": "Kings & Prophets chart. Israel (North): Omri, reigned about 885–874 BCE. Scripture’s evaluation: Did evil. Prophets of the day: none named.", "r": ["1 Kings 16:21–28"], "s": "refKings"}, {"t": "Ahab (Israel (North), 874–853 BCE)", "x": "Kings & Prophets chart. Israel (North): Ahab, reigned about 874–853 BCE. Scripture’s evaluation: Did evil. Prophets of the day: Elijah, Micaiah.", "r": ["1 Kings 16:29–22:40"], "s": "refKings"}, {"t": "Ahaziah (Israel (North), 853–852 BCE)", "x": "Kings & Prophets chart. Israel (North): Ahaziah, reigned about 853–852 BCE. Scripture’s evaluation: Did evil. Prophets of the day: Elijah.", "r": ["1 Kings 22:51–2 Kings 1:18"], "s": "refKings"}, {"t": "Joram (Jehoram) (Israel (North), 852–841 BCE)", "x": "Kings & Prophets chart. Israel (North): Joram (Jehoram), reigned about 852–841 BCE. Scripture’s evaluation: Did evil. Prophets of the day: Elisha.", "r": ["2 Kings 3:1–9:26"], "s": "refKings"}, {"t": "Jehu (Israel (North), 841–814 BCE)", "x": "Kings & Prophets chart. Israel (North): Jehu, reigned about 841–814 BCE. Scripture’s evaluation: Mixed. Prophets of the day: Elisha.", "r": ["2 Kings 9–10"], "s": "refKings"}, {"t": "Jehoahaz (Israel (North), 814–798 BCE)", "x": "Kings & Prophets chart. Israel (North): Jehoahaz, reigned about 814–798 BCE. Scripture’s evaluation: Did evil. Prophets of the day: Elisha.", "r": ["2 Kings 13:1–9"], "s": "refKings"}, {"t": "Jehoash (Joash) (Israel (North), 798–782 BCE)", "x": "Kings & Prophets chart. Israel (North): Jehoash (Joash), reigned about 798–782 BCE. Scripture’s evaluation: Did evil. Prophets of the day: Elisha.", "r": ["2 Kings 13:10–25"], "s": "refKings"}, {"t": "Jeroboam II (Israel (North), 793–753 BCE)", "x": "Kings & Prophets chart. Israel (North): Jeroboam II, reigned about 793–753 BCE. Scripture’s evaluation: Did evil. Prophets of the day: Jonah, Amos, Hosea.", "r": ["2 Kings 14:23–29"], "s": "refKings"}, {"t": "Zechariah (Israel (North), 753 (6 months) BCE)", "x": "Kings & Prophets chart. Israel (North): Zechariah, reigned about 753 (6 months) BCE. Scripture’s evaluation: Did evil. Prophets of the day: Hosea.", "r": ["2 Kings 15:8–12"], "s": "refKings"}, {"t": "Shallum (Israel (North), 752 (1 month) BCE)", "x": "Kings & Prophets chart. Israel (North): Shallum, reigned about 752 (1 month) BCE. Scripture’s evaluation: No evaluation given. Prophets of the day: Hosea.", "r": ["2 Kings 15:13–15"], "s": "refKings"}, {"t": "Menahem (Israel (North), 752–742 BCE)", "x": "Kings & Prophets chart. Israel (North): Menahem, reigned about 752–742 BCE. Scripture’s evaluation: Did evil. Prophets of the day: Hosea.", "r": ["2 Kings 15:16–22"], "s": "refKings"}, {"t": "Pekahiah (Israel (North), 742–740 BCE)", "x": "Kings & Prophets chart. Israel (North): Pekahiah, reigned about 742–740 BCE. Scripture’s evaluation: Did evil. Prophets of the day: Hosea.", "r": ["2 Kings 15:23–26"], "s": "refKings"}, {"t": "Pekah (Israel (North), 752–732 BCE)", "x": "Kings & Prophets chart. Israel (North): Pekah, reigned about 752–732 BCE. Scripture’s evaluation: Did evil. Prophets of the day: Hosea, Oded.", "r": ["2 Kings 15:27–31"], "s": "refKings"}, {"t": "Hoshea (Israel (North), 732–722 BCE)", "x": "Kings & Prophets chart. Israel (North): Hoshea, reigned about 732–722 BCE. Scripture’s evaluation: Did evil. Prophets of the day: Hosea.", "r": ["2 Kings 17:1–6"], "s": "refKings"}, {"t": "Rehoboam (Judah (South), 931–913 BCE)", "x": "Kings & Prophets chart. Judah (South): Rehoboam, reigned about 931–913 BCE. Scripture’s evaluation: Did evil. Prophets of the day: Shemaiah.", "r": ["1 Kings 14:21–31", "2 Chronicles 10–12"], "s": "refKings"}, {"t": "Abijah (Abijam) (Judah (South), 913–911 BCE)", "x": "Kings & Prophets chart. Judah (South): Abijah (Abijam), reigned about 913–911 BCE. Scripture’s evaluation: Did evil. Prophets of the day: Iddo.", "r": ["1 Kings 15:1–8", "2 Chronicles 13"], "s": "refKings"}, {"t": "Asa (Judah (South), 911–870 BCE)", "x": "Kings & Prophets chart. Judah (South): Asa, reigned about 911–870 BCE. Scripture’s evaluation: Did right. Prophets of the day: Azariah son of Oded, Hanani.", "r": ["1 Kings 15:9–24", "2 Chronicles 14–16"], "s": "refKings"}, {"t": "Jehoshaphat (Judah (South), 872–848 BCE)", "x": "Kings & Prophets chart. Judah (South): Jehoshaphat, reigned about 872–848 BCE. Scripture’s evaluation: Did right. Prophets of the day: Jehu son of Hanani, Jahaziel, Micaiah.", "r": ["1 Kings 22:41–50", "2 Chronicles 17–20"], "s": "refKings"}, {"t": "Jehoram (Judah (South), 853–841 BCE)", "x": "Kings & Prophets chart. Judah (South): Jehoram, reigned about 853–841 BCE. Scripture’s evaluation: Did evil. Prophets of the day: Elijah (letter), Obadiah (date debated).", "r": ["2 Kings 8:16–24", "2 Chronicles 21"], "s": "refKings"}, {"t": "Ahaziah (Judah (South), 841 BCE)", "x": "Kings & Prophets chart. Judah (South): Ahaziah, reigned about 841 BCE. Scripture’s evaluation: Did evil. Prophets of the day: none named.", "r": ["2 Kings 8:25–29", "2 Chronicles 22:1–9"], "s": "refKings"}, {"t": "Athaliah (queen) (Judah (South), 841–835 BCE)", "x": "Kings & Prophets chart. Judah (South): Athaliah (queen), reigned about 841–835 BCE. Scripture’s evaluation: Did evil. Prophets of the day: none named.", "r": ["2 Kings 11", "2 Chronicles 24:7"], "s": "refKings"}, {"t": "Joash (Jehoash) (Judah (South), 835–796 BCE)", "x": "Kings & Prophets chart. Judah (South): Joash (Jehoash), reigned about 835–796 BCE. Scripture’s evaluation: Mixed. Prophets of the day: Joel (date debated), Zechariah son of Jehoiada.", "r": ["2 Kings 12", "2 Chronicles 24"], "s": "refKings"}, {"t": "Amaziah (Judah (South), 796–767 BCE)", "x": "Kings & Prophets chart. Judah (South): Amaziah, reigned about 796–767 BCE. Scripture’s evaluation: Mixed. Prophets of the day: none named.", "r": ["2 Kings 14:1–22", "2 Chronicles 25"], "s": "refKings"}, {"t": "Uzziah (Azariah) (Judah (South), 792–740 BCE)", "x": "Kings & Prophets chart. Judah (South): Uzziah (Azariah), reigned about 792–740 BCE. Scripture’s evaluation: Did right. Prophets of the day: Isaiah, Amos, Hosea.", "r": ["2 Kings 15:1–7", "2 Chronicles 26"], "s": "refKings"}, {"t": "Jotham (Judah (South), 750–732 BCE)", "x": "Kings & Prophets chart. Judah (South): Jotham, reigned about 750–732 BCE. Scripture’s evaluation: Did right. Prophets of the day: Isaiah, Micah, Hosea.", "r": ["2 Kings 15:32–38", "2 Chronicles 27"], "s": "refKings"}, {"t": "Ahaz (Judah (South), 735–715 BCE)", "x": "Kings & Prophets chart. Judah (South): Ahaz, reigned about 735–715 BCE. Scripture’s evaluation: Did evil. Prophets of the day: Isaiah, Micah, Hosea.", "r": ["2 Kings 16", "Isaiah 7"], "s": "refKings"}, {"t": "Hezekiah (Judah (South), 715–686 BCE)", "x": "Kings & Prophets chart. Judah (South): Hezekiah, reigned about 715–686 BCE. Scripture’s evaluation: Did right. Prophets of the day: Isaiah, Micah.", "r": ["2 Kings 18–20", "2 Chronicles 29–32"], "s": "refKings"}, {"t": "Manasseh (Judah (South), 697–642 BCE)", "x": "Kings & Prophets chart. Judah (South): Manasseh, reigned about 697–642 BCE. Scripture’s evaluation: Did evil. Prophets of the day: Nahum (date debated).", "r": ["2 Kings 21:1–18", "2 Chronicles 33:1–20"], "s": "refKings"}, {"t": "Amon (Judah (South), 642–640 BCE)", "x": "Kings & Prophets chart. Judah (South): Amon, reigned about 642–640 BCE. Scripture’s evaluation: Did evil. Prophets of the day: none named.", "r": ["2 Kings 21:19–26"], "s": "refKings"}, {"t": "Josiah (Judah (South), 640–609 BCE)", "x": "Kings & Prophets chart. Judah (South): Josiah, reigned about 640–609 BCE. Scripture’s evaluation: Did right. Prophets of the day: Jeremiah, Zephaniah, Huldah.", "r": ["2 Kings 22:1–23:30", "2 Chronicles 34–35"], "s": "refKings"}, {"t": "Jehoahaz (Judah (South), 609 (3 months) BCE)", "x": "Kings & Prophets chart. Judah (South): Jehoahaz, reigned about 609 (3 months) BCE. Scripture’s evaluation: Did evil. Prophets of the day: Jeremiah.", "r": ["2 Kings 23:31–34"], "s": "refKings"}, {"t": "Jehoiakim (Judah (South), 609–598 BCE)", "x": "Kings & Prophets chart. Judah (South): Jehoiakim, reigned about 609–598 BCE. Scripture’s evaluation: Did evil. Prophets of the day: Jeremiah, Habakkuk, Uriah.", "r": ["2 Kings 23:36–24:7", "Jeremiah 36"], "s": "refKings"}, {"t": "Jehoiachin (Judah (South), 598–597 BCE)", "x": "Kings & Prophets chart. Judah (South): Jehoiachin, reigned about 598–597 BCE. Scripture’s evaluation: Did evil. Prophets of the day: Jeremiah, Ezekiel.", "r": ["2 Kings 24:8–17", "2 Kings 25:27–30"], "s": "refKings"}, {"t": "Zedekiah (Judah (South), 597–586 BCE)", "x": "Kings & Prophets chart. Judah (South): Zedekiah, reigned about 597–586 BCE. Scripture’s evaluation: Did evil. Prophets of the day: Jeremiah, Ezekiel.", "r": ["2 Kings 24:18–25:7", "Jeremiah 52"], "s": "refKings"}, {"t": "Jeremiah (Exile & Return, ~627–580s BCE)", "x": "Kings & Prophets chart. Exile & Return: Jeremiah, prophet, ~627–580s BCE. Warned Judah, stayed after the fall of Jerusalem, later taken to Egypt.", "r": ["Jeremiah 39–44", "Lamentations 1"], "s": "refKings"}, {"t": "Daniel (Exile & Return, ~605–536 BCE)", "x": "Kings & Prophets chart. Exile & Return: Daniel, prophet, ~605–536 BCE. Served in the Babylonian and Persian courts.", "r": ["Daniel 1", "Daniel 6"], "s": "refKings"}, {"t": "Ezekiel (Exile & Return, ~593–571 BCE)", "x": "Kings & Prophets chart. Exile & Return: Ezekiel, prophet, ~593–571 BCE. Priest-prophet among the exiles in Babylon.", "r": ["Ezekiel 1", "Ezekiel 37"], "s": "refKings"}, {"t": "Zerubbabel & Joshua (Exile & Return, 538–~515 BCE)", "x": "Kings & Prophets chart. Exile & Return: Zerubbabel & Joshua, governor & high priest, 538–~515 BCE. Led the first return under Cyrus; Temple rebuilt 520–516.", "r": ["Ezra 1–6"], "s": "refKings"}, {"t": "Haggai (Exile & Return, 520 BCE)", "x": "Kings & Prophets chart. Exile & Return: Haggai, prophet, 520 BCE. Urged the returned community to finish the Temple.", "r": ["Haggai 1–2"], "s": "refKings"}, {"t": "Zechariah (Exile & Return, 520–~518 BCE)", "x": "Kings & Prophets chart. Exile & Return: Zechariah, prophet, 520–~518 BCE. Visions of restoration and the coming king.", "r": ["Zechariah 1", "Zechariah 9"], "s": "refKings"}, {"t": "Ezra (Exile & Return, 458 BCE)", "x": "Kings & Prophets chart. Exile & Return: Ezra, priest & scribe, 458 BCE. Taught the Law to the returned community.", "r": ["Ezra 7–10", "Nehemiah 8"], "s": "refKings"}, {"t": "Nehemiah (Exile & Return, 445–~432 BCE)", "x": "Kings & Prophets chart. Exile & Return: Nehemiah, governor, 445–~432 BCE. Rebuilt Jerusalem’s walls and led reforms.", "r": ["Nehemiah 1–13"], "s": "refKings"}, {"t": "Malachi (Exile & Return, ~430s BCE)", "x": "Kings & Prophets chart. Exile & Return: Malachi, prophet, ~430s BCE. The last Old Testament prophet in the Protestant order.", "r": ["Malachi 1–4"], "s": "refKings"}, {"t": "Why reign dates differ (Thiele vs. Albright)", "x": "Kings & Prophets chart. Reign dates vary across chronologists because of accession vs. non-accession reckoning and co-regencies; Thiele dates the division of the kingdom about 931/930 BCE, Albright about 922 BCE.", "r": [], "s": "refKings"}, {"t": "Finger (Length)", "x": "Weights, Measures & Money: Finger is about ¾ in · 1.9 cm (a scholarly approximation). Jeremiah 52:21: Temple pillars.", "r": ["Jeremiah 52:21"], "s": "refMeasures"}, {"t": "Handbreadth (Length)", "x": "Weights, Measures & Money: Handbreadth is about 3 in · 7.5 cm (a scholarly approximation). Exodus 25:25: Table rim; Psalm 39:5: Life “no longer than the width of my hand”.", "r": ["Exodus 25:25", "Psalm 39:5"], "s": "refMeasures"}, {"t": "Span (Length)", "x": "Weights, Measures & Money: Span is about 9 in · 23 cm (half a cubit) (a scholarly approximation). 1 Samuel 17:4: Goliath: six cubits and a span.", "r": ["1 Samuel 17:4"], "s": "refMeasures"}, {"t": "Cubit (Length)", "x": "Weights, Measures & Money: Cubit is about 18 in · 45 cm (a scholarly approximation). Genesis 6:15: Noah’s ark: 300 × 50 × 30 cubits.", "r": ["Genesis 6:15"], "s": "refMeasures"}, {"t": "Royal (long) cubit (Length)", "x": "Weights, Measures & Money: Royal (long) cubit is about 20.6 in · 52 cm (a scholarly approximation). Ezekiel 40:5: Ezekiel’s measuring rod.", "r": ["Ezekiel 40:5"], "s": "refMeasures"}, {"t": "Fathom (Length)", "x": "Weights, Measures & Money: Fathom is about 6 ft · 1.8 m (a scholarly approximation). Acts 27:28: Sounding the sea.", "r": ["Acts 27:28"], "s": "refMeasures"}, {"t": "Stadion (stadium) (Length)", "x": "Weights, Measures & Money: Stadion (stadium) is about 607 ft · 185 m (a scholarly approximation). Luke 24:13: Emmaus: 60 stadia; John 6:19: Rowing 25–30 stadia.", "r": ["Luke 24:13", "John 6:19"], "s": "refMeasures"}, {"t": "Roman mile (Length)", "x": "Weights, Measures & Money: Roman mile is about 4,860 ft · 1.48 km (1,000 paces) (a scholarly approximation). Matthew 5:41: Go the extra mile.", "r": ["Matthew 5:41"], "s": "refMeasures"}, {"t": "Sabbath day’s journey (Length)", "x": "Weights, Measures & Money: Sabbath day’s journey is about ⅔ mile · 1 km (2,000 cubits) (a scholarly approximation). Acts 1:12: Mount of Olives to Jerusalem.", "r": ["Acts 1:12"], "s": "refMeasures"}, {"t": "Log (liquid) (Volume (Dry & Liquid))", "x": "Weights, Measures & Money: Log (liquid) is about ⅔ pint · 0.3 L (a scholarly approximation). Leviticus 14:10: Olive oil offering.", "r": ["Leviticus 14:10"], "s": "refMeasures"}, {"t": "Omer (dry) (Volume (Dry & Liquid))", "x": "Weights, Measures & Money: Omer (dry) is about 2 quarts · 2.2 L (1/10 ephah) (a scholarly approximation). Exodus 16:16: Daily manna per person.", "r": ["Exodus 16:16"], "s": "refMeasures"}, {"t": "Hin (liquid) (Volume (Dry & Liquid))", "x": "Weights, Measures & Money: Hin (liquid) is about 1 gallon · 3.7 L (a scholarly approximation). Exodus 29:40: Oil and wine offering.", "r": ["Exodus 29:40"], "s": "refMeasures"}, {"t": "Seah (dry) (Volume (Dry & Liquid))", "x": "Weights, Measures & Money: Seah (dry) is about 7 quarts · 7.3 L (1/3 ephah) (a scholarly approximation). 1 Kings 18:32: Elijah’s trench; Matthew 13:33: Three measures of flour.", "r": ["1 Kings 18:32", "Matthew 13:33"], "s": "refMeasures"}, {"t": "Ephah (dry) (Volume (Dry & Liquid))", "x": "Weights, Measures & Money: Ephah (dry) is about ½ bushel · 22 L (a scholarly approximation). Ruth 2:17: Ruth’s barley; Ezekiel 45:11: Ephah equals bath.", "r": ["Ruth 2:17", "Ezekiel 45:11"], "s": "refMeasures"}, {"t": "Bath (liquid) (Volume (Dry & Liquid))", "x": "Weights, Measures & Money: Bath (liquid) is about 6 gallons · 22 L (a scholarly approximation). 1 Kings 7:26: Bronze Sea; Isaiah 5:10: A poor vineyard’s yield.", "r": ["1 Kings 7:26", "Isaiah 5:10"], "s": "refMeasures"}, {"t": "Homer / kor (dry) (Volume (Dry & Liquid))", "x": "Weights, Measures & Money: Homer / kor (dry) is about 6 bushels · 220 L (10 ephahs) (a scholarly approximation). Ezekiel 45:11: The standard measure; 1 Kings 4:22: Solomon’s daily provisions.", "r": ["Ezekiel 45:11", "1 Kings 4:22"], "s": "refMeasures"}, {"t": "Gerah (Weight)", "x": "Weights, Measures & Money: Gerah is about 0.02 oz · 0.57 g (1/20 shekel) (a scholarly approximation). Exodus 30:13: Shekel of 20 gerahs.", "r": ["Exodus 30:13"], "s": "refMeasures"}, {"t": "Beka (Weight)", "x": "Weights, Measures & Money: Beka is about 0.2 oz · 5.7 g (half shekel) (a scholarly approximation). Exodus 38:26: Half-shekel census tax; Genesis 24:22: Rebekah’s gold ring.", "r": ["Exodus 38:26", "Genesis 24:22"], "s": "refMeasures"}, {"t": "Shekel (Weight)", "x": "Weights, Measures & Money: Shekel is about 0.4 oz · 11.4 g (a scholarly approximation). Genesis 23:16: Abraham buys a field; 2 Samuel 14:26: Absalom’s hair.", "r": ["Genesis 23:16", "2 Samuel 14:26"], "s": "refMeasures"}, {"t": "Mina (Weight)", "x": "Weights, Measures & Money: Mina is about 1¼ lb · 570 g (50–60 shekels) (a scholarly approximation). Ezekiel 45:12: Shekels to a mina.", "r": ["Ezekiel 45:12"], "s": "refMeasures"}, {"t": "Talent (Weight)", "x": "Weights, Measures & Money: Talent is about 75 lb · 34 kg (3,000 shekels) (a scholarly approximation). 1 Kings 10:14: Solomon’s 666 talents of gold; Revelation 16:21: Hailstones.", "r": ["1 Kings 10:14", "Revelation 16:21"], "s": "refMeasures"}, {"t": "Lepton (“widow’s mite”) (Money)", "x": "Weights, Measures & Money: Lepton (“widow’s mite”) is 1/128 denarius · a few minutes’ wage (a scholarly approximation). Mark 12:42: The widow’s two small coins.", "r": ["Mark 12:42"], "s": "refMeasures"}, {"t": "Quadrans (Money)", "x": "Weights, Measures & Money: Quadrans is 1/64 denarius (two lepta) (a scholarly approximation). Matthew 5:26: The last penny; Mark 12:42: Two lepta make a quadrans.", "r": ["Matthew 5:26", "Mark 12:42"], "s": "refMeasures"}, {"t": "Assarion (Money)", "x": "Weights, Measures & Money: Assarion is 1/16 denarius (a scholarly approximation). Matthew 10:29: Two sparrows for a copper coin.", "r": ["Matthew 10:29"], "s": "refMeasures"}, {"t": "Drachma (Money)", "x": "Weights, Measures & Money: Drachma is about 1 denarius · 1 day’s wage (a scholarly approximation). Luke 15:8: The lost coin.", "r": ["Luke 15:8"], "s": "refMeasures"}, {"t": "Denarius (Money)", "x": "Weights, Measures & Money: Denarius is about 1 day’s wage for a laborer (a scholarly approximation). Matthew 20:2: Vineyard workers’ daily pay; John 6:7: 200 denarii would not feed the crowd.", "r": ["Matthew 20:2", "John 6:7"], "s": "refMeasures"}, {"t": "Didrachma (two drachmas) (Money)", "x": "Weights, Measures & Money: Didrachma (two drachmas) is about 2 days’ wage · the yearly Temple tax (a scholarly approximation). Matthew 17:24: The Temple tax.", "r": ["Matthew 17:24"], "s": "refMeasures"}, {"t": "Stater / shekel (four drachmas) (Money)", "x": "Weights, Measures & Money: Stater / shekel (four drachmas) is about 4 days’ wage (a scholarly approximation). Matthew 17:27: Coin in the fish’s mouth; Matthew 26:15: Thirty pieces of silver.", "r": ["Matthew 17:27", "Matthew 26:15"], "s": "refMeasures"}, {"t": "Mina (Greek) (Money)", "x": "Weights, Measures & Money: Mina (Greek) is about 100 denarii · ~100 days’ wage (a scholarly approximation). Luke 19:13: Parable of the ten servants.", "r": ["Luke 19:13"], "s": "refMeasures"}, {"t": "Talent (Money)", "x": "Weights, Measures & Money: Talent is about 6,000 denarii · ~20 years’ wage (a scholarly approximation). Matthew 18:24: 10,000 talents vs. 100 denarii (18:28); Matthew 25:15: Parable of the talents.", "r": ["Matthew 18:24", "Matthew 25:15"], "s": "refMeasures"}];
+    function refSaiDocs() { return REF_DOCS.map((d) => ({ kind: d.s === 'refKings' ? 'Reference: Kings & Prophets' : 'Reference: Weights & Measures', w: 1.1, title: d.t, text: d.x, tags: 'reference ' + (d.s === 'refKings' ? 'king kings prophet prophets reign divided kingdom israel judah' : 'weights measures money unit coin'), refs: d.r, jump: { tab: 'ref', sec: d.s } })); }
+    function refScrollTo(id) {
+      const el = document.getElementById(id); if (!el) return;
+      const bar = document.querySelector('.tts-tabbar') || document.querySelector('header.sticky');
+      const pos = bar ? getComputedStyle(bar).position : '';
+      const barH = (pos === 'sticky' || pos === 'fixed') ? bar.offsetHeight : 0;
+      window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - barH - 12), behavior: ttsMotion() });
+      el.focus({ preventScroll: true });
+    }
+    function refJump(id) {
+      if (state.activeTab !== 'glossary') { state.activeTab = 'glossary'; saveState(); renderTabs(); }
+      setTimeout(() => refScrollTo(id), 60);
+    }
+    function refAsk(q) {
+      goToTab('seminar');
+      setTimeout(() => {
+        const t = document.getElementById('saiQuestion'), sec = document.getElementById('studyAiSection');
+        if (!t) return;
+        t.value = q;
+        if (typeof saiUpdateLaunchers === 'function') saiUpdateLaunchers();
+        const sb = document.getElementById('saiSearchBtn'); if (sb) sb.click();
+        if (sec) { const bar = document.querySelector('.tts-tabbar'); const h = bar ? bar.offsetHeight : 0; window.scrollTo({ top: Math.max(0, sec.getBoundingClientRect().top + window.pageYOffset - h - 12), behavior: ttsMotion() }); }
+        t.focus({ preventScroll: true });
+      }, 80);
+    }
+    function refXrefHtml(era) {
+      const k = ['era-3', 'era-4', 'era-5'].includes(era.id), w = ['era-1', 'era-3', 'era-4', 'era-5', 'era-6'].includes(era.id);
+      if (!k && !w) return '';
+      return '<div class="ref-xrefs"><span class="ref-xrefs-l">5. References &amp; Tools</span>' + (k ? '<button type="button" class="ref-xref" data-ref-jump="refKings">Kings &amp; Prophets chart →</button>' : '') +
+        (w ? '<button type="button" class="ref-xref" data-ref-jump="refMeasures">Weights, Measures &amp; Money →</button>' : '') + '</div>';
+    }
+    function refFmt(n) { return n >= 100 ? Math.round(n).toLocaleString('en-US') : n >= 10 ? (Math.round(n * 10) / 10).toLocaleString('en-US') : String(Math.round(n * 100) / 100); }
+    function refConvert() {
+      const out = document.getElementById('refConvOut'); if (!out) return;
+      const q = parseFloat(document.getElementById('refConvQty').value); const u = REF_CONV[Number(document.getElementById('refConvUnit').value)];
+      if (!u || !isFinite(q) || q < 0) { out.textContent = 'Enter a quantity of 0 or more.'; return; }
+      const v = q * u.v; let r = '';
+      if (u.c === 'length') { const inch = v / 2.54; const us = inch >= 5280 * 12 ? refFmt(inch / 63360) + ' miles' : inch >= 36 ? refFmt(inch / 12) + ' feet' : refFmt(inch) + ' inches'; r = us + ' (' + (v >= 100000 ? refFmt(v / 100000) + ' km' : v >= 100 ? refFmt(v / 100) + ' m' : refFmt(v) + ' cm') + ')'; }
+      else if (u.c === 'volume') { const qt = v / 0.946; const dry = /dry/i.test(u.u); const us = dry ? (v >= 35.24 ? refFmt(v / 35.24) + ' bushels' : refFmt(v / 1.101) + ' dry quarts') : (qt >= 4 ? refFmt(v / 3.785) + ' gallons' : refFmt(qt) + ' quarts'); r = us + ' (' + refFmt(v) + ' liters)'; }
+      else if (u.c === 'weight') { const oz = v / 28.35; r = (oz >= 16 ? refFmt(oz / 16) + ' pounds' : refFmt(oz) + ' ounces') + ' (' + (v >= 1000 ? refFmt(v / 1000) + ' kg' : refFmt(v) + ' g') + ')'; }
+      else { r = refFmt(v) + ' denarii, about ' + (v >= 300 ? refFmt(v) + ' days’ wages (about ' + refFmt(v / 300) + ' years)' : v >= 1 ? refFmt(v) + ' days’ wages' : refFmt(v * 12 * 60) + ' minutes of a 12-hour workday'); }
+      out.textContent = refFmt(q) + ' × ' + u.u + ' ≈ ' + r;
+    }
+    function initReferenceHub() {
+      const root = document.getElementById('view-glossary'); if (!root) return;
+      const au = document.getElementById('ttsAuReference');
+      if (au && typeof audioSecListenHtml === 'function') au.innerHTML = audioSecListenHtml('reference', 'overview', 'Listen to the Reference overview');
+      document.addEventListener('click', (ev) => {
+        const j = ev.target.closest('[data-ref-jump]'); if (j) { ev.preventDefault(); refJump(j.dataset.refJump); return; }
+        const e = ev.target.closest('[data-ref-era]'); if (e && typeof eraNavGo === 'function') { state.activeTab = 'timeline'; saveState(); renderTabs(); eraNavGo(e.dataset.refEra); return; }
+        const a = ev.target.closest('[data-ref-ask]'); if (a) { refAsk(a.dataset.refAsk); }
+      });
+      const kStatus = document.getElementById('refKingsStatus');
+      root.querySelectorAll('[data-ref-kf]').forEach((b) => b.addEventListener('click', () => {
+        const f = b.dataset.refKf;
+        root.querySelectorAll('[data-ref-kf]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+        root.querySelectorAll('#refKings .ref-block').forEach((blk) => blk.classList.toggle('ref-hidden', f !== 'all' && blk.dataset.refGrp !== f));
+        const n = root.querySelectorAll('#refKings .ref-block:not(.ref-hidden) tbody tr').length;
+        if (kStatus) kStatus.textContent = 'Showing ' + b.textContent.trim() + ': ' + n + ' rows.';
+      }));
+      root.querySelectorAll('[data-ref-mf]').forEach((b) => b.addEventListener('click', () => {
+        const f = b.dataset.refMf;
+        root.querySelectorAll('[data-ref-mf]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+        root.querySelectorAll('[data-ref-mcat]').forEach((blk) => blk.classList.toggle('ref-hidden', f !== 'all' && blk.dataset.refMcat !== f));
+      }));
+      ['refConvQty', 'refConvUnit'].forEach((id) => { const el = document.getElementById(id); if (el) { el.addEventListener('input', refConvert); el.addEventListener('change', refConvert); } });
+      const cu = document.getElementById('refConvUnit'); if (cu) cu.value = String(REF_CONV.findIndex((u) => u.u === 'Cubit'));
+      refConvert();
+    }
+    initReferenceHub();
     canonInit();
     initStudyAi();
+    // =========================================================================
+    // CROSS-DEVICE PROGRESS SYNC (tools/sync.js + tools/sync.css; gated by SYNC_LIVE in build_preview.py; staging only until John approves)
+    // Optional 1-click email sign-in (Supabase Auth magic link). While signed in, the reading state (STORAGE_KEY), reader progress
+    // (tts-reader-progress-v1), reader font (tts-reader-font-v1), audio preferences (tts-audio-v1) and canon (cts-canon-v1) are merged
+    // with the visitor's row in public.user_progress (RLS: each user can read and write only their own row). The personal Groq key
+    // (tts_groq_key) is never read or sent. The key below is the project's PUBLISHABLE key (safe in a browser); no secret key is used.
+    // supabase-js is pinned (2.49.4, SRI) and is only downloaded when the visitor opens Sync or already has a session.
+    // =========================================================================
+    (function ctsSync() {
+      'use strict';
+      var SB_URL = 'https://ymfiguujvopxzylttafd.supabase.co';
+      var SB_KEY = 'sb_publishable_g1L9eyqvqD8I5tMAcl7veA_6oWiO_d0';
+      var SB_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js';
+      var SB_SRI = 'sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil';
+      var SB_STORE = 'sb-ymfiguujvopxzylttafd-auth-token';
+      var META_KEY = 'cts-sync-meta-v1';
+      var K = { state: 'theology_studio_state_v2', reader: 'tts-reader-progress-v1', readerFont: 'tts-reader-font-v1', audio: 'tts-audio-v1', canon: 'cts-canon-v1' };
+      var WATCH = {}; Object.keys(K).forEach(function (f) { WATCH[K[f]] = f; });
+      var sb = null, sbLoading = null, user = null, applying = false, dirty = false, timer = 0, busy = false;
+      var lastJson = null, lastSynced = 0, lastPull = 0, optIn = false, pendingOptIn = null, syncedFor = null, statusKind = '', statusMsg = '', hashError = '';
+      var LS = null; try { LS = window.localStorage; } catch (e) { LS = null; }
+
+      // ---- local storage helpers (writes made while applying a merge are not re-stamped)
+      var origSet = Storage.prototype.setItem;
+      function rawGet(k) { try { return LS ? LS.getItem(k) : null; } catch (e) { return null; } }
+      function rawSet(k, v) { try { if (LS) origSet.call(LS, k, v); } catch (e) { /* storage blocked */ } }
+      function readJSON(k) { try { var r = rawGet(k); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
+      function meta() { var m = readJSON(META_KEY); if (!m || typeof m !== 'object') m = {}; if (!m.t || typeof m.t !== 'object') m.t = {}; return m; }
+      function saveMeta(m) { rawSet(META_KEY, JSON.stringify(m)); }
+      function stamp(f) { var m = meta(); m.t[f] = Date.now(); saveMeta(m); }
+      try {
+        Storage.prototype.setItem = function (k, v) {
+          var f = !applying && this === LS ? WATCH[k] : undefined, prev = null;
+          if (f) { try { prev = this.getItem(k); } catch (e) { prev = null; } }
+          origSet.apply(this, arguments);
+          if (f && prev !== String(v)) onLocalChange(f, prev, String(v));
+        };
+      } catch (e) { /* very old browser: Sync now still works */ }
+      function onLocalChange(f, prev, next) {
+        if (f === 'state') {
+          var a = null, b = null; try { a = JSON.parse(prev || 'null'); b = JSON.parse(next); } catch (e) { /* ignore */ }
+          if (!a || !b || a.selectedEraId !== b.selectedEraId || a.selectedThreadId !== b.selectedThreadId || a.selectedSeminarId !== b.selectedSeminarId) stamp('selectedEra');
+          stamp('state');
+        } else stamp(f);
+        schedule();
+      }
+
+      // ---- payload: what syncs (never tts_groq_key)
+      function pickState(st) {
+        st = st || {};
+        return { blockStatuses: st.blockStatuses || {}, quizAnswers: st.quizAnswers || {}, quizBatch: st.quizBatch || {}, selectedEraId: st.selectedEraId, selectedThreadId: st.selectedThreadId, selectedSeminarId: st.selectedSeminarId };
+      }
+      function localPayload() {
+        var st = (typeof state === 'object' && state) ? state : readJSON(K.state);
+        return { v: 1, state: pickState(st), reader: readJSON(K.reader) || {}, readerFont: rawGet(K.readerFont), audio: readJSON(K.audio), canon: rawGet(K.canon), t: meta().t };
+      }
+      function tOf(p, f, has) { var t = p && p.t && typeof p.t[f] === 'number' ? p.t[f] : 0; return has ? t : -1; }
+      function remoteWins(local, remote, f, lv, rv) { if (rv === null || rv === undefined) return false; return tOf(remote, f, true) > tOf(local, f, lv !== null && lv !== undefined); }
+      function mergeProg(x, y) {
+        if (!x || typeof x !== 'object') return y; if (!y || typeof y !== 'object') return x;
+        var done = (Array.isArray(x.done) ? x.done : []).concat(Array.isArray(y.done) ? y.done : []).filter(function (i, k, a) { return Number.isInteger(i) && a.indexOf(i) === k; }).sort(function (a, b) { return a - b; });
+        var frac = {}; [x.frac || {}, y.frac || {}].forEach(function (o) { Object.keys(o).forEach(function (k) { var v = +o[k] || 0; if (!(k in frac) || v > frac[k]) frac[k] = v; }); });
+        var xl = +x.last || 0, yl = +y.last || 0, further = (yl > xl || (yl === xl && (+y.pos || 0) > (+x.pos || 0))) ? y : x;
+        return Object.assign({}, further, { done: done, frac: frac });
+      }
+      function merge(local, remote) {
+        remote = remote && typeof remote === 'object' ? remote : {};
+        var ls = local.state || {}, rs = pickState(remote.state), out = { v: 1, t: {} };
+        var remoteNewerState = tOf(remote, 'state', true) > tOf(local, 'state', true);
+        var bs = {}, ids = Object.keys(Object.assign({}, rs.blockStatuses, ls.blockStatuses)), readingL = null, readingR = null;
+        ids.forEach(function (id) {
+          var a = ls.blockStatuses && ls.blockStatuses[id], b = rs.blockStatuses[id];
+          if (a === 'completed' || b === 'completed') bs[id] = 'completed';
+          else { bs[id] = 'upcoming'; if (a === 'reading') readingL = id; if (b === 'reading') readingR = id; }
+        });
+        var reading = remoteNewerState ? (readingR || readingL) : (readingL || readingR);
+        if (reading && bs[reading] !== 'completed') bs[reading] = 'reading';
+        var older = remoteNewerState ? ls : rs, newer = remoteNewerState ? rs : ls;
+        var qb = {}; [ls.quizBatch || {}, rs.quizBatch || {}].forEach(function (o) { Object.keys(o).forEach(function (k) { if (!(k in qb) || o[k] > qb[k]) qb[k] = o[k]; }); });
+        var sel = remoteWins(local, remote, 'selectedEra', ls.selectedEraId, rs.selectedEraId) ? rs : ls;
+        out.state = { blockStatuses: bs, quizAnswers: Object.assign({}, older.quizAnswers, newer.quizAnswers), quizBatch: qb, selectedEraId: sel.selectedEraId, selectedThreadId: sel.selectedThreadId, selectedSeminarId: sel.selectedSeminarId };
+        var rd = {}, lr = local.reader || {}, rr = (remote.reader && typeof remote.reader === 'object') ? remote.reader : {};
+        Object.keys(Object.assign({}, rr, lr)).forEach(function (id) { rd[id] = mergeProg(lr[id], rr[id]); });
+        out.reader = rd;
+        ['readerFont', 'audio', 'canon'].forEach(function (f) { out[f] = remoteWins(local, remote, f, local[f], remote[f]) ? remote[f] : (local[f] !== null && local[f] !== undefined ? local[f] : (remote[f] === undefined ? null : remote[f])); });
+        [local.t || {}, remote.t || {}].forEach(function (o) { Object.keys(o).forEach(function (k) { if (typeof o[k] === 'number' && (!(k in out.t) || o[k] > out.t[k])) out.t[k] = o[k]; }); });
+        return out;
+      }
+      function same(a, b) { var x = Object.assign({}, a, { t: null }), y = Object.assign({}, b, { t: null }); return JSON.stringify(x) === JSON.stringify(y); }
+      function applyPayload(m) {
+        var y = window.scrollY, changed = false;
+        applying = true;
+        try {
+          var before = localPayload();
+          if (JSON.stringify(m.reader) !== JSON.stringify(before.reader)) { rawSet(K.reader, JSON.stringify(m.reader)); changed = true; }
+          if (m.readerFont !== null && m.readerFont !== before.readerFont) { rawSet(K.readerFont, String(m.readerFont)); changed = true; }
+          if (m.audio && JSON.stringify(m.audio) !== JSON.stringify(before.audio)) { rawSet(K.audio, JSON.stringify(m.audio)); changed = true; }
+          var stateChanged = JSON.stringify(m.state) !== JSON.stringify(before.state);
+          if (stateChanged && typeof sanitizeState === 'function') {
+            var defaults = Object.assign({}, state, { blockStatuses: buildDefaultBlockStatuses(), quizAnswers: {}, quizBatch: {} });
+            state = sanitizeState(Object.assign({}, state, m.state, { activeTab: state.activeTab, lastExport: state.lastExport }), defaults);
+            saveState(); changed = true;
+          }
+          if (m.canon && typeof CANON !== 'undefined' && m.canon !== CANON && typeof canonSet === 'function') { canonSet(m.canon); changed = true; }
+          else if (stateChanged && typeof renderAll === 'function') renderAll();
+          var mm = meta(); mm.t = m.t; saveMeta(mm);
+        } finally { applying = false; }
+        if (changed) { window.scrollTo(0, y); if (typeof showToast === 'function') showToast('Progress synced from your other devices.'); }
+        return changed;
+      }
+
+      // ---- Supabase
+      function loadSb() {
+        if (sb) return Promise.resolve(sb);
+        if (sbLoading) return sbLoading;
+        sbLoading = new Promise(function (resolve, reject) {
+          var s = document.createElement('script');
+          s.src = SB_JS; s.integrity = SB_SRI; s.crossOrigin = 'anonymous'; s.async = true;
+          s.onload = function () {
+            try {
+              sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { detectSessionInUrl: true, persistSession: true, autoRefreshToken: true, flowType: 'implicit' } });
+              sb.auth.onAuthStateChange(function (event, session) { setTimeout(function () { onAuth(event, session); }, 0); });
+              resolve(sb);
+            } catch (e) { sbLoading = null; reject(e); }
+          };
+          s.onerror = function () { sbLoading = null; s.remove(); reject(new Error('The sync service could not be reached. Check your connection and try again.')); };
+          document.head.appendChild(s);
+        });
+        return sbLoading;
+      }
+      function onAuth(event, session) {
+        var u = session && session.user ? session.user : null;
+        user = u;
+        if (!u) { syncedFor = null; lastJson = null; render(); return; }
+        if (syncedFor !== u.id) {
+          syncedFor = u.id;
+          var md = u.user_metadata || {};
+          if (md.updates_opt_in === true) optIn = true;
+          syncNow(true);
+        }
+        render();
+      }
+      async function pullMerge(first) {
+        var r = await sb.from('user_progress').select('payload,updates_opt_in,updated_at').eq('user_id', user.id).maybeSingle();
+        if (r.error) throw r.error;
+        lastPull = Date.now();
+        if (!r.data) { if (first && optIn) pendingOptIn = true; return; }
+        optIn = !!r.data.updates_opt_in;
+        var local = localPayload(), merged = merge(local, r.data.payload || {});
+        if (!same(merged, local)) applyPayload(merged);
+        else { var mm = meta(); mm.t = merged.t; saveMeta(mm); }
+      }
+      async function push() {
+        var p = localPayload(), rec = { user_id: user.id, payload: p, updated_at: new Date().toISOString() };
+        if (pendingOptIn !== null) rec.updates_opt_in = pendingOptIn;
+        var r = await sb.from('user_progress').upsert(rec, { onConflict: 'user_id' });
+        if (r.error) throw r.error;
+        if (pendingOptIn !== null) { optIn = pendingOptIn; pendingOptIn = null; }
+        lastJson = JSON.stringify(Object.assign({}, p, { t: null })); lastSynced = Date.now(); dirty = false;
+      }
+      async function syncNow(first) {
+        if (!user || !sb) return;
+        if (busy) { dirty = true; return; }
+        if (navigator.onLine === false) { dirty = true; setStatus('offline'); return; }
+        busy = true; setStatus('syncing');
+        try { await pullMerge(first); await push(); setStatus('ok'); }
+        catch (e) { dirty = true; setStatus('error', e && e.message); }
+        finally { busy = false; }
+        if (dirty && statusKind === 'ok') schedule();
+      }
+      function schedule() {
+        if (!user) return;
+        dirty = true;
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          var j = JSON.stringify(Object.assign({}, localPayload(), { t: null }));
+          if (j === lastJson && pendingOptIn === null) { dirty = false; return; }
+          syncNow(false);
+        }, 1500);
+      }
+
+      // ---- UI
+      var overlay = null, trigger = null, els = {};
+      function fmtTime(ms) { try { return new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } }
+      function setStatus(kind, msg) { statusKind = kind; statusMsg = msg || ''; render(); }
+      function statusText() {
+        if (statusKind === 'syncing') return 'Syncing…';
+        if (statusKind === 'offline') return 'You’re offline. Your progress is saved in this browser and will sync when you’re back online.';
+        if (statusKind === 'error') return 'Couldn’t sync just now (' + (statusMsg || 'network error') + '). Your progress is safe in this browser; try Sync now again in a moment.';
+        if (statusKind === 'ok' && lastSynced) return 'Synced · last synced at ' + fmtTime(lastSynced) + '.';
+        if (statusKind === 'sent') return statusMsg;
+        if (statusKind === 'formerr') return statusMsg;
+        return user ? 'Signed in. Syncing turns on automatically.' : '';
+      }
+      function build() {
+        overlay = document.createElement('div');
+        overlay.className = 'cts-sync-overlay'; overlay.hidden = true;
+        overlay.innerHTML = '<div class="cts-sync-dialog" role="dialog" aria-modal="true" aria-labelledby="ctsSyncTitle">' +
+          '<div class="cts-sync-head"><h2 id="ctsSyncTitle">Sync across devices</h2><button type="button" class="cts-sync-x" aria-label="Close">×</button></div>' +
+          '<div id="ctsSyncOut"><p id="ctsSyncDescOut" class="cts-sync-p">Sign in with a 1-click email link—no password needed—to keep your reading progress, reader position, canon, and audio preferences synced across all your devices.</p>' +
+          '<form id="ctsSyncForm" novalidate><label for="ctsSyncEmail" class="cts-sync-label">Email address</label>' +
+          '<input id="ctsSyncEmail" class="cts-sync-input" type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required aria-describedby="ctsSyncStatus">' +
+          '<label class="cts-sync-check"><input type="checkbox" id="ctsSyncOptOut"> <span>Send occasional Theology Timeline Studio updates (optional)</span></label>' +
+          '<div class="cts-sync-actions"><button type="submit" class="cts-sync-primary" id="ctsSyncSend">Send sign-in link</button><button type="button" class="cts-sync-secondary" id="ctsSyncNotNow" hidden>Not now</button></div></form>' +
+          '<p id="ctsSyncPrivacy" class="cts-sync-privacy">Your email is used only to sign you in and sync your progress. We never sell or share it, and any personal Groq key stays only in this browser.</p></div>' +
+          '<div id="ctsSyncIn" hidden><p id="ctsSyncDescIn" class="cts-sync-p">Signed in as <strong id="ctsSyncWho"></strong>. Your reading progress, reader position, canon, and audio preferences sync automatically.</p>' +
+          '<label class="cts-sync-check"><input type="checkbox" id="ctsSyncOptIn"> <span>Send occasional Theology Timeline Studio updates (optional)</span></label>' +
+          '<div class="cts-sync-row"><button type="button" class="cts-sync-primary" id="ctsSyncNow">Sync now</button><button type="button" class="cts-sync-secondary" id="ctsSyncSignOut">Sign out</button></div>' +
+          '<p class="cts-sync-privacy">Signing out stops syncing on this device; your progress stays in this browser.</p></div>' +
+          '<p id="ctsSyncStatus" class="cts-sync-status" role="status" aria-live="polite"></p></div>';
+        document.body.appendChild(overlay);
+        ['ctsSyncTitle', 'ctsSyncDescOut', 'ctsSyncNotNow', 'ctsSyncPrivacy', 'ctsSyncOut', 'ctsSyncIn', 'ctsSyncWho', 'ctsSyncStatus', 'ctsSyncEmail', 'ctsSyncOptOut', 'ctsSyncOptIn', 'ctsSyncSend', 'ctsSyncNow', 'ctsSyncSignOut', 'ctsSyncForm'].forEach(function (id) { els[id] = document.getElementById(id); });
+        els.dialog = overlay.firstChild;
+        overlay.querySelector('.cts-sync-x').addEventListener('click', close);
+        overlay.addEventListener('mousedown', function (e) { if (e.target === overlay) close(); });
+        overlay.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+          if (e.key !== 'Tab') return;
+          var f = Array.prototype.filter.call(els.dialog.querySelectorAll('button, input, a[href]'), function (x) { return !x.disabled && x.offsetParent !== null; });
+          if (!f.length) return;
+          if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+          else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+        });
+        els.ctsSyncForm.addEventListener('submit', sendLink);
+        els.ctsSyncNotNow.addEventListener('click', close);
+        els.dialog.setAttribute('tabindex', '-1');
+        els.ctsSyncNow.addEventListener('click', function () { syncNow(false); });
+        els.ctsSyncSignOut.addEventListener('click', async function () {
+          try { if (sb) await sb.auth.signOut({ scope: 'local' }); } catch (e) { /* offline: the local session is cleared anyway */ }
+          user = null; syncedFor = null; setStatus('', ''); if (els.ctsSyncEmail) els.ctsSyncEmail.focus();
+        });
+        els.ctsSyncOptIn.addEventListener('change', function () { pendingOptIn = els.ctsSyncOptIn.checked; syncNow(false); });
+      }
+      async function sendLink(e) {
+        e.preventDefault();
+        var email = (els.ctsSyncEmail.value || '').trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { els.ctsSyncEmail.setAttribute('aria-invalid', 'true'); setStatus('formerr', 'Please enter a valid email address.'); els.ctsSyncEmail.focus(); return; }
+        els.ctsSyncEmail.removeAttribute('aria-invalid');
+        if (navigator.onLine === false) { setStatus('formerr', 'You’re offline. Connect to the internet and try again.'); return; }
+        els.ctsSyncSend.disabled = true; setStatus('formerr', 'Sending…');
+        try {
+          await loadSb();
+          var r = await sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true, data: { updates_opt_in: !!els.ctsSyncOptOut.checked } } });
+          if (r.error) throw r.error;
+          promptMarkUsed();
+          setStatus('sent', 'Check your inbox at ' + email + ' and tap the sign-in link on this or any device. You can close this window.');
+        } catch (err) {
+          setStatus('formerr', 'The sign-in link couldn’t be sent (' + ((err && err.message) || 'network error') + '). Please try again in a few minutes.');
+        } finally { els.ctsSyncSend.disabled = false; }
+      }
+      function render() {
+        var on = !!user;
+        document.querySelectorAll('[data-cts-sync]').forEach(function (b) {
+          b.classList.toggle('is-on', on);
+          if (b.id === 'ctsSyncBtn2') {
+            b.setAttribute('aria-label', on ? 'Synced: sync progress across devices, signed in' : 'Sync progress across devices');
+            var dot = b.querySelector('.cts-sync-dot');
+            b.textContent = ''; b.appendChild(document.createTextNode(on ? 'Synced' : 'Sync progress')); if (dot) b.appendChild(dot);
+          }
+          if (b.id === 'ctsSyncStartLink') {
+            b.textContent = '';
+            if (on) { var d = document.createElement('span'); d.className = 'cts-sync-dot'; d.setAttribute('aria-hidden', 'true'); b.appendChild(d); }
+            b.appendChild(document.createTextNode(on ? 'Progress synced' : 'Returning reader? Sync your progress'));
+          }
+        });
+        if (!overlay) return;
+        els.ctsSyncOut.hidden = on; els.ctsSyncIn.hidden = !on;
+        var ap = autoMode && !on;
+        els.dialog.classList.toggle('is-prompt', ap);
+        els.ctsSyncTitle.textContent = ap ? AUTO_TITLE : 'Sync across devices';
+        els.ctsSyncDescOut.textContent = ap ? AUTO_BODY : MANUAL_BODY;
+        els.ctsSyncPrivacy.textContent = ap ? AUTO_PRIVACY : MANUAL_PRIVACY;
+        els.ctsSyncNotNow.hidden = !ap;
+        els.dialog.setAttribute('aria-describedby', on ? 'ctsSyncDescIn' : 'ctsSyncDescOut');
+        if (on) { els.ctsSyncWho.textContent = user.email || 'your account'; els.ctsSyncOptIn.checked = pendingOptIn !== null ? pendingOptIn : optIn; els.ctsSyncNow.disabled = busy; }
+        var t = hashError || statusText();
+        els.ctsSyncStatus.textContent = t;
+        els.ctsSyncStatus.className = 'cts-sync-status' + ((statusKind === 'error' || statusKind === 'offline' || hashError || (statusKind === 'formerr' && /valid|couldn|offline/.test(statusMsg))) ? ' is-warn' : (statusKind === 'ok' || statusKind === 'sent' ? ' is-ok' : ''));
+      }
+      function open(e) {
+        autoMode = false; pendingShow = false; promptMarkUsed();
+        trigger = (e && e.currentTarget) || document.activeElement;
+        if (!overlay) build();
+        overlay.hidden = false; document.documentElement.classList.add('cts-sync-lock');
+        render();
+        var first = user ? els.ctsSyncNow : els.ctsSyncEmail;
+        setTimeout(function () { (first || els.dialog).focus(); }, 0);
+        loadSb().catch(function (err) { if (!user) setStatus('formerr', err.message); });
+      }
+      function close() {
+        if (!overlay || overlay.hidden) return;
+        if (autoMode) { autoMode = false; if (!user) promptDismiss(); }
+        overlay.hidden = true; document.documentElement.classList.remove('cts-sync-lock'); hashError = '';
+        if (trigger && typeof trigger.focus === 'function') trigger.focus();
+      }
+
+      // ---- Sync prompt (automatic nudge; John [t223u]-[t224u]): benefit-first dialog once the visitor has engaged with reading on Tab 1.
+      // Visit cadence in localStorage tts_sync_prompt_state { visits, dismissals, lastPromptVisit, used }: visit 1 eligible, visit 2 skipped,
+      // visit 3 (visits >= 3) eligible once more if dismissed once; after a 2nd dismissal it never auto-prompts again on this browser.
+      // Never auto-prompts when signed in or after the visitor opened / submitted Sync manually. Triggers: a reading block status button,
+      // closing the Read here reader, or 20 s after the first lesson/era/block interaction on Tab 1; deferred while the reader is open,
+      // while any <audio> plays, or while another tab is showing.
+      var PROMPT_KEY = 'tts_sync_prompt_state', VISIT_FLAG = 'tts_sync_visit_counted', SHOWN_FLAG = 'tts_sync_prompt_shown', ENGAGE_MS = 20000;
+      var AUTO_TITLE = 'Save your reading progress across devices';
+      var AUTO_BODY = 'You\u2019re making real progress\u2014want to keep your place across your phone, tablet, and computer? Sign in with a free 1-click email link (no password needed) so your completed readings, reader position, canon, and audio preferences stay synced automatically.';
+      var AUTO_PRIVACY = 'Your email is used only to send your sign-in link and sync your progress\u2014never sold or shared. Any personal Groq key stays strictly in this browser.';
+      var MANUAL_BODY = 'Sign in with a 1-click email link\u2014no password needed\u2014to keep your reading progress, reader position, canon, and audio preferences synced across all your devices.';
+      var MANUAL_PRIVACY = 'Your email is used only to sign you in and sync your progress. We never sell or share it, and any personal Groq key stays only in this browser.';
+      var autoMode = false, pendingShow = false, engageTimer = 0, engageArmed = false, readerWasOpen = false, promptReady = false, playing = [];
+      function pstate() { var s = readJSON(PROMPT_KEY); if (!s || typeof s !== 'object') s = {}; return { visits: +s.visits || 0, dismissals: +s.dismissals || 0, lastPromptVisit: +s.lastPromptVisit || 0, used: !!s.used }; }
+      function psave(s) { rawSet(PROMPT_KEY, JSON.stringify(s)); }
+      function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+      function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+      function promptMarkUsed() { if (!promptReady) return; var s = pstate(); if (!s.used) { s.used = true; psave(s); } }
+      function promptDismiss() { var s = pstate(); s.dismissals += 1; s.lastPromptVisit = s.visits; psave(s); }
+      function promptSignedIn() { return !!user || !!rawGet(SB_STORE); }
+      function promptEligible() {
+        var s = pstate();
+        if (promptSignedIn() || s.used || s.dismissals >= 2) return false;
+        if (ssGet(SHOWN_FLAG) === '1') return false;
+        if (s.visits === 1) return s.dismissals === 0;
+        if (s.visits === 2) return false;
+        return s.visits >= 3 && (s.dismissals === 1 || (s.dismissals === 0 && s.lastPromptVisit === 0));
+      }
+      function onTimeline() { var v = document.getElementById('view-timeline'); return !!(v && !v.classList.contains('hidden')); }
+      function readerOpen() { return !!document.querySelector('.rdr-overlay') || document.documentElement.classList.contains('rdr-lock'); }
+      function audioBusy() {
+        playing = playing.filter(function (a) { return !a.paused && !a.ended; });
+        if (playing.length) return true;
+        var all = document.querySelectorAll('audio');
+        for (var i = 0; i < all.length; i++) if (!all[i].paused && !all[i].ended) return true;
+        return false;
+      }
+      function otherDialogOpen() { return !!document.querySelector('[aria-modal="true"]:not(.cts-sync-dialog):not(.rdr-panel)'); }
+      function promptTryShow() {
+        if (!pendingShow || !promptReady) return;
+        if (!promptEligible()) { pendingShow = false; return; }
+        if (!onTimeline() || readerOpen() || audioBusy() || otherDialogOpen()) return;
+        if (overlay && !overlay.hidden) return;
+        pendingShow = false;
+        openPrompt();
+      }
+      function promptArm(why) { if (!promptEligible()) return; pendingShow = true; setTimeout(promptTryShow, why === 'reader' ? 60 : 250); }
+      function promptEngage() {
+        if (engageArmed || !promptEligible() || !onTimeline()) return;
+        engageArmed = true;
+        engageTimer = setTimeout(function () { promptArm('timer'); }, ENGAGE_MS);
+      }
+      function openPrompt() {
+        if (!overlay) build();
+        trigger = document.activeElement && document.activeElement !== document.body ? document.activeElement : document.getElementById('ctsSyncBtn');
+        autoMode = true;
+        ssSet(SHOWN_FLAG, '1');
+        if (statusKind === 'formerr' || statusKind === 'sent') setStatus('', '');
+        overlay.hidden = false; document.documentElement.classList.add('cts-sync-lock');
+        render();
+        setTimeout(function () { els.dialog.focus(); }, 0);
+        loadSb().then(function () { if (user && autoMode) { autoMode = false; close(); } }).catch(function () { /* offline: the prompt still explains Sync */ });
+      }
+      function promptInit() {
+        var s = pstate();
+        if (ssGet(VISIT_FLAG) !== '1') { s.visits += 1; psave(s); ssSet(VISIT_FLAG, '1'); }
+        promptReady = true;
+        document.addEventListener('click', function (e) {
+          var t = e.target; if (!t || !t.closest) return;
+          if (t.closest('.cts-sync-overlay') || t.closest('[data-cts-sync]')) return;
+          if (t.closest('.rdr-overlay')) return;
+          if (!onTimeline()) return;
+          var st = t.closest('.status-btn');
+          if (st) { if (st.getAttribute('data-status') !== 'upcoming') promptArm('status'); else promptEngage(); return; }
+          if (t.closest('#view-timeline')) promptEngage();
+        }, true);
+        document.addEventListener('play', function (e) { if (e.target && e.target.tagName === 'AUDIO' && playing.indexOf(e.target) < 0) playing.push(e.target); }, true);
+        ['pause', 'ended'].forEach(function (ev) { document.addEventListener(ev, function (e) { if (e.target && e.target.tagName === 'AUDIO') { playing = playing.filter(function (a) { return a !== e.target; }); setTimeout(promptTryShow, 300); } }, true); });
+        var mo = new MutationObserver(function () {
+          var open = readerOpen();
+          if (readerWasOpen && !open) promptArm('reader');
+          readerWasOpen = open;
+          if (!open) promptTryShow();
+        });
+        mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+        mo.observe(document.body, { childList: true, subtree: false });
+        var tv = document.getElementById('view-timeline');
+        if (tv) new MutationObserver(function () { promptTryShow(); }).observe(tv, { attributes: true, attributeFilter: ['class'] });
+        readerWasOpen = readerOpen();
+      }
+
+      // Placement (John [t225u]-[t226u]): no Sync button in the header; the prominent "Sync progress" pill lives on the Tab 1 Progress Card
+      // (the former "Sync across devices" button), plus a quiet "Returning reader? Sync your progress" link under "Begin with Era 1" on Start Here.
+      function placeButtons() {
+        var hb = document.getElementById('ctsSyncBtn'); if (hb) hb.remove();
+        var b2 = document.getElementById('ctsSyncBtn2');
+        if (b2) { b2.className = 'cts-sync-btn2 cts-sync-pill'; }
+        var begin = document.querySelector('#view-start .canon-begin');
+        if (begin && !document.getElementById('ctsSyncStartLink')) {
+          var p = document.createElement('p'); p.className = 'cts-sync-start';
+          var a = document.createElement('button'); a.type = 'button'; a.id = 'ctsSyncStartLink'; a.className = 'cts-sync-link';
+          a.setAttribute('data-cts-sync', ''); a.setAttribute('aria-haspopup', 'dialog');
+          p.appendChild(a); begin.appendChild(p);
+        }
+      }
+      function init() {
+        placeButtons();
+        document.querySelectorAll('[data-cts-sync]').forEach(function (b) { b.addEventListener('click', open); });
+        var h = location.hash || '';
+        if (/error_description=/.test(h)) {
+          var p = new URLSearchParams(h.slice(1));
+          hashError = 'That sign-in link didn’t work (' + (p.get('error_description') || 'it may have expired').replace(/\+/g, ' ') + '). Enter your email to get a new one.';
+          try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ }
+          open();
+        }
+        if (/access_token=/.test(h) || rawGet(SB_STORE)) loadSb().catch(function () { /* offline: stays local */ });
+        window.addEventListener('online', function () { if (user && dirty) syncNow(false); });
+        window.addEventListener('offline', function () { if (user) setStatus('offline'); });
+        document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && user && Date.now() - lastPull > 30000) syncNow(false); });
+        render();
+        try { promptInit(); } catch (e) { /* the prompt is optional */ }
+      }
+      try { init(); } catch (e) { /* sync is optional: never break the page */ }
+    })();
+
+    // =========================================================================
+    // SCRIPTURE SEARCH (tools/scripture_search.js + tools/scripture_search.css; gated by SEARCH_LIVE in build_preview.py; staging only)
+    // Full-text and reference search across all 11 bundles in scripture/<bundle>.json (the same files, and the same in-memory cache readerCache,
+    // as the in-site reader). Nothing is fetched until the first search; then only the bundles the chosen scope / section needs.
+    //   Reference lookup: "John 3:16", "Ps 23", "1 Macc 2:15", "Gen 1:1-5", "Song of Solomon 2:1", "Romans 8", "1 Enoch 1" ... shows the passage.
+    //   Keyword search: all words (default), "quoted phrases", or Exact phrase; trailing * is a prefix wildcard. Whole words, accent / case blind.
+    // Two places, one engine: a modal opened from the Tab 1 "Search Scripture" button (or Ctrl/Cmd+K) and an embedded card at the top of Tab 5.
+    // Scope defaults to the reader's canon setting (CANON / canonHas from the canon filter); "All canons" adds everything.
+    // "Read here" opens the existing reader (readerOpen) on a virtual one-chapter block; virtual blocks never touch reading status or saved progress.
+    // "Timeline" finds the reading block that covers the chapter (readerPassages) and scrolls Tab 1 to it.
+    // Texts: BSB (66 books), WEB (deuterocanonical), R. H. Charles 1917 and Morfill & Charles 1896 (1 and 2 Enoch). Scripture text is never altered.
+    // =========================================================================
+    const SCR = { proc: {}, loading: {}, insts: [], modal: null, modalInst: null, prev: null, bmap: null, virt: {}, pending: null };
+    const SCR_BUNDLES = ['pentateuch-1', 'pentateuch-2', 'history-1', 'history-2', 'wisdom', 'major-prophets', 'minor-prophets', 'gospels-acts', 'epistles-revelation', 'deuterocanon', 'extra-canonical'];
+    const SCR_CANON_CODE = { '1-maccabees': '1mac', '2-maccabees': '2mac', 'wisdom-of-solomon': 'wis', '1-enoch': '1en', '2-enoch': '2en' };
+    const SCR_CANON_SHORT = { protestant: 'Protestant', catholic: 'Catholic', orthodox: 'Eastern Orthodox', ethiopian: 'Ethiopian Orthodox', all: 'Show everything' };
+    const SCR_PAGE = 50;
+    const SCR_TOK = /[\p{L}\p{N}\p{M}]+/gu;
+    const SCR_BOOKS = Object.keys(READER_INDEX).sort((a, b) => (SCR_BUNDLES.indexOf(READER_INDEX[a][0]) - SCR_BUNDLES.indexOf(READER_INDEX[b][0])));  // stable: bundle order, then file order
+    function scrEsc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function scrTokNorm(w) { return w.normalize('NFD').replace(/\p{M}+/gu, '').toLowerCase(); }
+    function scrToks(t) { return (String(t).match(SCR_TOK) || []).map(scrTokNorm); }
+    function scrNorm(t) { return ' ' + scrToks(t).join(' ') + ' '; }
+    function scrSection(slug) { const b = READER_INDEX[slug][0]; return b === 'deuterocanon' ? 'deutero' : b === 'extra-canonical' ? 'extra' : (b === 'gospels-acts' || b === 'epistles-revelation') ? 'nt' : 'ot'; }
+    function scrChLabel(slug, ch) { return (READER_INDEX[slug][1] === 'Psalms' ? 'Psalm ' : READER_INDEX[slug][1] + ' ') + ch; }
+    function scrInCanon(slug) { const c = SCR_CANON_CODE[slug]; return !c || (typeof canonHas === 'function' ? canonHas(c) : true); }
+    function scrCanonName() { return SCR_CANON_SHORT[typeof CANON !== 'undefined' ? CANON : 'protestant'] || 'Protestant'; }
+    function scrBadge(slug) {
+      const s = scrSection(slug);
+      return s === 'deutero' ? '<span class="scr-badge scr-b-deutero">Deuterocanonical</span>' : s === 'extra' ? '<span class="scr-badge scr-b-extra">Extra-canonical</span>' : '';
+    }
+    function scrTrChip(tr) { return tr && tr !== 'BSB' ? '<span class="scr-tr" title="Translation">' + scrEsc(tr) + '</span>' : ''; }
+
+    // ---- book names and abbreviations -> slug ----
+    const SCR_ALIASES = {
+      'genesis': ['gen', 'ge', 'gn'], 'exodus': ['ex', 'exod', 'exo'], 'leviticus': ['lev', 'le', 'lv'], 'numbers': ['num', 'nu', 'nm', 'nb'], 'deuteronomy': ['deut', 'dt', 'de'],
+      'joshua': ['josh', 'jos', 'jsh'], 'judges': ['judg', 'jdg', 'jg'], 'ruth': ['ru', 'rth'], '1-samuel': ['1 sam', '1 sa', '1 sm', '1s'], '2-samuel': ['2 sam', '2 sa', '2 sm', '2s'],
+      '1-kings': ['1 kgs', '1 ki', '1 kin', '1k'], '2-kings': ['2 kgs', '2 ki', '2 kin', '2k'], '1-chronicles': ['1 chron', '1 chr', '1 ch'], '2-chronicles': ['2 chron', '2 chr', '2 ch'],
+      'ezra': ['ezr'], 'nehemiah': ['neh', 'ne'], 'esther': ['est', 'esth'], 'job': ['jb'], 'psalms': ['ps', 'psa', 'psalm', 'pss', 'psm'], 'proverbs': ['prov', 'pro', 'prv', 'pr'],
+      'ecclesiastes': ['eccl', 'eccles', 'ecc', 'qoh', 'qoheleth'], 'song-of-songs': ['song', 'songs', 'song of solomon', 'song of sol', 'sos', 'sg', 'canticles', 'cant', 'canticle of canticles'],
+      'isaiah': ['isa', 'is'], 'jeremiah': ['jer'], 'lamentations': ['lam'], 'ezekiel': ['ezek', 'eze', 'ezk'], 'daniel': ['dan', 'dn'], 'hosea': ['hos'], 'joel': ['jl', 'joe'], 'amos': ['am'],
+      'obadiah': ['obad', 'ob'], 'jonah': ['jon', 'jnh'], 'micah': ['mic'], 'nahum': ['nah', 'na'], 'habakkuk': ['hab'], 'zephaniah': ['zeph', 'zep'], 'haggai': ['hag'], 'zechariah': ['zech', 'zec'], 'malachi': ['mal'],
+      'matthew': ['matt', 'mt', 'mat'], 'mark': ['mrk', 'mk', 'mr'], 'luke': ['lk', 'luk'], 'john': ['jn', 'jhn'], 'acts': ['act', 'ac', 'acts of the apostles'], 'romans': ['rom', 'ro', 'rm'],
+      '1-corinthians': ['1 cor', '1 co'], '2-corinthians': ['2 cor', '2 co'], 'galatians': ['gal', 'ga'], 'ephesians': ['eph'], 'philippians': ['phil', 'php', 'pp'], 'colossians': ['col'],
+      '1-thessalonians': ['1 thess', '1 thes', '1 th'], '2-thessalonians': ['2 thess', '2 thes', '2 th'], '1-timothy': ['1 tim', '1 ti'], '2-timothy': ['2 tim', '2 ti'], 'titus': ['tit'],
+      'philemon': ['phlm', 'phm', 'philem'], 'hebrews': ['heb'], 'james': ['jas', 'jm'], '1-peter': ['1 pet', '1 pe', '1 pt'], '2-peter': ['2 pet', '2 pe', '2 pt'],
+      '1-john': ['1 jn', '1 jhn', '1 jo'], '2-john': ['2 jn', '2 jhn', '2 jo'], '3-john': ['3 jn', '3 jhn', '3 jo'], 'jude': ['jud'], 'revelation': ['rev', 're', 'revelations', 'rv', 'revelation of john', 'apocalypse'],
+      '1-maccabees': ['1 macc', '1 mac', '1 ma', '1 maccabees'], '2-maccabees': ['2 macc', '2 mac', '2 ma', '2 maccabees'], 'wisdom-of-solomon': ['wis', 'wisdom', 'wisd', 'wisdom of solomon', 'book of wisdom'],
+      '1-enoch': ['enoch', '1 en', '1 enoch', 'ethiopic enoch', 'book of enoch'], '2-enoch': ['2 en', '2 enoch', 'slavonic enoch', 'secrets of enoch']
+    };
+    // Books people may ask for that are not in the Studio's text files (so the answer is honest, not a silent keyword search)
+    const SCR_NOT_HERE = { 'tobit': 'Tobit', 'tob': 'Tobit', 'judith': 'Judith', 'jdt': 'Judith', 'sirach': 'Sirach', 'sir': 'Sirach', 'ecclesiasticus': 'Sirach', 'ben sira': 'Sirach', 'baruch': 'Baruch', 'bar': 'Baruch',
+      'letter of jeremiah': 'Letter of Jeremiah', 'jubilees': 'Jubilees', 'jub': 'Jubilees', '3 enoch': '3 Enoch', '1 esdras': '1 Esdras', '2 esdras': '2 Esdras', '4 ezra': '4 Ezra', '3 maccabees': '3 Maccabees', '3 macc': '3 Maccabees',
+      '4 maccabees': '4 Maccabees', '4 macc': '4 Maccabees', 'prayer of manasseh': 'Prayer of Manasseh', 'additions to esther': 'Additions to Esther', 'susanna': 'Susanna', 'bel and the dragon': 'Bel and the Dragon' };
+    function scrBookKey(s) {
+      s = String(s).toLowerCase().replace(/[.’']/g, '').replace(/\s+/g, ' ').trim();
+      s = s.replace(/^the book of /, '').replace(/^book of /, '');
+      s = s.replace(/^(?:i|1st|first)\s+(?=[a-z])/, '1 ').replace(/^(?:ii|2nd|second)\s+(?=[a-z])/, '2 ').replace(/^(?:iii|3rd|third)\s+(?=[a-z])/, '3 ');
+      return s.replace(/^([1-3])(?=[a-z])/, '$1 ');
+    }
+    const SCR_BOOK_MAP = (function () {
+      const m = {};
+      SCR_BOOKS.forEach((slug) => { m[scrBookKey(READER_INDEX[slug][1])] = slug; m[scrBookKey(slug.replace(/-/g, ' '))] = slug; });
+      Object.keys(SCR_ALIASES).forEach((slug) => { if (READER_INDEX[slug]) SCR_ALIASES[slug].forEach((a) => { m[scrBookKey(a)] = slug; }); });
+      return m;
+    })();
+    // Returns null (not a reference), or { slug | missing, ch, chEnd, v, vEnd, bookOnly }
+    function scrParseRef(q) {
+      const s = String(q).toLowerCase().replace(/[–—‑−]/g, '-').replace(/\s+/g, ' ').trim();
+      if (!s || /["“”]/.test(s)) return null;
+      const m = s.match(/^(.*?)\s*(\d+)(?:\s*:\s*(\d+)(?:\s*-\s*(\d+))?|\s*-\s*(\d+))?$/);
+      if (!m) {
+        const k = scrBookKey(s);
+        if (SCR_BOOK_MAP[k] && k.length >= 3) return { slug: SCR_BOOK_MAP[k], bookOnly: true };
+        return null;
+      }
+      const key = scrBookKey(m[1]); if (!key) return null;
+      const slug = SCR_BOOK_MAP[key];
+      if (!slug) return SCR_NOT_HERE[key] ? { missing: SCR_NOT_HERE[key], ch: +m[2] } : null;
+      const nch = READER_INDEX[slug][2];
+      let ch = +m[2], chEnd = 0, v = 0, vEnd = 0;
+      if (m[3]) { v = +m[3]; vEnd = m[4] ? +m[4] : 0; }
+      else if (m[5]) { chEnd = +m[5]; }
+      if (nch === 1 && !m[3] && (ch > 1 || chEnd)) { v = ch; vEnd = chEnd; chEnd = 0; ch = 1; }  // Jude 3, Obadiah 5-7
+      return { slug, ch, chEnd, v, vEnd };
+    }
+
+    // ---- loading (shares readerCache with the reader, so a bundle is downloaded at most once) ----
+    function scrLoad(bundle) {
+      if (SCR.proc[bundle]) return Promise.resolve(SCR.proc[bundle]);
+      if (SCR.loading[bundle]) return SCR.loading[bundle];
+      if (!readerCache[bundle]) {
+        readerCache[bundle] = fetch('scripture/' + bundle + '.json').then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .catch((err) => { delete readerCache[bundle]; throw err; });
+      }
+      SCR.loading[bundle] = readerCache[bundle].then((d) => {
+        const books = {};
+        Object.keys(d.books).forEach((slug) => {
+          const bk = d.books[slug], meta = d.translations[bk.tr] || {}, para = bk.format === 'paragraphs', rows = [];
+          Object.keys(bk.chapters).map(Number).sort((a, b) => a - b).forEach((c) => {
+            bk.chapters[String(c)].forEach((it, i) => {
+              const t = typeof it === 'string' ? it : it.t; if (!t) return;
+              rows.push({ slug, c, v: para ? 0 : (typeof it === 'string' ? i + 1 : (it.v != null ? it.v : i + 1)), p: para ? i + 1 : 0, t, n: scrNorm(t), tr: bk.tr });
+            });
+          });
+          books[slug] = { slug, bk, meta, rows, para };
+        });
+        SCR.proc[bundle] = { books };
+        delete SCR.loading[bundle];
+        return SCR.proc[bundle];
+      }).catch((e) => { delete SCR.loading[bundle]; throw e; });
+      return SCR.loading[bundle];
+    }
+
+    // ---- query -> units (each a run of tokens, all of which must appear in order as whole words; the last may be a prefix) ----
+    function scrUnits(q, mode) {
+      const units = [];
+      if (mode === 'phrase') { const t = scrToks(q.replace(/["“”„]/g, ' ').replace(/['’]s\b/g, '')); if (t.length) units.push({ tokens: t, prefix: /\*\s*["“”]?\s*$/.test(q) }); return units; }
+      let rest = q.replace(/[“”„]/g, '"');
+      rest = rest.replace(/"([^"]+)"/g, (m0, p) => { const t = scrToks(p.replace(/['’]s\b/g, '')); if (t.length) units.push({ tokens: t, prefix: false }); return ' '; }).replace(/"/g, ' ');
+      rest.split(/\s+/).forEach((w) => {
+        if (!w) return;
+        const t = scrToks(w.replace(/['’]s$/i, '')); if (t.length) units.push({ tokens: t, prefix: /\*$/.test(w) });
+      });
+      return units;
+    }
+    function scrNeedle(u) { return ' ' + u.tokens.join(' ') + (u.prefix ? '' : ' '); }
+    function scrRanges(text, units) {
+      const toks = []; let m; const re = new RegExp(SCR_TOK.source, 'gu');
+      while ((m = re.exec(text))) toks.push({ s: m.index, e: m.index + m[0].length, n: scrTokNorm(m[0]) });
+      const rg = [];
+      units.forEach((u) => {
+        const k = u.tokens.length;
+        for (let i = 0; i + k <= toks.length; i++) {
+          let ok = true;
+          for (let j = 0; j < k; j++) { const a = toks[i + j].n, b = u.tokens[j]; if (!(a === b || (j === k - 1 && u.prefix && a.startsWith(b)))) { ok = false; break; } }
+          if (ok) rg.push([toks[i].s, toks[i + k - 1].e]);
+        }
+      });
+      rg.sort((a, b) => a[0] - b[0]);
+      const out = [];
+      rg.forEach((r) => { const l = out[out.length - 1]; if (l && r[0] <= l[1]) l[1] = Math.max(l[1], r[1]); else out.push([r[0], r[1]]); });
+      return out;
+    }
+    // Escaped HTML of the text with <mark> around matches; long texts are cut to a window around the first match.
+    function scrSnippet(text, units) {
+      text = String(text).replace(/\s*\n\s*/g, ' ');
+      const rg = scrRanges(text, units); let ws = 0, we = text.length;
+      if (text.length > 360 && rg.length) {
+        ws = Math.max(0, rg[0][0] - 110); we = Math.min(text.length, ws + 340);
+        if (ws > 0) { const sp = text.indexOf(' ', ws); if (sp > -1 && sp < rg[0][0]) ws = sp + 1; }
+        if (we < text.length) { const sp = text.lastIndexOf(' ', we); if (sp > rg[0][0]) we = sp; }
+      } else if (text.length > 360) we = 340;
+      let out = '', pos = ws;
+      rg.forEach((r) => {
+        const s = Math.max(r[0], ws), e = Math.min(r[1], we); if (e <= s) return;
+        out += scrEsc(text.slice(pos, s)) + '<mark>' + scrEsc(text.slice(s, e)) + '</mark>'; pos = e;
+      });
+      out += scrEsc(text.slice(pos, we));
+      return (ws > 0 ? '… ' : '') + out + (we < text.length ? ' …' : '');
+    }
+
+    // ---- scope ----
+    function scrAvail(scope, section) {
+      return SCR_BOOKS.filter((s) => (scope === 'all' || scrInCanon(s)) && (section === 'all' || scrSection(s) === section));
+    }
+    function scrSectionLabel(k) { return { all: 'All sections', ot: 'Old Testament', nt: 'New Testament', deutero: 'Deuterocanonical', extra: 'Extra-canonical' }[k]; }
+
+    // ---- timeline mapping: the reading block that covers a chapter (the reader's own passage parser reads each block's Bible Gateway query) ----
+    function scrBlockMap() {
+      if (SCR.bmap) return SCR.bmap;
+      const m = {};
+      if (typeof readerPassages === 'function') ERAS.forEach((era) => (era._allBlocks || era.blocks).forEach((b) => {
+        const ps = readerPassages(b); if (!ps) return;
+        ps.forEach((p) => p.chs.forEach((c) => { const k = p.slug + ':' + c; (m[k] = m[k] || []).push({ era, block: b }); }));
+      }));
+      return (SCR.bmap = m);
+    }
+    function scrBlockFor(slug, ch) {
+      const l = scrBlockMap()[slug + ':' + ch]; if (!l) return null;
+      return l.find((x) => typeof canonHas !== 'function' || canonHas(CANON_BLOCK_BOOK[x.block.id])) || null;
+    }
+    function scrGoTimeline(slug, ch) {
+      const hit = scrBlockFor(slug, ch); if (!hit) return;
+      scrCloseModal(false);
+      state.activeTab = 'timeline'; state.selectedEraId = hit.era.id; saveState(); renderTabs(); renderEraRail(); renderEraDetail();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      setTimeout(() => {
+        const el = document.getElementById('block-' + hit.block.id); if (!el) return;
+        const bar = document.querySelector('.tts-tabbar'), pos = bar ? getComputedStyle(bar).position : '';
+        const barH = (pos === 'sticky' || pos === 'fixed') ? bar.offsetHeight : 0;
+        window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - barH - 16), behavior: ttsMotion() });
+        el.focus({ preventScroll: true });
+        el.classList.add('scr-flash'); setTimeout(() => el.classList.remove('scr-flash'), 3200);
+        const live = document.getElementById('scrLive'); if (live) live.textContent = 'Showing ' + hit.block.ref + ' in ' + hit.era.shortTitle + ' on the Timeline.';
+      }, 120);
+    }
+
+    // ---- Read here: the existing reader on a virtual one-chapter block (no reading status, no saved progress) ----
+    (function () {
+      const rb = readerBlock, ps = readerProgSave, ac = readerAutoComplete, rc = readerClose;
+      readerBlock = function (id) { return SCR.virt[id] || rb(id); };
+      readerProgSave = function () { if (reader.blockId && SCR.virt[reader.blockId]) { clearTimeout(reader.saveT); return; } return ps(); };
+      readerAutoComplete = function () { if (reader.blockId && SCR.virt[reader.blockId]) return; return ac(); };
+      readerClose = function () { const wasVirt = !!(reader.blockId && SCR.virt[reader.blockId]); if (SCR.modal) SCR.modal.inert = false; const r = rc.apply(this, arguments); if (wasVirt) scrAfterReader(); return r; };
+    })();
+    function scrAfterReader() { SCR.pending = null; }
+    function scrReadHere(slug, ch, chEnd, v, vEnd, trigger) {
+      if (typeof readerOpen !== 'function' || !READER_INDEX[slug]) return;
+      const info = READER_INDEX[slug], name = info[1], end = chEnd && chEnd > ch ? chEnd : 0;
+      const id = 'scr-' + slug + '-' + ch + (end ? '-' + end : '');
+      const sec = scrSection(slug), canon = sec === 'deutero' ? 'deuterocanonical' : sec === 'extra' ? 'extra-canonical' : 'protestant';
+      const ref = scrChLabel(slug, ch) + (end ? '–' + end : '') + (v ? ':' + v + (vEnd && vEnd > v ? '–' + vEnd : '') : '');
+      const bgq = encodeURIComponent((name === 'Psalms' ? 'Psalm' : name) + ' ' + ch + (end ? '-' + end : ''));
+      const links = sec === 'extra' ? [] : [{ label: 'Read ' + ref + ' on Bible Gateway (' + (sec === 'deutero' ? 'NRSVUE' : 'NLT') + ')', url: 'https://www.biblegateway.com/passage/?search=' + bgq + '&version=' + (sec === 'deutero' ? 'NRSVUE' : 'NLT') }];
+      SCR.virt[id] = { id, ref, q: name + ' ' + ch + (end ? '-' + end : ''), canon, links, note: '', optional: false };
+      SCR.pending = { id, ch, v, vEnd };
+      readerOpen(id, trigger);
+      if (!reader.el || reader.blockId !== id) { SCR.pending = null; return; }
+      const prog = reader.el.querySelector('.rdr-prog'); if (prog) prog.hidden = true;
+      const row = reader.el.querySelector('.rdr-foot-btns'); if (row) row.innerHTML = '<button type="button" class="rdr-close" data-rdr-close>Close</button>';
+      if (SCR.modal && !SCR.modal.hidden && trigger && SCR.modal.contains(trigger)) SCR.modal.inert = true;
+      let tries = 0;
+      const iv = setInterval(() => {
+        tries++;
+        if (!reader.el || reader.blockId !== id) { clearInterval(iv); return; }
+        const body = reader.el.querySelector('.rdr-body'); const first = v ? body.querySelector('#rdr-' + ch + '-' + v) : null;
+        if (v && first) {
+          clearInterval(iv);
+          const top = first.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 28;
+          readerScrollTo(Math.max(0, Math.round(top)));
+          for (let k = v; k <= (vEnd && vEnd > v ? vEnd : v); k++) { const e = body.querySelector('#rdr-' + ch + '-' + k); if (e) e.classList.add('scr-vhit'); }
+          const live = reader.el.querySelector('.rdr-live'); if (live) live.textContent = 'Showing ' + ref + '.';
+        } else if (tries > 80 || (!v && body.querySelector('.rdr-ch'))) clearInterval(iv);
+      }, 80);
+    }
+
+    // ---- UI (one engine, any number of views: the Tab 1 modal and the Tab 5 card) ----
+    function scrUiHtml(p) {
+      return '<form class="scr-form" role="search" aria-label="Search Scripture" data-scr-form>' +
+        '<label class="scr-lbl" for="' + p + '-q">Reference or words</label>' +
+        '<div class="scr-inrow"><input id="' + p + '-q" class="scr-input" type="search" name="q" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="John 3:16 · Psalm 23 · living water · &quot;fear not&quot;" aria-describedby="' + p + '-hint">' +
+        '<button type="submit" class="scr-go">Search</button></div>' +
+        '<div class="scr-filters">' +
+          '<div class="scr-f"><label for="' + p + '-scope">Scope</label><select id="' + p + '-scope" data-scr-f="scope"></select></div>' +
+          '<div class="scr-f"><label for="' + p + '-sec">Section</label><select id="' + p + '-sec" data-scr-f="section"></select></div>' +
+          '<div class="scr-f"><label for="' + p + '-book">Book</label><select id="' + p + '-book" data-scr-f="book"></select></div>' +
+          '<fieldset class="scr-f scr-mode"><legend>Match</legend><label><input type="radio" name="' + p + '-mode" value="all" checked> All words</label><label><input type="radio" name="' + p + '-mode" value="phrase"> Exact phrase</label></fieldset>' +
+        '</div>' +
+        '<p class="scr-hint" id="' + p + '-hint">Type a verse or chapter (<em>John 3:16</em>, <em>Ps 23</em>, <em>1 Macc 2:15</em>) or words. Use quotes for an exact phrase and * for word endings (<em>love*</em>).</p>' +
+        '</form><p class="scr-status" role="status" aria-live="polite" data-scr-status></p><div class="scr-out" data-scr-out></div>';
+    }
+    function scrIntroHtml(inst) {
+      const ex = ['John 3:16', 'Psalm 23', 'living water', '"fear not"', 'Wisdom 3:1', '1 Enoch 1'];
+      return '<div class="scr-intro"><p class="scr-try">Try: ' + ex.map((e) => '<button type="button" class="scr-ex" data-scr-ex="' + scrEsc(e) + '">' + scrEsc(e) + '</button>').join(' ') + '</p>' +
+        '<p class="scr-cover">Searches the 66 books (Berean Standard Bible), the deuterocanonical books 1–2 Maccabees and Wisdom of Solomon (World English Bible), and 1–2 Enoch (public-domain translations). Wording differs from the NLT links elsewhere on the site. Deuterocanonical and extra-canonical results are always tagged.</p></div>';
+    }
+    function scrMount(host, key) {
+      const inst = { key, host, q: '', mode: 'all', scope: 'current', section: 'all', book: '', shown: SCR_PAGE, seq: 0, res: null, kind: '' };
+      host.innerHTML = scrUiHtml(key);
+      inst.input = host.querySelector('.scr-input'); inst.out = host.querySelector('[data-scr-out]'); inst.status = host.querySelector('[data-scr-status]');
+      inst.out.innerHTML = scrIntroHtml(inst);
+      host.querySelector('[data-scr-form]').addEventListener('submit', (e) => { e.preventDefault(); inst.shown = SCR_PAGE; inst.book = ''; scrSubmit(inst); });
+      host.addEventListener('change', (e) => {
+        const t = e.target; if (!t) return;
+        if (t.name === key + '-mode') { inst.mode = t.value; if (inst.q && inst.kind !== 'ref') { inst.shown = SCR_PAGE; scrSubmit(inst); } return; }
+        const f = t.getAttribute && t.getAttribute('data-scr-f'); if (!f) return;
+        inst[f] = t.value; if (f !== 'book') inst.book = '';
+        if (f === 'scope' && inst.section !== 'all' && !scrAvail(inst.scope, inst.section).length) inst.section = 'all';
+        scrFilters(inst);
+        if (inst.q && inst.kind !== 'ref') { inst.shown = SCR_PAGE; scrSubmit(inst); }
+      });
+      host.addEventListener('click', (e) => scrClick(inst, e));
+      SCR.insts.push(inst); scrFilters(inst);
+      return inst;
+    }
+    function scrFilters(inst) {
+      const h = inst.host, canonLabel = scrCanonName();
+      const sc = h.querySelector('[data-scr-f="scope"]'), se = h.querySelector('[data-scr-f="section"]'), bk = h.querySelector('[data-scr-f="book"]');
+      sc.innerHTML = '<option value="current">Current canon (' + scrEsc(canonLabel) + ')</option><option value="all">All canons</option>'; sc.value = inst.scope;
+      const secs = ['all', 'ot', 'nt', 'deutero', 'extra'].filter((k) => k === 'all' || scrAvail(inst.scope, k).length);
+      if (!secs.includes(inst.section)) inst.section = 'all';
+      se.innerHTML = secs.map((k) => '<option value="' + k + '">' + scrSectionLabel(k) + '</option>').join(''); se.value = inst.section;
+      const books = scrAvail(inst.scope, inst.section);
+      if (inst.book && !books.includes(inst.book)) inst.book = '';
+      bk.innerHTML = '<option value="">All books (' + books.length + ')</option>' + books.map((s) => '<option value="' + s + '">' + scrEsc(READER_INDEX[s][1]) + (scrSection(s) === 'deutero' ? ' (Deuterocanonical)' : scrSection(s) === 'extra' ? ' (Extra-canonical)' : '') + '</option>').join(''); bk.value = inst.book;
+    }
+    function scrNum(n) { return n.toLocaleString('en-US'); }
+    function scrMsg(inst, html, status) { inst.out.innerHTML = '<p class="scr-msg">' + html + '</p>'; inst.status.textContent = status || ''; }
+    async function scrSubmit(inst) {
+      const q = inst.input.value.trim(); inst.q = q; inst.chipsAll = false; const seq = ++inst.seq;
+      if (!q) { inst.kind = ''; inst.res = null; inst.out.innerHTML = scrIntroHtml(inst); inst.status.textContent = ''; return; }
+      const ref = scrParseRef(q);
+      try {
+        if (ref && ref.missing) { inst.kind = 'ref'; scrMsg(inst, '<strong>' + scrEsc(ref.missing) + '</strong> is not in the Studio’s built-in Scripture text yet. The texts here are the 66 books, 1–2 Maccabees, Wisdom of Solomon, and 1–2 Enoch. You can still follow its reading cards and Bible Gateway links on the Timeline.', scrEsc(ref.missing) + ' is not available in the built-in text.'); return; }
+        if (ref && ref.slug && !ref.bookOnly) {
+          inst.kind = 'ref'; inst.status.textContent = 'Loading Scripture index...'; inst.out.innerHTML = '<p class="scr-loading">Loading Scripture index...</p>';
+          const pr = await scrLoad(READER_INDEX[ref.slug][0]); if (seq !== inst.seq) return;
+          scrRenderRef(inst, ref, pr.books[ref.slug]); return;
+        }
+        inst.kind = 'kw';
+        const units = scrUnits(q, inst.mode);
+        if (!units.length) { scrMsg(inst, 'Type a reference such as <em>John 3:16</em>, or a word or phrase to search for.', 'Nothing to search for.'); return; }
+        const books = scrAvail(inst.scope, inst.section), bundles = Array.from(new Set(books.map((s) => READER_INDEX[s][0])));
+        if (bundles.some((b) => !SCR.proc[b])) { inst.status.textContent = 'Loading Scripture index...'; inst.out.innerHTML = '<p class="scr-loading">Loading Scripture index...</p>'; }
+        await Promise.all(bundles.map(scrLoad)); if (seq !== inst.seq) return;
+        const needles = units.map(scrNeedle), hits = [], counts = {};
+        books.forEach((slug) => {
+          const pb = SCR.proc[READER_INDEX[slug][0]].books[slug]; let n = 0;
+          for (let i = 0; i < pb.rows.length; i++) { const r = pb.rows[i]; let ok = true; for (let k = 0; k < needles.length; k++) { if (r.n.indexOf(needles[k]) === -1) { ok = false; break; } } if (ok) { hits.push(r); n++; } }
+          if (n) counts[slug] = n;
+        });
+        inst.res = { hits, counts, units, books, q };
+        scrRenderKw(inst, ref && ref.bookOnly ? ref.slug : '');
+      } catch (err) {
+        if (seq === inst.seq) scrMsg(inst, 'The Scripture text could not be loaded. Please check your connection and try again.', 'Could not load the Scripture text.');
+      }
+    }
+    function scrVerseLabel(r) {
+      const nm = READER_INDEX[r.slug][1] === 'Psalms' ? 'Psalm' : READER_INDEX[r.slug][1];
+      return r.p ? nm + ' ' + r.c + ' · paragraph ' + r.p : nm + ' ' + r.c + ':' + r.v;
+    }
+    function scrActions(slug, ch, chEnd, v, vEnd, label, key) {
+      const read = typeof readerOpen === 'function' ? '<button type="button" class="scr-btn scr-btn-primary" data-scr-read="' + slug + '|' + ch + '|' + (chEnd || 0) + '|' + (v || 0) + '|' + (vEnd || 0) + '" aria-label="Read here: ' + scrEsc(label) + '">Read here</button>' : '';
+      const tl = scrBlockFor(slug, ch) ? '<button type="button" class="scr-btn" data-scr-tl="' + slug + '|' + ch + '" aria-label="Timeline: ' + scrEsc(label) + '">Timeline</button>' : '';
+      return '<div class="scr-actions">' + read + tl + '</div>';
+    }
+    function scrRenderKw(inst, bookCard) {
+      const r = inst.res; if (!r) return;
+      const view = inst.book ? r.hits.filter((x) => x.slug === inst.book) : r.hits;
+      const nBooks = Object.keys(r.counts).length, scopeTxt = inst.scope === 'all' ? 'all canons' : 'your canon (' + scrCanonName() + ')';
+      let html = '';
+      if (bookCard) html += scrBookCard(bookCard);
+      if (!r.hits.length) {
+        html += '<p class="scr-msg">No verses match <strong>' + scrEsc(r.q) + '</strong> in ' + scrEsc(scopeTxt) + (inst.section !== 'all' ? ', ' + scrEsc(scrSectionLabel(inst.section)) : '') + '. Try fewer words' + (inst.mode === 'phrase' ? ', or switch to All words' : '') + '.' +
+          (inst.scope === 'current' ? ' <button type="button" class="scr-linkbtn" data-scr-allcanons>Search all canons</button>' : '') + '</p>';
+        inst.out.innerHTML = html; inst.status.textContent = 'No verses found.'; return;
+      }
+      const statusTxt = scrNum(view.length) + (view.length === 1 ? ' verse' : ' verses') + ' match “' + r.q + '”' + (inst.book ? ' in ' + READER_INDEX[inst.book][1] : ' in ' + nBooks + (nBooks === 1 ? ' book' : ' books'));
+      html += '<p class="scr-count"><strong>' + scrNum(view.length) + '</strong> ' + (view.length === 1 ? 'verse' : 'verses') + ' in ' + (inst.book ? '<strong>' + scrEsc(READER_INDEX[inst.book][1]) + '</strong>' : '<strong>' + nBooks + '</strong> ' + (nBooks === 1 ? 'book' : 'books')) + ' · searching ' + scrEsc(scopeTxt) + '</p>';
+      const slugs = Object.keys(r.counts), showAll = inst.chipsAll || slugs.length <= 14, list = showAll ? slugs : slugs.slice(0, 12);
+      html += '<div class="scr-chips" role="group" aria-label="Matches by book">' + (inst.book ? '<button type="button" class="scr-chip scr-chip-all" data-scr-chip="">All ' + nBooks + ' books</button>' : '') +
+        list.map((s) => '<button type="button" class="scr-chip' + (scrSection(s) === 'deutero' ? ' scr-chip-d' : scrSection(s) === 'extra' ? ' scr-chip-x' : '') + '" data-scr-chip="' + s + '" aria-pressed="' + (inst.book === s ? 'true' : 'false') + '">' + scrEsc(READER_INDEX[s][1]) + ' <span class="scr-chip-n">' + scrNum(r.counts[s]) + '</span>' + (scrSection(s) === 'deutero' ? '<span class="scr-chip-tag">Deuterocanonical</span>' : scrSection(s) === 'extra' ? '<span class="scr-chip-tag">Extra-canonical</span>' : '') + '</button>').join('') +
+        (!showAll ? '<button type="button" class="scr-chip scr-chip-more" data-scr-chips-all>Show all ' + slugs.length + ' books</button>' : '') + '</div>';
+      const upto = Math.min(inst.shown, view.length);
+      html += '<ol class="scr-list">' + view.slice(0, upto).map((x, i) => scrItemHtml(x, r.units, i)).join('') + '</ol>';
+      if (upto < view.length) html += '<div class="scr-morerow"><button type="button" class="scr-btn scr-btn-primary" data-scr-more>Show ' + Math.min(SCR_PAGE, view.length - upto) + ' more</button><span class="scr-shown">Showing ' + upto + ' of ' + scrNum(view.length) + '</span></div>';
+      else if (view.length > SCR_PAGE) html += '<p class="scr-shown">Showing all ' + scrNum(view.length) + '.</p>';
+      html += '<p class="scr-fine">Texts: Berean Standard Bible (public domain), World English Bible (deuterocanonical), R. H. Charles (1917) and Morfill &amp; Charles (1896) for 1–2 Enoch. Wording differs from the NLT.</p>';
+      inst.out.innerHTML = html; inst.status.textContent = statusTxt + '.';
+    }
+    function scrItemHtml(x, units, i) {
+      const lbl = scrVerseLabel(x), nm = READER_INDEX[x.slug][1];
+      return '<li class="scr-item" tabindex="-1" data-i="' + i + '"><div class="scr-item-top"><span class="scr-item-ref">' + scrEsc(lbl) + '</span>' + scrBadge(x.slug) + scrTrChip(x.tr) + '</div>' +
+        '<p class="scr-item-text">' + scrSnippet(x.t, units) + '</p>' + scrActions(x.slug, x.c, 0, x.v, 0, lbl, '') + '</li>';
+    }
+    function scrBookCard(slug) {
+      const n = READER_INDEX[slug][2], nm = READER_INDEX[slug][1];
+      return '<div class="scr-bookcard"><p class="scr-bookcard-t"><strong>' + scrEsc(nm) + '</strong> ' + scrBadge(slug) + ' · ' + n + (n === 1 ? ' chapter' : ' chapters') + '. Open a chapter:</p><div class="scr-chnums">' +
+        Array.from({ length: Math.min(n, 150) }, (_, i) => '<button type="button" class="scr-chnum" data-scr-ex="' + scrEsc(scrChLabel(slug, i + 1)) + '" aria-label="' + scrEsc(scrChLabel(slug, i + 1)) + '">' + (i + 1) + '</button>').join('') + '</div></div>';
+    }
+    function scrRenderRef(inst, ref, pb) {
+      const slug = ref.slug, nch = READER_INDEX[slug][2], nm = READER_INDEX[slug][1]; ref.askedV = !!ref.v;
+      if (ref.ch < 1 || ref.ch > nch) { scrMsg(inst, '<strong>' + scrEsc(nm) + '</strong> has ' + nch + (nch === 1 ? ' chapter' : ' chapters') + ' in this text.', scrEsc(nm) + ' has ' + nch + ' chapters.'); return; }
+      let ce = ref.chEnd && ref.chEnd > ref.ch ? Math.min(ref.chEnd, nch, ref.ch + 9) : 0;
+      const chs = []; for (let c = ref.ch; c <= (ce || ref.ch); c++) chs.push(c);
+      const bk = pb.bk, tr = bk.tr, multi = chs.length > 1;
+      if (pb.para) ref.v = 0, ref.vEnd = 0;
+      let title = scrChLabel(slug, ref.ch) + (ce ? '–' + ce : '') + (ref.v ? ':' + ref.v + (ref.vEnd && ref.vEnd > ref.v ? '–' + ref.vEnd : '') : '');
+      let body = '', total = 0, shownVerses = 0, missing = false;
+      chs.forEach((c) => {
+        const items = bk.chapters[String(c)] || [];
+        if (multi || !ref.v) body += '<h4 class="scr-ph">' + scrEsc(scrChLabel(slug, c)) + '</h4>';
+        if (pb.para) { items.forEach((it) => { body += '<p class="scr-para">' + scrEsc(it.t).replace(/\n/g, '<br>') + '</p>'; total++; }); shownVerses = total; return; }
+        const lo = ref.v || 1, hi = ref.v ? (ref.vEnd && ref.vEnd > ref.v ? ref.vEnd : ref.v) : items.length;
+        if (ref.v && lo > items.length) { missing = true; return; }
+        let seg = '';
+        items.forEach((it, i) => {
+          const v = typeof it === 'string' ? i + 1 : (it.v != null ? it.v : i + 1), t = typeof it === 'string' ? it : it.t;
+          if (v < lo || v > hi) return; total++;
+          seg += '<span class="scr-v"><sup class="scr-vn">' + v + '</sup>' + (t ? scrEsc(t) : '<em>' + scrEsc(bk.omittedNote || 'This verse number is left empty in this translation.') + '</em>') + '</span> ';
+        });
+        body += '<p class="scr-ptext">' + seg + '</p>';
+      });
+      if (missing && !total) { scrMsg(inst, '<strong>' + scrEsc(scrChLabel(slug, ref.ch)) + '</strong> has ' + ((bk.chapters[String(ref.ch)] || []).length) + ' verses in this text.', 'Verse not found.'); return; }
+      const clamp = !ref.v && total > 14;
+      const paraNote = pb.para && ref.askedV ? '<p class="scr-note">This text is printed in paragraphs with the translator’s own inline verse numbers, so the whole chapter is shown.</p>' : '';
+      const notIn = !scrInCanon(slug) ? '<p class="scr-note">Shown because you asked for it by reference. It is not in your current canon setting (' + scrEsc(scrCanonName()) + '), so it is not in your Timeline reading plan.</p>' : '';
+      const trName = pb.meta && pb.meta.translationName ? pb.meta.translationName : tr;
+      const note = [bk.textNote, bk.canonNote].filter(Boolean).map((t) => '<p class="scr-note">' + scrEsc(t) + '</p>').join('');
+      inst.out.innerHTML = '<section class="scr-passage" aria-label="' + scrEsc(title) + '"><div class="scr-passage-head"><h3 class="scr-passage-t">' + scrEsc(title) + '</h3>' + scrBadge(slug) + scrTrChip(tr) + '</div>' +
+        '<p class="scr-trname">' + scrEsc(trName) + ' · public domain</p>' + notIn + paraNote +
+        '<div class="scr-pbody' + (clamp ? ' is-clamped' : '') + '" data-scr-pbody>' + body + '</div>' +
+        (clamp ? '<button type="button" class="scr-linkbtn" data-scr-expand aria-expanded="false">Show the whole chapter (' + total + ' verses)</button>' : '') +
+        scrActions(slug, ref.ch, ce, ref.v, ref.vEnd, title, '') + (note && (slug === '1-enoch' || slug === '2-enoch') ? '<details class="scr-details"><summary>About this text</summary>' + note + '</details>' : '') + '</section>' +
+        '<p class="scr-fine">Not what you meant? Use quotes to search the words instead, for example <em>“' + scrEsc(inst.q) + '”</em>.</p>';
+      inst.status.textContent = 'Showing ' + title + '.';
+    }
+    function scrClick(inst, e) {
+      const t = e.target && e.target.closest ? e.target : null; if (!t) return;
+      let b;
+      if ((b = t.closest('[data-scr-ex]'))) { inst.input.value = b.dataset.scrEx; inst.shown = SCR_PAGE; inst.book = ''; scrFilters(inst); scrSubmit(inst); inst.input.focus({ preventScroll: true }); return; }
+      if ((b = t.closest('[data-scr-read]'))) { const a = b.dataset.scrRead.split('|'); scrReadHere(a[0], +a[1], +a[2], +a[3], +a[4], b); return; }
+      if ((b = t.closest('[data-scr-tl]'))) { const a = b.dataset.scrTl.split('|'); scrGoTimeline(a[0], +a[1]); return; }
+      if ((b = t.closest('[data-scr-chip]'))) { inst.book = b.dataset.scrChip; inst.shown = SCR_PAGE; scrFilters(inst); scrRenderKw(inst, ''); const f = inst.out.querySelector('[data-scr-chip="' + inst.book + '"]') || inst.out.querySelector('[data-scr-chip]'); if (f) f.focus({ preventScroll: true }); return; }
+      if (t.closest('[data-scr-chips-all]')) { inst.chipsAll = true; scrRenderKw(inst, ''); const f = inst.out.querySelector('[data-scr-chip]'); if (f) f.focus({ preventScroll: true }); return; }
+      if (t.closest('[data-scr-more]')) { const before = inst.shown; inst.shown += SCR_PAGE; scrRenderKw(inst, ''); const li = inst.out.querySelectorAll('.scr-item')[before]; if (li) li.focus({ preventScroll: false }); return; }
+      if (t.closest('[data-scr-allcanons]')) { inst.scope = 'all'; scrFilters(inst); scrSubmit(inst); return; }
+      if ((b = t.closest('[data-scr-expand]'))) { const pb = inst.out.querySelector('[data-scr-pbody]'); const open = pb.classList.toggle('is-clamped') === false; b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.textContent = open ? 'Show less' : 'Show the whole chapter'; }
+    }
+
+    // ---- modal ----
+    function scrBuildModal() {
+      const wrap = document.createElement('div');
+      wrap.className = 'scr-overlay'; wrap.hidden = true;
+      wrap.innerHTML = '<div class="scr-backdrop" data-scr-close></div><div class="scr-panel" role="dialog" aria-modal="true" aria-labelledby="scr-modal-title"><div class="scr-panel-head"><h2 class="scr-panel-title" id="scr-modal-title">Search Scripture</h2><button type="button" class="scr-x" data-scr-close aria-label="Close Scripture search">Close <span aria-hidden="true">×</span></button></div><div class="scr-panel-body" tabindex="0" role="region" aria-label="Scripture search"><div data-scr-host></div></div></div>';
+      document.body.appendChild(wrap);
+      SCR.modal = wrap; SCR.modalInst = scrMount(wrap.querySelector('[data-scr-host]'), 'scrm');
+      wrap.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-scr-close]')) scrCloseModal(true); });
+    }
+    function scrOpenModal(trigger) {
+      if (!SCR.modal) scrBuildModal();
+      if (!SCR.modal.hidden) return;
+      SCR.prev = trigger || document.activeElement;
+      scrFilters(SCR.modalInst);
+      SCR.modal.hidden = false; SCR.modal.inert = false; document.documentElement.classList.add('scr-lock');
+      const i = SCR.modalInst.input; i.focus(); i.select();
+    }
+    function scrCloseModal(restore) {
+      if (!SCR.modal || SCR.modal.hidden) return;
+      SCR.modal.hidden = true; document.documentElement.classList.remove('scr-lock');
+      const p = SCR.prev; SCR.prev = null;
+      if (restore && p && document.body.contains(p) && p.focus) p.focus({ preventScroll: true });
+    }
+    function scrTyping(el) { return !!(el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))); }
+    document.addEventListener('click', (e) => {
+      const b = e.target && e.target.closest ? e.target.closest('[data-scr-open]') : null;
+      if (b) { e.preventDefault(); scrOpenModal(b); }
+    });
+    document.addEventListener('keydown', (e) => {
+      const modalOpen = SCR.modal && !SCR.modal.hidden, readerOn = typeof reader !== 'undefined' && reader.el;
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (e.key === 'k' || e.key === 'K')) {
+        if (modalOpen || readerOn || scrTyping(document.activeElement) || document.querySelector('[aria-modal="true"]:not(.scr-panel)')) return;
+        e.preventDefault(); scrOpenModal(document.querySelector('#scrOpenBtn')); return;
+      }
+      if (!modalOpen || readerOn) return;
+      if (e.key === 'Escape') { e.preventDefault(); scrCloseModal(true); return; }
+      if (e.key === 'Tab') {
+        const f = Array.from(SCR.modal.querySelectorAll('button:not([disabled]), a[href], input, select, [tabindex="0"]')).filter((x) => x.offsetParent !== null && !x.closest('[hidden]'));
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        else if (!SCR.modal.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      }
+    }, true);  // capture phase: runs before the reader's own Escape handler, so Escape inside the reader closes only the reader
+    // The canon picker (Start Here / Timeline) changes what "Current canon" means: refresh every view's labels and, if it holds keyword results, re-run it.
+    document.addEventListener('change', (e) => {
+      if (!(e.target && e.target.classList && e.target.classList.contains('canon-select'))) return;
+      setTimeout(() => { SCR.bmap = null; SCR.insts.forEach((inst) => { scrFilters(inst); if (inst.q && inst.kind === 'kw' && inst.scope === 'current') scrSubmit(inst); }); const c = document.getElementById('scrBarCanon'); if (c) c.textContent = scrCanonName(); }, 0);
+    });
+    (function scrInit() {
+      const emb = document.getElementById('scrEmbed'); if (emb) scrMount(emb, 'scre');
+      const c = document.getElementById('scrBarCanon'); if (c) c.textContent = scrCanonName();
+      if (!document.getElementById('scrLive')) { const l = document.createElement('p'); l.id = 'scrLive'; l.className = 'sr-only'; l.setAttribute('role', 'status'); l.setAttribute('aria-live', 'polite'); document.body.appendChild(l); }
+    })();
   </script>
 </body>
 </html>

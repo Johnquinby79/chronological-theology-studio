@@ -635,7 +635,7 @@ if (START_ORDER_LIVE or not LIVE) and not os.environ.get('TTS_NO_START_ORDER'):
 # REFERENCE_HUB_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True (with GLOSSARY_TAB_LIVE) to include it in the live build;
 # a live release also needs preview/audio/reference-*.mp3 + the manifest "reference" section copied to audio/.
 # TTS_NO_REFERENCE=1 (or TTS_NO_GLOSSARY_TAB=1): staging without it (tools/seo_geo_test.py compares staging against live).
-REFERENCE_HUB_LIVE = False
+REFERENCE_HUB_LIVE = True  # live release 2026-12-12, John approved [t232u]
 if (REFERENCE_HUB_LIVE or not LIVE) and (GLOSSARY_TAB_LIVE or not LIVE) and STUDY_AI_IN_BUILD and not os.environ.get('TTS_NO_REFERENCE') and not os.environ.get('TTS_NO_GLOSSARY_TAB'):
     import reference_hub
     s = reference_hub.apply(s)
@@ -666,7 +666,7 @@ if A11Y_FIXES_LIVE or not LIVE:
 # header and a "Sync across devices" button next to Export / Import in the Tab 1 progress box. Never syncs tts_groq_key.
 # SYNC_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build
 # (and add https://theologytimeline.com/ to the Supabase Auth redirect URLs first). TTS_NO_SYNC=1: staging without it (tools/seo_geo_test.py).
-SYNC_LIVE = False
+SYNC_LIVE = True  # live release 2026-12-12, John approved [t232u]
 if (SYNC_LIVE or not LIVE) and not os.environ.get('TTS_NO_SYNC'):
     _SYNC_SVG = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/></svg>'
     rep('        <a id="headerReportLink" class="gd-header-report"',
@@ -686,7 +686,7 @@ if (SYNC_LIVE or not LIVE) and not os.environ.get('TTS_NO_SYNC'):
 # staging page, which has the 5. Reference hub (REFERENCE_HUB_LIVE = False); the live tab stays "5. Glossary & Maps".
 # SEARCH_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build (needs READER_LIVE).
 # TTS_NO_SEARCH=1: staging without it (tools/seo_geo_test.py compares staging against live).
-SEARCH_LIVE = False
+SEARCH_LIVE = True  # live release 2026-12-12, John approved [t232u]
 if (SEARCH_LIVE or not LIVE) and not os.environ.get('TTS_NO_SEARCH') and not os.environ.get('TTS_NO_READER') and (GLOSSARY_TAB_LIVE or not LIVE) and not os.environ.get('TTS_NO_GLOSSARY_TAB'):
     _MAG = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
     rep('      <!-- Horizontal Era Timeline Rail -->\n',
