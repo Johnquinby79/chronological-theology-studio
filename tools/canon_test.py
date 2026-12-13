@@ -188,7 +188,11 @@ async def run(b, mode, vpname):
               cue: cue ? cue.textContent.trim() : '', btnText: btn ? btn.textContent.trim() : '', goto: btn ? btn.dataset.gotoTab : ''};
     }""")
     chk(not order['boxHasButton'] and (order['pickThenList'] if flipped else order['listThenPick']) and order['pickThenCue'] and order['cueThenBtn'], f'Start Here order wrong: {order}')
-    chk(order['cue'] == 'Choose your canon, then begin.' and order['btnText'] == 'Begin with Era 1 →' and order['goto'] == 'timeline', f'Begin cue/button wrong: {order}')
+    # Study-funnel streamlining (staging, 2026-12-13): the cue and button follow the saved progress. A new reader sees "Choose your canon, then begin." and
+    # "Begin with Era 1 →"; a returning reader (this test has already marked blocks Done) sees "Welcome back. Pick up where you left off." and "Continue: Era N · <ref> →".
+    _new = order['cue'] == 'Choose your canon, then begin.' and order['btnText'] == 'Begin with Era 1 →'
+    _back = order['cue'] == 'Welcome back. Pick up where you left off.' and order['btnText'].startswith('Continue: Era ') and order['btnText'].endswith(' →')
+    chk((_new or _back) and order['goto'] == 'timeline', f'Begin cue/button wrong: {order}')
     await pg.click('.canon-begin .guide-jump-btn'); await pg.wait_for_timeout(150)
     chk(await pg.evaluate("!document.getElementById('view-timeline').classList.contains('hidden') && document.getElementById('view-start').classList.contains('hidden')"), 'Begin button did not open the Timeline')
     await pg.click('#tab-start')
