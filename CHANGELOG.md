@@ -3,6 +3,18 @@
 All changes to the Theology Timeline Studio repository (formerly Chronological Theology Studio; the repository keeps its name, `chronological-theology-studio`), newest first. Times are America/Chicago (CST, UTC−6). Commit links point to this repository.
 The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-10 it was https://johnquinby79.github.io/chronological-theology-studio/); the entries below dated before the 10:05 PM CST go-live on 2026-12-09 describe work that was staged at [`/preview/`](https://johnquinby79.github.io/chronological-theology-studio/preview/) first. The pre-go-live page is kept as `archive/v2-index.html`.
 
+## 2026-12-13
+
+### 12:29 AM CST: STAGING: study-funnel streamlining prototype (staging only; live untouched)
+- **Change (John [t235u]-[t237u], "Yes" to recommendations #1-#4):** `tools/funnel_streamline.py` (+ `.css`, `.js`) restructures `preview/index.html` only, behind `FUNNEL_STREAMLINE_LIVE = False` in `tools/build_preview.py` (`TTS_NO_FUNNEL=1` builds staging without it). A `--live` build is unchanged: `index.html` has zero diff. Tab 4 (How to Use) stays Tab 4 and the header is untouched; every existing id, handler, localStorage key, Sync hook, Read here hook and Search hook is kept.
+- **#1 Tab 1 top:** one compact Progress Bar card (tracked blocks done, X / N (Y%), bar, green-dot **Synced** / **Sync progress** pill, one **Backup / Reset** menu holding Export progress (file), Copy progress code, Import progress and Reset with their original ids, one helper line) and a one-line Scripture search bar (opens the same modal; Ctrl+K hint on desktop).
+- **#2 Up Next card** between the search bar and the Era rail: Continue reading (Reading now) / Up next (first unread block) / Ready to begin (Era 1), with **Read here** and **Jump to block**; it updates live with block status, canon changes, import, reset and Sync.
+- **#3 Start Here:** hero launchpad (title, one-sentence value prop, Brian and Emma welcome audio, canon picker, one **Begin with Era 1 →** / **Continue: Era N · ref →** button, quiet Sync link); What's inside, the Beginner's Primer, How to use this studio and the Pacing Guide are closed `<details>` drawers.
+- **#4 Tab 5:** the five pills are an ARIA tablist (Scripture Search by default); one tool shows at a time; Study Guide AI moves to a drawer under the tools; cross-links and the hashes `#search`, `#glossary`, `#maps`, `#kings`, `#measures` open the right tool.
+- **Tests (local, staging `/preview/`):** new `tools/funnel_test.py` 347/347 (desktop 1440x900, mobile 390x844 and 360x800, 0 console errors, 0 overflow, 0 axe violations in every state, mocked Sync sign-in); `ui_test.py` no errors; `search_test.py` 164/164; `study_ai_test.py` 91/91; `audit_polish_test.py` 50/50; `seo_geo_test.py` 77/77. `canon_test.py` now accepts the dynamic Continue button and cue. `era_nav_test.py` (and long `audio_test.py` / `reader_test.py` runs) are blocked by the Sync prompt overlay when Sync is enabled; `era_nav_test.py` also fails on the previous staging page.
+- **Files:** `tools/funnel_streamline.py/.css/.js` (new), `tools/funnel_test.py` (new), `tools/build_preview.py`, `tools/canon_test.py`, `tools/seo_geo_test.py`, rebuilt `preview/index.html`, `CHANGELOG.md`.
+- **Live (https://theologytimeline.com/):** untouched.
+
 ## 2026-12-12
 
 ### 11:52 PM CST: STAGING: High and Medium audit items reconciled (staging only; live untouched)

@@ -1037,6 +1037,111 @@
     .rdr-v.scr-vhit { background: #fde68a; border-radius: 0.25em; box-shadow: 0 0 0 3px #fde68a; }
     @media (prefers-reduced-motion: no-preference) { .rdr-v.scr-vhit { transition: background 1.5s ease 3s; } }
     #scriptureSearchCard .scr-form { max-width: 56rem; }
+    /* Study-funnel streamlining (tools/funnel_streamline.css; staging only until FUNNEL_STREAMLINE_LIVE = True): compact Tab 1 top, Up Next card, Start Here launchpad, Tab 5 sub-tabs */
+    [hidden].fn-t5-grid, #view-glossary [role="tabpanel"][hidden] { display: none !important; }
+    .fn-drawer > summary, .fn-menu > summary { list-style: none; }
+    .fn-drawer > summary::-webkit-details-marker, .fn-menu > summary::-webkit-details-marker { display: none; }
+    /* ---- Tab 1: compact top ---- */
+    .fn-top { display: grid; gap: 0.75rem; padding: 0.9rem 1rem; border: 1px solid #e7e5e4; border-radius: 1rem; background: #fff; box-shadow: 0 1px 2px rgba(28,25,23,.05); min-width: 0; }
+    .fn-top > * { min-width: 0; }
+    @media (min-width: 768px) { .fn-top { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 1.25rem; padding: 1rem 1.25rem; } }
+    .fn-top-head h2 { font-size: 1.15rem; line-height: 1.3; margin-top: 0.15rem; }
+    .fn-top-head p.mt-1 { margin-top: 0.3rem; font-size: 0.8125rem; line-height: 1.45; }
+    @media (min-width: 768px) { .fn-top-head h2 { font-size: 1.4rem; } }
+    @media (max-width: 639px) { .fn-top-head p.mt-1 { display: none; } .fn-top { padding: 0.7rem 0.8rem; gap: 0.55rem; } .fn-top-head h2 { font-size: 1.02rem; } .fn-progress #storageNotice.bg-white { font-size: 0.72rem; } }
+    #view-timeline > #fnTop, #view-timeline > #scrBar, #view-timeline > #fnUpNext { margin-top: 0.7rem; }
+    #view-timeline > #fnTop { margin-top: 0; }
+    .fn-progress { padding: 0.65rem 0.8rem; border: 1px solid #e7e5e4; border-radius: 0.75rem; background: #fafaf9; }
+    .fn-prog-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.75rem; font-weight: 500; color: #44403c; }
+    .fn-prog-stats { font-weight: 700; color: #1c1917; }
+    .fn-prog-track { margin-top: 0.4rem; height: 0.55rem; width: 100%; overflow: hidden; border-radius: 9999px; background: #e7e5e4; }
+    .fn-prog-fill { height: 100%; border-radius: 9999px; background: #d97706; transition: width 0.3s; }
+    .fn-tip { display: none; margin: 0.45rem 0 0; font-size: 0.72rem; color: #57534e; }
+    @media (min-width: 768px) { .fn-tip { display: block; } }
+    .fn-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.6rem; }
+    .fn-menu { position: relative; }
+    .fn-menu-btn { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 34px; padding: 0.35rem 0.9rem; border: 1px solid #78716c; border-radius: 9999px; background: #fff; color: #1c1917; font-size: 0.8rem; font-weight: 600; line-height: 1; cursor: pointer; white-space: nowrap; }
+    .fn-menu-btn:hover { background: #f5f5f4; }
+    .fn-menu-btn:focus-visible, .fn-menu-item:focus-visible, .fn-un-primary:focus-visible, .fn-drawer > summary:focus-visible, .fn-un-link:focus-visible, .fn-scr-btn:focus-visible, .fn-subtab:focus-visible { outline: 3px solid #1c1917; outline-offset: 2px; }
+    .fn-menu-panel { position: absolute; z-index: 40; top: calc(100% + 0.35rem); left: 0; width: max-content; min-width: 13.5rem; max-width: calc(100vw - 2rem); display: grid; padding: 0.3rem; border: 1px solid #d6d3d1; border-radius: 0.75rem; background: #fff; box-shadow: 0 10px 28px rgba(28,25,23,.18); }
+    .fn-menu-item { display: block; width: 100%; min-height: 40px; padding: 0.5rem 0.75rem; border: 0; border-radius: 0.5rem; background: transparent; color: #1c1917; font: inherit; font-size: 0.85rem; font-weight: 600; text-align: left; cursor: pointer; }
+    .fn-menu-item:hover { background: #f5f5f4; }
+    .fn-menu-reset { color: #9f1239; border-top: 1px solid #e7e5e4; border-radius: 0 0 0.5rem 0.5rem; margin-top: 0.2rem; }
+    .fn-progress #storageNotice.bg-white { margin-top: 0.5rem; padding: 0; border: 0; background: transparent; font-size: 0.75rem; line-height: 1.45; color: #44403c; }
+    /* ---- Tab 1: one-line Scripture search bar ---- */
+    .scr-bar.fn-scr { display: block; padding: 0; border: 0; background: transparent; box-shadow: none; }
+    .fn-scr-btn { display: flex; align-items: center; gap: 0.6rem; width: 100%; min-height: 46px; padding: 0.55rem 0.9rem; border: 1px solid #c26a08; border-radius: 0.75rem; background: #fffbeb; color: #1c1917; font: inherit; font-size: 0.875rem; text-align: left; cursor: text; box-shadow: 0 1px 2px rgba(28,25,23,.05); }
+    .fn-scr-btn:hover { background: #fef3c7; }
+    .fn-scr-btn svg { width: 1.1rem; height: 1.1rem; flex: none; color: #92400e; }
+    .fn-scr-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #44403c; }
+    .fn-scr-main { font-weight: 700; color: #1c1917; }
+    .fn-scr-kbd { flex: none; display: none; font-size: 0.75rem; color: #44403c; }
+    @media (min-width: 640px) { .fn-scr-kbd { display: inline-flex; gap: 0.2rem; } }
+    /* ---- Tab 1: Up Next ---- */
+    .fn-upnext { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.7rem 0.9rem; border: 1px solid #fcd34d; border-left: 4px solid #F7931A; border-radius: 0.9rem; background: #fffbeb; min-width: 0; }
+    .fn-upnext[hidden] { display: none; }
+    .fn-un-main { flex: 1 1 14rem; min-width: 0; }
+    .fn-un-kicker { margin: 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #92400e; }
+    .fn-un-title { margin: 0.1rem 0 0; font-size: 0.95rem; font-weight: 600; line-height: 1.35; color: #1c1917; overflow-wrap: anywhere; }
+    .fn-un-note { margin: 0.1rem 0 0; font-size: 0.78rem; line-height: 1.4; color: #44403c; }
+    @media (max-width: 639px) { .fn-un-note { display: none; } }
+    .fn-un-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; }
+    .fn-upnext .fn-un-primary { display: inline-flex; align-items: center; justify-content: center; width: auto; min-height: 42px; padding: 0.45rem 1.1rem; margin: 0; border: 1px solid #c26a08; border-radius: 0.65rem; background: #F7931A; color: #1c1917; font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    .fn-upnext .fn-un-primary:hover { background: #e8850f; }
+    .fn-un-link { padding: 0.3rem 0; border: 0; background: none; color: #92400e; font: inherit; font-size: 0.8125rem; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .fn-un-link:hover { color: #1c1917; }
+    @media (max-width: 479px) { .fn-un-actions { width: 100%; } .fn-upnext .fn-un-primary { flex: 1 1 auto; } }
+    /* ---- Start Here: hero launchpad + drawers ---- */
+    .fn-hero { padding: 1.1rem 1.1rem 1.2rem; }
+    @media (min-width: 640px) { .fn-hero { padding: 1.5rem; } }
+    .fn-hero h2 { max-width: 40rem; }
+    @media (max-width: 639px) { .fn-hero h2 { font-size: 1.45rem; line-height: 1.2; } .fn-lede { font-size: 0.9rem; } }
+    .fn-lede { max-width: 40rem; margin: 0.4rem 0 0; font-size: 0.95rem; line-height: 1.55; color: #44403c; }
+    .fn-hero #canonPickStartWrap { max-width: 40rem; padding: 0.7rem 0.9rem 0.8rem 1rem; }
+    .fn-hero #canonPickStartWrap .canon-label { font-size: 0.9rem; margin: 0; }
+    .fn-hero #canonPickStartWrap .mt-2 { margin-top: 0.3rem; }
+    .fn-hero .canon-status { margin-top: 0.35rem; font-size: 0.75rem; line-height: 1.45; }
+    .fn-mini { margin-top: 0.4rem; }
+    .fn-mini > summary { display: inline-block; cursor: pointer; font-size: 0.78rem; font-weight: 600; color: #3730a3; text-decoration: underline; text-underline-offset: 2px; }
+    .fn-mini > p { margin: 0.3rem 0 0; font-size: 0.8rem; line-height: 1.5; color: #292524; }
+    .fn-hero .canon-begin { max-width: 40rem; }
+    .fn-hero .canon-begin-cue { margin: 0; font-size: 0.8125rem; color: #44403c; }
+    .fn-hero .canon-begin .tts-cta-btn { margin-top: 0.5rem; }
+    .fn-hero .cts-sync-start { margin: 0.45rem 0 0; }
+    .fn-drawers { display: grid; gap: 0.6rem; }
+    .fn-drawer { border: 1px solid #e7e5e4; border-radius: 0.9rem; background: #fff; box-shadow: 0 1px 2px rgba(28,25,23,.04); min-width: 0; }
+    .fn-drawer > summary { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 48px; padding: 0.6rem 1rem; cursor: pointer; border-radius: 0.9rem; }
+    .fn-drawer > summary::after { content: '+'; flex: none; width: 1.5rem; height: 1.5rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; background: #f5f5f4; color: #1c1917; font-size: 1.1rem; font-weight: 700; line-height: 1; }
+    .fn-drawer[open] > summary::after { content: '\2212'; }
+    .fn-drawer > summary:hover { background: #fafaf9; }
+    .fn-drawer-t { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 1rem; font-weight: 600; color: #1c1917; line-height: 1.35; }
+    .fn-drawer-body { padding: 0 1rem 1rem; }
+    .fn-drawer > .fn-drawer-body.rounded-xl { margin: 0 1rem 1rem; padding: 0.8rem 1rem; }
+    .fn-drawer > .fn-drawer-body.rounded-xl ol { margin: 0; }
+    #fnDrawerPacing .fn-drawer-body > p:first-child { margin-top: 0; }
+    /* ---- Tab 5: sub-tabs ---- */
+    .fn-subtabs { gap: 0.4rem; }
+    .fn-subtab[aria-selected="true"] { background: #1c1917; border-color: #1c1917; color: #fff; }
+    .fn-subtab[aria-selected="true"]:hover { background: #292524; }
+    @media (max-width: 639px) { .fn-subtabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.25rem; margin-right: -0.25rem; } .fn-subtab { flex: none; } }
+    #view-glossary .fn-t5-grid { display: block; }
+    #view-glossary .fn-t5-grid > * { grid-column: auto; }
+    .fn-t5-ask .fn-drawer-body { padding-top: 0.1rem; }
+    @media (max-width: 639px) {
+      .fn-menu-panel { left: auto; right: 0; }
+      .fn-top-head > p:first-child { display: none; }
+      .fn-top { gap: 0.45rem; padding: 0.6rem 0.75rem; }
+      .fn-progress { padding: 0.55rem 0.7rem; }
+      .fn-actions { margin-top: 0.45rem; }
+      .fn-progress #storageNotice.bg-white { margin-top: 0.4rem; font-size: 0.7rem; line-height: 1.35; }
+      .fn-hero { padding: 0.9rem 0.95rem 1rem; }
+      .fn-hero h2 { font-size: 1.3rem; }
+      .fn-lede { font-size: 0.85rem; margin-top: 0.3rem; line-height: 1.45; }
+      .fn-hero .tts-au-listen-row { margin-top: 0.4rem; }
+      .fn-hero #canonPickStartWrap { margin-top: 0.6rem; padding: 0.55rem 0.8rem 0.6rem 0.9rem; }
+      .fn-hero .canon-begin { margin-top: 0.55rem; }
+      .fn-hero .canon-begin .tts-cta-btn { margin-top: 0.4rem; }
+    }
   </style>
   <script>function ttsMotion() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }</script>
 </head>
@@ -1103,19 +1208,30 @@
 
     <!-- VIEW 0: START HERE -->
     <section id="view-start" role="tabpanel" aria-labelledby="tab-start" class="view-section hidden space-y-6 fade-in">
-      <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
+      <div class="fn-hero rounded-2xl border border-stone-200 bg-white p-6 shadow-sm" id="fnHero">
         <p class="text-xs font-semibold uppercase tracking-wider text-amber-700">Start Here · For First-Time Readers</p>
-        <h2 class="font-serif-display mt-1 text-2xl font-semibold text-stone-900">A Beginner’s Primer to the Bible in Chronological Order</h2>
+        <h2 class="font-serif-display mt-1 text-2xl font-semibold text-stone-900">Read the Bible in the order it happened</h2>
+        <p class="fn-lede">Follow the whole story of Scripture, Creation to Revelation, with history, tools and study helps beside every reading.</p>
         <div class="tts-au-listen-row" id="ttsAuWelcome"></div>
-        <div id="startIntro" class="mt-4 space-y-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm leading-relaxed text-emerald-950">
+        <div id="canonPickStartWrap" class="canon-pick mt-4"></div>
+        <div class="canon-begin mt-3">
+          <p class="canon-begin-cue text-sm font-semibold text-stone-800">Choose your canon, then begin.</p>
+          <button type="button" data-goto-tab="timeline" class="guide-jump-btn tts-cta-btn">Begin with Era 1 →</button>
+        </div>
+      </div>
+
+      <div class="fn-drawers" id="fnDrawers">
+        <details class="fn-drawer" id="fnDrawerInside"><summary class="fn-drawer-sum"><span class="fn-drawer-t">What’s inside the studio</span></summary>
+          <div class="fn-drawer-body">
+        <div id="startIntro" class="space-y-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm leading-relaxed text-emerald-950">
           <p>Welcome to Theology Timeline Studio, an interactive companion for reading and understanding the Word in chronological order. Because printed Bibles group books by type rather than by date, it is easy to lose track of how history, prophecy, poetry, and letters fit together. This studio arranges Scripture in story order across nine historical eras, so you can follow the unfolding narrative from Genesis to Revelation without losing the thread.</p>
           <p>Inside, you will find a chronological Timeline and Reading Plan with historical backdrop, in-site Scripture reading, Scripture Search, and audio narration; Red Threads that trace five major biblical themes; a Seminar Tutor featuring Key Word Studies in Hebrew, Aramaic, and Greek, balanced tradition perspectives, practice checks, and a Scripture-grounded Study Guide AI; plus References and Tools and optional Sync. Choose your canon and pace below to get started.</p>
         </div>
-        <div class="tts-cta-top" id="startCanonCta">
-          <a href="#canonPickStartWrap" class="tts-cta-btn" data-scroll-canon>Choose Your Canon &amp; Begin <span aria-hidden="true">↓</span></a>
-          <p class="tts-cta-note">Defaults to Protestant (66 books).</p>
-        </div>
-        <div class="mt-4 grid gap-4 md:grid-cols-3">
+          </div>
+        </details>
+        <details class="fn-drawer" id="fnDrawerPrimer"><summary class="fn-drawer-sum"><span class="fn-drawer-t">A Beginner’s Primer to the Bible in Chronological Order</span></summary>
+          <div class="fn-drawer-body">
+        <div class="grid gap-4 md:grid-cols-3">
           <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4">
             <h3 class="text-sm font-semibold text-stone-900">What the Bible is</h3>
             <p class="mt-1.5 text-sm leading-relaxed text-stone-700">The Bible is a library, not a single book: dozens of writings by many authors, composed over more than a thousand years in Hebrew, Aramaic, and Greek. Protestant Bibles contain 66 books (39 Old Testament, 27 New Testament); Catholic Bibles contain 73, and Orthodox Bibles a few more. The Jewish Bible (Tanakh) has the same books as the Protestant Old Testament, arranged differently. The books found in Catholic and Orthodox Bibles but not in Protestant ones are called deuterocanonical; Protestants often call them the Apocrypha. Readers who want a chronological Catholic Bible reading plan, or the Bible with the Apocrypha in chronological order, can choose <strong>Catholic</strong> under <strong>Your canon</strong> below. That setting shows the optional deuterocanonical readings (1–2 Maccabees and Wisdom of Solomon) in their place on the 400-Year Bridge, each tagged Deuterocanonical.</p>
@@ -1129,13 +1245,10 @@
             <p class="mt-1.5 text-sm leading-relaxed text-stone-700">“John 3:16” means the book of John, chapter 3, verse 16. “Genesis 1–11” means chapters 1 through 11. Dates use BCE/CE (the same years as BC/AD). Many dates are approximate, and scholars disagree on some—for example, the Exodus is dated about 1446 or about 1260 BCE, so both appear on the timeline.</p>
           </div>
         </div>
-        <div id="canonPickStartWrap" class="canon-pick mt-4"></div>
-        <div class="canon-begin mt-4">
-          <p class="canon-begin-cue text-sm font-semibold text-stone-800">Choose your canon, then begin.</p>
-          <button type="button" data-goto-tab="timeline" class="guide-jump-btn tts-cta-btn">Begin with Era 1 →</button>
-        </div>
-        <div class="mt-4 rounded-xl border border-amber-200 bg-amber-50/60 p-4">
-          <h3 class="text-sm font-semibold text-amber-950">How to use this studio</h3>
+          </div>
+        </details>
+        <details class="fn-drawer" id="fnDrawerHow"><summary class="fn-drawer-sum"><h3 class="fn-drawer-t">How to use this studio</h3></summary>
+        <div class="fn-drawer-body rounded-xl border border-amber-200 bg-amber-50/60 p-4">
           <ol class="mt-1.5 list-decimal space-y-1 pl-5 text-sm leading-relaxed text-amber-950/90">
             <li>Pick a pace below (1-year or 6-month), or go at your own speed.</li>
             <li>Open <strong>1. Timeline &amp; Reading Plan</strong>, choose an era, and read its backdrop before you read the Bible text.</li>
@@ -1144,15 +1257,16 @@
             <li>Your progress saves in this browser. Use <strong>Sync progress</strong> in the Tab 1 progress box to keep it across devices, or export an offline backup.</li>
           </ol>
         </div>
-      </div>
-
-      <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-        <h3 id="pacingGuideH" class="font-serif-display text-xl font-semibold text-stone-900">Pacing Guide</h3>
+        </details>
+        <details class="fn-drawer" id="fnDrawerPacing"><summary class="fn-drawer-sum"><h3 id="pacingGuideH" class="fn-drawer-t">Pacing Guide</h3></summary>
+          <div class="fn-drawer-body">
         <p id="pacingSummary" class="mt-1 text-sm text-stone-600"></p>
         <div class="mt-3 overflow-x-auto a11y-scroll" tabindex="0" role="region" aria-labelledby="pacingGuideH">
           <table id="pacingTable" class="w-full min-w-[560px] text-left text-xs text-stone-700"></table>
         </div>
         <p class="mt-2 text-xs text-stone-500">Day ranges spread chapters evenly; some chapters are much longer than others, so treat these as rough targets. Missing a day is fine—pick up where you left off.</p>
+          </div>
+        </details>
       </div>
 
       <div class="tts-cta-bottom rounded-2xl border border-stone-200 bg-white p-6 shadow-sm" id="startBottomCta">
@@ -1166,32 +1280,37 @@
 
     <!-- VIEW 1: TIMELINE & READING PLAN -->
     <section id="view-timeline" role="tabpanel" aria-labelledby="tab-timeline" tabindex="-1" class="view-section hidden space-y-6 fade-in">
-      <!-- Progress Summary Banner -->
-      <div class="grid gap-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm md:grid-cols-12 md:items-center">
-        <div class="md:col-span-7">
+      <!-- Progress Summary Banner: compact Progress Bar card (tools/funnel_streamline.py) -->
+      <div class="fn-top" id="fnTop">
+        <div class="fn-top-head">
           <p class="text-xs font-semibold uppercase tracking-wider text-amber-700">Pace-Free Chronological Study</p>
           <h2 class="font-serif-display mt-1 text-2xl font-semibold text-stone-900">Your Complete Journey Through Redemptive History: The Interactive Bible Timeline</h2>
           <p class="mt-1 text-sm text-stone-600">
             Explore all eight eras from Genesis to Revelation—plus the <span class="font-semibold text-purple-800">400-Year Intertestamental Bridge</span>—with historical context, story-order vs. writing-order notes, and self-paced tracking.
           </p>
         </div>
-        <div class="md:col-span-5">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/80 p-4">
-            <div class="flex items-center justify-between text-xs font-medium text-stone-600">
-              <span id="progressLabel">Tracked Reading Blocks Done</span>
-              <span id="progressStatsText" class="font-semibold text-stone-900">0 / 0 (0%)</span>
-            </div>
-            <div id="progressBarTrack" class="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-stone-200" role="progressbar" aria-labelledby="progressLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-              <div id="progressBarFill" class="a11y-prog h-full rounded-full bg-amber-600 transition-all duration-300" style="width: 0%"></div>
-            </div>
-            <p class="mt-2.5 text-xs text-stone-500">Use the status buttons on each reading block: Not started · Reading now · Done.</p>
-            <div class="mt-3 flex flex-wrap gap-2">
-              <button id="exportDownloadBtn" type="button" class="rounded-md border border-stone-300 bg-white px-2.5 py-1 text-xs font-semibold text-stone-800 transition hover:bg-stone-100">Export progress (file)</button>
-              <button id="exportCopyBtn" type="button" class="rounded-md border border-stone-300 bg-white px-2.5 py-1 text-xs font-semibold text-stone-800 transition hover:bg-stone-100">Copy progress code</button>
-              <button id="importToggleBtn" type="button" class="rounded-md border border-stone-300 bg-white px-2.5 py-1 text-xs font-semibold text-stone-800 transition hover:bg-stone-100" aria-controls="importBox">Import progress</button>
-              <button id="ctsSyncBtn2" type="button" class="cts-sync-btn2 rounded-md border border-stone-300 bg-white px-2.5 py-1 text-xs font-semibold text-stone-800 transition hover:bg-stone-100" data-cts-sync aria-haspopup="dialog">Sync progress<span class="cts-sync-dot" aria-hidden="true"></span></button>
-              <button id="resetProgressBtn" type="button" class="rounded-md border border-stone-300 bg-white px-2.5 py-1 text-xs font-medium text-stone-600 transition hover:bg-stone-100 hover:text-stone-900">Reset</button>
-            </div>
+        <div class="fn-progress" id="fnProgress">
+          <div class="fn-prog-row">
+            <span id="progressLabel">Tracked Reading Blocks Done</span>
+            <span id="progressStatsText" class="fn-prog-stats">0 / 0 (0%)</span>
+          </div>
+          <div id="progressBarTrack" class="fn-prog-track" role="progressbar" aria-labelledby="progressLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="progressBarFill" class="a11y-prog fn-prog-fill" style="width: 0%"></div>
+          </div>
+          <p class="fn-tip">Use the status buttons on each reading block: Not started · Reading now · Done.</p>
+          <div class="fn-actions">
+            <button id="ctsSyncBtn2" type="button" class="cts-sync-btn2 rounded-md border border-stone-300 bg-white px-2.5 py-1 text-xs font-semibold text-stone-800 transition hover:bg-stone-100" data-cts-sync aria-haspopup="dialog">Sync progress<span class="cts-sync-dot" aria-hidden="true"></span></button>
+            <details class="fn-menu" id="fnBackupMenu">
+              <summary class="fn-menu-btn" id="fnBackupSummary">Backup / Reset <span aria-hidden="true">▾</span></summary>
+              <div class="fn-menu-panel" role="group" aria-label="Backup and reset">
+                <button id="exportDownloadBtn" type="button" class="fn-menu-item">Export progress (file)</button>
+                <button id="exportCopyBtn" type="button" class="fn-menu-item">Copy progress code</button>
+                <button id="importToggleBtn" type="button" class="fn-menu-item" aria-controls="importBox">Import progress</button>
+                <button id="resetProgressBtn" type="button" class="fn-menu-item fn-menu-reset">Reset</button>
+              </div>
+            </details>
+          </div>
+          <div id="storageNotice" class="mt-3" role="status"></div>
             <div id="resetConfirm" class="mt-3 hidden rounded-lg border border-rose-300 bg-rose-50 p-3 text-xs text-rose-950" role="alert">
               <p><strong>Reset all reading progress and quiz answers?</strong> This can’t be undone. Export a backup first if you might want it back.</p>
               <div class="mt-2 flex gap-2">
@@ -1212,16 +1331,17 @@
               </div>
               <p id="importMessage" class="mt-2 text-xs" role="status" aria-live="polite"></p>
             </div>
-            <div id="storageNotice" class="mt-3" role="status"></div>
-          </div>
         </div>
       </div>
 
-      <!-- Scripture Search trigger (tools/scripture_search.js) -->
-      <div class="scr-bar" id="scrBar">
-        <button type="button" id="scrOpenBtn" class="scr-open" data-scr-open aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search Scripture</span></button>
-        <p class="scr-bar-hint"><strong>Find any verse, chapter or word</strong> in the 66 books, plus 1–2 Maccabees, Wisdom of Solomon, and 1–2 Enoch. It searches your canon setting (<span id="scrBarCanon">Protestant</span>) first; switch to All canons inside.<span class="scr-kbd-wrap"> Shortcut: <kbd class="scr-kbd">Ctrl</kbd> + <kbd class="scr-kbd">K</kbd></span></p>
+      <!-- Scripture Search trigger: one-line search bar (tools/scripture_search.js opens the same modal) -->
+      <div class="scr-bar fn-scr" id="scrBar">
+        <button type="button" id="scrOpenBtn" class="scr-open fn-scr-btn" data-scr-open aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="fn-scr-text"><span class="fn-scr-main">Search Scripture</span><span class="fn-scr-sub"> — verse, chapter, or word (66 books + Maccabees, Wisdom, Enoch)</span></span><span class="fn-scr-kbd" aria-hidden="true"><kbd class="scr-kbd">Ctrl</kbd> <kbd class="scr-kbd">K</kbd></span></button>
+        <p class="scr-bar-hint sr-only"><strong>Find any verse, chapter or word</strong> in the 66 books, plus 1–2 Maccabees, Wisdom of Solomon, and 1–2 Enoch. It searches your canon setting (<span id="scrBarCanon">Protestant</span>) first; switch to All canons inside.<span class="scr-kbd-wrap"> Shortcut: <kbd class="scr-kbd">Ctrl</kbd> + <kbd class="scr-kbd">K</kbd></span></p>
       </div>
+
+      <!-- Up Next: one-tap continue-reading card (tools/funnel_streamline.js renders it from the saved progress and canon) -->
+      <div id="fnUpNext" class="fn-upnext" role="region" aria-label="Up next in your reading"></div>
 
       <!-- Horizontal Era Timeline Rail -->
       <div>
@@ -1499,36 +1619,32 @@
         <p class="mt-1 max-w-3xl text-sm text-stone-600">
           Your study desk: Scripture search across every canon, plain-language definitions, free map and place resources, a Kings &amp; Prophets chart for Eras 3–5, and biblical weights, measures and money with modern equivalents. Keep this tab handy while you work through the eras, then return to your reading.
         </p>
-        <nav class="ref-pills mt-3" aria-label="Jump to a section of References &amp; Tools"><button type="button" class="ref-pill" data-ref-jump="scriptureSearchCard">Scripture Search</button><button type="button" class="ref-pill" data-ref-jump="glossaryCard">Glossary</button><button type="button" class="ref-pill" data-ref-jump="mapsCard">Maps &amp; Places</button><button type="button" class="ref-pill" data-ref-jump="refKings">Kings &amp; Prophets</button><button type="button" class="ref-pill" data-ref-jump="refMeasures">Weights &amp; Measures</button></nav>
-        <div class="mt-4 rounded-xl border border-indigo-200 bg-indigo-50 p-3">
-          <p class="text-xs font-semibold text-indigo-950">Ask the Study Guide AI (opens 3. Seminar Tutor with your question filled in)</p>
-          <div class="ref-chips mt-2" role="group" aria-label="Ask the Study Guide AI"><button type="button" class="ref-chip" data-ref-ask="Compare the prophets of Israel vs. Judah">Compare the prophets of Israel vs. Judah</button><button type="button" class="ref-chip" data-ref-ask="Explain the talent vs. denarius in Matthew 18">Explain the talent vs. denarius in Matthew 18</button><button type="button" class="ref-chip" data-ref-ask="How do the divided kingdom dates line up?">How do the divided kingdom dates line up?</button><button type="button" class="ref-chip" data-ref-ask="How big was a cubit in Noah’s ark?">How big was a cubit in Noah’s ark?</button></div>
-        </div>
+        <div class="ref-pills fn-subtabs mt-3" id="fnT5Tabs" role="tablist" aria-label="References &amp; Tools" aria-orientation="horizontal"><button type="button" role="tab" class="ref-pill fn-subtab" id="fnTab-scriptureSearchCard" aria-controls="scriptureSearchCard" aria-selected="true" tabindex="0" data-ref-jump="scriptureSearchCard">Scripture Search</button><button type="button" role="tab" class="ref-pill fn-subtab" id="fnTab-glossaryCard" aria-controls="glossaryCard" aria-selected="false" tabindex="-1" data-ref-jump="glossaryCard">Glossary</button><button type="button" role="tab" class="ref-pill fn-subtab" id="fnTab-mapsCard" aria-controls="mapsCard" aria-selected="false" tabindex="-1" data-ref-jump="mapsCard">Maps &amp; Places</button><button type="button" role="tab" class="ref-pill fn-subtab" id="fnTab-refKings" aria-controls="refKings" aria-selected="false" tabindex="-1" data-ref-jump="refKings">Kings &amp; Prophets</button><button type="button" role="tab" class="ref-pill fn-subtab" id="fnTab-refMeasures" aria-controls="refMeasures" aria-selected="false" tabindex="-1" data-ref-jump="refMeasures">Weights &amp; Measures</button></div>
         <button type="button" data-goto-tab="timeline" class="guide-jump-btn mt-3 rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 text-xs font-semibold text-stone-800 transition hover:bg-stone-100">Back to 1. Timeline &amp; Reading Plan →</button>
       </div>
 
       <!-- Scripture Search (tools/scripture_search.js) -->
-      <div id="scriptureSearchCard" tabindex="-1" class="ref-sec rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+      <div role="tabpanel" aria-labelledby="fnTab-scriptureSearchCard" id="scriptureSearchCard" tabindex="-1" class="ref-sec rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
         <p class="text-xs font-semibold uppercase tracking-wider text-amber-700">Scripture Search · Every Canon</p>
         <h3 class="font-serif-display mt-1 text-xl font-semibold text-stone-900">Search Scripture</h3>
         <p class="mt-1 max-w-3xl text-sm text-stone-600">Look up a verse or chapter, or search words and phrases across the 66 books, plus 1–2 Maccabees, Wisdom of Solomon, and 1–2 Enoch in this studio. Results start with your canon setting; Read here opens the text in the reader, and Timeline jumps to its reading block.</p>
         <div id="scrEmbed" class="mt-3"></div>
       </div>
 
-      <div class="grid gap-6 lg:grid-cols-12">
-        <div id="glossaryCard" tabindex="-1" class="ref-sec rounded-2xl border border-stone-200 bg-white p-6 shadow-sm lg:col-span-8">
+      <div class="grid gap-6 lg:grid-cols-12 fn-t5-grid" id="fnT5Grid" hidden>
+        <div role="tabpanel" aria-labelledby="fnTab-glossaryCard" hidden id="glossaryCard" tabindex="-1" class="ref-sec rounded-2xl border border-stone-200 bg-white p-6 shadow-sm lg:col-span-8">
           <h3 class="font-serif-display text-xl font-semibold text-stone-900">Glossary</h3>
           <dl id="glossaryList" class="mt-3 grid gap-3 sm:grid-cols-2"></dl>
           <p class="mt-4 flex flex-wrap items-center gap-2 text-xs text-stone-600">See also: <button type="button" class="ref-xref" data-ref-jump="refKings">Kings &amp; Prophets →</button><button type="button" class="ref-xref" data-ref-jump="refMeasures">Weights, Measures &amp; Money →</button></p>
         </div>
-        <div id="mapsCard" tabindex="-1" class="ref-sec rounded-2xl border border-stone-200 bg-white p-6 shadow-sm lg:col-span-4">
+        <div role="tabpanel" aria-labelledby="fnTab-mapsCard" hidden id="mapsCard" tabindex="-1" class="ref-sec rounded-2xl border border-stone-200 bg-white p-6 shadow-sm lg:col-span-4">
           <h3 class="font-serif-display text-xl font-semibold text-stone-900">Maps &amp; Places</h3>
           <p class="mt-1 text-xs text-stone-600">Free outside resources (open in a new tab):</p>
           <ul id="mapLinks" class="mt-3 space-y-2.5"></ul>
           <p class="mt-4 flex flex-wrap items-center gap-2 text-xs text-stone-600">Placing a king or prophet? <button type="button" class="ref-xref" data-ref-jump="refKings">Kings &amp; Prophets →</button></p>
         </div>
       </div>
-<div id="refKings" class="ref-sec rounded-2xl border border-stone-200 bg-white p-5 shadow-sm" tabindex="-1" role="region" aria-labelledby="refKingsH">
+<div id="refKings" hidden class="ref-sec rounded-2xl border border-stone-200 bg-white p-5 shadow-sm" tabindex="-1" role="tabpanel" aria-labelledby="fnTab-refKings">
 <p class="text-xs font-semibold uppercase tracking-wider text-amber-800">Reference · Eras 3–5</p>
 <h3 id="refKingsH" class="font-serif-display mt-1 text-xl font-semibold text-stone-900">Kings &amp; Prophets</h3>
 <p class="mt-1 max-w-3xl text-sm text-stone-600">The rulers of the united and divided kingdoms, how Scripture evaluates each reign (the “did right” / “did evil” verdicts of 1–2 Kings and 2 Chronicles), and the prophets active in their day. Passage links open Bible Gateway (NLT) in a new tab.</p>
@@ -1609,7 +1725,7 @@
 </div>
 <div class="ref-callout mt-4" role="note"><strong>Why reign dates differ.</strong> The Bible dates reigns relative to one another (“in the third year of Asa…”), not in BCE years. Chronologists anchor them to Assyrian and Babylonian records, but they reckon differently: some kingdoms counted a king’s first partial year as year one (non-accession reckoning) while others did not (accession reckoning), and some reigns overlapped as co-regencies (for example Uzziah and Jotham). Edwin Thiele’s widely used system dates the division of the kingdom to about 931/930 BCE; W. F. Albright’s to about 922 BCE, with other scholars in between. The dates here follow a Thiele-style reckoning and are approximate; overlapping dates usually reflect co-regencies. Israel falls to Assyria in 722 BCE and Jerusalem to Babylon in 586 BCE. Placement of a few prophets (Obadiah, Joel, Nahum) is debated.</div>
 </div>
-<div id="refMeasures" class="ref-sec rounded-2xl border border-stone-200 bg-white p-5 shadow-sm" tabindex="-1" role="region" aria-labelledby="refMeasuresH">
+<div id="refMeasures" hidden class="ref-sec rounded-2xl border border-stone-200 bg-white p-5 shadow-sm" tabindex="-1" role="tabpanel" aria-labelledby="fnTab-refMeasures">
 <p class="text-xs font-semibold uppercase tracking-wider text-amber-800">Reference · Old &amp; New Testament</p>
 <h3 id="refMeasuresH" class="font-serif-display mt-1 text-xl font-semibold text-stone-900">Biblical Weights, Measures &amp; Money</h3>
 <p class="mt-1 max-w-3xl text-sm text-stone-600">Modern equivalents are <strong>scholarly approximations</strong>: cubits, ephahs, shekels and coins varied by region and period (for example the common and the royal cubit). Money is shown in days of a laborer’s wage, which is how the Gospels’ numbers make sense. Passage links open Bible Gateway (NLT) in a new tab.</p>
@@ -1654,6 +1770,14 @@
 <tr><th scope="row">Talent</th><td>about 6,000 denarii · ~20 years’ wage</td><td><a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Matthew%2018%3A24&amp;version=NLT" target="_blank" rel="noopener">Matthew 18:24 — 10,000 talents vs. 100 denarii (18:28)<span class="sr-only"> (opens in a new tab)</span></a> · <a class="ref-sl" href="https://www.biblegateway.com/passage/?search=Matthew%2025%3A15&amp;version=NLT" target="_blank" rel="noopener">Matthew 25:15 — Parable of the talents<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
 </tbody></table></div></div>
 </div>
+      <details class="fn-drawer fn-t5-ask" id="fnT5Ask"><summary class="fn-drawer-sum"><span class="fn-drawer-t">Ask the Study Guide AI</span></summary>
+        <div class="fn-drawer-body">
+        <div class="rounded-xl border border-indigo-200 bg-indigo-50 p-3">
+          <p class="text-xs font-semibold text-indigo-950">Ask the Study Guide AI (opens 3. Seminar Tutor with your question filled in)</p>
+          <div class="ref-chips mt-2" role="group" aria-label="Ask the Study Guide AI"><button type="button" class="ref-chip" data-ref-ask="Compare the prophets of Israel vs. Judah">Compare the prophets of Israel vs. Judah</button><button type="button" class="ref-chip" data-ref-ask="Explain the talent vs. denarius in Matthew 18">Explain the talent vs. denarius in Matthew 18</button><button type="button" class="ref-chip" data-ref-ask="How do the divided kingdom dates line up?">How do the divided kingdom dates line up?</button><button type="button" class="ref-chip" data-ref-ask="How big was a cubit in Noah’s ark?">How big was a cubit in Noah’s ark?</button></div>
+        </div>
+        </div>
+      </details>
     </section>
 
   </main>
@@ -22011,6 +22135,156 @@
       const emb = document.getElementById('scrEmbed'); if (emb) scrMount(emb, 'scre');
       const c = document.getElementById('scrBarCanon'); if (c) c.textContent = scrCanonName();
       if (!document.getElementById('scrLive')) { const l = document.createElement('p'); l.id = 'scrLive'; l.className = 'sr-only'; l.setAttribute('role', 'status'); l.setAttribute('aria-live', 'polite'); document.body.appendChild(l); }
+    })();
+
+    // =========================================================================
+    // STUDY-FUNNEL STREAMLINING (tools/funnel_streamline.js, injected by tools/funnel_streamline.py; staging only until FUNNEL_STREAMLINE_LIVE = True)
+    // 1. Tab 1: "Backup / Reset" menu (a <details>; the four buttons keep their ids and handlers).
+    // 2. Tab 1: "Up Next" card from getActiveReadingInfo() (Reading now, else the first unread tracked block, else Era 1), re-rendered whenever the page
+    //    updates its reading badge (status change, canon change, import, reset, Sync pull). Read here uses the reader's own .rdr-open hook.
+    // 3. Start Here: the Begin button follows the same info ("Begin with Era 1 →" / "Continue: Era N · ref →"); the canon note moves into a small drawer.
+    // 4. Tab 5: the five pills are an ARIA tablist; one tool panel shows at a time. refJump() / refScrollTo() (cross-links, Tab 1 era links, Tab 4) activate
+    //    the right panel, and the URL hashes #search, #glossary, #maps, #kings and #measures open Tab 5 on that tool.
+    // =========================================================================
+    (function funnelStreamline() {
+      'use strict';
+      const FN_T5 = ['scriptureSearchCard', 'glossaryCard', 'mapsCard', 'refKings', 'refMeasures'];
+      const FN_HASH = { search: 'scriptureSearchCard', 'scripture-search': 'scriptureSearchCard', glossary: 'glossaryCard', maps: 'mapsCard', kings: 'refKings', measures: 'refMeasures' };
+      const fnEsc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const fnMotion = () => (typeof ttsMotion === 'function' ? ttsMotion() : 'auto');
+      function fnStickyH() {
+        let h = 0;
+        document.querySelectorAll('.tts-tabbar').forEach((el) => { const p = getComputedStyle(el).position; if (p === 'sticky' || p === 'fixed') h = Math.max(h, (parseFloat(getComputedStyle(el).top) || 0) + el.offsetHeight); });
+        return h;
+      }
+
+      // ---- Up Next / Continue (Tab 1 card, Start Here button)
+      function fnInfo() {
+        const info = getActiveReadingInfo();
+        const hit = info.blockId ? ALL_BLOCKS.find((x) => x.block.id === info.blockId) : null;
+        if (!hit) return { kind: 'done', info: info, hit: null };
+        if (state.blockStatuses[hit.block.id] === 'reading') return { kind: 'reading', info: info, hit: hit };
+        const anyDone = TRACKED_BLOCKS.some((x) => state.blockStatuses[x.block.id] === 'completed');
+        return { kind: anyDone ? 'next' : 'new', info: info, hit: hit };
+      }
+      function fnCanRead(block) { try { return typeof readerPassages === 'function' && !!readerPassages(block); } catch (e) { return false; } }
+      function fnRenderUpNext(d) {
+        const el = document.getElementById('fnUpNext'); if (!el) return;
+        let html = '';
+        if (d.kind === 'done') {
+          html = '<div class="fn-un-main"><p class="fn-un-kicker">All tracked readings complete</p><p class="fn-un-title">You have finished every tracked reading in this canon. 🎉</p><p class="fn-un-note">Pick any era in the rail below to read it again.</p></div>';
+        } else {
+          const b = d.hit.block, era = d.hit.era;
+          const kicker = d.kind === 'reading' ? 'Continue reading' : d.kind === 'next' ? 'Up next' : 'Ready to begin';
+          const label = d.kind === 'new' ? 'Start Era 1' : 'Read here';
+          const note = b.note ? '<p class="fn-un-note">' + fnEsc(String(b.note).length > 140 ? String(b.note).slice(0, 137).replace(/\s+\S*$/, '') + '…' : b.note) + '</p>' : '';
+          const read = fnCanRead(b)
+            ? '<button type="button" class="fn-un-primary" data-fn-read="' + fnEsc(b.id) + '" aria-haspopup="dialog" aria-label="' + fnEsc(label + ': read ' + b.ref + ' here') + '">' + label + '<span aria-hidden="true">&nbsp;→</span></button>'
+            : '';
+          html = '<div class="fn-un-main"><p class="fn-un-kicker">' + kicker + ' · ' + fnEsc(era.badge) + '</p><p class="fn-un-title">' + fnEsc(b.ref) + '</p>' + note + '</div>' +
+            '<div class="fn-un-actions">' + read + '<button type="button" class="fn-un-link" data-fn-jump="' + fnEsc(b.id) + '">Jump to block</button></div>';
+        }
+        if (el.dataset.sig !== html) { el.dataset.sig = html; el.innerHTML = html; }
+      }
+      function fnRenderStartCta(d) {
+        const returning = d.kind !== 'new';
+        const label = d.kind === 'new' ? 'Begin with Era 1 →' : d.kind === 'done' ? 'Revisit the Timeline →' : 'Continue: ' + d.hit.era.badge + ' · ' + (d.hit.block.shortRef || d.hit.block.ref) + ' →';
+        document.querySelectorAll('#view-start .tts-cta-btn[data-goto-tab="timeline"]').forEach((b) => { b.textContent = label; b.dataset.fnReturning = returning ? '1' : ''; });
+        const cue = document.querySelector('#view-start .canon-begin .canon-begin-cue');
+        if (cue) cue.textContent = returning ? 'Welcome back. Pick up where you left off.' : 'Choose your canon, then begin.';
+      }
+      function fnRefresh() { const d = fnInfo(); fnRenderUpNext(d); fnRenderStartCta(d); }
+      const fnPrevBadge = updateCurrentReadingBadge;
+      updateCurrentReadingBadge = function () { fnPrevBadge.apply(this, arguments); try { fnRefresh(); } catch (e) { /* the card is optional */ } };
+      // Read here from the card: the reader's own readerOpen() (it marks a Not started block "Reading now"). The button has its own hook (data-fn-read, not .rdr-open /
+      // data-rdr) so the Timeline cards stay the only .rdr-open buttons; closing the reader returns focus to this button when it was the one that opened it.
+      let fnReadFromCard = false;
+      const fnPrevReaderClose = readerClose;
+      readerClose = function (restore) {
+        const was = fnReadFromCard; fnReadFromCard = false;
+        const r = fnPrevReaderClose.apply(this, arguments);
+        if (was && restore !== false) { const b = document.querySelector('#fnUpNext [data-fn-read]'); if (b) b.focus({ preventScroll: true }); }
+        return r;
+      };
+      document.addEventListener('click', (e) => {
+        const t = e.target && e.target.closest ? e.target : null; if (!t) return;
+        const rd = t.closest('[data-fn-read]');
+        if (rd) { e.preventDefault(); readerOpen(rd.dataset.fnRead, rd); fnReadFromCard = !!reader.el; return; }
+        const j = t.closest('[data-fn-jump]');
+        if (j) { e.preventDefault(); const b = document.getElementById('jumpCurrentBtn'); if (b) b.click(); return; }
+        const c = t.closest('#view-start .tts-cta-btn[data-goto-tab="timeline"]');
+        if (c && c.dataset.fnReturning) { const b = document.getElementById('jumpCurrentBtn'); if (b) b.click(); }
+      });
+
+      // ---- Backup / Reset menu
+      (function menu() {
+        const m = document.getElementById('fnBackupMenu'); if (!m) return;
+        const sum = document.getElementById('fnBackupSummary');
+        const close = (focus) => { if (m.open) { m.open = false; if (focus && sum) sum.focus(); } };
+        m.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('.fn-menu-item')) setTimeout(() => { m.open = false; }, 0); });
+        document.addEventListener('click', (e) => { if (m.open && !m.contains(e.target)) close(false); });
+        m.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.open) { e.preventDefault(); e.stopPropagation(); close(true); } });
+        m.addEventListener('focusout', (e) => { if (m.open && e.relatedTarget && !m.contains(e.relatedTarget)) close(false); });
+        // the buttons are inside the closed menu now: when the Reset confirmation is cancelled, focus goes back to the menu button
+        const cancel = document.getElementById('resetCancelBtn');
+        if (cancel) cancel.addEventListener('click', () => { if (sum) sum.focus(); });
+      })();
+
+      // ---- Start Here: the canon note (a long paragraph) becomes a small drawer under the picker
+      function fnCanonDecorate() {
+        const w = document.getElementById('canonPickStartWrap'); if (!w) return;
+        const p = w.querySelector(':scope > p:not(.canon-status)');  // the long note; the hidden-books status line moves with it
+        if (!p) return;
+        const d = document.createElement('details'); d.className = 'fn-mini';
+        const s = document.createElement('summary'); s.textContent = 'About canon settings'; d.appendChild(s);
+        const st = w.querySelector(':scope > .canon-status');
+        d.appendChild(p); if (st) d.appendChild(st); w.appendChild(d);
+      }
+      const fnPrevCanonRender = canonRenderStart;
+      canonRenderStart = function () { fnPrevCanonRender.apply(this, arguments); try { fnCanonDecorate(); } catch (e) { /* cosmetic */ } };
+
+      // ---- Tab 5 sub-tabs
+      let fnT5Cur = FN_T5[0];
+      function fnT5Show(id, focusTab) {
+        if (FN_T5.indexOf(id) < 0) return false;
+        fnT5Cur = id;
+        FN_T5.forEach((k) => {
+          const on = k === id, tab = document.getElementById('fnTab-' + k), pan = document.getElementById(k);
+          if (tab) { tab.setAttribute('aria-selected', on ? 'true' : 'false'); tab.tabIndex = on ? 0 : -1; if (on && focusTab) tab.focus({ preventScroll: true }); }
+          if (pan) pan.hidden = !on;
+        });
+        const g = document.getElementById('fnT5Grid'); if (g) g.hidden = !(id === 'glossaryCard' || id === 'mapsCard');
+        return true;
+      }
+      const fnPrevRefJump = refJump;
+      refJump = function (id) { fnT5Show(id, false); return fnPrevRefJump.apply(this, arguments); };
+      const fnPrevRefScroll = refScrollTo;
+      refScrollTo = function (id) {
+        if (FN_T5.indexOf(id) < 0) return fnPrevRefScroll.apply(this, arguments);
+        const strip = document.getElementById('fnT5Tabs'), pan = document.getElementById(id); if (!strip) return fnPrevRefScroll.apply(this, arguments);
+        window.scrollTo({ top: Math.max(0, strip.getBoundingClientRect().top + window.pageYOffset - fnStickyH() - 14), behavior: fnMotion() });
+        if (pan) pan.focus({ preventScroll: true });
+      };
+      (function tabsKeys() {
+        const strip = document.getElementById('fnT5Tabs'); if (!strip) return;
+        strip.addEventListener('keydown', (e) => {
+          const i = FN_T5.indexOf(fnT5Cur); let n = -1;
+          if (e.key === 'ArrowRight') n = (i + 1) % FN_T5.length; else if (e.key === 'ArrowLeft') n = (i - 1 + FN_T5.length) % FN_T5.length;
+          else if (e.key === 'Home') n = 0; else if (e.key === 'End') n = FN_T5.length - 1;
+          if (n < 0) return;
+          e.preventDefault(); e.stopPropagation(); fnT5Show(FN_T5[n], true);
+        });
+      })();
+      function fnHashRoute() {
+        const id = FN_HASH[String(location.hash || '').replace(/^#/, '').toLowerCase()];
+        if (!id) return false;
+        refJump(id); return true;
+      }
+      window.addEventListener('hashchange', fnHashRoute);
+
+      // ---- init
+      try { fnCanonDecorate(); fnRefresh(); fnHashRoute(); } catch (e) { /* streamlining is optional: never break the page */ }
+      window.ttsFunnel = { refresh: fnRefresh, showTool: fnT5Show, info: fnInfo };
     })();
   </script>
 </body>
