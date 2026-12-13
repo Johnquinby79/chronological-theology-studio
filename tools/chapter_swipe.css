@@ -1,0 +1,32 @@
+    /* Chapter swipe (tools/chapter_swipe.css; staging only until CHAPTER_SWIPE_LIVE = True): one chapter/psalm per screen in every multi-chapter reading block */
+    .rdr-pill.csw-done::before { content: '✓ '; font-weight: 800; color: #047857; }
+    .rdr-foot { position: relative; }
+    .csw-hint { margin: 0.4rem 0 0; font-size: 0.74rem; line-height: 1.35; color: #57534e; }
+    .csw-h-touch { display: none; }
+    @media (hover: none), (pointer: coarse) { .csw-h-touch { display: inline; } .csw-h-key { display: none; } }
+    .csw-toast { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, 6px); margin-bottom: 0.5rem; max-width: calc(100% - 2rem); padding: 0.45rem 0.9rem; border-radius: 9999px; background: #1c1917; color: #fff; font-size: 0.85rem; font-weight: 700; line-height: 1.3; text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease; z-index: 3; }
+    .csw-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+    .csw-toast.csw-ok { background: #064e3b; }
+    .csw-hidden { display: none !important; }
+    .csw-on .rdr-body { touch-action: pan-y; overflow-x: hidden; }
+    .csw-on .rdr-ch { transition: transform 0.18s ease; }
+    .csw-on .rdr-ch.csw-drag { transition: none; }
+    .csw-on .rdr-ch.csw-in-fwd { animation: csw-in-fwd 0.24s ease-out; }
+    .csw-on .rdr-ch.csw-in-back { animation: csw-in-back 0.24s ease-out; }
+    @keyframes csw-in-fwd { from { transform: translateX(36px); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes csw-in-back { from { transform: translateX(-36px); opacity: 0; } to { transform: none; opacity: 1; } }
+    .csw-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 1rem; }
+    .csw-prev, .csw-next { min-height: 2.8rem; padding: 0.45rem 0.9rem; border-radius: 0.75rem; font: inherit; font-size: 0.875rem; font-weight: 700; cursor: pointer; }
+    .csw-prev { flex: 0 1 auto; border: 2px solid #57534e; background: #fff; color: #1c1917; }
+    .csw-prev:disabled { opacity: 0.45; cursor: default; }
+    .csw-next { flex: 1 1 11rem; border: 1px solid #F7931A; background: #F7931A; color: #1c1917; }
+    .csw-next:hover { background: #e8850d; border-color: #e8850d; }
+    .csw-edge { position: absolute; top: 50%; z-index: 4; max-width: 70%; padding: 0.5rem 0.8rem; border-radius: 0.8rem; background: #1c1917; color: #fde68a; font-size: 0.85rem; font-weight: 700; line-height: 1.25; opacity: 0; pointer-events: none; transform: translateY(-50%); transition: opacity 0.12s ease, background 0.12s ease; }
+    .csw-edge-l { left: 0.5rem; }
+    .csw-edge-r { right: 0.5rem; }
+    .csw-edge.is-on { opacity: 0.85; }
+    .csw-edge.is-ready { opacity: 1; background: #047857; color: #fff; }
+    @media (prefers-reduced-motion: reduce) {
+      .csw-on .rdr-ch, .csw-toast, .csw-edge { transition: none; }
+      .csw-on .rdr-ch.csw-in-fwd, .csw-on .rdr-ch.csw-in-back { animation: none; }
+    }
