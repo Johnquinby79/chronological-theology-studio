@@ -1109,7 +1109,7 @@
         <div class="tts-au-listen-row" id="ttsAuWelcome"></div>
         <div id="startIntro" class="mt-4 space-y-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm leading-relaxed text-emerald-950">
           <p>Welcome to Theology Timeline Studio, an interactive companion for reading and understanding the Word in chronological order. Because printed Bibles group books by type rather than by date, it is easy to lose track of how history, prophecy, poetry, and letters fit together. This studio arranges Scripture in story order across nine historical eras, so you can follow the unfolding narrative from Genesis to Revelation without losing the thread.</p>
-          <p>Inside, you will find a chronological Timeline and Reading Plan with historical backdrop, in-site Scripture reading, and audio narration; Red Threads that trace five major biblical themes from beginning to end; and a Seminar Tutor featuring Key Word Studies in Hebrew, Aramaic, and Greek, balanced tradition perspectives, practice checks, and a Scripture-grounded Study Guide AI. Choose your canon and pace below to get started.</p>
+          <p>Inside, you will find a chronological Timeline and Reading Plan with historical backdrop, in-site Scripture reading, Scripture Search, and audio narration; Red Threads that trace five major biblical themes; a Seminar Tutor featuring Key Word Studies in Hebrew, Aramaic, and Greek, balanced tradition perspectives, practice checks, and a Scripture-grounded Study Guide AI; plus References and Tools and optional Sync. Choose your canon and pace below to get started.</p>
         </div>
         <div class="tts-cta-top" id="startCanonCta">
           <a href="#canonPickStartWrap" class="tts-cta-btn" data-scroll-canon>Choose Your Canon &amp; Begin <span aria-hidden="true">↓</span></a>
@@ -1139,9 +1139,9 @@
           <ol class="mt-1.5 list-decimal space-y-1 pl-5 text-sm leading-relaxed text-amber-950/90">
             <li>Pick a pace below (1-year or 6-month), or go at your own speed.</li>
             <li>Open <strong>1. Timeline &amp; Reading Plan</strong>, choose an era, and read its backdrop before you read the Bible text.</li>
-            <li>Click the Bible Gateway link on a reading block to read it in the NLT, then mark it <strong>Reading now</strong> or <strong>Done</strong>.</li>
+            <li>Tap <strong>Read here</strong> on a reading block to read it on this page (or use the Bible Gateway NLT link underneath), then mark it <strong>Reading now</strong> or <strong>Done</strong>.</li>
             <li>Use <strong>2. Red Threads</strong> and <strong>3. Seminar Tutor</strong> to see the big themes and how different Christian traditions read each era.</li>
-            <li>Export a backup of your progress regularly (see the progress box in Tab 1).</li>
+            <li>Your progress saves in this browser. Use <strong>Sync progress</strong> in the Tab 1 progress box to keep it across devices, or export an offline backup.</li>
           </ol>
         </div>
       </div>
@@ -1189,7 +1189,7 @@
               <button id="exportDownloadBtn" type="button" class="rounded-md border border-stone-300 bg-white px-2.5 py-1 text-xs font-semibold text-stone-800 transition hover:bg-stone-100">Export progress (file)</button>
               <button id="exportCopyBtn" type="button" class="rounded-md border border-stone-300 bg-white px-2.5 py-1 text-xs font-semibold text-stone-800 transition hover:bg-stone-100">Copy progress code</button>
               <button id="importToggleBtn" type="button" class="rounded-md border border-stone-300 bg-white px-2.5 py-1 text-xs font-semibold text-stone-800 transition hover:bg-stone-100" aria-controls="importBox">Import progress</button>
-              <button id="ctsSyncBtn2" type="button" class="cts-sync-btn2 rounded-md border border-stone-300 bg-white px-2.5 py-1 text-xs font-semibold text-stone-800 transition hover:bg-stone-100" data-cts-sync aria-haspopup="dialog">Sync across devices<span class="cts-sync-dot" aria-hidden="true"></span></button>
+              <button id="ctsSyncBtn2" type="button" class="cts-sync-btn2 rounded-md border border-stone-300 bg-white px-2.5 py-1 text-xs font-semibold text-stone-800 transition hover:bg-stone-100" data-cts-sync aria-haspopup="dialog">Sync progress<span class="cts-sync-dot" aria-hidden="true"></span></button>
               <button id="resetProgressBtn" type="button" class="rounded-md border border-stone-300 bg-white px-2.5 py-1 text-xs font-medium text-stone-600 transition hover:bg-stone-100 hover:text-stone-900">Reset</button>
             </div>
             <div id="resetConfirm" class="mt-3 hidden rounded-lg border border-rose-300 bg-rose-50 p-3 text-xs text-rose-950" role="alert">
@@ -1220,7 +1220,7 @@
       <!-- Scripture Search trigger (tools/scripture_search.js) -->
       <div class="scr-bar" id="scrBar">
         <button type="button" id="scrOpenBtn" class="scr-open" data-scr-open aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search Scripture</span></button>
-        <p class="scr-bar-hint"><strong>Find any verse, chapter or word</strong> in the 66 books, the deuterocanonical books and the extra-canonical texts. It searches your canon setting (<span id="scrBarCanon">Protestant</span>) first; switch to All canons inside.<span class="scr-kbd-wrap"> Shortcut: <kbd class="scr-kbd">Ctrl</kbd> + <kbd class="scr-kbd">K</kbd></span></p>
+        <p class="scr-bar-hint"><strong>Find any verse, chapter or word</strong> in the 66 books, plus 1–2 Maccabees, Wisdom of Solomon, and 1–2 Enoch. It searches your canon setting (<span id="scrBarCanon">Protestant</span>) first; switch to All canons inside.<span class="scr-kbd-wrap"> Shortcut: <kbd class="scr-kbd">Ctrl</kbd> + <kbd class="scr-kbd">K</kbd></span></p>
       </div>
 
       <!-- Horizontal Era Timeline Rail -->
@@ -1315,7 +1315,7 @@
           <button type="button" class="sai-chip" data-q="Mashiach">Mashiach</button><button type="button" class="sai-chip" data-q="covenant">Covenant</button><button type="button" class="sai-chip" data-q="deuterocanonical">Deuterocanonical</button><button type="button" class="sai-chip" data-q="creation">Creation</button><button type="button" class="sai-chip" data-q="Red Thread">Red Threads</button>
         </div>
         <div class="sai-actions">
-          <button type="button" id="saiSearchBtn" class="sai-btn sai-btn-ghost">Search this site</button>
+          <button type="button" id="saiSearchBtn" class="sai-btn sai-btn-ghost">Find on this site</button>
           <button type="button" id="saiAskBtn" class="sai-btn sai-btn-gold">Ask the Study Guide AI</button>
         </div>
         <div id="saiInstant" class="sai-instant" aria-live="polite"></div>
@@ -1385,7 +1385,7 @@
               <li>• Check the <strong>Historical Backdrop</strong> before opening your Bible.</li>
               <li>• Read the amber <strong>What You Might Miss</strong> box for chronology and genre tips.</li>
               <li>• Use the status buttons on each reading block: <em>Not started · Reading now · Done</em>.</li>
-              <li>• Each block links to the NLT text on Bible Gateway.</li>
+              <li>• Tap <strong>Read here</strong> on a block to read it on this page; the Bible Gateway (NLT) link sits underneath it.</li>
             </ul>
           </div>
           <button type="button" data-goto-tab="timeline" class="guide-jump-btn mt-4 w-full rounded-lg border border-stone-300 bg-stone-50 px-3 py-2 text-xs font-semibold text-stone-800 transition hover:bg-stone-100">
@@ -1421,6 +1421,7 @@
             <ul class="mt-3 space-y-1.5 text-xs text-stone-600">
               <li>• Switch between <strong>Tradition Tabs</strong> to compare lenses (the traditions shown vary by era—e.g., Orthodox, Catholic, Reformed, Wesleyan, Jewish, and historical readings).</li>
               <li>• Check <strong>Key Word Studies</strong> to see Hebrew/Greek concepts smoothed over in the NLT.</li>
+              <li>• Ask the <strong>Study Guide AI</strong> a question, open <strong>Go Deeper</strong> on a reading for a guided seminar, and take each era’s <strong>Comprehension Check</strong>.</li>
               <li>• Use the <strong>Live Prompt Builder</strong> at the bottom to launch a deep-dive chat on any reading block.</li>
             </ul>
           </div>
@@ -1450,8 +1451,8 @@
           </div>
           <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4">
             <span class="flex h-7 w-7 items-center justify-center rounded-full bg-stone-900 text-xs font-bold text-amber-300">2</span>
-            <h4 class="mt-3 text-sm font-semibold text-stone-900">Read Your NLT Block</h4>
-            <p class="mt-1 text-xs leading-relaxed text-stone-600">Read the passage for narrative momentum. Keep a notebook nearby to jot down surprising details, repeated phrases, or historical questions.</p>
+            <h4 class="mt-3 text-sm font-semibold text-stone-900">Read Your Block</h4>
+            <p class="mt-1 text-xs leading-relaxed text-stone-600">Tap <strong>Read here</strong> to read the passage on this page (the Bible Gateway NLT link is an option underneath). Read for narrative momentum. Keep a notebook nearby to jot down surprising details, repeated phrases, or historical questions.</p>
           </div>
           <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4">
             <span class="flex h-7 w-7 items-center justify-center rounded-full bg-stone-900 text-xs font-bold text-amber-300">3</span>
@@ -1483,7 +1484,7 @@
         <div class="rounded-2xl border border-amber-200 bg-amber-50/60 p-5">
           <h4 class="text-sm font-semibold text-amber-950">How Tracking &amp; the Top Badge Work</h4>
           <p class="mt-1.5 text-xs leading-relaxed text-amber-950/90">
-            The amber pill at the top shows the block you marked <strong>Reading now</strong>, or otherwise your next unfinished block. Click it to jump straight to that block in Tab 1. When the page is opened directly, progress saves in your browser; inside an embedded frame such as Google Sites it is usually cleared on reload, so use <strong>Export progress</strong> and <strong>Import progress</strong> in Tab 1 to keep a backup. <span id="guideStorageText"></span> <strong>Reset</strong> asks for confirmation before clearing anything.
+            The amber pill at the top shows the block you marked <strong>Reading now</strong>, or otherwise your next unfinished block. Click it to jump straight to that block in Tab 1. When the page is opened directly, progress saves in your browser; inside an embedded frame such as Google Sites it is usually cleared on reload. To keep your progress across devices, use <strong>Sync progress</strong> in Tab 1 (a one-click email sign-in link, no password), and use <strong>Export progress</strong> and <strong>Import progress</strong> for an offline backup. <span id="guideStorageText"></span> <strong>Reset</strong> asks for confirmation before clearing anything.
           </p>
         </div>
       </div>
@@ -1510,7 +1511,7 @@
       <div id="scriptureSearchCard" tabindex="-1" class="ref-sec rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
         <p class="text-xs font-semibold uppercase tracking-wider text-amber-700">Scripture Search · Every Canon</p>
         <h3 class="font-serif-display mt-1 text-xl font-semibold text-stone-900">Search Scripture</h3>
-        <p class="mt-1 max-w-3xl text-sm text-stone-600">Look up a verse or chapter, or search words and phrases across the 66 books, the deuterocanonical books and the extra-canonical texts in this studio. Results start with your canon setting; Read here opens the text in the reader, and Timeline jumps to its reading block.</p>
+        <p class="mt-1 max-w-3xl text-sm text-stone-600">Look up a verse or chapter, or search words and phrases across the 66 books, plus 1–2 Maccabees, Wisdom of Solomon, and 1–2 Enoch in this studio. Results start with your canon setting; Read here opens the text in the reader, and Timeline jumps to its reading block.</p>
         <div id="scrEmbed" class="mt-3"></div>
       </div>
 
@@ -1530,7 +1531,7 @@
 <div id="refKings" class="ref-sec rounded-2xl border border-stone-200 bg-white p-5 shadow-sm" tabindex="-1" role="region" aria-labelledby="refKingsH">
 <p class="text-xs font-semibold uppercase tracking-wider text-amber-800">Reference · Eras 3–5</p>
 <h3 id="refKingsH" class="font-serif-display mt-1 text-xl font-semibold text-stone-900">Kings &amp; Prophets</h3>
-<p class="mt-1 max-w-3xl text-sm text-stone-600">The rulers of the united and divided kingdoms, how Scripture evaluates each reign (the “did right” / “did evil” verdicts of 1–2 Kings and 2 Chronicles), and the prophets active in their day. Open any reading on Bible Gateway (NLT).</p>
+<p class="mt-1 max-w-3xl text-sm text-stone-600">The rulers of the united and divided kingdoms, how Scripture evaluates each reign (the “did right” / “did evil” verdicts of 1–2 Kings and 2 Chronicles), and the prophets active in their day. Passage links open Bible Gateway (NLT) in a new tab.</p>
 <div class="ref-filter mt-3" role="group" aria-label="Filter the Kings &amp; Prophets chart"><button type="button" class="ref-fbtn" data-ref-kf="all" aria-pressed="true">All</button><button type="button" class="ref-fbtn" data-ref-kf="united" aria-pressed="false">United Monarchy</button><button type="button" class="ref-fbtn" data-ref-kf="israel" aria-pressed="false">Israel (North)</button><button type="button" class="ref-fbtn" data-ref-kf="judah" aria-pressed="false">Judah (South)</button><button type="button" class="ref-fbtn" data-ref-kf="exile" aria-pressed="false">Exile &amp; Return</button></div>
 <p id="refKingsStatus" class="sr-only" role="status" aria-live="polite"></p>
 <div class="ref-block" data-ref-grp="united">
@@ -1611,7 +1612,7 @@
 <div id="refMeasures" class="ref-sec rounded-2xl border border-stone-200 bg-white p-5 shadow-sm" tabindex="-1" role="region" aria-labelledby="refMeasuresH">
 <p class="text-xs font-semibold uppercase tracking-wider text-amber-800">Reference · Old &amp; New Testament</p>
 <h3 id="refMeasuresH" class="font-serif-display mt-1 text-xl font-semibold text-stone-900">Biblical Weights, Measures &amp; Money</h3>
-<p class="mt-1 max-w-3xl text-sm text-stone-600">Modern equivalents are <strong>scholarly approximations</strong>: cubits, ephahs, shekels and coins varied by region and period (for example the common and the royal cubit). Money is shown in days of a laborer’s wage, which is how the Gospels’ numbers make sense.</p>
+<p class="mt-1 max-w-3xl text-sm text-stone-600">Modern equivalents are <strong>scholarly approximations</strong>: cubits, ephahs, shekels and coins varied by region and period (for example the common and the royal cubit). Money is shown in days of a laborer’s wage, which is how the Gospels’ numbers make sense. Passage links open Bible Gateway (NLT) in a new tab.</p>
 <div class="ref-filter mt-3" role="group" aria-label="Filter Weights, Measures &amp; Money"><button type="button" class="ref-fbtn" data-ref-mf="all" aria-pressed="true">All</button><button type="button" class="ref-fbtn" data-ref-mf="length" aria-pressed="false">Length</button><button type="button" class="ref-fbtn" data-ref-mf="volume" aria-pressed="false">Volume (Dry &amp; Liquid)</button><button type="button" class="ref-fbtn" data-ref-mf="weight" aria-pressed="false">Weight</button><button type="button" class="ref-fbtn" data-ref-mf="money" aria-pressed="false">Money</button></div>
 <div class="ref-conv mt-4" role="group" aria-labelledby="refConvH"><h4 id="refConvH" class="ref-h4">Quick Converter</h4><div class="ref-conv-row"><label for="refConvQty">Quantity</label><input id="refConvQty" type="number" inputmode="decimal" min="0" step="any" value="1"></div><div class="ref-conv-row"><label for="refConvUnit">Biblical unit</label><select id="refConvUnit"><optgroup label="Length"><option value="0">Finger</option><option value="1">Handbreadth</option><option value="2">Span</option><option value="3">Cubit</option><option value="4">Royal (long) cubit</option><option value="5">Fathom</option><option value="6">Stadion (stadium)</option><option value="7">Roman mile</option><option value="8">Sabbath day’s journey</option></optgroup><optgroup label="Volume (Dry &amp; Liquid)"><option value="9">Log (liquid)</option><option value="10">Omer (dry)</option><option value="11">Hin (liquid)</option><option value="12">Seah (dry)</option><option value="13">Ephah (dry)</option><option value="14">Bath (liquid)</option><option value="15">Homer / kor (dry)</option></optgroup><optgroup label="Weight"><option value="16">Gerah</option><option value="17">Beka</option><option value="18">Shekel</option><option value="19">Mina</option><option value="20">Talent</option></optgroup><optgroup label="Money"><option value="21">Lepton (“widow’s mite”)</option><option value="22">Quadrans</option><option value="23">Assarion</option><option value="24">Drachma</option><option value="25">Denarius</option><option value="26">Didrachma (two drachmas)</option><option value="27">Stater / shekel (four drachmas)</option><option value="28">Mina (Greek)</option><option value="29">Talent</option></optgroup></select></div><output id="refConvOut" class="ref-conv-out" for="refConvQty refConvUnit" aria-live="polite"></output><p class="ref-note">Approximate: ancient standards varied by region and era. Wages assume a laborer earned about one denarius a day and worked about 300 days a year.</p></div>
 <div class="ref-block" data-ref-mcat="length"><h4 class="ref-h4">Length</h4><div class="ref-scroll a11y-scroll" tabindex="0" role="region" aria-label="Length table"><table class="ref-table ref-mt"><thead><tr><th scope="col">Unit</th><th scope="col">Approximate equivalent</th><th scope="col">Notable passages (NLT)</th></tr></thead><tbody>
@@ -1672,6 +1673,13 @@
       <li>Deuterocanonical and extra-canonical readings (for example 1 Maccabees, Wisdom of Solomon, 1–3 Enoch) are always tagged.</li>
       <li>Readers choose a canon (Protestant is the default); the setting only changes which readings are shown.</li>
     </ul>
+    <h2>Study tools</h2>
+    <ul>
+      <li>Read here: every reading block opens its text on the page itself (Berean Standard Bible for the 66 books, World English Bible for 1–2 Maccabees and Wisdom of Solomon, public-domain translations for 1–2 Enoch), with a Bible Gateway (NLT) link as an option.</li>
+      <li>Scripture Search: look up a reference or search words and phrases across the 66 books, 1–2 Maccabees, Wisdom of Solomon, and 1–2 Enoch.</li>
+      <li>Sync (optional): sign in with an email link, no password, to keep reading progress across devices. Progress otherwise saves in the browser and can be exported as a backup.</li>
+      <li>5. References &amp; Tools: Scripture Search, a glossary, maps and places, a Kings &amp; Prophets chart (Eras 3–5), and biblical weights, measures and money with a quick converter.</li>
+    </ul>
     <h2>Choose your canon</h2>
     <p>Christian traditions differ on which books belong in the Old Testament. Choose a setting to show the readings and quoted passages for that canon. The studio starts with the Protestant canon (66 books); the other settings add the books those traditions read. History in the 400-Year Context stays visible in every setting, and your saved progress is kept when you switch. 2 Enoch and 3 Enoch are not in any church’s canon, so they appear only under Show everything. The setting is a display choice and makes no judgment about any tradition.</p>
     <ul>
@@ -1701,7 +1709,7 @@
       <ul>
         <li>Genesis 1–11: Creation, Eden, Fall, Flood, Tower of Babel. <a href="https://www.biblegateway.com/passage/?search=Genesis%201-11&amp;version=NLT">Read on Bible Gateway (NLT)</a></li>
         <li>1 Enoch 1–108 [Extra-Canonical · Not in Protestant Canon]: Watchers, cosmic judgment, Son of Man (Second Temple text · not in Protestant NLT). Shown in: Ethiopian Orthodox; Show everything. <a href="https://sacred-texts.com/bib/boe/index.htm">Read 1 Enoch (R. H. Charles 1917 translation, public domain)</a></li>
-        <li>2 Enoch [Extra-Canonical · Not in Protestant Canon]: Heavenly ascent &amp; ethical wisdom (later Enochic tradition · not in Protestant NLT · not on Bible Gateway—use a published translation). Shown in: Show everything.</li>
+        <li>2 Enoch [Extra-Canonical · Not in Protestant Canon]: Heavenly ascent &amp; ethical wisdom (later Enochic tradition · not in Protestant NLT · not on Bible Gateway—tap Read here for the public-domain Morfill &amp; Charles, 1896 translation). Shown in: Show everything.</li>
         <li>Job 1–42: Wisdom debate on innocent suffering &amp; divine sovereignty (set in the patriarchal era; date of writing debated). <a href="https://www.biblegateway.com/passage/?search=Job%201-42&amp;version=NLT">Read on Bible Gateway (NLT)</a></li>
         <li>Genesis 12–50: Abraham, Isaac, Jacob, and Joseph in Egypt. <a href="https://www.biblegateway.com/passage/?search=Genesis%2012-50&amp;version=NLT">Read on Bible Gateway (NLT)</a></li>
       </ul>
@@ -1943,7 +1951,7 @@
         blocks: [
           { id: "e1-1", ref: "Genesis 1–11", ch: 11, q: "Genesis 1-11", note: "Creation, Eden, Fall, Flood, Tower of Babel" },
           { id: "e1-2", ref: "1 Enoch 1–108", canon: "extra-canonical", ch: 108, extUrl: "https://sacred-texts.com/bib/boe/index.htm", extLabel: "Read 1 Enoch (R. H. Charles 1917 translation, public domain)", note: "Watchers, cosmic judgment, Son of Man (Second Temple text · not in Protestant NLT)" },
-          { id: "e1-3", ref: "2 Enoch", canon: "extra-canonical", ch: 73, note: "Heavenly ascent & ethical wisdom (later Enochic tradition · not in Protestant NLT · not on Bible Gateway—use a published translation)" },
+          { id: "e1-3", ref: "2 Enoch", canon: "extra-canonical", ch: 73, note: "Heavenly ascent & ethical wisdom (later Enochic tradition · not in Protestant NLT · not on Bible Gateway—tap Read here for the public-domain Morfill & Charles, 1896 translation)" },
           { id: "e1-4", ref: "Job 1–42", ch: 42, q: "Job 1-42", note: "Wisdom debate on innocent suffering & divine sovereignty (set in the patriarchal era; date of writing debated)" },
           { id: "e1-5", ref: "Genesis 12–50", ch: 39, q: "Genesis 12-50", note: "Abraham, Isaac, Jacob, and Joseph in Egypt" }
         ]
@@ -2986,7 +2994,7 @@
           <div class="mt-5 rounded-xl border border-stone-200 bg-white p-4">
             <h4 class="text-xs font-semibold uppercase tracking-wider text-stone-700">Side-by-Side Gospel Harmony (Selected Events)</h4>
             <p class="mt-1 text-xs leading-relaxed text-stone-600">The order below follows a common harmony; the Gospels sometimes arrange events thematically, so harmonies differ in places. A dash means that Gospel does not record the event. Links open the NLT on Bible Gateway.</p>
-            <div class="mt-3 overflow-x-auto a11y-scroll" tabindex="0" role="region" aria-label="Gospel harmony table">
+            <div class="relative mt-3 overflow-x-auto a11y-scroll" tabindex="0" role="region" aria-label="Gospel harmony table">
               <table class="w-full min-w-[560px] text-left text-xs text-stone-700">
                 <caption class="sr-only">Gospel harmony: where each event appears in Matthew, Mark, Luke and John</caption>
                 <thead><tr class="text-stone-900"><th scope="col" class="px-2 py-1.5">Event</th><th scope="col" class="px-2 py-1.5">Matthew</th><th scope="col" class="px-2 py-1.5">Mark</th><th scope="col" class="px-2 py-1.5">Luke</th><th scope="col" class="px-2 py-1.5">John</th></tr></thead>
@@ -3483,7 +3491,7 @@
     // Cache-busting (2026-12-11, John [pt182u]): AU_VER is the first 8 hex chars of the SHA-256 of this build's audio/manifest.json,
     // baked in by tools/build_preview.py, so a changed manifest (and the MP3s it describes) is fetched under a new ?v= URL.
     // Only same-site studio files are versioned; external URLs (human BSB audio on openbible.com) are left unchanged.
-    const AU_VER = '1c970a1f';
+    const AU_VER = 'c187394a';
     const auUrl = (p) => (AU_VER && !/^https?:/i.test(p) ? `${p}?v=${AU_VER}` : p);
     function auPrefs() { try { const p = JSON.parse(localStorage.getItem(AU_KEY) || '{}'); return { voice: p.voice === 'emma' ? 'emma' : 'brian', speed: AU_SPEEDS.includes(p.speed) ? p.speed : 1, narrator: BSB_NARRATORS.some((n) => n.id === p.narrator) ? p.narrator : BSB_NARRATORS[0].id }; } catch (e) { return { voice: 'brian', speed: 1, narrator: BSB_NARRATORS[0].id }; } }
     function auSave(patch) { const p = Object.assign(auPrefs(), patch); try { localStorage.setItem(AU_KEY, JSON.stringify(p)); } catch (e) {} return p; }
@@ -4870,7 +4878,7 @@
  },
  "e1-3": {
   "ref": "2 Enoch",
-  "notice": "2 Enoch is extra-canonical: it is not in the Protestant or Catholic Bible. This sample does not summarize its contents, because we could not check them against an openly licensed text. Read a published translation, and use the canonical anchors below.",
+  "notice": "2 Enoch is extra-canonical: it is not in the Protestant or Catholic Bible. Go Deeper does not summarize its contents. To read the text itself, tap Read here on its Timeline card (the public-domain Morfill & Charles, 1896 translation), and use the canonical anchors below.",
   "levels": {
    "observe": {
     "items": [
@@ -21832,7 +21840,7 @@
       if (!q) { inst.kind = ''; inst.res = null; inst.out.innerHTML = scrIntroHtml(inst); inst.status.textContent = ''; return; }
       const ref = scrParseRef(q);
       try {
-        if (ref && ref.missing) { inst.kind = 'ref'; scrMsg(inst, '<strong>' + scrEsc(ref.missing) + '</strong> is not in the Studio’s built-in Scripture text yet. The texts here are the 66 books, 1–2 Maccabees, Wisdom of Solomon, and 1–2 Enoch. You can still follow its reading cards and Bible Gateway links on the Timeline.', scrEsc(ref.missing) + ' is not available in the built-in text.'); return; }
+        if (ref && ref.missing) { inst.kind = 'ref'; scrMsg(inst, '<strong>' + scrEsc(ref.missing) + '</strong> isn’t in the built-in text yet. The texts here are the 66 books, 1–2 Maccabees, Wisdom of Solomon, and 1–2 Enoch.' + (ref.missing === '3 Enoch' ? ' Its reading card is in Era 7 on the Timeline (shown in the Show everything canon setting), but the text itself is not built in.' : ''), scrEsc(ref.missing) + ' is not available in the built-in text.'); return; }
         if (ref && ref.slug && !ref.bookOnly) {
           inst.kind = 'ref'; inst.status.textContent = 'Loading Scripture index...'; inst.out.innerHTML = '<p class="scr-loading">Loading Scripture index...</p>';
           const pr = await scrLoad(READER_INDEX[ref.slug][0]); if (seq !== inst.seq) return;
