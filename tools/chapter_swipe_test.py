@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Chapter swipe test (STAGING, CHAPTER_SWIPE_LIVE = False). Usage: python3 tools/chapter_swipe_test.py <staging page URL, e.g. https://theologytimeline.com/preview/> [screenshot_dir] [--shots]
+# Chapter swipe test (live and staging since the live release; was STAGING only while CHAPTER_SWIPE_LIVE = False). Usage: python3 tools/chapter_swipe_test.py <page URL, e.g. https://theologytimeline.com/preview/ or https://theologytimeline.com/> [screenshot_dir] [--shots]
 # John [t239u]-[t243u]: every reading block with more than one chapter/psalm shows ONE chapter/psalm per screen in the reader. Swipe left (>= 60 px, > 1.5 x the vertical drag) /
 # "Complete & Next" / Right arrow = check it and advance (across passages; the last chapter of the last passage makes the block Done); swipe right / Previous / Left arrow = step back
 # and uncheck it (a Done block goes back to Reading now); the pills only jump. Covered here: Era 1 Genesis 1-11 and Job, Era 3 2 Samuel 16-18 + Psalms 5, 25, 41, 69, the Bridge
@@ -14,6 +14,7 @@ SHOTS = next((a for a in sys.argv[1:] if a.startswith('/')), '/workspace')
 TAKE = '--shots' in sys.argv
 AXE = os.environ.get('AXE_PATH', '/tmp/a11y-audit/node_modules/axe-core/axe.min.js')
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CSW_LIVE = re.search(r'^CHAPTER_SWIPE_LIVE = True', open(os.path.join(REPO, 'tools', 'build_preview.py'), encoding='utf-8').read(), re.M) is not None  # live release: live is expected to carry the chapter swipe
 RES = []; ERRS = []
 def rec(name, ok, detail=''):
     RES.append((name, bool(ok)))
@@ -367,9 +368,16 @@ async def main():
         if root.startswith('http://127.0.0.1') or root.startswith('http://localhost'):
             st = subprocess.run(['git', 'diff', '--stat', '--', 'index.html'], cwd=REPO, capture_output=True, text=True).stdout.strip()
             st2 = subprocess.run(['git', 'status', '--porcelain', '--', 'index.html'], cwd=REPO, capture_output=True, text=True).stdout.strip()
-            rec('local: live index.html has zero diff (git diff empty, git status clean)', st == '' and st2 == '', st + st2)
+            if CSW_LIVE:  # live release: the committed live page carries the chapter swipe
+                lv = subprocess.run(['git', 'show', 'HEAD:index.html'], cwd=REPO, capture_output=True, text=True).stdout
+                rec('local: live index.html carries the chapter swipe and a --live rebuild is identical to it', 'chapterSwipe' in lv and open(os.path.join(REPO, 'index.html'), encoding='utf-8').read() == lv and st == '', st + st2)
+            else:
+                rec('local: live index.html has zero diff (git diff empty, git status clean)', st == '' and st2 == '', st + st2)
         r = await ctx.request.get(root + '/'); body = await r.text()
-        rec('live root page %s/ serves HTTP 200 without chapter swipe (no chapterSwipe, no csw- styles)' % root, r.status == 200 and 'chapterSwipe' not in body and 'csw-' not in body and 'chapter_swipe' not in body, r.status)
+        if CSW_LIVE:
+            rec('live root page %s/ serves HTTP 200 with chapter swipe and no prototype leftovers' % root, r.status == 200 and 'chapterSwipe' in body and 'out.chDone = cd' in body and 'chapterCheckProto' not in body and 'data-ccp-go' not in body and 'Compare chapter checks' not in body and 'Prototype A' not in body, r.status)
+        else:
+            rec('live root page %s/ serves HTTP 200 without chapter swipe (no chapterSwipe, no csw- styles)' % root, r.status == 200 and 'chapterSwipe' not in body and 'csw-' not in body and 'chapter_swipe' not in body, r.status)
         r2 = await ctx.request.get(URL.split('#')[0]); pb = await r2.text()
         rec('staging page has chapter swipe, the Sync chDone merge and no prototype leftovers', r2.status == 200 and 'chapterSwipe' in pb and 'out.chDone = cd' in pb and 'chapterCheckProto' not in pb and 'data-ccp-go' not in pb and 'Compare chapter checks' not in pb and 'Prototype A' not in pb, r2.status)
         await ctx.close(); await b.close()

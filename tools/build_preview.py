@@ -167,7 +167,7 @@ FUNNEL_STREAMLINE = (FUNNEL_STREAMLINE_LIVE or not LIVE) and not os.environ.get(
 # (also in the progress export/import and the Sync merge).
 # CHAPTER_SWIPE_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
 # TTS_NO_CHAPTER_SWIPE=1: staging without it (tools/seo_geo_test.py compares staging against live).
-CHAPTER_SWIPE_LIVE = False
+CHAPTER_SWIPE_LIVE = True  # live release 2026-12-13, John approved [t245u]
 CHAPTER_SWIPE = (CHAPTER_SWIPE_LIVE or not LIVE) and not os.environ.get('TTS_NO_CHAPTER_SWIPE') and not os.environ.get('TTS_NO_READER')
 # ---- search engines (SEO): title, description, canonical, social cards, structured data, verification placeholder
 # Added here, in the build, so every rebuild of preview/index.html and index.html keeps them. archive/v2-index.html stays read only.
