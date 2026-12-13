@@ -723,6 +723,14 @@ if (SEARCH_LIVE or not LIVE) and not os.environ.get('TTS_NO_SEARCH') and not os.
     rep('  </style>\n  <script>function ttsMotion()', SRC('scripture_search.css') + '  </style>\n  <script>function ttsMotion()')
     _END2 = '  </' + 'script>\n</body>'
     rep(_END2, SRC('scripture_search.js') + _END2)
+# ---- Progress Card helper text now that Sync is live (2026-12-12, John [pt233u]-[pt234u]): "No backup yet this session." is dropped.
+# Signed out: "Progress saves automatically in this browser. Use Sync progress to keep it across devices, or export an offline backup anytime."
+# Signed in (window.CTS_SYNC_SIGNED_IN, set by tools/sync.js): "Progress saves automatically and syncs across your devices."
+# After Export / Copy code, " Last backup: <time>." is still appended. The storage-blocked / embedded-frame warnings keep their wording.
+rep("      const last = state.lastExport ? ` Last backup: ${new Date(state.lastExport).toLocaleString()}.` : ' No backup yet this session.';",
+    "      const last = state.lastExport ? ` Last backup: ${new Date(state.lastExport).toLocaleString()}.` : '';\n      const synced = window.CTS_SYNC_SIGNED_IN === true;")
+rep('        el.innerHTML = `Progress saves automatically in this browser. Export a backup to move it to another device or browser.${last}`;',
+    '        el.innerHTML = synced\n          ? `Progress saves automatically and syncs across your devices.${last}`\n          : `Progress saves automatically in this browser. Use <strong>Sync progress</strong> to keep it across devices, or export an offline backup anytime.${last}`;')
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))

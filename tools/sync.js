@@ -250,6 +250,11 @@
       }
       function render() {
         var on = !!user;
+        // Progress Card helper text follows the sign-in state (John [pt233u]-[pt234u]).
+        if (window.CTS_SYNC_SIGNED_IN !== on) {
+          window.CTS_SYNC_SIGNED_IN = on;
+          try { if (typeof renderStorageNotice === 'function') renderStorageNotice(); } catch (e) { /* optional */ }
+        }
         document.querySelectorAll('[data-cts-sync]').forEach(function (b) {
           b.classList.toggle('is-on', on);
           if (b.id === 'ctsSyncBtn2') {
