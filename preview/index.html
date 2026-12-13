@@ -20465,7 +20465,8 @@
     }
     function renderStorageNotice() {
       const el = document.getElementById('storageNotice');
-      const last = state.lastExport ? ` Last backup: ${new Date(state.lastExport).toLocaleString()}.` : ' No backup yet this session.';
+      const last = state.lastExport ? ` Last backup: ${new Date(state.lastExport).toLocaleString()}.` : '';
+      const synced = window.CTS_SYNC_SIGNED_IN === true;
       if (!STORAGE.ok) {
         el.className = 'mt-3 rounded-lg border border-rose-300 bg-rose-50 p-3 text-xs leading-relaxed text-rose-950';
         el.innerHTML = `<strong>Your progress can’t be saved automatically here.</strong> This browser is blocking storage for this page, so progress lasts only until you reload or close it. Use <strong>Export progress</strong> before you leave and <strong>Import progress</strong> when you return.${last}`;
@@ -20474,7 +20475,9 @@
         el.innerHTML = `<strong>Back up your progress.</strong> This page is running inside an embedded frame (such as Google Sites), where saved progress is usually cleared when the page reloads. Use <strong>Export progress</strong> before you leave and <strong>Import progress</strong> when you return.${last}`;
       } else {
         el.className = 'mt-3 rounded-lg border border-stone-200 bg-white p-3 text-xs leading-relaxed text-stone-600';
-        el.innerHTML = `Progress saves automatically in this browser. Export a backup to move it to another device or browser.${last}`;
+        el.innerHTML = synced
+          ? `Progress saves automatically and syncs across your devices.${last}`
+          : `Progress saves automatically in this browser. Use <strong>Sync progress</strong> to keep it across devices, or export an offline backup anytime.${last}`;
       }
       const guide = document.getElementById('guideStorageText');
       if (guide) {
@@ -21361,6 +21364,11 @@
       }
       function render() {
         var on = !!user;
+        // Progress Card helper text follows the sign-in state (John [pt233u]-[pt234u]).
+        if (window.CTS_SYNC_SIGNED_IN !== on) {
+          window.CTS_SYNC_SIGNED_IN = on;
+          try { if (typeof renderStorageNotice === 'function') renderStorageNotice(); } catch (e) { /* optional */ }
+        }
         document.querySelectorAll('[data-cts-sync]').forEach(function (b) {
           b.classList.toggle('is-on', on);
           if (b.id === 'ctsSyncBtn2') {
