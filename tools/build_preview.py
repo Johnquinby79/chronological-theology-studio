@@ -154,6 +154,13 @@ rep('  </style>\n</head>', CSS + '  </style>\n</head>')
 # TTS_NO_AUDIT_POLISH=1: staging without it (tools/seo_geo_test.py compares staging against live).
 AUDIT_POLISH_LIVE = False
 AUDIT_POLISH = (AUDIT_POLISH_LIVE or not LIVE) and not os.environ.get('TTS_NO_AUDIT_POLISH')
+# ---- Study-funnel streamlining (2026-12-12/13, John [t235u]-[t237u], "Yes" to recommendations #1-#4): tools/funnel_streamline.py (+ .css, .js).
+# Tab 1: compact Progress Bar card (Sync progress pill + one "Backup / Reset" menu), a one-line Scripture search bar and an "Up Next" card;
+# Start Here: hero launchpad with the secondary orientation in closed drawers; Tab 5: the five jump pills become sub-tabs (one tool at a time).
+# FUNNEL_STREAMLINE_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
+# TTS_NO_FUNNEL=1: staging without it (the older tests and tools/seo_geo_test.py compare against that page).
+FUNNEL_STREAMLINE_LIVE = False
+FUNNEL_STREAMLINE = (FUNNEL_STREAMLINE_LIVE or not LIVE) and not os.environ.get('TTS_NO_FUNNEL')
 # ---- search engines (SEO): title, description, canonical, social cards, structured data, verification placeholder
 # Added here, in the build, so every rebuild of preview/index.html and index.html keeps them. archive/v2-index.html stays read only.
 SITE_URL = 'https://theologytimeline.com/'
@@ -744,6 +751,8 @@ rep('        el.innerHTML = `Progress saves automatically in this browser. Expor
     '        el.innerHTML = synced\n          ? `Progress saves automatically and syncs across your devices.${last}`\n          : `Progress saves automatically in this browser. Use <strong>Sync progress</strong> to keep it across devices, or export an offline backup anytime.${last}`;')
 if AUDIT_POLISH:
     import audit_polish; audit_polish.apply_post(rep)
+if FUNNEL_STREAMLINE:  # last: it rearranges markup that every step above has finished with
+    import funnel_streamline; s = funnel_streamline.apply(s)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))

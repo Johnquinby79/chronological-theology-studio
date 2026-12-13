@@ -1,0 +1,105 @@
+    /* Study-funnel streamlining (tools/funnel_streamline.css; staging only until FUNNEL_STREAMLINE_LIVE = True): compact Tab 1 top, Up Next card, Start Here launchpad, Tab 5 sub-tabs */
+    [hidden].fn-t5-grid, #view-glossary [role="tabpanel"][hidden] { display: none !important; }
+    .fn-drawer > summary, .fn-menu > summary { list-style: none; }
+    .fn-drawer > summary::-webkit-details-marker, .fn-menu > summary::-webkit-details-marker { display: none; }
+    /* ---- Tab 1: compact top ---- */
+    .fn-top { display: grid; gap: 0.75rem; padding: 0.9rem 1rem; border: 1px solid #e7e5e4; border-radius: 1rem; background: #fff; box-shadow: 0 1px 2px rgba(28,25,23,.05); min-width: 0; }
+    .fn-top > * { min-width: 0; }
+    @media (min-width: 768px) { .fn-top { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 1.25rem; padding: 1rem 1.25rem; } }
+    .fn-top-head h2 { font-size: 1.15rem; line-height: 1.3; margin-top: 0.15rem; }
+    .fn-top-head p.mt-1 { margin-top: 0.3rem; font-size: 0.8125rem; line-height: 1.45; }
+    @media (min-width: 768px) { .fn-top-head h2 { font-size: 1.4rem; } }
+    @media (max-width: 639px) { .fn-top-head p.mt-1 { display: none; } .fn-top { padding: 0.7rem 0.8rem; gap: 0.55rem; } .fn-top-head h2 { font-size: 1.02rem; } .fn-progress #storageNotice.bg-white { font-size: 0.72rem; } }
+    #view-timeline > #fnTop, #view-timeline > #scrBar, #view-timeline > #fnUpNext { margin-top: 0.7rem; }
+    #view-timeline > #fnTop { margin-top: 0; }
+    .fn-progress { padding: 0.65rem 0.8rem; border: 1px solid #e7e5e4; border-radius: 0.75rem; background: #fafaf9; }
+    .fn-prog-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.75rem; font-weight: 500; color: #44403c; }
+    .fn-prog-stats { font-weight: 700; color: #1c1917; }
+    .fn-prog-track { margin-top: 0.4rem; height: 0.55rem; width: 100%; overflow: hidden; border-radius: 9999px; background: #e7e5e4; }
+    .fn-prog-fill { height: 100%; border-radius: 9999px; background: #d97706; transition: width 0.3s; }
+    .fn-tip { display: none; margin: 0.45rem 0 0; font-size: 0.72rem; color: #57534e; }
+    @media (min-width: 768px) { .fn-tip { display: block; } }
+    .fn-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.6rem; }
+    .fn-menu { position: relative; }
+    .fn-menu-btn { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 34px; padding: 0.35rem 0.9rem; border: 1px solid #78716c; border-radius: 9999px; background: #fff; color: #1c1917; font-size: 0.8rem; font-weight: 600; line-height: 1; cursor: pointer; white-space: nowrap; }
+    .fn-menu-btn:hover { background: #f5f5f4; }
+    .fn-menu-btn:focus-visible, .fn-menu-item:focus-visible, .fn-un-primary:focus-visible, .fn-drawer > summary:focus-visible, .fn-un-link:focus-visible, .fn-scr-btn:focus-visible, .fn-subtab:focus-visible { outline: 3px solid #1c1917; outline-offset: 2px; }
+    .fn-menu-panel { position: absolute; z-index: 40; top: calc(100% + 0.35rem); left: 0; width: max-content; min-width: 13.5rem; max-width: calc(100vw - 2rem); display: grid; padding: 0.3rem; border: 1px solid #d6d3d1; border-radius: 0.75rem; background: #fff; box-shadow: 0 10px 28px rgba(28,25,23,.18); }
+    .fn-menu-item { display: block; width: 100%; min-height: 40px; padding: 0.5rem 0.75rem; border: 0; border-radius: 0.5rem; background: transparent; color: #1c1917; font: inherit; font-size: 0.85rem; font-weight: 600; text-align: left; cursor: pointer; }
+    .fn-menu-item:hover { background: #f5f5f4; }
+    .fn-menu-reset { color: #9f1239; border-top: 1px solid #e7e5e4; border-radius: 0 0 0.5rem 0.5rem; margin-top: 0.2rem; }
+    .fn-progress #storageNotice.bg-white { margin-top: 0.5rem; padding: 0; border: 0; background: transparent; font-size: 0.75rem; line-height: 1.45; color: #44403c; }
+    /* ---- Tab 1: one-line Scripture search bar ---- */
+    .scr-bar.fn-scr { display: block; padding: 0; border: 0; background: transparent; box-shadow: none; }
+    .fn-scr-btn { display: flex; align-items: center; gap: 0.6rem; width: 100%; min-height: 46px; padding: 0.55rem 0.9rem; border: 1px solid #c26a08; border-radius: 0.75rem; background: #fffbeb; color: #1c1917; font: inherit; font-size: 0.875rem; text-align: left; cursor: text; box-shadow: 0 1px 2px rgba(28,25,23,.05); }
+    .fn-scr-btn:hover { background: #fef3c7; }
+    .fn-scr-btn svg { width: 1.1rem; height: 1.1rem; flex: none; color: #92400e; }
+    .fn-scr-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #44403c; }
+    .fn-scr-main { font-weight: 700; color: #1c1917; }
+    .fn-scr-kbd { flex: none; display: none; font-size: 0.75rem; color: #44403c; }
+    @media (min-width: 640px) { .fn-scr-kbd { display: inline-flex; gap: 0.2rem; } }
+    /* ---- Tab 1: Up Next ---- */
+    .fn-upnext { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.7rem 0.9rem; border: 1px solid #fcd34d; border-left: 4px solid #F7931A; border-radius: 0.9rem; background: #fffbeb; min-width: 0; }
+    .fn-upnext[hidden] { display: none; }
+    .fn-un-main { flex: 1 1 14rem; min-width: 0; }
+    .fn-un-kicker { margin: 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #92400e; }
+    .fn-un-title { margin: 0.1rem 0 0; font-size: 0.95rem; font-weight: 600; line-height: 1.35; color: #1c1917; overflow-wrap: anywhere; }
+    .fn-un-note { margin: 0.1rem 0 0; font-size: 0.78rem; line-height: 1.4; color: #44403c; }
+    @media (max-width: 639px) { .fn-un-note { display: none; } }
+    .fn-un-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; }
+    .fn-upnext .fn-un-primary { display: inline-flex; align-items: center; justify-content: center; width: auto; min-height: 42px; padding: 0.45rem 1.1rem; margin: 0; border: 1px solid #c26a08; border-radius: 0.65rem; background: #F7931A; color: #1c1917; font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    .fn-upnext .fn-un-primary:hover { background: #e8850f; }
+    .fn-un-link { padding: 0.3rem 0; border: 0; background: none; color: #92400e; font: inherit; font-size: 0.8125rem; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .fn-un-link:hover { color: #1c1917; }
+    @media (max-width: 479px) { .fn-un-actions { width: 100%; } .fn-upnext .fn-un-primary { flex: 1 1 auto; } }
+    /* ---- Start Here: hero launchpad + drawers ---- */
+    .fn-hero { padding: 1.1rem 1.1rem 1.2rem; }
+    @media (min-width: 640px) { .fn-hero { padding: 1.5rem; } }
+    .fn-hero h2 { max-width: 40rem; }
+    @media (max-width: 639px) { .fn-hero h2 { font-size: 1.45rem; line-height: 1.2; } .fn-lede { font-size: 0.9rem; } }
+    .fn-lede { max-width: 40rem; margin: 0.4rem 0 0; font-size: 0.95rem; line-height: 1.55; color: #44403c; }
+    .fn-hero #canonPickStartWrap { max-width: 40rem; padding: 0.7rem 0.9rem 0.8rem 1rem; }
+    .fn-hero #canonPickStartWrap .canon-label { font-size: 0.9rem; margin: 0; }
+    .fn-hero #canonPickStartWrap .mt-2 { margin-top: 0.3rem; }
+    .fn-hero .canon-status { margin-top: 0.35rem; font-size: 0.75rem; line-height: 1.45; }
+    .fn-mini { margin-top: 0.4rem; }
+    .fn-mini > summary { display: inline-block; cursor: pointer; font-size: 0.78rem; font-weight: 600; color: #3730a3; text-decoration: underline; text-underline-offset: 2px; }
+    .fn-mini > p { margin: 0.3rem 0 0; font-size: 0.8rem; line-height: 1.5; color: #292524; }
+    .fn-hero .canon-begin { max-width: 40rem; }
+    .fn-hero .canon-begin-cue { margin: 0; font-size: 0.8125rem; color: #44403c; }
+    .fn-hero .canon-begin .tts-cta-btn { margin-top: 0.5rem; }
+    .fn-hero .cts-sync-start { margin: 0.45rem 0 0; }
+    .fn-drawers { display: grid; gap: 0.6rem; }
+    .fn-drawer { border: 1px solid #e7e5e4; border-radius: 0.9rem; background: #fff; box-shadow: 0 1px 2px rgba(28,25,23,.04); min-width: 0; }
+    .fn-drawer > summary { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 48px; padding: 0.6rem 1rem; cursor: pointer; border-radius: 0.9rem; }
+    .fn-drawer > summary::after { content: '+'; flex: none; width: 1.5rem; height: 1.5rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; background: #f5f5f4; color: #1c1917; font-size: 1.1rem; font-weight: 700; line-height: 1; }
+    .fn-drawer[open] > summary::after { content: '\2212'; }
+    .fn-drawer > summary:hover { background: #fafaf9; }
+    .fn-drawer-t { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 1rem; font-weight: 600; color: #1c1917; line-height: 1.35; }
+    .fn-drawer-body { padding: 0 1rem 1rem; }
+    .fn-drawer > .fn-drawer-body.rounded-xl { margin: 0 1rem 1rem; padding: 0.8rem 1rem; }
+    .fn-drawer > .fn-drawer-body.rounded-xl ol { margin: 0; }
+    #fnDrawerPacing .fn-drawer-body > p:first-child { margin-top: 0; }
+    /* ---- Tab 5: sub-tabs ---- */
+    .fn-subtabs { gap: 0.4rem; }
+    .fn-subtab[aria-selected="true"] { background: #1c1917; border-color: #1c1917; color: #fff; }
+    .fn-subtab[aria-selected="true"]:hover { background: #292524; }
+    @media (max-width: 639px) { .fn-subtabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.25rem; margin-right: -0.25rem; } .fn-subtab { flex: none; } }
+    #view-glossary .fn-t5-grid { display: block; }
+    #view-glossary .fn-t5-grid > * { grid-column: auto; }
+    .fn-t5-ask .fn-drawer-body { padding-top: 0.1rem; }
+    @media (max-width: 639px) {
+      .fn-menu-panel { left: auto; right: 0; }
+      .fn-top-head > p:first-child { display: none; }
+      .fn-top { gap: 0.45rem; padding: 0.6rem 0.75rem; }
+      .fn-progress { padding: 0.55rem 0.7rem; }
+      .fn-actions { margin-top: 0.45rem; }
+      .fn-progress #storageNotice.bg-white { margin-top: 0.4rem; font-size: 0.7rem; line-height: 1.35; }
+      .fn-hero { padding: 0.9rem 0.95rem 1rem; }
+      .fn-hero h2 { font-size: 1.3rem; }
+      .fn-lede { font-size: 0.85rem; margin-top: 0.3rem; line-height: 1.45; }
+      .fn-hero .tts-au-listen-row { margin-top: 0.4rem; }
+      .fn-hero #canonPickStartWrap { margin-top: 0.6rem; padding: 0.55rem 0.8rem 0.6rem 0.9rem; }
+      .fn-hero .canon-begin { margin-top: 0.55rem; }
+      .fn-hero .canon-begin .tts-cta-btn { margin-top: 0.4rem; }
+    }
