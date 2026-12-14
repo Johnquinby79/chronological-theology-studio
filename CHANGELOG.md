@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 2:39 PM CST: LIVE RELEASE: Brian’s warmer, deeper mix, part 5 of 6: welcome, words-1, words-2
+- **Change (John [pt374u] “go ahead and publish”):** `audio/welcome-brian.mp3`, `audio/words-1-brian.mp3`, `audio/words-2-brian.mp3` copied byte for byte from `preview/audio/` (the re-mixed Brian narration staged by the audio work).
+- **Files / commits:** `audio/welcome-brian.mp3`, `audio/words-1-brian.mp3`, `audio/words-2-brian.mp3`, `CHANGELOG.md`.
+- `scripture/*.json` untouched.
+
 ### 2:39 PM CST: LIVE RELEASE: Brian’s warmer, deeper mix, part 4 of 6: lenses, reference, threads
 - **Change (John [pt374u] “go ahead and publish”):** `audio/lenses-brian.mp3`, `audio/reference-brian.mp3`, `audio/threads-brian.mp3` copied byte for byte from `preview/audio/` (the re-mixed Brian narration staged by the audio work).
 - **Files / commits:** `audio/lenses-brian.mp3`, `audio/reference-brian.mp3`, `audio/threads-brian.mp3`, `CHANGELOG.md`.
