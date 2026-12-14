@@ -123,10 +123,10 @@ async def main():
             pq = await ctx.new_page(); eq = []
             pq.on('console', lambda m: eq.append(m.text) if m.type == 'error' else None); pq.on('pageerror', lambda e: eq.append(str(e)))
             await pq.goto(PAGE + q, wait_until='networkidle'); await pq.wait_for_timeout(500)
-            v = await pq.evaluate('''() => { const b = document.getElementById('ccQrFull'); const i = b && b.querySelector('img'); const r = i ? i.getBoundingClientRect() : null;
+            v = await pq.evaluate('''() => { const b = document.getElementById('ccQrFull'); const i = b && b.querySelector('.qf-qr'); const r = i ? i.getBoundingClientRect() : null;
               return { shown: !!b && !b.hidden, w: r && Math.round(r.width), h: r && Math.round(r.height), text: b && b.innerText.includes("Scan to open John"), close: !!b && !!b.querySelector('[data-qf-close]'),
-                bg: b && getComputedStyle(b).backgroundColor, sw: document.documentElement.scrollWidth, iw: innerWidth }; }''')
-            rec('QR mode ' + q + ': full-screen big QR shows immediately, white background, text and close button', v['shown'] and v['w'] >= 330 and v['w'] == v['h'] and v['text'] and v['close'] and v['bg'] == 'rgb(255, 255, 255)', v)
+                bg: b && getComputedStyle(b).backgroundColor, brand: !!b && ['MEET THE CREATOR', 'John Quinby', 'Creator of Theology Timeline Studio', 'theologytimeline.com'].every(s => b.innerText.toUpperCase().includes(s.toUpperCase())) && !!b.querySelector('.qf-photo') && b.querySelector('.qf-panel').getBoundingClientRect().width >= 0.7 * innerWidth, sw: document.documentElement.scrollWidth, iw: innerWidth }; }''')
+            rec('QR mode ' + q + ': full-screen big QR shows immediately, charcoal branded background, text and close button', v['shown'] and v['w'] >= 0.7 * 390 and v['w'] == v['h'] and v['text'] and v['close'] and v['bg'] == 'rgb(74, 74, 74)' and v['brand'], v)
             rec('QR mode ' + q + ': no sideways scroll at 390px', v['sw'] <= v['iw'], v)
             if q == '?qr=1':
                 if SHOTS: await pq.screenshot(path=os.path.join(SHOTS, 'creator_share_qrmode.png'))
@@ -167,6 +167,26 @@ async def main():
         # main site: no manifest of its own, and its apple-touch-icon is the site icon (untouched)
         main_html = get(BASE)[1].decode('utf-8')
         rec('main site: no web app manifest link and apple-touch-icon unchanged', 'rel="manifest"' not in main_html and 'creator/manifest' not in main_html)
+        # branded QR card fits one screen at 390x844, 360x740 and 430x932; story PNG
+        for w, h in ((390, 844), (360, 740), (430, 932)):
+            cx = await b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=2, is_mobile=True, has_touch=True)
+            px = await cx.new_page(); ex = []
+            px.on('console', lambda m: ex.append(m.text) if m.type == 'error' else None); px.on('pageerror', lambda e: ex.append(str(e)))
+            await px.goto(PAGE + '?qr=1', wait_until='networkidle'); await px.wait_for_timeout(500)
+            f = await px.evaluate('''() => { const b = document.getElementById('ccQrFull'); const ks = [...b.children].filter(e => !e.classList.contains('qf-close')).map(e => e.getBoundingClientRect());
+              const q = b.querySelector('.qf-qr').getBoundingClientRect(); return { shown: !b.hidden, inside: ks.every(r => r.top >= -0.5 && r.bottom <= innerHeight + 0.5 && r.left >= -0.5 && r.right <= innerWidth + 0.5), qrW: Math.round(q.width), sw: document.documentElement.scrollWidth, iw: innerWidth }; }''')
+            await px.mouse.wheel(0, 500); await px.wait_for_timeout(200)
+            sy = await px.evaluate('() => scrollY')
+            rec(f'branded QR card fits one {w}x{h} screen, no scrolling, QR at least 70% of the width', f['shown'] and f['inside'] and sy == 0 and f['qrW'] >= 0.7 * w and f['sw'] <= f['iw'] and not ex, (f, sy, ex))
+            if SHOTS and (w, h) == (390, 844): await px.screenshot(path=os.path.join(SHOTS, 'creator_share_qrmode_branded.png'))
+            await cx.close()
+        st, body, ct = get(PAGE + 'johns-card-qr-1080x1920.png'); im = Image.open(io.BytesIO(body))
+        rec('story card PNG returns 200 PNG at 1080x1920', st == 200 and im.format == 'PNG' and im.size == (1080, 1920), (st, im.size))
+        dec = cv2.QRCodeDetector().detectAndDecode(cv2.cvtColor(np.array(im.convert('RGB')), cv2.COLOR_RGB2BGR))[0]
+        rec('story card PNG decodes to ' + want_qr, dec == want_qr, dec); print('STORY_DECODED=' + dec)
+        pst = await ctx.new_page(); await pst.goto(PAGE, wait_until='networkidle'); await pst.click('.row [data-cc-qr]'); await pst.wait_for_timeout(300)
+        sv = await pst.evaluate('''() => [...document.querySelectorAll('#ccQrDialog a[download]')].map(a => [a.textContent.trim(), a.getAttribute('href')])''')
+        rec('QR panel on the creator page has "Save card image" linking the story PNG', ['Save card image', 'johns-card-qr-1080x1920.png'] in sv, sv)
         await b.close()
     bad = [n for n, ok in RES if not ok]
     print('\n%d/%d checks passed' % (len(RES) - len(bad), len(RES)))

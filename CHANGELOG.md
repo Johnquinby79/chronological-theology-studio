@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 2:30 PM CST: STAGING: creator page rebuilt with the branded QR card, story card PNG and Save card image link (staging only; live untouched)
+- **Creator page:** rebuilt `preview/creator/index.html` with the branded QR card and the **Save card image** link in its QR panel. New `preview/creator/johns-card-qr-1080x1920.png` (1080×1920).
+- **Test:** `tools/creator_share_test.py` checks the branded background and text, that the card fits one screen with no scrolling at 390×844, 360×740 and 430×932 with the QR at least 70% of the width, the story PNG (200, 1080×1920, decodes to `https://theologytimeline.com/preview/creator/?ref=qr`) and the Save card image link. The older “big QR” size check now measures the QR itself and uses the 70% width rule.
+- **Files / commits:** `preview/creator/johns-card-qr-1080x1920.png`, `preview/creator/index.html`, `tools/creator_share_test.py`, `CHANGELOG.md`.
+- **Live (https://theologytimeline.com/):** untouched. `CREATOR_SHARE_LIVE = False`; a `--live` rebuild of `index.html` is byte-identical to the live page. `scripture/*.json` untouched.
+
 ### 2:30 PM CST: STAGING: creator QR mode redesigned as a branded portrait card, plus the story card image generator (staging only; live untouched)
 - **Change (John, 2:24 PM):** `tools/creator_share.py` now builds the `?qr=1` / `#qr` view as a branded, phone-screen portrait card in the style of the link-preview image `creator-card.png`: dark charcoal (#4A4A4A) background with the orange top bar, the headshot in the rounded orange frame near the top, “MEET THE CREATOR” in small orange caps, “John Quinby” in the serif heading font, “Creator of Theology Timeline Studio”, the short orange divider, the big QR in a white rounded panel with a generous quiet zone (dark on white, no logo), then “Scan to open John’s card” and theologytimeline.com. It fits one screen with no scrolling at 390×844, 360×740 and 430×932; the × close and the wake lock are kept.
 - **Story card image:** new `make_story` draws the same design as a 1080×1920 PNG. `--assets` writes `preview/creator/johns-card-qr-1080x1920.png` (QR → `https://theologytimeline.com/preview/creator/?ref=qr`) and `tools/creator_share_live/johns-card-qr-1080x1920.png` (QR → `https://theologytimeline.com/creator/?ref=qr`). The QR panel on the creator page gets a **Save card image** link (download) next to “Download QR (PNG)”.

@@ -96,14 +96,23 @@
     .foot { margin: 1.25rem 0 0; font-size: 0.8125rem; color: #57534e; text-align: center; }
     .foot a { color: #0c4a6e; }
     @media (max-width: 380px) { h1 { font-size: 1.75rem; } .row { flex-direction: column; } }
-    /* One-tap QR mode (2026-12-14, John [pt369u]): ?qr=1 or #qr opens the creator page with a full-screen, high-contrast QR view */
-    #ccQrFull { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; padding: max(3.5rem, env(safe-area-inset-top)) 0.5rem max(1rem, env(safe-area-inset-bottom)); background: #ffffff; color: #000000; }
+    /* One-tap QR mode (2026-12-14, John [pt369u]; branded portrait card, John 2:24 PM): ?qr=1 or #qr opens a full-screen branded card in the style of the link-preview image */
+    #ccQrFull { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; padding: max(0.9rem, env(safe-area-inset-top)) 0.75rem max(0.7rem, env(safe-area-inset-bottom)); background: #4A4A4A; color: #ffffff; text-align: center; }
     #ccQrFull[hidden] { display: none; }
-    #ccQrFull .qf-qr { display: block; width: min(96vw, calc(100vh - 9.5rem)); width: min(96vw, calc(100dvh - 9.5rem)); height: auto; aspect-ratio: 1 / 1; background: #fff; image-rendering: pixelated; }
-    #ccQrFull .qf-text { margin: 0; font: 600 1.25rem/1.3 Inter, system-ui, sans-serif; text-align: center; color: #000; }
-    #ccQrFull .qf-close { position: absolute; top: max(0.6rem, env(safe-area-inset-top)); right: 0.6rem; width: 2.75rem; height: 2.75rem; display: flex; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid #a8a29e; background: #fff; color: #1c1917; font: 400 1.6rem/1 system-ui, sans-serif; cursor: pointer; }
-    #ccQrFull .qf-close:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
-    html.qf-open, html.qf-open body { overflow: hidden; background: #ffffff; }
+    #ccQrFull::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 0.45rem; background: #F7931A; }
+    #ccQrFull .qf-photo { display: block; width: clamp(4.4rem, 13.5vh, 7.2rem); height: clamp(4.4rem, 13.5vh, 7.2rem); object-fit: cover; border-radius: 1rem; border: 4px solid #F7931A; background: #8a8580; flex: 0 0 auto; }
+    #ccQrFull .qf-kicker { margin: 0.6rem 0 0; font: 700 0.72rem/1.2 Inter, system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #F7931A; }
+    #ccQrFull .qf-name { margin: 0.1rem 0 0; font: 600 clamp(1.8rem, 4.6vh, 2.5rem)/1.15 Newsreader, Georgia, serif; color: #fff; }
+    #ccQrFull .qf-role { margin: 0.1rem 0 0; font: 500 clamp(0.95rem, 2.3vh, 1.2rem)/1.3 Newsreader, Georgia, serif; color: #E5E5E5; }
+    #ccQrFull .qf-rule { width: 3.2rem; height: 0.25rem; margin: 0.6rem 0 0.8rem; background: #F7931A; border-radius: 2px; }
+    #ccQrFull .qf-panel { box-sizing: border-box; flex: 0 0 auto; width: min(86vw, 44vh, 24rem); padding: 0.7rem; background: #fff; border-radius: 1.1rem; }
+    #ccQrFull .qf-qr { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; background: #fff; image-rendering: pixelated; }
+    #ccQrFull .qf-text { margin: 0.8rem 0 0; font: 600 1.15rem/1.3 Inter, system-ui, sans-serif; color: #fff; }
+    #ccQrFull .qf-site { margin: 0.15rem 0 0; font: 400 0.9rem/1.3 Inter, system-ui, sans-serif; color: #D4D4D4; }
+    #ccQrFull .qf-close { position: absolute; top: max(0.85rem, env(safe-area-inset-top)); right: 0.6rem; width: 2.75rem; height: 2.75rem; display: flex; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid #8a8a8a; background: rgba(255, 255, 255, 0.12); color: #fff; font: 400 1.6rem/1 system-ui, sans-serif; cursor: pointer; z-index: 2; }
+    #ccQrFull .qf-close:focus-visible { outline: 3px solid #F7931A; outline-offset: 2px; }
+    @media (max-height: 760px) { #ccQrFull .qf-kicker { margin-top: 0.4rem; } #ccQrFull .qf-rule { margin: 0.45rem 0 0.6rem; } #ccQrFull .qf-text { margin-top: 0.55rem; } }
+    html.qf-open, html.qf-open body { overflow: hidden; background: #4A4A4A; }
 
     /* Share + QR on the About the creator card (tools/creator_share.py) */
     #creatorNote .cn-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
@@ -126,8 +135,14 @@
 <body>
 <div id="ccQrFull" hidden role="dialog" aria-modal="true" aria-labelledby="ccQrFullT">
   <button type="button" class="qf-close" data-qf-close aria-label="Close the QR code and show John&#x27;s card">&times;</button>
-  <img class="qf-qr" src="qr.svg" alt="QR code that opens the Theology Timeline Studio creator page (theologytimeline.com/preview/creator/)" />
+  <img class="qf-photo" src="../john-quinby-creator.webp" width="320" height="320" alt="John Quinby, creator of Theology Timeline Studio" />
+  <p class="qf-kicker">Meet the creator</p>
+  <p class="qf-name">John Quinby</p>
+  <p class="qf-role">Creator of Theology Timeline Studio</p>
+  <div class="qf-rule" aria-hidden="true"></div>
+  <div class="qf-panel"><img class="qf-qr" src="qr.svg" alt="QR code that opens the Theology Timeline Studio creator page (theologytimeline.com/preview/creator/)" /></div>
   <p class="qf-text" id="ccQrFullT">Scan to open John&#x27;s card</p>
+  <p class="qf-site">theologytimeline.com</p>
 </div>
 <div class="banner" role="note">Staging copy: not indexed. The live site is <a href="https://theologytimeline.com/">theologytimeline.com</a>.</div>
 <header><a class="brand" href="../" aria-label="Theology Timeline Studio home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="#F7931A" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg><div><strong>Theology Timeline Studio</strong><span>Free-to-use chronological Bible study</span></div></a></header>
@@ -161,6 +176,7 @@
   <p>theologytimeline.com/preview/creator/</p>
   <div class="cc-qr-row">
     <a class="cn-btn" href="qr.png" download="theology-timeline-studio-creator-qr.png"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M5 19h14"/></svg>Download QR (PNG)</a>
+    <a class="cn-btn" href="johns-card-qr-1080x1920.png" download="johns-card-qr-1080x1920.png"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M5 19h14"/></svg>Save card image</a>
     <button type="button" class="cn-btn" data-cc-qr-close>Close</button>
   </div>
 </div>
