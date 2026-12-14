@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 1:50 PM CST: STAGING: shareable creator card (2/4): link-preview image and staging QR code (staging only; live untouched)
+- **Link-preview image:** `preview/creator/creator-card.png`, 1200×630 PNG: John’s photo, “John Quinby”, “Creator of Theology Timeline Studio” and the line “A free-to-use, chronological Bible study”, on the site’s grey header colour with the orange accent.
+- **Staging QR:** `preview/creator/qr.svg` and `qr.png` (1125 px, 4-module quiet zone, black on white, error correction Q) encode `https://theologytimeline.com/preview/creator/?ref=qr`.
+- **Files / commits:** `preview/creator/creator-card.png`, `preview/creator/qr.svg`, `preview/creator/qr.png`, `CHANGELOG.md`.
+- **Live (https://theologytimeline.com/):** untouched. `CREATOR_SHARE_LIVE = False`; a `--live` rebuild of `index.html` is byte-identical to the live page. `scripture/*.json` untouched.
+
 ### 1:50 PM CST: STAGING: shareable creator card (1/4): tools/creator_share.py and the live-flip QR files (staging only; live untouched)
 - **Change (John [pt357u] approved a shareable “digital business card”):** new `tools/creator_share.py` builds the standalone creator page, the Share + QR code buttons and QR panel on the About the creator card, and (with `--assets`, run once with segno + Pillow) the 1200×630 link-preview image and the QR code files. Nothing is wired into the build yet.
 - **Live-flip QR:** `tools/creator_share_live/qr.svg` and `qr.png` encode `https://theologytimeline.com/creator/?ref=qr` (1107 px PNG, 4-module quiet zone). They sit in `tools/` and are copied to `creator/` only by a `--live` build once `CREATOR_SHARE_LIVE = True`. QR codes are made locally with the Python segno library; no third-party QR service.
