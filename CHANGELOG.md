@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 2:39 PM CST: LIVE RELEASE: creator page files, part 1 of 3: index.html, manifest.webmanifest, apple-touch-icon.png
+- **Change:** new `creator/index.html`, `creator/manifest.webmanifest`, `creator/apple-touch-icon.png`, written by the `--live` build (the page with `https://theologytimeline.com/creator/` canonical/og URLs and no noindex; manifest and icons for the home-screen app; link-preview image; QR files and story card encoding `https://theologytimeline.com/creator/?ref=qr`).
+- **Files / commits:** `creator/index.html`, `creator/manifest.webmanifest`, `creator/apple-touch-icon.png`, `CHANGELOG.md`.
+- `scripture/*.json` untouched.
+
 ### 2:39 PM CST: LIVE RELEASE: rebuilt live index.html (Share/QR buttons, narrator speed, new AU_VER, creator clip byte count 338684)
 - **Change:** `python3 tools/build_preview.py --live` rebuilt `index.html`: the Share and QR code buttons on the About the creator card, the narrator speed code, the audio cache-buster `AU_VER` from the new `audio/manifest.json`, and the creator clip byte count 338684. The staging rebuild left `preview/index.html` unchanged.
 - **Files / commits:** `index.html`, `CHANGELOG.md`.

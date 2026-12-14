@@ -1,0 +1,38 @@
+{
+  "name": "John's Card – Theology Timeline Studio",
+  "short_name": "John's Card",
+  "description": "Open John Quinby's card for Theology Timeline Studio with its QR code ready to scan.",
+  "id": "./",
+  "start_url": "./?qr=1&ref=homescreen",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBF9F5",
+  "theme_color": "#4A4A4A",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
