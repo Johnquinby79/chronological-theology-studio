@@ -819,7 +819,7 @@ if CREATOR_NOTE:  # after Credits & Privacy, which places #cpWrap
 # ---- Listen to John pill on the About the creator card (2026-12-14): John's own recording of the card text (preview/audio/creator-john.mp3), tools/creator_audio.py.
 # CREATOR_AUDIO_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build
 # (a live release also needs preview/audio/creator-john.mp3 copied to audio/). TTS_NO_CREATOR_AUDIO=1: staging without it (tools/seo_geo_test.py compares staging against live).
-CREATOR_AUDIO_LIVE = False
+CREATOR_AUDIO_LIVE = True  # live release 2026-12-14, John approved
 CREATOR_AUDIO = (CREATOR_AUDIO_LIVE or not LIVE) and CREATOR_NOTE and not os.environ.get('TTS_NO_CREATOR_AUDIO')
 if CREATOR_AUDIO:  # after the creator card
     import creator_audio

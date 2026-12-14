@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 1:28 PM CST: LIVE RELEASE: “Listen to John” pill and recording, “Read by John” player label, and “Enjoy.” on the About the creator card
+- **Change (John approved publishing):** `CREATOR_AUDIO_LIVE = True` in `tools/build_preview.py`; `preview/audio/creator-john.mp3` (denoised version B, SHA-256 afcc1951…f6eb) copied byte for byte to `audio/creator-john.mp3`, so the relative path `audio/creator-john.mp3` works on live; `python3 tools/build_preview.py --live` rebuilt `index.html`. The staging rebuild left `preview/index.html` unchanged. Live `index.html` equals staging `preview/index.html` apart from the title prefix, the noindex tag and the staging banner. `scripture/*.json` untouched.
+- **Live now:** the **Listen to John** pill on the About the creator card, playing John’s own recording (staging 2827a16, 2e953aa, denoised B and “Read by John” label c09d935). While his clip plays, the mini player shows “Read by John” instead of the Brian/Emma buttons; other audio still shows Brian/Emma. The card text ends with **Enjoy.** on its own closing line (staging 1c97426).
+- **Files / commits:** `tools/build_preview.py`, `audio/creator-john.mp3` (new), rebuilt `index.html`, `CHANGELOG.md`. Staging commits: 2827a16, 2e953aa, c09d935, 1c97426. **Google Drive:** copies refreshed in `/workspace/drive_upload/`, not uploaded here.
+
 ### 1:24 PM CST: STAGING: “Enjoy.” closing line on the About the creator card (staging only; live untouched)
 - **Change (John [pt354u]):** add “Enjoy.” to the script in the About the creator section. `tools/creator_audio.py` now adds `<p class="cn-enjoy">Enjoy.</p>` as its own short closing line right after the paragraph ending “…time, talent, and treasure.” and before the Facebook link. It is part of the creator audio step, so it follows `CREATOR_AUDIO_LIVE` (still False) and will go live together with John’s recording and the Listen to John pill. A `--live` rebuild of `index.html` is byte-identical to the live page. `scripture/*.json` untouched.
 - **Files / commits:** `tools/creator_audio.py`, rebuilt `preview/index.html`, `CHANGELOG.md`.
