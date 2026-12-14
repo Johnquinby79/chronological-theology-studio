@@ -463,8 +463,8 @@ BSB_CODES = ['Gen', 'Exo', 'Lev', 'Num', 'Deu', 'Jos', 'Jdg', 'Rut', '1Sa', '2Sa
 BSB_NARRATORS = [{'id': 'gilbert', 'name': 'Jordan Gilbert', 'dir': 'gilbert', 'suffix': '_G'},
                  {'id': 'hays', 'name': 'Barry Hays', 'dir': 'hays', 'suffix': '_H'},
                  {'id': 'souer', 'name': 'Bob Souer', 'dir': 'souer', 'suffix': ''}]
-# ---- Brian & Emma narration 9% faster in the browser (2026-12-14, John [pt360u]/[pt364u]): tools/narrator_speed.py patches tools/audio.js so the lesson / guide narration player (AU)
-# plays at speed pill value x 1.09 (preservesPitch on, re-applied after src changes, seeks and play()). John's creator clip ("Read by John") and the Bible chapter read-alouds (BSB) are not sped up.
+# ---- Brian & Emma narration 11% faster (11% since John [pt370u]) in the browser (2026-12-14, John [pt360u]/[pt364u]): tools/narrator_speed.py patches tools/audio.js so the lesson / guide narration player (AU)
+# plays at speed pill value x 1.11 (preservesPitch on, re-applied after src changes, seeks and play()). John's creator clip ("Read by John") and the Bible chapter read-alouds (BSB) are not sped up.
 # NARRATOR_SPEED_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). TTS_NO_NARRATOR_SPEED=1: staging without it (tools/seo_geo_test.py compares staging against live).
 # The same release is meant to ship Brian's warmer, deeper mix (BRIAN_MIX): at the LIVE flip copy preview/audio/*-brian.mp3 (17 files), preview/audio/manifest.json (welcome timing) and
 # preview/audio/creator-john.mp3 (warm mix) into audio/ - that is file copying, not an index.html flag; the live index.html then also changes in AU_VER (hash of audio/manifest.json) and the creator clip's byte count.

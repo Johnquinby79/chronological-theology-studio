@@ -3858,8 +3858,8 @@
     }
     function auCurSeg(voice) { return AU.mode === 'sec' ? auSecSeg(voice, AU.eraKey, AU.blockId) : auSegOf(voice, AU.eraKey, AU.blockId); }
     function auToRaw(eff) { let r = AU.seg.start + eff; for (const k of AU.seg.skips) if (r >= k[0]) r += k[1] - k[0]; return r; }
-    // Narrator speed (tools/narrator_speed.py): Brian / Emma lesson + guide narration plays 9% faster than the pill value; John's creator clip and the BSB chapter audio do not.
-    const AU_NARR_RATE = 1.09;
+    // Narrator speed (tools/narrator_speed.py): Brian / Emma lesson + guide narration plays 11% faster than the pill value; John's creator clip and the BSB chapter audio do not.
+    const AU_NARR_RATE = 1.11;
     function auRate() { const sp = auPrefs().speed; return (AU.mode === 'sec' && AU.eraKey === 'creator') ? sp : Math.round(sp * AU_NARR_RATE * 1e6) / 1e6; }
     function auApplyRate(a) {
       try { a.preservesPitch = true; a.webkitPreservesPitch = true; a.mozPreservesPitch = true; } catch (e) { /* older browsers */ }

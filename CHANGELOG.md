@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 2:15 PM CST: STAGING: Brian and Emma narration 11% faster instead of 9% (staging only; live untouched)
+- **Change (John [pt370u] “Lets make it an 11% increase from the original speed for Brian amd Emma”):** the narrator speed-up goes from 9% to 11%. Effective `playbackRate` = speed pill value × 1.11 (1x plays at 1.11, 1.15x at 1.2765, 1.25x at 1.3875, 0.85x at 0.9435). `tools/narrator_speed.py` (`AU_NARR_RATE = 1.11`), comments in `tools/build_preview.py`; rebuilt `preview/index.html`. John's creator clip (“Read by John”) and the Bible chapter read-alouds (BSB) stay at the pill value × 1.0. Speed pill labels unchanged. `tools/audio_test.py` reads `AU_NARR_RATE`, so it follows the new value.
+- **Flag:** `NARRATOR_SPEED_LIVE = False`; a `--live` rebuild of `index.html` is byte-identical to the live page. `scripture/*.json` untouched.
+- **Files / commits:** `tools/narrator_speed.py`, `tools/build_preview.py`, rebuilt `preview/index.html`, `CHANGELOG.md`.
+- **Live (https://theologytimeline.com/):** untouched.
+
 ### 1:59 PM CST: STAGING: tests follow the narrator speed and staged audio (staging only)
 - **Tests:** `tools/seo_geo_test.py` knows `NARRATOR_SPEED_LIVE` (compares staging against live with it off) and accepts the staged audio differences by design (AU_VER hash of `manifest.json` and the creator clip byte count) until the live files are copied; `tools/audio_test.py` expects the speed pill's playbackRate × 1.09 on the narration player. seo_geo 77/77 locally.
 - **Files / commits:** `tools/seo_geo_test.py`, `tools/audio_test.py`, `CHANGELOG.md`.
