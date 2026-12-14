@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 2:23 PM CST: STAGING: creator home-screen icons regenerated as a full-bleed headshot (180, 192, 512) (staging only; live untouched)
+- **Icons:** `preview/creator/apple-touch-icon.png` (180×180), `icon-192.png` (192×192) and `icon-512.png` (512×512) regenerated with the revised generator. Full-bleed, no padding box, no visible seams. A circular-mask preview shows the cap top and the beard inside the 80% safe-zone circle; only the shoulders reach the circle edge, which is fine.
+- **Files / commits:** the three icon files, `CHANGELOG.md`.
+- **Live (https://theologytimeline.com/):** untouched. `CREATOR_SHARE_LIVE = False`; a `--live` rebuild of `index.html` is byte-identical to the live page. `scripture/*.json` untouched.
+
 ### 2:23 PM CST: STAGING: creator home-screen icon generator: full-bleed headshot crop with a seamless background extension (staging only; live untouched)
 - **Change:** the 84% padded icon showed a visible rectangular edge where the photo met the fill. `make_icons` in `tools/creator_share.py` now makes a full-bleed square of John’s headshot from `/workspace/fb-art/john_headshot_real_v8.jpg` (his face is not altered). The photo is 864 px wide and the cap starts close to its top edge, so the canvas is extended 60 px upward with the photo’s own background: the top rows are mirrored upward and blurred, fading back into the original over 24 px, so there is no seam and no rectangle. In the 864×864 square the cap top sits at about 14% and the bottom of the beard at about 87% of the height, inside the maskable safe zone (central circle, 80% diameter).
 - **Live flip:** unchanged path: the `--live` build copies the icons from `preview/creator/` to `creator/`.
