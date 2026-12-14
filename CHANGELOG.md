@@ -5,6 +5,15 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 4:14 PM CST: STAGING: creator card divider and book line centred on the card, with more spacing (staging only; live untouched)
+- **Feedback (John [pt386u], 4:13 PM):** "The decorative line is not centered to the card and neither is the book link content. I'd also like some more spacing between the TTS content and decorative line and the decorative line and the book content line."
+- **Cause:** the divider and book line were inside the text column (`.cn-text`), which on wider screens sits to the right of the photo, so they were centred on that column, not the card (off by 74 px at 768 and 1280). On phones up to 480 px the rule `#creatorNote .cn-text p { text-align: left }` overrode the line's `text-align: center`.
+- **Fix:** the divider and book line now come after `.cn-body`, directly inside the card, so they span the card's full content width; the line uses `text-align: center !important`. Measured on the local build at 360, 390, 412, 480, 768 and 1280 px: the diamond centre and the text centre both equal the card content centre (offset 0 px).
+- **Spacing:** about 1.9 rem (30 px) between the buttons / "Open the shareable card" link and the divider (was about 1.15 rem), and about 1.35 rem (22 px) between the divider and the book line (was 0.75 rem).
+- **Scope:** only the card in the main page; the shareable creator page is unchanged. Same flag `CREATOR_BOOK_LIVE = False`; a `--live` build is byte-identical to the live `index.html`.
+- **Files / commits:** `tools/creator_book.py`, `preview/index.html`, `CHANGELOG.md`. Earlier staging commits: 1baaee4, f20af96.
+- `scripture/*.json` untouched.
+
 ### 4:06 PM CST: STAGING: book line on the Meet the creator card moved below the Share / QR code buttons, under a decorative divider (staging only; live untouched)
 - **Change (John [pt385u], 4:05 PM: "lets move the context and the book link below the Share QR Code buttons with a decorative line separating it from the TTS content"):** on the "Meet the creator" card in the main page, the book line is now the last thing in the card, below the Share / QR code buttons and the "Open the shareable card" link. A small decorative divider separates it from the content above: two short thin rules (#d6d3d1) with a small orange #F7931A diamond in the middle, centred, with modest spacing.
 - **Text:** unchanged except a curly apostrophe in "you’d" to match the card: "If you’d like to hear how I came to faith, I wrote a short book about it, Sound Money, Living Water, available on Amazon." Still small (0.875 rem) and muted (#57534e), centred under the divider.

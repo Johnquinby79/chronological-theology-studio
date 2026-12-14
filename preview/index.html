@@ -1292,10 +1292,10 @@
     }
 
     /* Book line on the Meet the creator card, below the Share / QR code buttons, under a decorative divider (tools/creator_book.py) */
-    #creatorNote .cn-book-sep { display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin: 1.15rem 0 0.75rem; }
+    #creatorNote .cn-book-sep { display: flex; align-items: center; justify-content: center; gap: 0.6rem; width: 100%; margin: 1.9rem 0 1.35rem; }
     #creatorNote .cn-book-sep::before, #creatorNote .cn-book-sep::after { content: ""; width: 3.25rem; height: 1px; background: #d6d3d1; }
     #creatorNote .cn-book-sep span { width: 0.42rem; height: 0.42rem; background: #F7931A; transform: rotate(45deg); border-radius: 1px; }
-    #creatorNote .cn-book { margin: 0 !important; font-size: 0.875rem !important; line-height: 1.55 !important; color: #57534e !important; text-align: center; }
+    #creatorNote .cn-book { display: block; width: 100%; margin: 0 !important; font-size: 0.875rem !important; line-height: 1.55 !important; color: #57534e !important; text-align: center !important; }
     #creatorNote .cn-book a { color: #0c4a6e; text-decoration: underline; }
   </style>
   <script>function ttsMotion() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }</script>
@@ -1949,10 +1949,10 @@
                 <button type="button" class="cn-btn" data-cc-qr aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM18 14h2.5M14 18v2.5"/></svg>QR code</button>
                 <a class="cn-open" href="creator/">Open the shareable card</a>
               </div>
-              <div class="cn-book-sep" aria-hidden="true"><span></span></div>
-              <p class="cn-book">If you’d like to hear how I came to faith, I wrote a short book about it, <a href="https://a.co/d/0cT299ma" target="_blank" rel="noopener">Sound Money, Living Water<span class="sr-only"> (opens in a new tab)</span></a>, available on Amazon.</p>
             </div>
           </div>
+        <div class="cn-book-sep" aria-hidden="true"><span></span></div>
+        <p class="cn-book">If you’d like to hear how I came to faith, I wrote a short book about it, <a href="https://a.co/d/0cT299ma" target="_blank" rel="noopener">Sound Money, Living Water<span class="sr-only"> (opens in a new tab)</span></a>, available on Amazon.</p>
         </section>
         <div id="ccQrDialog" hidden>
         <div class="cc-panel" role="dialog" aria-modal="true" aria-labelledby="ccQrH">
