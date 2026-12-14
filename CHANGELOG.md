@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 1:24 PM CST: STAGING: “Enjoy.” closing line on the About the creator card (staging only; live untouched)
+- **Change (John [pt354u]):** add “Enjoy.” to the script in the About the creator section. `tools/creator_audio.py` now adds `<p class="cn-enjoy">Enjoy.</p>` as its own short closing line right after the paragraph ending “…time, talent, and treasure.” and before the Facebook link. It is part of the creator audio step, so it follows `CREATOR_AUDIO_LIVE` (still False) and will go live together with John’s recording and the Listen to John pill. A `--live` rebuild of `index.html` is byte-identical to the live page. `scripture/*.json` untouched.
+- **Files / commits:** `tools/creator_audio.py`, rebuilt `preview/index.html`, `CHANGELOG.md`.
+- **Live (https://theologytimeline.com/):** untouched.
+
 ### 1:19 PM CST: STAGING: John’s creator recording replaced with denoised version B; mini player shows “Read by John” (staging only; live untouched)
 - **Audio (John [pt352u] “use this”, picking denoised version B):** `preview/audio/creator-john.mp3` replaced byte for byte with `/workspace/creator-audio/creator-john-denoise-B.mp3` (DeepFilterNet 3 at full strength, made from the original `about_the_creator_2.m4a` with the same trim, loudness, fades and encoding). 33.9 s, 338,852 bytes, mono 80 kbps, −16.9 LUFS, true peak −1.6 dBFS; SHA-256 afcc1951…f6eb (was fcab1b9e…668b). “Enjoy!” at the end is kept. The noise floor in the silent gaps drops from about −41 to −42 dBFS to about −54 to −74 dBFS.
 - **Player (John’s earlier note that the Brian/Emma buttons showed while his clip played):** `tools/creator_audio.py` now watches the shared player’s refresh. While John’s clip is the current audio, the mini player hides the Brian/Emma voice buttons and shows a simple “Read by John” label in their place. When any other audio plays (Start Here welcome, References & Tools overview, era lessons and so on), the Brian/Emma buttons come back as before. `tools/audio.js`, `preview/audio/manifest.json` and `AU_VER` are unchanged.

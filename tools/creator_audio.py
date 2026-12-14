@@ -8,6 +8,7 @@
 CSS = r'''
     /* Listen to John pill on the About the creator card (tools/creator_audio.py) */
     #creatorNote .cn-listen { margin: -0.35rem 0 0.9rem; }
+    #creatorNote .cn-enjoy { margin-top: 0.5rem !important; }
     @media (max-width: 480px) { #creatorNote .cn-listen { justify-content: center; margin-top: -0.4rem; } }
     /* While John's clip plays, the mini player shows "Read by John" instead of the Brian/Emma buttons (other audio keeps them) */
     #ttsAuMini .cn-readby { display: inline-flex; align-items: center; font-size: 0.72rem; font-weight: 600; line-height: 1; border-radius: 9999px; border: 1px solid #57534e; color: #f5f5f4; padding: 0.35rem 0.65rem; min-height: 1.75rem; white-space: nowrap; }
@@ -56,7 +57,13 @@ JS = r'''
       paintVoiceSlot();
     })();
 '''
+ENJOY_AFTER = 'my way of giving back some time, talent, and treasure.</p>\n'
+def add_enjoy(s):
+    # John [pt354u]: "Enjoy." as its own short closing line after the card text, tied to CREATOR_AUDIO_LIVE so it goes live with his recording.
+    assert s.count(ENJOY_AFTER) == 1 and 'id="creatorNote"' in s, ('creator_audio enjoy anchor', s.count(ENJOY_AFTER))
+    return s.replace(ENJOY_AFTER, ENJOY_AFTER + '              <p class="cn-enjoy">Enjoy.</p>\n')
 def apply(s, duration, size):
+    s = add_enjoy(s)
     anchor = '  </style>\n  <script>function ttsMotion()'
     assert s.count(anchor) == 1, ('creator_audio css anchor', s.count(anchor))
     s = s.replace(anchor, CSS + anchor)
