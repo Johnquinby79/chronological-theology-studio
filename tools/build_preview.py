@@ -181,11 +181,11 @@ READER_SLIM = (READER_SLIM_LIVE or not LIVE) and not os.environ.get('TTS_NO_READ
 # OCA_QUOTES_LIVE: the Orthodox Faith (Hopko, oca.org) quotations cut to about ten words or fewer, or paraphrased, citations kept (tools/oca_quotes.py). TTS_NO_OCA_QUOTES=1: staging without it.
 # AI_QUOTES_LIVE: Study Guide AI quotes BSB / WEB only (NLT, NRSVUE as links), sends promptV: 2 to the relay, shows an AI-generated note (tools/ai_quotes.py). TTS_NO_AI_QUOTES=1: staging without it.
 # (preview/study-ai/qa-bank.json is the staging copy of the pre-written answers with BSB / WEB quotes; the live /study-ai/qa-bank.json is replaced only at the live release.)
-CREDITS_PRIVACY_LIVE = False
+CREDITS_PRIVACY_LIVE = True  # live release 2026-12-13, John "Push it live" [pt250u]
 CREDITS_PRIVACY = (CREDITS_PRIVACY_LIVE or not LIVE) and not os.environ.get('TTS_NO_CREDITS_PRIVACY')
-OCA_QUOTES_LIVE = False
+OCA_QUOTES_LIVE = True  # live release 2026-12-13, John [pt250u]
 OCA_QUOTES = (OCA_QUOTES_LIVE or not LIVE) and not os.environ.get('TTS_NO_OCA_QUOTES')
-AI_QUOTES_LIVE = False
+AI_QUOTES_LIVE = True  # live release 2026-12-13, John [pt250u]
 AI_QUOTES = (AI_QUOTES_LIVE or not LIVE) and not os.environ.get('TTS_NO_AI_QUOTES')
 # ---- search engines (SEO): title, description, canonical, social cards, structured data, verification placeholder
 # Added here, in the build, so every rebuild of preview/index.html and index.html keeps them. archive/v2-index.html stays read only.
