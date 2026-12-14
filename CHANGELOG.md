@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 2:39 PM CST: LIVE RELEASE: audio manifest and John’s warm-mix creator recording copied to audio/
+- **Change:** `preview/audio/manifest.json` copied byte for byte to `audio/manifest.json` (welcome timing), and `preview/audio/creator-john.mp3` (warm mix, SHA-256 e5a718c5…, 338,684 bytes) copied byte for byte to `audio/creator-john.mp3`.
+- **Files / commits:** `audio/manifest.json`, `audio/creator-john.mp3`, `CHANGELOG.md`.
+- `scripture/*.json` untouched.
+
 ### 2:39 PM CST: LIVE RELEASE: Brian’s warmer, deeper mix, part 6 of 6: words-3, words-4
 - **Change (John [pt374u] “go ahead and publish”):** `audio/words-3-brian.mp3`, `audio/words-4-brian.mp3` copied byte for byte from `preview/audio/` (the re-mixed Brian narration staged by the audio work).
 - **Files / commits:** `audio/words-3-brian.mp3`, `audio/words-4-brian.mp3`, `CHANGELOG.md`.

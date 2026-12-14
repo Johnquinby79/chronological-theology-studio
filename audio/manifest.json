@@ -847,8 +847,8 @@
    "brian": {
     "files": {
      "audio/welcome-brian.mp3": {
-      "duration": 56.52,
-      "bytes": 452352
+      "duration": 56.496,
+      "bytes": 452160
      }
     },
     "segments": {
@@ -856,8 +856,8 @@
       "file": "audio/welcome-brian.mp3",
       "title": "Welcome to Theology Timeline Studio",
       "start": 0.0,
-      "end": 56.472,
-      "duration": 56.472
+      "end": 56.448,
+      "duration": 56.448
      }
     }
    },
