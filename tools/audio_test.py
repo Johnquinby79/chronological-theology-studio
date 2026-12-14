@@ -210,9 +210,9 @@ async def run(b, man):
     rec('era lesson uses era-1-brian.mp3', await pg.evaluate("AU.el.src.split('?')[0].endsWith('audio/era-1-brian.mp3')"))
     # speed pill
     await pg.click('#eraDetailContainer .tts-au-bar .tts-au-speed')
-    rec('speed pill: 1x -> 1.15x', await pg.evaluate("AU.el.playbackRate === 1.15 && JSON.parse(localStorage.getItem('tts-audio-v1')).speed === 1.15"))
+    rec('speed pill: 1x -> 1.15x', await pg.evaluate("Math.abs(AU.el.playbackRate - 1.15 * (typeof AU_NARR_RATE === 'number' ? AU_NARR_RATE : 1)) < 1e-6 && JSON.parse(localStorage.getItem('tts-audio-v1')).speed === 1.15"))
     for _ in range(3): await pg.click('#eraDetailContainer .tts-au-bar .tts-au-speed')
-    rec('speed pill cycles 1.25x, 0.85x, 1x', await pg.evaluate("AU.el.playbackRate === 1"))
+    rec('speed pill cycles 1.25x, 0.85x, 1x', await pg.evaluate("Math.abs(AU.el.playbackRate - (typeof AU_NARR_RATE === 'number' ? AU_NARR_RATE : 1)) < 1e-6"))
     # voice switch mid-segment
     await pg.evaluate("AU.el.currentTime = AU.seg.start + AU.seg.duration * 0.5")
     await pg.wait_for_timeout(300)

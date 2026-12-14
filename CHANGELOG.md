@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 1:59 PM CST: STAGING: tests follow the narrator speed and staged audio (staging only)
+- **Tests:** `tools/seo_geo_test.py` knows `NARRATOR_SPEED_LIVE` (compares staging against live with it off) and accepts the staged audio differences by design (AU_VER hash of `manifest.json` and the creator clip byte count) until the live files are copied; `tools/audio_test.py` expects the speed pill's playbackRate × 1.09 on the narration player. seo_geo 77/77 locally.
+- **Files / commits:** `tools/seo_geo_test.py`, `tools/audio_test.py`, `CHANGELOG.md`.
+- **Live (https://theologytimeline.com/):** untouched.
+
 ### 1:59 PM CST: STAGING: Brian and Emma narration 9% faster in the browser, behind NARRATOR_SPEED_LIVE = False (staging only; live untouched)
 - **Change (John [pt360u]/[pt364u]):** Brian and Emma lesson / guide narration plays 9% faster in the browser: effective `playbackRate` = speed pill value × 1.09 (1x plays at 1.09, 1.15x at 1.2535, 1.25x at 1.3625, 0.85x at 0.9265). New `tools/narrator_speed.py` patches `tools/audio.js` (only when the flag is on): `auApplyRate()` sets `preservesPitch` and the rate, and re-applies it on `loadstart`, `loadedmetadata`, `play`, `playing` and `seeked`, after every seek / segment change (`auSeekTo`) and on a pill tap, so a browser that resets the rate on a src change still holds it. **Not applied** to John's creator clip (stays at the pill value × 1.0, “Read by John”) or to the Bible chapter read-alouds (separate BSB player). The pill labels are unchanged (relative to the new baseline).
 - **Flag:** new `NARRATOR_SPEED_LIVE = False` in `tools/build_preview.py` (`TTS_NO_NARRATOR_SPEED=1` builds staging without it); a `--live` build is unchanged. A `--live` build now reads the size of the live `audio/creator-john.mp3` (not the staging one), so re-mixing the staging clip never changes the live page.
