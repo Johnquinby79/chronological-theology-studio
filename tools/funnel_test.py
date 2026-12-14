@@ -47,7 +47,10 @@ async def run(b, tag, vp, shots):
     # ---------------- Start Here (fresh reader)
     await tab(pg, 'start')
     rec(P('Start Here: hero launchpad card, title, one-sentence value prop'), await vis(pg, '#fnHero h2') and 'order it happened' in await txt(pg, '#fnHero h2') and await vis(pg, '#fnHero .fn-lede'))
-    rec(P('Start Here: Brian & Emma welcome audio button kept in the hero'), await vis(pg, '#fnHero #ttsAuWelcome .tts-au-listen'))
+    if await pg.evaluate("!!document.getElementById('startWelcome')"):  # John [pt306u]: Listen moved under the welcome heading; none left in the hero
+        rec(P('Start Here: Brian & Emma welcome audio button right under the welcome heading, none left in the hero'), await vis(pg, '#startWelcome #startWelcomeH + #ttsAuWelcome .tts-au-listen') and await pg.evaluate("!document.querySelector('#fnHero #ttsAuWelcome') && document.querySelectorAll('#view-start .tts-au-listen-sec[data-au-sec=\"welcome\"]').length === 1"))
+    else:
+        rec(P('Start Here: Brian & Emma welcome audio button kept in the hero'), await vis(pg, '#fnHero #ttsAuWelcome .tts-au-listen'))
     rec(P('Start Here: canon picker #canonPickStartWrap / #canonPick-start in the hero and usable'), await vis(pg, '#fnHero #canonPickStartWrap #canonPick-start'))
     cta = await txt(pg, '#fnHero .canon-begin .tts-cta-btn')
     rec(P('Start Here: new reader CTA "Begin with Era 1 →"'), cta == 'Begin with Era 1 →', cta)

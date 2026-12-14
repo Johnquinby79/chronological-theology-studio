@@ -26,6 +26,7 @@ CSS = '''    /* Start Here welcome (tools/start_welcome.py) */
     @media (min-width: 640px) { .sw-welcome { padding: 1.5rem; } }
     .sw-welcome-h { margin: 0 0 0.5rem; font-family: Newsreader, Georgia, serif; font-size: 1.5rem; line-height: 1.2; font-weight: 600; color: #022c22; }
     @media (max-width: 639px) { .sw-welcome-h { font-size: 1.35rem; } }
+    .sw-welcome .sw-listen { margin: 0 0 0.75rem; }
     .sw-welcome #startIntro { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
 '''
 
@@ -65,8 +66,13 @@ def apply(s):
     card = ('      <!-- Start Here welcome (tools/start_welcome.py): always open, first on the tab, above the canon picker -->\n'
             '      <section class="sw-welcome" id="startWelcome" aria-labelledby="startWelcomeH">\n'
             '        <h2 class="sw-welcome-h" id="startWelcomeH">' + html.escape(TITLE) + '</h2>\n'
+            '        <div class="tts-au-listen-row sw-listen" id="ttsAuWelcome"></div>\n'
             '        ' + intro + '\n'
             '      </section>\n\n')
+    # 2b. the Start Here Listen button (#ttsAuWelcome, filled by tools/audio.js) moves from the hero to right under the welcome heading (John [pt306u])
+    hero_listen = '        <div class="tts-au-listen-row" id="ttsAuWelcome"></div>\n'
+    assert s.count(hero_listen) == 1
+    s = s.replace(hero_listen, '')
     # 3. first block of #view-start
     sec = s.index('    <section id="view-start"')
     ins = s.index('\n', sec) + 1
@@ -75,5 +81,5 @@ def apply(s):
     anchor = '  </style>\n  <script>function ttsMotion()'
     assert s.count(anchor) == 1
     s = s.replace(anchor, CSS + anchor)
-    assert 'fnDrawerInside' not in s and s.count('id="startIntro"') == 1 and 'below to get started' not in s[s.index('id="view-start"'):s.index('<!-- VIEW 1')]
+    assert 'fnDrawerInside' not in s and s.count('id="startIntro"') == 1 and s.count('id="ttsAuWelcome"') == 1 and 'below to get started' not in s[s.index('id="view-start"'):s.index('<!-- VIEW 1')]
     return s
