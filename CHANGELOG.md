@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 3:43 PM CST: LIVE RELEASE: Privacy text no longer says "no ads"
+- **Published to https://theologytimeline.com/:** the live `index.html` was rebuilt with `python3 tools/build_preview.py --live`, so the Privacy section now reads "Last updated December 14, 2026. This study is free to use. The site sets no cookies of its own and runs no analytics or advertising scripts. ...". John directed this at 3:42 PM CST [pt380u].
+- **Files / commits:** rebuilt `index.html`, `CHANGELOG.md`. Staging commit: 5049846. **Google Drive:** copies prepared in `/workspace/drive_upload/`, not uploaded here.
+- `scripture/*.json` untouched.
+
 ### 3:42 PM CST: STAGING: Privacy text no longer says "no ads"
 - **Change (John [pt380u], 3:42 PM CST: "No ads is supposed to be gone from this site in all locations."):** in the Privacy section (5. References & Tools, bottom), "Last updated December 13, 2026. This is a free study with no ads. The site sets no cookies..." becomes "Last updated December 14, 2026. This study is free to use. The site sets no cookies...". The rest of the sentence is unchanged.
 - **Generator:** `tools/credits_privacy.py` updated so rebuilds keep the new wording. No test asserted the old wording.
