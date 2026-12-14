@@ -55,16 +55,17 @@ async def run(b, tag, vp, shots):
     rec(P('Start Here: quiet "Returning reader? Sync your progress" link under the CTA (id ctsSyncStartLink)'), syn == 'Returning reader? Sync your progress' and await vis(pg, '#fnHero #ctsSyncStartLink'), syn)
     box = await pg.evaluate("(() => { const c = document.querySelector('#fnHero .canon-begin .tts-cta-btn').getBoundingClientRect(); return {top: c.top, bottom: c.bottom, vh: innerHeight} })()")
     rec(P('Start Here: primary CTA reachable on the first screen (bottom %d vs %d)' % (box['bottom'], box['vh'] + (60 if mobile else 0))), box['bottom'] <= box['vh'] + (60 if mobile else 0), box)
+    SW = await pg.evaluate("!!document.getElementById('startWelcome')")  # Start Here welcome (START_WELCOME_LIVE): the former 'What's inside the studio' drawer is an always-open section at the top
     nd = await pg.evaluate("[...document.querySelectorAll('#view-start details.fn-drawer')].map(d => [d.id, d.open])")
-    rec(P('Start Here: 4 secondary drawers, all closed by default'), len(nd) == 4 and not any(o for _, o in nd), nd)
+    rec(P('Start Here: %d secondary drawers, all closed by default' % (3 if SW else 4)), len(nd) == (3 if SW else 4) and not any(o for _, o in nd), nd)
     rec(P('Start Here: closed drawers hide the Pacing Guide table and the "How to use" steps'), not await vis(pg, '#pacingTable') and not await vis(pg, '#fnDrawerHow ol'))
-    for did, probe in (('fnDrawerInside', '#startIntro'), ('fnDrawerPrimer', '#fnDrawerPrimer h3'), ('fnDrawerHow', '#fnDrawerHow ol'), ('fnDrawerPacing', '#pacingTable')):
+    for did, probe in (() if SW else (('fnDrawerInside', '#startIntro'),)) + (('fnDrawerPrimer', '#fnDrawerPrimer h3'), ('fnDrawerHow', '#fnDrawerHow ol'), ('fnDrawerPacing', '#pacingTable')):
         await pg.click('#%s > summary' % did); await pg.wait_for_timeout(150)
         rec(P('Start Here: drawer %s opens with one tap and shows its content' % did), await vis(pg, probe), did)
     rec(P('Start Here: pacing summary + table filled (%s)' % (await txt(pg, '#pacingSummary'))[:40]), 'chapters' in await txt(pg, '#pacingSummary') and await pg.evaluate("document.querySelectorAll('#pacingTable tbody tr').length") == 9)
     await overflow(pg, P('Start Here (drawers open)'), vp)
     await axe(pg, P('Start Here (all drawers open)'))
-    for did in ('fnDrawerInside', 'fnDrawerPrimer', 'fnDrawerHow', 'fnDrawerPacing'):
+    for did in (() if SW else ('fnDrawerInside',)) + ('fnDrawerPrimer', 'fnDrawerHow', 'fnDrawerPacing'):
         await pg.click('#%s > summary' % did)
     await pg.evaluate('window.scrollTo(0, 0)')
     await overflow(pg, P('Start Here'), vp)

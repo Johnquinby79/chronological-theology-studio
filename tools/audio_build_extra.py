@@ -28,6 +28,10 @@ WELCOME_PARAS = (
 # Staging narration (audit polish, 2026-12-12; AUDIT_POLISH_LIVE in tools/build_preview.py): the revised script is in tools/audit_polish.py. WELCOME_PARAS above stays the live text.
 from audit_polish import WELCOME_PARAS_V2
 WELCOME = ' '.join(WELCOME_PARAS_V2)
+# Start Here welcome on staging (2026-12-14, John [pt305u]; START_WELCOME_LIVE = False in tools/build_preview.py): the spoken welcome is the new always-open
+# "Welcome to Theology Timeline Studio" section at the top of Start Here, heading first, then both paragraphs. WELCOME_PARAS_V2 stays the live narration.
+from start_welcome import WELCOME_SPOKEN
+WELCOME = WELCOME_SPOKEN
 EXTRACT = r"""const fs=require('fs');const s=fs.readFileSync(process.argv[1],'utf8');
 function grab(name){const i=s.indexOf(name);if(i<0)throw new Error(name);let j=i+name.length-1,d=0,k=j,q=null;
 for(;k<s.length;k++){const c=s[k];if(q){if(c==='\\'){k++;continue}if(c===q)q=null;continue}if(c==='"'||c==="'"||c==='\x60'){q=c;continue}
@@ -152,7 +156,7 @@ def build_segments(D):
     blockref = {b['id']: b['ref'] for e in D['eras'] for b in e['blocks']}
     eralabel = lambda eid: '400-Year Bridge' if eid == 'era-bridge' else 'Era ' + eid.replace('era-', '')
     secs = {}
-    secs['welcome'] = [('start', 'Welcome to the studio', [(say(WELCOME), None)])]
+    secs['welcome'] = [('start', 'Welcome to Theology Timeline Studio', [(say(WELCOME), None)])]
     # 5. Reference overview (2026-12-12, John [pt200u]): single source of truth REFERENCE_PARAS in tools/reference_hub.py
     from audit_polish import REFERENCE_PARAS_V2  # revised 2026-12-12 (audit polish); reference_hub.REFERENCE_PARAS stays the live text
     secs['reference'] = [('overview', 'References & Tools overview', [(say(' '.join(REFERENCE_PARAS_V2)), None)])]

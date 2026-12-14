@@ -799,6 +799,15 @@ if AI_QUOTES:  # after the Study Guide AI and everything that rewrites its marku
     import ai_quotes; s = ai_quotes.apply(s)
 if CREDITS_PRIVACY:  # last: footer, dialog, link line
     import credits_privacy; s = credits_privacy.apply(s)
+# ---- Start Here welcome (2026-12-14, John [pt305u]): the "What's inside the studio" drawer becomes an always-open "Welcome to Theology Timeline Studio"
+# section at the top of Start Here, above the canon picker, with revised text; the Start Here Listen narration is re-recorded to match (preview/audio/welcome-*.mp3).
+# START_WELCOME_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build
+# (a live release also needs preview/audio/welcome-*.mp3 + the manifest "welcome" section copied to audio/).
+# TTS_NO_START_WELCOME=1: staging without it (tools/seo_geo_test.py compares staging against live).
+START_WELCOME_LIVE = False
+START_WELCOME = (START_WELCOME_LIVE or not LIVE) and FUNNEL_STREAMLINE and not os.environ.get('TTS_NO_START_WELCOME')
+if START_WELCOME:  # after the funnel step, which creates the drawer
+    import start_welcome; s = start_welcome.apply(s)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))
