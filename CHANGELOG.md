@@ -5,28 +5,40 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 1:57 PM CST: STAGING: John's creator recording gets the warm mix (staging only; live untouched)
+- **Change (John, via the agent, 1:51 PM):** John's creator recording gets the same warm mix. `preview/audio/creator-john.mp3` replaced with `/workspace/creator-audio/john-warm-mix-sample.mp3` (denoised version B plus the warm EQ; mono MP3 80 kbps, 48 kHz). Plays cleanly (full decode, no errors); duration 33.840 s vs 33.855 s before (15 ms shorter, inside the 50 ms limit; the page's embedded estimate stays 33.855). Playback speed stays 1.0. The rebuilt `preview/index.html` only changes the embedded byte count (338852 → 338684).
+- **Files / commits:** `preview/audio/creator-john.mp3`, `preview/index.html`, `CHANGELOG.md`.
+- **LIVE flip later:** copy this file to `audio/creator-john.mp3` (not done; live still serves the previous clip).
+- **Live (https://theologytimeline.com/):** untouched.
+
 ### 1:56 PM CST: STAGING: Brian's warmer, deeper mix, part 6 of 6: words-4, welcome (staging only)
-- **Change (John [pt364u]):** Brian's warmer, deeper mix, part 6 of 6: ,  re-mastered from the cached raw edge-tts output with the new recipe (). Same format (mono, 24 kHz, MP3 64 kbps);  updated for the welcome clip (56.520 s → 56.496 s, welcome segment end 56.472 → 56.448; its pause-trimming landed 24 ms differently with the new EQ). Emma's files untouched.\n- **Files / commits:** , , , .
+- **Change (John [pt364u]):** Brian's warmer, deeper mix, part 6 of 6: `words-4-brian.mp3`, `welcome-brian.mp3` re-mastered from the cached raw edge-tts output with the new recipe (`tools/brian_remix.py`). Same format (mono, 24 kHz, MP3 64 kbps); `manifest.json` updated for the welcome clip (56.520 s → 56.496 s, welcome segment end 56.472 → 56.448; its pause-trimming landed 24 ms differently with the new EQ). Emma's files untouched.
+- **Files / commits:** `preview/audio/words-4-brian.mp3`, `preview/audio/welcome-brian.mp3`, `preview/audio/manifest.json`, `CHANGELOG.md`.
 - **Live (https://theologytimeline.com/):** untouched.
 
 ### 1:56 PM CST: STAGING: Brian's warmer, deeper mix, part 5 of 6: words-1, words-2, words-3 (staging only)
-- **Change (John [pt364u]):** Brian's warmer, deeper mix, part 5 of 6: , ,  re-mastered from the cached raw edge-tts output with the new recipe (). Same format (mono, 24 kHz, MP3 64 kbps); duration identical to the old file to the millisecond, so  timings stay valid. Emma's files untouched.\n- **Files / commits:** , , , .
+- **Change (John [pt364u]):** Brian's warmer, deeper mix, part 5 of 6: `words-1-brian.mp3`, `words-2-brian.mp3`, `words-3-brian.mp3` re-mastered from the cached raw edge-tts output with the new recipe (`tools/brian_remix.py`). Same format (mono, 24 kHz, MP3 64 kbps); duration identical to the old file to the millisecond, so `manifest.json` timings stay valid. Emma's files untouched.
+- **Files / commits:** `preview/audio/words-1-brian.mp3`, `preview/audio/words-2-brian.mp3`, `preview/audio/words-3-brian.mp3`, `CHANGELOG.md`.
 - **Live (https://theologytimeline.com/):** untouched.
 
 ### 1:56 PM CST: STAGING: Brian's warmer, deeper mix, part 4 of 6: lenses, reference, threads (staging only)
-- **Change (John [pt364u]):** Brian's warmer, deeper mix, part 4 of 6: , ,  re-mastered from the cached raw edge-tts output with the new recipe (). Same format (mono, 24 kHz, MP3 64 kbps); duration identical to the old file to the millisecond, so  timings stay valid. Emma's files untouched.\n- **Files / commits:** , , , .
+- **Change (John [pt364u]):** Brian's warmer, deeper mix, part 4 of 6: `lenses-brian.mp3`, `reference-brian.mp3`, `threads-brian.mp3` re-mastered from the cached raw edge-tts output with the new recipe (`tools/brian_remix.py`). Same format (mono, 24 kHz, MP3 64 kbps); duration identical to the old file to the millisecond, so `manifest.json` timings stay valid. Emma's files untouched.
+- **Files / commits:** `preview/audio/lenses-brian.mp3`, `preview/audio/reference-brian.mp3`, `preview/audio/threads-brian.mp3`, `CHANGELOG.md`.
 - **Live (https://theologytimeline.com/):** untouched.
 
 ### 1:56 PM CST: STAGING: Brian's warmer, deeper mix, part 3 of 6: era-7, era-8, era-9 (staging only)
-- **Change (John [pt364u]):** Brian's warmer, deeper mix, part 3 of 6: , ,  re-mastered from the cached raw edge-tts output with the new recipe (). Same format (mono, 24 kHz, MP3 64 kbps); duration identical to the old file to the millisecond, so  timings stay valid. Emma's files untouched.\n- **Files / commits:** , , , .
+- **Change (John [pt364u]):** Brian's warmer, deeper mix, part 3 of 6: `era-7-brian.mp3`, `era-8-brian.mp3`, `era-9-brian.mp3` re-mastered from the cached raw edge-tts output with the new recipe (`tools/brian_remix.py`). Same format (mono, 24 kHz, MP3 64 kbps); duration identical to the old file to the millisecond, so `manifest.json` timings stay valid. Emma's files untouched.
+- **Files / commits:** `preview/audio/era-7-brian.mp3`, `preview/audio/era-8-brian.mp3`, `preview/audio/era-9-brian.mp3`, `CHANGELOG.md`.
 - **Live (https://theologytimeline.com/):** untouched.
 
 ### 1:55 PM CST: STAGING: Brian's warmer, deeper mix, part 2 of 6: era-4, era-5, era-6 (staging only)
-- **Change (John [pt364u]):** Brian's warmer, deeper mix, part 2 of 6: , ,  re-mastered from the cached raw edge-tts output with the new recipe (). Same format (mono, 24 kHz, MP3 64 kbps); duration identical to the old file to the millisecond, so  timings stay valid. Emma's files untouched.\n- **Files / commits:** , , , .
+- **Change (John [pt364u]):** Brian's warmer, deeper mix, part 2 of 6: `era-4-brian.mp3`, `era-5-brian.mp3`, `era-6-brian.mp3` re-mastered from the cached raw edge-tts output with the new recipe (`tools/brian_remix.py`). Same format (mono, 24 kHz, MP3 64 kbps); duration identical to the old file to the millisecond, so `manifest.json` timings stay valid. Emma's files untouched.
+- **Files / commits:** `preview/audio/era-4-brian.mp3`, `preview/audio/era-5-brian.mp3`, `preview/audio/era-6-brian.mp3`, `CHANGELOG.md`.
 - **Live (https://theologytimeline.com/):** untouched.
 
 ### 1:55 PM CST: STAGING: Brian's warmer, deeper mix, part 1 of 6: era-1, era-2, era-3 (staging only)
-- **Change (John [pt364u]):** Brian's warmer, deeper mix, part 1 of 6: , ,  re-mastered from the cached raw edge-tts output with the new recipe (). Same format (mono, 24 kHz, MP3 64 kbps); duration identical to the old file to the millisecond, so  timings stay valid. Emma's files untouched.\n- **Files / commits:** , , , .
+- **Change (John [pt364u]):** Brian's warmer, deeper mix, part 1 of 6: `era-1-brian.mp3`, `era-2-brian.mp3`, `era-3-brian.mp3` re-mastered from the cached raw edge-tts output with the new recipe (`tools/brian_remix.py`). Same format (mono, 24 kHz, MP3 64 kbps); duration identical to the old file to the millisecond, so `manifest.json` timings stay valid. Emma's files untouched.
+- **Files / commits:** `preview/audio/era-1-brian.mp3`, `preview/audio/era-2-brian.mp3`, `preview/audio/era-3-brian.mp3`, `CHANGELOG.md`.
 - **Live (https://theologytimeline.com/):** untouched.
 
 ### 1:55 PM CST: STAGING: Brian's warmer, deeper mix: recipe and tools (staging only; live untouched)
