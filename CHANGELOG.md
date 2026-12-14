@@ -5,6 +5,13 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 3:42 PM CST: STAGING: Privacy text no longer says "no ads"
+- **Change (John [pt380u], 3:42 PM CST: "No ads is supposed to be gone from this site in all locations."):** in the Privacy section (5. References & Tools, bottom), "Last updated December 13, 2026. This is a free study with no ads. The site sets no cookies..." becomes "Last updated December 14, 2026. This study is free to use. The site sets no cookies...". The rest of the sentence is unchanged.
+- **Generator:** `tools/credits_privacy.py` updated so rebuilds keep the new wording. No test asserted the old wording.
+- **Scope:** this was the only "no ads" in the served pages (live and staging `index.html`; `/creator/`, `llms.txt`, `llms-full.txt` and `sitemap.xml` had none). CHANGELOG history entries are left as they are.
+- **Files / commits:** `tools/credits_privacy.py`, `preview/index.html`, `CHANGELOG.md`. Live `index.html` untouched in this commit.
+- `scripture/*.json` untouched.
+
 ### 3:31 PM CST: LIVE RELEASE: compact header on phones (smaller icon, title on one line) and "Free" dropped from the header subtitle
 - **Published to https://theologytimeline.com/:** `PHONE_HEADER_LIVE = True` in `tools/build_preview.py`; the live `index.html` was rebuilt with `python3 tools/build_preview.py --live`. John approved at 3:30 PM CST [pt378u] "Awesome. Go ahead".
 - **Change (phones only, max-width 639 px):** the open-book header icon goes from 3.5 rem (56 px) to 2.35 rem (about 38 px), the title "Theology Timeline Studio" stays on one line, and the header's vertical padding is 0.85 rem (was 1.25 rem). Screens 640 px and wider keep the current icon and title sizes.

@@ -82,7 +82,7 @@ def credits_html():
 def privacy_html():
     return ('<section id="cpPrivacy" class="cp-privacy" aria-labelledby="cpPrivacyH">\n'
       '<h2 id="cpPrivacyH">Privacy</h2>\n'
-      '<p class="cp-small">Last updated December 13, 2026. This is a free study with no ads. The site sets no cookies of its own and runs no analytics or advertising scripts. Your reading progress and settings stay in your browser unless you turn on sync.</p>\n'
+      '<p class="cp-small">Last updated December 14, 2026. This study is free to use. The site sets no cookies of its own and runs no analytics or advertising scripts. Your reading progress and settings stay in your browser unless you turn on sync.</p>\n'
       '<ul>\n'
       '<li><strong>Sync (optional).</strong> If you sign in, your email address, your saved progress (completed readings, quiz answers, reader position, canon and audio choices) and your yes/no choice about occasional updates are stored with Supabase, our hosted database. We use them to email you a sign-in link, sync your progress and, only if you ticked the box, send occasional updates. We never sell or share them. Your personal Groq key, if you add one, is never synced. To have your sync record deleted, ask through the Report a possible error form.</li>\n'
       '<li><strong>Feedback form.</strong> <em>Report a possible error</em> opens a Google Form. It collects what you type and, if you choose, an email address, which is used only to reply to you. Google’s privacy policy applies to the form.</li>\n'
