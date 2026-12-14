@@ -176,6 +176,17 @@ CHAPTER_SWIPE = (CHAPTER_SWIPE_LIVE or not LIVE) and not os.environ.get('TTS_NO_
 # TTS_NO_READER_SLIM=1: staging without it (tools/seo_geo_test.py compares staging against live).
 READER_SLIM_LIVE = True  # live release 2026-12-13, John approved [t246u]
 READER_SLIM = (READER_SLIM_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER_SLIM') and not os.environ.get('TTS_NO_READER')
+# ---- Copyright audit fixes (2026-12-13, John [pt248u]). All three are staging only (False): a --live build is byte-identical to before. Set True to include one in the live build.
+# CREDITS_PRIVACY_LIVE: footer + Credits & Licenses + Privacy dialog + a link line in 5. References & Tools (tools/credits_privacy.py). TTS_NO_CREDITS_PRIVACY=1: staging without it.
+# OCA_QUOTES_LIVE: the Orthodox Faith (Hopko, oca.org) quotations cut to about ten words or fewer, or paraphrased, citations kept (tools/oca_quotes.py). TTS_NO_OCA_QUOTES=1: staging without it.
+# AI_QUOTES_LIVE: Study Guide AI quotes BSB / WEB only (NLT, NRSVUE as links), sends promptV: 2 to the relay, shows an AI-generated note (tools/ai_quotes.py). TTS_NO_AI_QUOTES=1: staging without it.
+# (preview/study-ai/qa-bank.json is the staging copy of the pre-written answers with BSB / WEB quotes; the live /study-ai/qa-bank.json is replaced only at the live release.)
+CREDITS_PRIVACY_LIVE = False
+CREDITS_PRIVACY = (CREDITS_PRIVACY_LIVE or not LIVE) and not os.environ.get('TTS_NO_CREDITS_PRIVACY')
+OCA_QUOTES_LIVE = False
+OCA_QUOTES = (OCA_QUOTES_LIVE or not LIVE) and not os.environ.get('TTS_NO_OCA_QUOTES')
+AI_QUOTES_LIVE = False
+AI_QUOTES = (AI_QUOTES_LIVE or not LIVE) and not os.environ.get('TTS_NO_AI_QUOTES')
 # ---- search engines (SEO): title, description, canonical, social cards, structured data, verification placeholder
 # Added here, in the build, so every rebuild of preview/index.html and index.html keeps them. archive/v2-index.html stays read only.
 SITE_URL = 'https://theologytimeline.com/'
@@ -677,6 +688,8 @@ if (REFERENCE_HUB_LIVE or not LIVE) and (GLOSSARY_TAB_LIVE or not LIVE) and STUD
 # the repo root (https://theologytimeline.com/robots.txt, /llms.txt, /llms-full.txt). With False, only staging gets them.
 SEO_GEO_LIVE = True
 SEO_GEO_IN_BUILD = SEO_GEO_LIVE or not LIVE
+if OCA_QUOTES:  # before the page copy / no-JS summary / llms files are made, so they all read the shortened quotes
+    import oca_quotes; s = oca_quotes.apply(s)
 if AUDIT_POLISH:  # page copy first, so the no-JS summary and llms files below read the revised text
     import audit_polish; audit_polish.apply_pre(rep)
 if SEO_GEO_IN_BUILD:
@@ -782,6 +795,10 @@ if READER_SLIM:  # after the chapter swipe: it wraps the swipe's open/close hook
     rep(_css_anchor2, SRC('reader_slim.css') + _css_anchor2)
     _end4 = '  </' + 'script>\n</body>'
     rep(_end4, SRC('reader_slim.js') + _end4)
+if AI_QUOTES:  # after the Study Guide AI and everything that rewrites its markup
+    import ai_quotes; s = ai_quotes.apply(s)
+if CREDITS_PRIVACY:  # last: footer, dialog, link line
+    import credits_privacy; s = credits_privacy.apply(s)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))
