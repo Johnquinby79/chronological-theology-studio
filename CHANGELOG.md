@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 2:39 PM CST: LIVE RELEASE: Brian’s warmer, deeper mix, part 3 of 6: era-7, era-8, era-9
+- **Change (John [pt374u] “go ahead and publish”):** `audio/era-7-brian.mp3`, `audio/era-8-brian.mp3`, `audio/era-9-brian.mp3` copied byte for byte from `preview/audio/` (the re-mixed Brian narration staged by the audio work).
+- **Files / commits:** `audio/era-7-brian.mp3`, `audio/era-8-brian.mp3`, `audio/era-9-brian.mp3`, `CHANGELOG.md`.
+- `scripture/*.json` untouched.
+
 ### 2:39 PM CST: LIVE RELEASE: Brian’s warmer, deeper mix, part 2 of 6: era-4, era-5, era-6
 - **Change (John [pt374u] “go ahead and publish”):** `audio/era-4-brian.mp3`, `audio/era-5-brian.mp3`, `audio/era-6-brian.mp3` copied byte for byte from `preview/audio/` (the re-mixed Brian narration staged by the audio work).
 - **Files / commits:** `audio/era-4-brian.mp3`, `audio/era-5-brian.mp3`, `audio/era-6-brian.mp3`, `CHANGELOG.md`.
