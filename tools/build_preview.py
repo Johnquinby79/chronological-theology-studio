@@ -468,7 +468,7 @@ BSB_NARRATORS = [{'id': 'gilbert', 'name': 'Jordan Gilbert', 'dir': 'gilbert', '
 # NARRATOR_SPEED_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). TTS_NO_NARRATOR_SPEED=1: staging without it (tools/seo_geo_test.py compares staging against live).
 # The same release is meant to ship Brian's warmer, deeper mix (BRIAN_MIX): at the LIVE flip copy preview/audio/*-brian.mp3 (17 files), preview/audio/manifest.json (welcome timing) and
 # preview/audio/creator-john.mp3 (warm mix) into audio/ - that is file copying, not an index.html flag; the live index.html then also changes in AU_VER (hash of audio/manifest.json) and the creator clip's byte count.
-NARRATOR_SPEED_LIVE = False
+NARRATOR_SPEED_LIVE = True  # live release 2026-12-14, John approved [pt374u] "go ahead and publish"
 NARRATOR_SPEED = (NARRATOR_SPEED_LIVE or not LIVE) and not os.environ.get('TTS_NO_NARRATOR_SPEED')
 if (AUDIO_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER'):
     assert len(BSB_SLUGS) == len(BSB_CODES) == 66 and all(x in _ridx for x in BSB_SLUGS)
@@ -841,7 +841,7 @@ if CREATOR_AUDIO:  # after the creator card
 # CREATOR_SHARE_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff, no creator/ folder). Set True to include it in the live build
 # (the live build then writes creator/index.html and copies creator-card.png from preview/creator/ and the live-URL QR files from tools/creator_share_live/).
 # TTS_NO_CREATOR_SHARE=1: staging without it (tools/seo_geo_test.py compares staging against live).
-CREATOR_SHARE_LIVE = False
+CREATOR_SHARE_LIVE = True  # live release 2026-12-14, John approved [pt374u] "go ahead and publish"
 CREATOR_SHARE = (CREATOR_SHARE_LIVE or not LIVE) and CREATOR_NOTE and not os.environ.get('TTS_NO_CREATOR_SHARE')
 if CREATOR_SHARE:  # after the creator card and its audio pill
     import creator_share

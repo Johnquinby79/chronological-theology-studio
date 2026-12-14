@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 2:39 PM CST: LIVE RELEASE: CREATOR_SHARE_LIVE = True and NARRATOR_SPEED_LIVE = True
+- **Change (John [pt374u]):** `CREATOR_SHARE_LIVE = True` (shareable creator card: Share/QR buttons on the About the creator card and the creator page at `/creator/`) and `NARRATOR_SPEED_LIVE = True` (Brian and Emma narration 11% faster in the browser, ×1.11; John’s creator clip and the Bible chapter read-alouds are not sped up).
+- **Files / commits:** `tools/build_preview.py`, `CHANGELOG.md`.
+- `scripture/*.json` untouched.
+
 ### 2:39 PM CST: LIVE RELEASE: audio manifest and John’s warm-mix creator recording copied to audio/
 - **Change:** `preview/audio/manifest.json` copied byte for byte to `audio/manifest.json` (welcome timing), and `preview/audio/creator-john.mp3` (warm mix, SHA-256 e5a718c5…, 338,684 bytes) copied byte for byte to `audio/creator-john.mp3`.
 - **Files / commits:** `audio/manifest.json`, `audio/creator-john.mp3`, `CHANGELOG.md`.
