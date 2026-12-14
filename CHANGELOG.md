@@ -5,6 +5,13 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 1:50 PM CST: STAGING: shareable creator card (3/4): the creator page at /preview/creator/ and its test (staging only; live untouched)
+- **Creator page:** `/preview/creator/` looks like the card: headshot, “John Quinby”, the same note including the closing “Enjoy.”, a big tap-to-play **Listen to John** button (`audio/creator-john.mp3`, no autoplay, pause/resume and progress), a primary **Start reading** button into the timeline, and **Share** and **QR code** buttons. Phone-first, no sideways scroll at 390 px, clean header (no Sync or Search pills), “free to use” wording only.
+- **Sharing / SEO:** title, description, canonical, `og:` and `twitter:` tags (`summary_large_image`, 1200×630 `creator-card.png`), noindex while on staging, and Person JSON-LD. Share uses `navigator.share` (title, text, url) and falls back to copying the link with a “Link copied” toast; shared links carry `?ref=creator-share`. The QR panel shows the QR with **Download QR (PNG)**.
+- **Test:** new `tools/creator_share_test.py` (390 px phone: audio plays on tap, Share and fallback, QR panel, QR decodes with OpenCV, og image 200 at 1200×630, meta tags, JSON-LD, no console errors, no sideways scroll).
+- **Files / commits:** `preview/creator/index.html`, `tools/creator_share_test.py`, `CHANGELOG.md`.
+- **Live (https://theologytimeline.com/):** untouched. `CREATOR_SHARE_LIVE = False`; a `--live` rebuild of `index.html` is byte-identical to the live page. `scripture/*.json` untouched.
+
 ### 1:50 PM CST: STAGING: shareable creator card (2/4): link-preview image and staging QR code (staging only; live untouched)
 - **Link-preview image:** `preview/creator/creator-card.png`, 1200×630 PNG: John’s photo, “John Quinby”, “Creator of Theology Timeline Studio” and the line “A free-to-use, chronological Bible study”, on the site’s grey header colour with the orange accent.
 - **Staging QR:** `preview/creator/qr.svg` and `qr.png` (1125 px, 4-module quiet zone, black on white, error correction Q) encode `https://theologytimeline.com/preview/creator/?ref=qr`.
