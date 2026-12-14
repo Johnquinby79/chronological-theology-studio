@@ -463,6 +463,13 @@ BSB_CODES = ['Gen', 'Exo', 'Lev', 'Num', 'Deu', 'Jos', 'Jdg', 'Rut', '1Sa', '2Sa
 BSB_NARRATORS = [{'id': 'gilbert', 'name': 'Jordan Gilbert', 'dir': 'gilbert', 'suffix': '_G'},
                  {'id': 'hays', 'name': 'Barry Hays', 'dir': 'hays', 'suffix': '_H'},
                  {'id': 'souer', 'name': 'Bob Souer', 'dir': 'souer', 'suffix': ''}]
+# ---- Brian & Emma narration 9% faster in the browser (2026-12-14, John [pt360u]/[pt364u]): tools/narrator_speed.py patches tools/audio.js so the lesson / guide narration player (AU)
+# plays at speed pill value x 1.09 (preservesPitch on, re-applied after src changes, seeks and play()). John's creator clip ("Read by John") and the Bible chapter read-alouds (BSB) are not sped up.
+# NARRATOR_SPEED_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). TTS_NO_NARRATOR_SPEED=1: staging without it (tools/seo_geo_test.py compares staging against live).
+# The same release is meant to ship Brian's warmer, deeper mix (BRIAN_MIX): at the LIVE flip copy preview/audio/*-brian.mp3 (17 files), preview/audio/manifest.json (welcome timing) and
+# preview/audio/creator-john.mp3 (warm mix) into audio/ - that is file copying, not an index.html flag; the live index.html then also changes in AU_VER (hash of audio/manifest.json) and the creator clip's byte count.
+NARRATOR_SPEED_LIVE = False
+NARRATOR_SPEED = (NARRATOR_SPEED_LIVE or not LIVE) and not os.environ.get('TTS_NO_NARRATOR_SPEED')
 if (AUDIO_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER'):
     assert len(BSB_SLUGS) == len(BSB_CODES) == 66 and all(x in _ridx for x in BSB_SLUGS)
     _bsb = {sl: '%02d_%s' % (i + 1, c) for i, (sl, c) in enumerate(zip(BSB_SLUGS, BSB_CODES))}
@@ -473,6 +480,9 @@ if (AUDIO_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER'):
     _man_path = os.path.join(REPO, 'audio' if LIVE else os.path.join('preview', 'audio'), 'manifest.json')
     au_ver = _hashlib.sha256(open(_man_path, 'rb').read()).hexdigest()[:8]
     _au_js = SRC('audio.js').replace('__BSB_BOOKS__', json.dumps(_bsb, separators=(',', ':'))).replace('__BSB_NARRATORS__', json.dumps(BSB_NARRATORS, separators=(',', ':'))).replace('__AUDIO_VER__', au_ver)
+    if NARRATOR_SPEED:
+        import narrator_speed
+        _au_js = narrator_speed.apply(_au_js)
     rep('    function renderEraDetail() {', _au_js + '    function renderEraDetail() {')
     rep('              ${canonBadge}\n', '              ${canonBadge}\n              ${audioListenHtml(b)}\n')
     rep('              <div class="mt-5 rounded-xl border border-stone-200 bg-stone-50/80 p-4">\n                <h4 class="text-xs font-semibold uppercase tracking-wider text-stone-700">Historical &amp; Cultural Backdrop</h4>',
@@ -823,7 +833,7 @@ CREATOR_AUDIO_LIVE = True  # live release 2026-12-14, John approved
 CREATOR_AUDIO = (CREATOR_AUDIO_LIVE or not LIVE) and CREATOR_NOTE and not os.environ.get('TTS_NO_CREATOR_AUDIO')
 if CREATOR_AUDIO:  # after the creator card
     import creator_audio
-    _ca = os.path.join(REPO, 'preview', 'audio', 'creator-john.mp3')
+    _ca = os.path.join(REPO, 'audio' if LIVE else os.path.join('preview', 'audio'), 'creator-john.mp3')  # a live build reads the live clip's size (so a staging-only re-mix of the clip never changes the live page)
     s = creator_audio.apply(s, 33.855, os.path.getsize(_ca))
 # ---- Share + QR code on the About the creator card, and the standalone creator page (2026-12-14, John approved [pt357u]): tools/creator_share.py.
 # Adds Share and QR code buttons to the card, a QR dialog, and writes the shareable creator page (preview/creator/index.html on staging, creator/index.html when live)

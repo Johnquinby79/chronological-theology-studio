@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 1:59 PM CST: STAGING: Brian and Emma narration 9% faster in the browser, behind NARRATOR_SPEED_LIVE = False (staging only; live untouched)
+- **Change (John [pt360u]/[pt364u]):** Brian and Emma lesson / guide narration plays 9% faster in the browser: effective `playbackRate` = speed pill value × 1.09 (1x plays at 1.09, 1.15x at 1.2535, 1.25x at 1.3625, 0.85x at 0.9265). New `tools/narrator_speed.py` patches `tools/audio.js` (only when the flag is on): `auApplyRate()` sets `preservesPitch` and the rate, and re-applies it on `loadstart`, `loadedmetadata`, `play`, `playing` and `seeked`, after every seek / segment change (`auSeekTo`) and on a pill tap, so a browser that resets the rate on a src change still holds it. **Not applied** to John's creator clip (stays at the pill value × 1.0, “Read by John”) or to the Bible chapter read-alouds (separate BSB player). The pill labels are unchanged (relative to the new baseline).
+- **Flag:** new `NARRATOR_SPEED_LIVE = False` in `tools/build_preview.py` (`TTS_NO_NARRATOR_SPEED=1` builds staging without it); a `--live` build is unchanged. A `--live` build now reads the size of the live `audio/creator-john.mp3` (not the staging one), so re-mixing the staging clip never changes the live page.
+- **Files / commits:** `tools/narrator_speed.py` (new), `tools/build_preview.py`, rebuilt `preview/index.html`, `CHANGELOG.md`. `scripture/*.json` untouched.
+- **Live (https://theologytimeline.com/):** untouched.
+
 ### 1:57 PM CST: STAGING: John's creator recording gets the warm mix (staging only; live untouched)
 - **Change (John, via the agent, 1:51 PM):** John's creator recording gets the same warm mix. `preview/audio/creator-john.mp3` replaced with `/workspace/creator-audio/john-warm-mix-sample.mp3` (denoised version B plus the warm EQ; mono MP3 80 kbps, 48 kHz). Plays cleanly (full decode, no errors); duration 33.840 s vs 33.855 s before (15 ms shorter, inside the 50 ms limit; the page's embedded estimate stays 33.855). Playback speed stays 1.0. The rebuilt `preview/index.html` only changes the embedded byte count (338852 → 338684).
 - **Files / commits:** `preview/audio/creator-john.mp3`, `preview/index.html`, `CHANGELOG.md`.

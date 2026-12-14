@@ -3858,10 +3858,18 @@
     }
     function auCurSeg(voice) { return AU.mode === 'sec' ? auSecSeg(voice, AU.eraKey, AU.blockId) : auSegOf(voice, AU.eraKey, AU.blockId); }
     function auToRaw(eff) { let r = AU.seg.start + eff; for (const k of AU.seg.skips) if (r >= k[0]) r += k[1] - k[0]; return r; }
+    // Narrator speed (tools/narrator_speed.py): Brian / Emma lesson + guide narration plays 9% faster than the pill value; John's creator clip and the BSB chapter audio do not.
+    const AU_NARR_RATE = 1.09;
+    function auRate() { const sp = auPrefs().speed; return (AU.mode === 'sec' && AU.eraKey === 'creator') ? sp : Math.round(sp * AU_NARR_RATE * 1e6) / 1e6; }
+    function auApplyRate(a) {
+      try { a.preservesPitch = true; a.webkitPreservesPitch = true; a.mozPreservesPitch = true; } catch (e) { /* older browsers */ }
+      const r = auRate(); if (Math.abs(a.playbackRate - r) > 1e-9) a.playbackRate = r;
+      if (a.defaultPlaybackRate !== r) { try { a.defaultPlaybackRate = r; } catch (e) { /* ignore */ } }
+    }
     function auEl() {
       if (AU.el) return AU.el;
       const a = new Audio(); a.preload = 'metadata'; a.className = 'tts-au-el';
-      a.addEventListener('timeupdate', auTick); a.addEventListener('play', auRefresh); a.addEventListener('pause', auRefresh);
+      a.addEventListener('timeupdate', auTick); ['loadstart', 'loadedmetadata', 'play', 'playing', 'seeked'].forEach((ev) => a.addEventListener(ev, () => auApplyRate(a))); auApplyRate(a); a.addEventListener('play', auRefresh); a.addEventListener('pause', auRefresh);
       a.addEventListener('ended', () => { AU.wantPlay = false; auRefresh(); });
       document.body.appendChild(a); AU.el = a; return a;
     }
@@ -3880,7 +3888,7 @@
     function auSeekTo(sec, play) {  // seconds from the start of the current segment
       const a = auEl(), seg = AU.seg; if (!seg) return Promise.resolve();
       const url = new URL(auUrl(seg.file), document.baseURI).href;
-      const go = () => { a.currentTime = auToRaw(Math.min(Math.max(0, sec), seg.duration - 0.05)); a.playbackRate = auPrefs().speed; if (play) return a.play().catch(() => {}); };
+      const go = () => { a.currentTime = auToRaw(Math.min(Math.max(0, sec), seg.duration - 0.05)); auApplyRate(a); if (play) return a.play().catch(() => {}); };
       if (a.src !== url) {
         a.src = url;
         return new Promise((res) => { const on = () => { a.removeEventListener('loadedmetadata', on); res(go()); }; a.addEventListener('loadedmetadata', on); a.load(); });
@@ -3910,7 +3918,7 @@
       }
       auRefresh();
     }
-    function auCycleSpeed() { const p = auPrefs(); const n = AU_SPEEDS[(AU_SPEEDS.indexOf(p.speed) + 1) % AU_SPEEDS.length]; auSave({ speed: n }); if (AU.el) AU.el.playbackRate = n; if (BSB.el) BSB.el.playbackRate = n; auRefresh(); bsbRefresh(); }
+    function auCycleSpeed() { const p = auPrefs(); const n = AU_SPEEDS[(AU_SPEEDS.indexOf(p.speed) + 1) % AU_SPEEDS.length]; auSave({ speed: n }); if (AU.el) auApplyRate(AU.el); if (BSB.el) BSB.el.playbackRate = n; auRefresh(); bsbRefresh(); }
     function auStop() { if (AU.el) AU.el.pause(); AU.mode = null; AU.seg = null; AU.eraKey = null; AU.blockId = null; AU.wantPlay = false; auRefresh(); }
     function auSpeedLabel(s) { return (s === 1 ? '1' : String(s)) + '×'; }
     const AU_PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
