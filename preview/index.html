@@ -1259,6 +1259,10 @@
       #creatorNote .cn-photo { width: 112px; height: 112px; }
       #creatorNote .cn-text p { text-align: left; }
     }
+
+    /* Listen to John pill on the About the creator card (tools/creator_audio.py) */
+    #creatorNote .cn-listen { margin: -0.35rem 0 0.9rem; }
+    @media (max-width: 480px) { #creatorNote .cn-listen { justify-content: center; margin-top: -0.4rem; } }
   </style>
   <script>function ttsMotion() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }</script>
 </head>
@@ -23044,6 +23048,32 @@
         p.parentNode.insertBefore(q, p.nextSibling); return true;
       }
       if (!addSyncLink()) { const mo = new MutationObserver(() => { if (addSyncLink()) mo.disconnect(); }); mo.observe(document.body, { childList: true, subtree: true }); }
+    })();
+
+    // ---- Listen to John: About the creator card audio (tools/creator_audio.py, staging only)
+    (function () {
+      const FILE = 'audio/creator-john.mp3', DUR = 33.855, BYTES = 338852;
+      function addSection() {
+        try {
+          if (typeof AU === 'undefined' || !AU.man || !AU.man.sections || AU.man.sections.creator) return;
+          const one = () => ({ files: { [FILE]: { duration: DUR, bytes: BYTES } }, segments: { about: { file: FILE, title: 'About the creator (read by John)', start: 0.0, end: DUR, duration: DUR } } });
+          AU.man.sections.creator = { brian: one(), emma: one() };
+        } catch (e) { /* the pill simply does nothing if the player is unavailable */ }
+      }
+      if (typeof auLoadManifest === 'function') {
+        const _load = auLoadManifest;
+        auLoadManifest = function () { return _load.apply(this, arguments).then((m) => { addSection(); return m; }); };
+      }
+      function addPill() {
+        const card = document.getElementById('creatorNote'), h = document.getElementById('creatorNoteH');
+        if (!card || !h || document.getElementById('ttsAuCreator')) return;
+        const spk = (typeof AU_SPK_SVG === 'string') ? AU_SPK_SVG : '';
+        const row = document.createElement('div'); row.className = 'tts-au-listen-row cn-listen'; row.id = 'ttsAuCreator';
+        row.innerHTML = '<button type="button" class="tts-au-listen tts-au-listen-sec" data-au-sec="creator" data-au-seg="about" aria-label="Listen to John reading About the creator">' + spk + '<span>Listen to John</span></button>';
+        h.insertAdjacentElement('afterend', row);
+      }
+      addPill();
+      if (!document.getElementById('ttsAuCreator')) document.addEventListener('DOMContentLoaded', addPill);
     })();
   </script>
 </body>
