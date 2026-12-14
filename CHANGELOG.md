@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 1:56 PM CST: STAGING: Brian's warmer, deeper mix, part 6 of 6: words-4, welcome (staging only)
+- **Change (John [pt364u]):** Brian's warmer, deeper mix, part 6 of 6: ,  re-mastered from the cached raw edge-tts output with the new recipe (). Same format (mono, 24 kHz, MP3 64 kbps);  updated for the welcome clip (56.520 s → 56.496 s, welcome segment end 56.472 → 56.448; its pause-trimming landed 24 ms differently with the new EQ). Emma's files untouched.\n- **Files / commits:** , , , .
+- **Live (https://theologytimeline.com/):** untouched.
+
 ### 1:56 PM CST: STAGING: Brian's warmer, deeper mix, part 5 of 6: words-1, words-2, words-3 (staging only)
 - **Change (John [pt364u]):** Brian's warmer, deeper mix, part 5 of 6: , ,  re-mastered from the cached raw edge-tts output with the new recipe (). Same format (mono, 24 kHz, MP3 64 kbps); duration identical to the old file to the millisecond, so  timings stay valid. Emma's files untouched.\n- **Files / commits:** , , , .
 - **Live (https://theologytimeline.com/):** untouched.
