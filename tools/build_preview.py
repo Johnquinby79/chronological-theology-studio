@@ -847,6 +847,14 @@ if CREATOR_SHARE:  # after the creator card and its audio pill
     import creator_share
     s = creator_share.apply(s, LIVE)
     if not any(a.startswith('--out=') for a in sys.argv[1:]): creator_share.write_page(LIVE)
+# ---- Phone header + header subtitle (2026-12-14, John [t376u] "We need to do something about the header, reduce the icon size and put the title on one line ... phones only";
+# subtitle "Free" dropped on all screen sizes, staging only). tools/phone_header.py.
+# PHONE_HEADER_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
+# TTS_NO_PHONE_HEADER=1: staging without it (tools/seo_geo_test.py compares staging against live).
+PHONE_HEADER_LIVE = False
+PHONE_HEADER = (PHONE_HEADER_LIVE or not LIVE) and not os.environ.get('TTS_NO_PHONE_HEADER')
+if PHONE_HEADER:
+    import phone_header; s = phone_header.apply(s)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))
