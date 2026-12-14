@@ -847,34 +847,34 @@
    "brian": {
     "files": {
      "audio/welcome-brian.mp3": {
-      "duration": 59.352,
-      "bytes": 475008
+      "duration": 59.976,
+      "bytes": 480000
      }
     },
     "segments": {
      "start": {
       "file": "audio/welcome-brian.mp3",
-      "title": "Welcome to the studio",
+      "title": "Welcome to Theology Timeline Studio",
       "start": 0.0,
-      "end": 59.304,
-      "duration": 59.304
+      "end": 59.928,
+      "duration": 59.928
      }
     }
    },
    "emma": {
     "files": {
      "audio/welcome-emma.mp3": {
-      "duration": 59.76,
-      "bytes": 478272
+      "duration": 60.576,
+      "bytes": 484800
      }
     },
     "segments": {
      "start": {
       "file": "audio/welcome-emma.mp3",
-      "title": "Welcome to the studio",
+      "title": "Welcome to Theology Timeline Studio",
       "start": 0.0,
-      "end": 59.712,
-      "duration": 59.712
+      "end": 60.528,
+      "duration": 60.528
      }
     }
    }
