@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 2:39 PM CST: LIVE RELEASE: creator page files, part 3 of 3: qr.svg, qr.png, johns-card-qr-1080x1920.png
+- **Change:** new `creator/qr.svg`, `creator/qr.png`, `creator/johns-card-qr-1080x1920.png`, written by the `--live` build (the page with `https://theologytimeline.com/creator/` canonical/og URLs and no noindex; manifest and icons for the home-screen app; link-preview image; QR files and story card encoding `https://theologytimeline.com/creator/?ref=qr`).
+- **Files / commits:** `creator/qr.svg`, `creator/qr.png`, `creator/johns-card-qr-1080x1920.png`, `CHANGELOG.md`.
+- `scripture/*.json` untouched.
+
 ### 2:39 PM CST: LIVE RELEASE: creator page files, part 2 of 3: icon-192.png, icon-512.png, creator-card.png
 - **Change:** new `creator/icon-192.png`, `creator/icon-512.png`, `creator/creator-card.png`, written by the `--live` build (the page with `https://theologytimeline.com/creator/` canonical/og URLs and no noindex; manifest and icons for the home-screen app; link-preview image; QR files and story card encoding `https://theologytimeline.com/creator/?ref=qr`).
 - **Files / commits:** `creator/icon-192.png`, `creator/icon-512.png`, `creator/creator-card.png`, `CHANGELOG.md`.
