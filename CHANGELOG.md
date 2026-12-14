@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 1:50 PM CST: STAGING: shareable creator card (4/4): Share and QR code buttons on the About the creator card, behind CREATOR_SHARE_LIVE = False (staging only; live untouched)
+- **Card:** the About the creator card in `preview/index.html` gets **Share** and **QR code** buttons and an “Open the shareable card” link (to `creator/`). Share uses `navigator.share` with a copy-link fallback and “Link copied” toast (`?ref=creator-share`). The QR code button opens a small panel (a plain `role="dialog"` overlay, so the existing “no dialog” Credits & Privacy check still holds) with the QR and **Download QR (PNG)**. The Listen to John pill is unchanged.
+- **Flag:** new `CREATOR_SHARE_LIVE = False` in `tools/build_preview.py` (`TTS_NO_CREATOR_SHARE=1` builds staging without it); `tools/seo_geo_test.py` reads the flag and uses that override when comparing staging with live. The staging build also writes `preview/creator/index.html`; a `--live` build with the flag False changes nothing and writes no `creator/` folder.
+- **Files / commits:** `tools/build_preview.py`, `tools/seo_geo_test.py`, rebuilt `preview/index.html`, `CHANGELOG.md`.
+- **Live (https://theologytimeline.com/):** untouched. `CREATOR_SHARE_LIVE = False`; a `--live` rebuild of `index.html` is byte-identical to the live page. `scripture/*.json` untouched.
+
 ### 1:50 PM CST: STAGING: shareable creator card (3/4): the creator page at /preview/creator/ and its test (staging only; live untouched)
 - **Creator page:** `/preview/creator/` looks like the card: headshot, “John Quinby”, the same note including the closing “Enjoy.”, a big tap-to-play **Listen to John** button (`audio/creator-john.mp3`, no autoplay, pause/resume and progress), a primary **Start reading** button into the timeline, and **Share** and **QR code** buttons. Phone-first, no sideways scroll at 390 px, clean header (no Sync or Search pills), “free to use” wording only.
 - **Sharing / SEO:** title, description, canonical, `og:` and `twitter:` tags (`summary_large_image`, 1200×630 `creator-card.png`), noindex while on staging, and Person JSON-LD. Share uses `navigator.share` (title, text, url) and falls back to copying the link with a “Link copied” toast; shared links carry `?ref=creator-share`. The QR panel shows the QR with **Download QR (PNG)**.

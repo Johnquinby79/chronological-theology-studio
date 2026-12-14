@@ -825,6 +825,18 @@ if CREATOR_AUDIO:  # after the creator card
     import creator_audio
     _ca = os.path.join(REPO, 'preview', 'audio', 'creator-john.mp3')
     s = creator_audio.apply(s, 33.855, os.path.getsize(_ca))
+# ---- Share + QR code on the About the creator card, and the standalone creator page (2026-12-14, John approved [pt357u]): tools/creator_share.py.
+# Adds Share and QR code buttons to the card, a QR dialog, and writes the shareable creator page (preview/creator/index.html on staging, creator/index.html when live)
+# with a 1200x630 link-preview image and QR code (static files made by "python tools/creator_share.py --assets" with segno + Pillow).
+# CREATOR_SHARE_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff, no creator/ folder). Set True to include it in the live build
+# (the live build then writes creator/index.html and copies creator-card.png from preview/creator/ and the live-URL QR files from tools/creator_share_live/).
+# TTS_NO_CREATOR_SHARE=1: staging without it (tools/seo_geo_test.py compares staging against live).
+CREATOR_SHARE_LIVE = False
+CREATOR_SHARE = (CREATOR_SHARE_LIVE or not LIVE) and CREATOR_NOTE and not os.environ.get('TTS_NO_CREATOR_SHARE')
+if CREATOR_SHARE:  # after the creator card and its audio pill
+    import creator_share
+    s = creator_share.apply(s, LIVE)
+    if not any(a.startswith('--out=') for a in sys.argv[1:]): creator_share.write_page(LIVE)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))
