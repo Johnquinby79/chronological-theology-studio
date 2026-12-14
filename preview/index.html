@@ -1241,6 +1241,24 @@
     @media (max-width: 639px) { .sw-welcome-h { font-size: 1.35rem; } }
     .sw-welcome .sw-listen { margin: 0 0 0.75rem; }
     .sw-welcome #startIntro { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+
+    /* About the creator card (tools/creator_note.py) */
+    #creatorNote { scroll-margin-top: 150px; margin-top: 1.5rem; padding: 1.25rem; border: 1px solid #e7e5e4; border-radius: 1rem; background: #fff; color: #1c1917; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
+    #creatorNote .cn-kicker { margin: 0; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #075985; }
+    #creatorNote h2 { margin: 0.25rem 0 0.9rem; font-family: Newsreader, Georgia, serif; font-size: 1.5rem; font-weight: 600; color: #1c1917; }
+    #creatorNote .cn-body { display: flex; gap: 1.25rem; align-items: flex-start; }
+    #creatorNote .cn-photo { flex: 0 0 auto; width: 128px; height: 128px; border-radius: 1rem; object-fit: cover; border: 1px solid #e7e5e4; background: #a8a8a8; }
+    #creatorNote .cn-text { min-width: 0; }
+    #creatorNote .cn-text p { margin: 0; font-size: 0.9375rem; line-height: 1.6; color: #292524; }
+    #creatorNote .cn-link { margin-top: 0.6rem !important; font-size: 0.875rem !important; }
+    #creatorNote a { color: #0c4a6e; text-decoration: underline; }
+    #creatorNote a:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+    @media (max-width: 480px) {
+      #creatorNote { padding: 1rem; }
+      #creatorNote .cn-body { flex-direction: column; align-items: center; gap: 0.85rem; }
+      #creatorNote .cn-photo { width: 112px; height: 112px; }
+      #creatorNote .cn-text p { text-align: left; }
+    }
   </style>
   <script>function ttsMotion() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }</script>
 </head>
@@ -1879,6 +1897,17 @@
         </div>
         </div>
       </details>
+        <section id="creatorNote" aria-labelledby="creatorNoteH">
+          <p class="cn-kicker">Meet the creator</p>
+          <h2 id="creatorNoteH">About the creator</h2>
+          <div class="cn-body">
+            <img class="cn-photo" src="john-quinby-creator.webp" width="320" height="320" loading="lazy" decoding="async" alt="John Quinby, creator of Theology Timeline Studio" />
+            <div class="cn-text">
+              <p>Hi, I’m John, the creator of Theology Timeline Studio. I started my faith journey about two years ago, and a couple of months ago I began reading the Bible in chronological order, which I found the easier path. I’m a data, history, and numbers nerd, so I built this free, non-denominational tool to walk through Scripture in order across nine eras, with reading, audio, maps, a glossary, and questions. It’s completely free, with no ads and no catch: my way of giving back some time, talent, and treasure.</p>
+              <p class="cn-link"><a href="https://www.facebook.com/theologytimelinestudio" target="_blank" rel="noopener">Theology Timeline Studio on Facebook<span class="sr-only"> (opens in a new tab)</span></a></p>
+            </div>
+          </div>
+        </section>
         <div id="cpWrap" tabindex="-1" role="region" aria-label="Credits, licenses and privacy">
 <section id="cpCredits" aria-labelledby="cpCreditsH">
 <h2 id="cpCreditsH">Credits &amp; Licenses</h2>
