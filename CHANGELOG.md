@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 2:39 PM CST: LIVE RELEASE: rebuilt live index.html (Share/QR buttons, narrator speed, new AU_VER, creator clip byte count 338684)
+- **Change:** `python3 tools/build_preview.py --live` rebuilt `index.html`: the Share and QR code buttons on the About the creator card, the narrator speed code, the audio cache-buster `AU_VER` from the new `audio/manifest.json`, and the creator clip byte count 338684. The staging rebuild left `preview/index.html` unchanged.
+- **Files / commits:** `index.html`, `CHANGELOG.md`.
+- `scripture/*.json` untouched.
+
 ### 2:39 PM CST: LIVE RELEASE: CREATOR_SHARE_LIVE = True and NARRATOR_SPEED_LIVE = True
 - **Change (John [pt374u]):** `CREATOR_SHARE_LIVE = True` (shareable creator card: Share/QR buttons on the About the creator card and the creator page at `/creator/`) and `NARRATOR_SPEED_LIVE = True` (Brian and Emma narration 11% faster in the browser, ×1.11; John’s creator clip and the Bible chapter read-alouds are not sped up).
 - **Files / commits:** `tools/build_preview.py`, `CHANGELOG.md`.

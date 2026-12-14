@@ -1266,6 +1266,23 @@
     /* While John's clip plays, the mini player shows "Read by John" instead of the Brian/Emma buttons (other audio keeps them) */
     #ttsAuMini .cn-readby { display: inline-flex; align-items: center; font-size: 0.72rem; font-weight: 600; line-height: 1; border-radius: 9999px; border: 1px solid #57534e; color: #f5f5f4; padding: 0.35rem 0.65rem; min-height: 1.75rem; white-space: nowrap; }
     #ttsAuMini .cn-readby[hidden], #ttsAuMini .tts-au-voice[hidden] { display: none; }
+
+    /* Share + QR on the About the creator card (tools/creator_share.py) */
+    #creatorNote .cn-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+    #creatorNote .cn-btn, #ccQrDialog .cn-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 2.5rem; padding: 0.45rem 0.95rem; font: 600 0.875rem/1.2 Inter, system-ui, sans-serif; color: #1c1917; background: #fff; border: 1px solid #a8a29e; border-radius: 9999px; text-decoration: none; cursor: pointer; }
+    #creatorNote .cn-btn:hover, #ccQrDialog .cn-btn:hover { border-color: #F7931A; background: #fff7ed; }
+    #creatorNote .cn-btn:focus-visible, #ccQrDialog .cn-btn:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+    #creatorNote .cn-btn svg, #ccQrDialog .cn-btn svg { width: 1.1rem; height: 1.1rem; flex: 0 0 auto; }
+    #creatorNote .cn-actions a.cn-open { align-self: center; font-size: 0.8125rem; }
+    #ccQrDialog { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(12, 10, 9, 0.6); }
+    #ccQrDialog[hidden] { display: none; }
+    #ccQrDialog .cc-panel { width: min(20rem, 100%); max-height: calc(100vh - 2rem); overflow-y: auto; padding: 1.1rem; border: 1px solid #d6d3d1; border-radius: 1rem; background: #fff; color: #1c1917; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); text-align: center; }
+    #ccQrDialog h3 { margin: 0 0 0.25rem; font: 600 1.15rem/1.3 Newsreader, Georgia, serif; }
+    #ccQrDialog p { margin: 0.25rem 0 0; font-size: 0.8125rem; line-height: 1.45; color: #44403c; }
+    #ccQrDialog .cc-qr-img { display: block; width: 13.5rem; height: 13.5rem; max-width: 100%; margin: 0.75rem auto; border: 1px solid #e7e5e4; border-radius: 0.5rem; background: #fff; }
+    #ccQrDialog .cc-qr-row { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 0.75rem; }
+    #ccToast { position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%); z-index: 70; max-width: calc(100vw - 2rem); padding: 0.55rem 1rem; border-radius: 9999px; background: #1c1917; color: #fff; font: 600 0.875rem/1.2 Inter, system-ui, sans-serif; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); }
+    #ccToast[hidden] { display: none; }
   </style>
   <script>function ttsMotion() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }</script>
 </head>
@@ -1912,9 +1929,26 @@
               <p>Hi, I’m John, the creator of Theology Timeline Studio. I started my faith journey about two years ago, and a couple of months ago I began reading the Bible in chronological order, which I found the easier path. I’m a data, history, and numbers nerd, so I built this free, non-denominational tool to walk through Scripture in order across nine eras, with reading, audio, maps, a glossary, and questions. It’s free to use, and it’s my way of giving back some time, talent, and treasure.</p>
               <p class="cn-enjoy">Enjoy.</p>
               <p class="cn-link"><a href="https://www.facebook.com/theologytimelinestudio" target="_blank" rel="noopener">Theology Timeline Studio on Facebook<span class="sr-only"> (opens in a new tab)</span></a></p>
+              <div class="cn-actions">
+                <button type="button" class="cn-btn" data-cc-share><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share</button>
+                <button type="button" class="cn-btn" data-cc-qr aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM18 14h2.5M14 18v2.5"/></svg>QR code</button>
+                <a class="cn-open" href="creator/">Open the shareable card</a>
+              </div>
             </div>
           </div>
         </section>
+        <div id="ccQrDialog" hidden>
+        <div class="cc-panel" role="dialog" aria-modal="true" aria-labelledby="ccQrH">
+          <h3 id="ccQrH">QR code</h3>
+          <p>Scan with a phone camera to open the creator page.</p>
+          <img class="cc-qr-img" src="creator/qr.svg" width="216" height="216" alt="QR code that opens the Theology Timeline Studio creator page (theologytimeline.com/creator/)" />
+          <p>theologytimeline.com/creator/</p>
+          <div class="cc-qr-row">
+            <a class="cn-btn" href="creator/qr.png" download="theology-timeline-studio-creator-qr.png"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M5 19h14"/></svg>Download QR (PNG)</a>
+            <button type="button" class="cn-btn" data-cc-qr-close>Close</button>
+          </div>
+        </div>
+        </div>
         <div id="cpWrap" tabindex="-1" role="region" aria-label="Credits, licenses and privacy">
 <section id="cpCredits" aria-labelledby="cpCreditsH">
 <h2 id="cpCreditsH">Credits &amp; Licenses</h2>
@@ -3799,7 +3833,7 @@
     // Cache-busting (2026-12-11, John [pt182u]): AU_VER is the first 8 hex chars of the SHA-256 of this build's audio/manifest.json,
     // baked in by tools/build_preview.py, so a changed manifest (and the MP3s it describes) is fetched under a new ?v= URL.
     // Only same-site studio files are versioned; external URLs (human BSB audio on openbible.com) are left unchanged.
-    const AU_VER = '5a281540';
+    const AU_VER = '6587ddf8';
     const auUrl = (p) => (AU_VER && !/^https?:/i.test(p) ? `${p}?v=${AU_VER}` : p);
     function auPrefs() { try { const p = JSON.parse(localStorage.getItem(AU_KEY) || '{}'); return { voice: p.voice === 'emma' ? 'emma' : 'brian', speed: AU_SPEEDS.includes(p.speed) ? p.speed : 1, narrator: BSB_NARRATORS.some((n) => n.id === p.narrator) ? p.narrator : BSB_NARRATORS[0].id }; } catch (e) { return { voice: 'brian', speed: 1, narrator: BSB_NARRATORS[0].id }; } }
     function auSave(patch) { const p = Object.assign(auPrefs(), patch); try { localStorage.setItem(AU_KEY, JSON.stringify(p)); } catch (e) {} return p; }
@@ -3822,10 +3856,18 @@
     }
     function auCurSeg(voice) { return AU.mode === 'sec' ? auSecSeg(voice, AU.eraKey, AU.blockId) : auSegOf(voice, AU.eraKey, AU.blockId); }
     function auToRaw(eff) { let r = AU.seg.start + eff; for (const k of AU.seg.skips) if (r >= k[0]) r += k[1] - k[0]; return r; }
+    // Narrator speed (tools/narrator_speed.py): Brian / Emma lesson + guide narration plays 11% faster than the pill value; John's creator clip and the BSB chapter audio do not.
+    const AU_NARR_RATE = 1.11;
+    function auRate() { const sp = auPrefs().speed; return (AU.mode === 'sec' && AU.eraKey === 'creator') ? sp : Math.round(sp * AU_NARR_RATE * 1e6) / 1e6; }
+    function auApplyRate(a) {
+      try { a.preservesPitch = true; a.webkitPreservesPitch = true; a.mozPreservesPitch = true; } catch (e) { /* older browsers */ }
+      const r = auRate(); if (Math.abs(a.playbackRate - r) > 1e-9) a.playbackRate = r;
+      if (a.defaultPlaybackRate !== r) { try { a.defaultPlaybackRate = r; } catch (e) { /* ignore */ } }
+    }
     function auEl() {
       if (AU.el) return AU.el;
       const a = new Audio(); a.preload = 'metadata'; a.className = 'tts-au-el';
-      a.addEventListener('timeupdate', auTick); a.addEventListener('play', auRefresh); a.addEventListener('pause', auRefresh);
+      a.addEventListener('timeupdate', auTick); ['loadstart', 'loadedmetadata', 'play', 'playing', 'seeked'].forEach((ev) => a.addEventListener(ev, () => auApplyRate(a))); auApplyRate(a); a.addEventListener('play', auRefresh); a.addEventListener('pause', auRefresh);
       a.addEventListener('ended', () => { AU.wantPlay = false; auRefresh(); });
       document.body.appendChild(a); AU.el = a; return a;
     }
@@ -3844,7 +3886,7 @@
     function auSeekTo(sec, play) {  // seconds from the start of the current segment
       const a = auEl(), seg = AU.seg; if (!seg) return Promise.resolve();
       const url = new URL(auUrl(seg.file), document.baseURI).href;
-      const go = () => { a.currentTime = auToRaw(Math.min(Math.max(0, sec), seg.duration - 0.05)); a.playbackRate = auPrefs().speed; if (play) return a.play().catch(() => {}); };
+      const go = () => { a.currentTime = auToRaw(Math.min(Math.max(0, sec), seg.duration - 0.05)); auApplyRate(a); if (play) return a.play().catch(() => {}); };
       if (a.src !== url) {
         a.src = url;
         return new Promise((res) => { const on = () => { a.removeEventListener('loadedmetadata', on); res(go()); }; a.addEventListener('loadedmetadata', on); a.load(); });
@@ -3874,7 +3916,7 @@
       }
       auRefresh();
     }
-    function auCycleSpeed() { const p = auPrefs(); const n = AU_SPEEDS[(AU_SPEEDS.indexOf(p.speed) + 1) % AU_SPEEDS.length]; auSave({ speed: n }); if (AU.el) AU.el.playbackRate = n; if (BSB.el) BSB.el.playbackRate = n; auRefresh(); bsbRefresh(); }
+    function auCycleSpeed() { const p = auPrefs(); const n = AU_SPEEDS[(AU_SPEEDS.indexOf(p.speed) + 1) % AU_SPEEDS.length]; auSave({ speed: n }); if (AU.el) auApplyRate(AU.el); if (BSB.el) BSB.el.playbackRate = n; auRefresh(); bsbRefresh(); }
     function auStop() { if (AU.el) AU.el.pause(); AU.mode = null; AU.seg = null; AU.eraKey = null; AU.blockId = null; AU.wantPlay = false; auRefresh(); }
     function auSpeedLabel(s) { return (s === 1 ? '1' : String(s)) + '×'; }
     const AU_PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
@@ -23055,7 +23097,7 @@
 
     // ---- Listen to John: About the creator card audio (tools/creator_audio.py, staging only)
     (function () {
-      const FILE = 'audio/creator-john.mp3', DUR = 33.855, BYTES = 338852;
+      const FILE = 'audio/creator-john.mp3', DUR = 33.855, BYTES = 338684;
       function addSection() {
         try {
           if (typeof AU === 'undefined' || !AU.man || !AU.man.sections || AU.man.sections.creator) return;
@@ -23093,6 +23135,44 @@
         auRefresh = function () { const out = _refresh.apply(this, arguments); paintVoiceSlot(); return out; };
       }
       paintVoiceSlot();
+    })();
+    // ---- Share + QR code on the About the creator card (tools/creator_share.py)
+    (function () {
+      const SHARE = { title: "John Quinby: creator of Theology Timeline Studio", text: "Meet John, the creator of Theology Timeline Studio, a free-to-use, chronological Bible study. Tap to hear his note.", url: "https://theologytimeline.com/creator/?ref=creator-share" };
+      function toast(msg) {
+        let t = document.getElementById('ccToast');
+        if (!t) { t = document.createElement('div'); t.id = 'ccToast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); t.hidden = true; document.body.appendChild(t); }
+        t.textContent = msg; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => { t.hidden = true; }, 2600);
+      }
+      function copyText(txt) {
+        if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt);
+        return new Promise((res, rej) => {
+          try { const a = document.createElement('textarea'); a.value = txt; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(a); a.select(); a.setSelectionRange(0, txt.length); const ok = document.execCommand('copy'); a.remove(); ok ? res() : rej(new Error('copy failed')); } catch (e) { rej(e); }
+        });
+      }
+      async function share() {
+        if (navigator.share) {
+          try { await navigator.share(SHARE); return; } catch (e) { if (e && e.name === 'AbortError') return; /* any other error: fall back to copying the link */ }
+        }
+        try { await copyText(SHARE.url); toast('Link copied'); } catch (e) { window.prompt('Copy this link:', SHARE.url); }
+      }
+      document.querySelectorAll('[data-cc-share]').forEach((b) => b.addEventListener('click', share));
+      // QR panel: a plain role="dialog" overlay (no dialog element on the page): Escape, outside tap and Close dismiss it; focus moves in and returns to the button
+      const dlg = document.getElementById('ccQrDialog'); let from = null;
+      function openQr(btn) { if (!dlg) return; from = btn; dlg.hidden = false; const c = dlg.querySelector('[data-cc-qr-close]'); if (c) c.focus(); }
+      function closeQr() { if (!dlg || dlg.hidden) return; dlg.hidden = true; if (from && from.focus) from.focus(); }
+      document.querySelectorAll('[data-cc-qr]').forEach((b) => b.addEventListener('click', () => openQr(b)));
+      if (dlg) {
+        dlg.querySelectorAll('[data-cc-qr-close]').forEach((b) => b.addEventListener('click', closeQr));
+        dlg.addEventListener('click', (e) => { if (e.target === dlg) closeQr(); });
+        dlg.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') { e.preventDefault(); closeQr(); return; }
+          if (e.key !== 'Tab') return;
+          const f = [...dlg.querySelectorAll('a[href], button')]; if (!f.length) return;
+          const first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        });
+      }
     })();
   </script>
 </body>
