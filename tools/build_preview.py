@@ -808,6 +808,14 @@ START_WELCOME_LIVE = True  # live release 2026-12-14, John approved [pt310u] "Th
 START_WELCOME = (START_WELCOME_LIVE or not LIVE) and FUNNEL_STREAMLINE and not os.environ.get('TTS_NO_START_WELCOME')
 if START_WELCOME:  # after the funnel step, which creates the drawer
     import start_welcome; s = start_welcome.apply(s)
+# ---- About the creator card (2026-12-14, John chose the website "About the creator" note, staging first [t339u]): a short first-person note with John's photo
+# in 5. References & Tools, directly before Credits & Licenses (tools/creator_note.py; photo preview/john-quinby-creator.webp).
+# CREATOR_NOTE_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build
+# (a live release also needs preview/john-quinby-creator.webp copied to the site root). TTS_NO_CREATOR_NOTE=1: staging without it (tools/seo_geo_test.py compares staging against live).
+CREATOR_NOTE_LIVE = False
+CREATOR_NOTE = (CREATOR_NOTE_LIVE or not LIVE) and not os.environ.get('TTS_NO_CREATOR_NOTE')
+if CREATOR_NOTE:  # after Credits & Privacy, which places #cpWrap
+    import creator_note; s = creator_note.apply(s)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))
