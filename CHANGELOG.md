@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 2:39 PM CST: LIVE RELEASE: Brian’s warmer, deeper mix, part 1 of 6: era-1, era-2, era-3
+- **Change (John [pt374u] “go ahead and publish”):** `audio/era-1-brian.mp3`, `audio/era-2-brian.mp3`, `audio/era-3-brian.mp3` copied byte for byte from `preview/audio/` (the re-mixed Brian narration staged by the audio work).
+- **Files / commits:** `audio/era-1-brian.mp3`, `audio/era-2-brian.mp3`, `audio/era-3-brian.mp3`, `CHANGELOG.md`.
+- `scripture/*.json` untouched.
+
 ### 2:30 PM CST: STAGING: creator page rebuilt with the branded QR card, story card PNG and Save card image link (staging only; live untouched)
 - **Creator page:** rebuilt `preview/creator/index.html` with the branded QR card and the **Save card image** link in its QR panel. New `preview/creator/johns-card-qr-1080x1920.png` (1080×1920).
 - **Test:** `tools/creator_share_test.py` checks the branded background and text, that the card fits one screen with no scrolling at 390×844, 360×740 and 430×932 with the QR at least 70% of the width, the story PNG (200, 1080×1920, decodes to `https://theologytimeline.com/preview/creator/?ref=qr`) and the Save card image link. The older “big QR” size check now measures the QR itself and uses the 70% width rule.
