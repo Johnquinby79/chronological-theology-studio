@@ -851,7 +851,7 @@ if CREATOR_SHARE:  # after the creator card and its audio pill
 # subtitle "Free" dropped on all screen sizes, staging only). tools/phone_header.py.
 # PHONE_HEADER_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
 # TTS_NO_PHONE_HEADER=1: staging without it (tools/seo_geo_test.py compares staging against live).
-PHONE_HEADER_LIVE = False
+PHONE_HEADER_LIVE = True  # live release 2026-12-14, John approved [pt378u] "Awesome. Go ahead"
 PHONE_HEADER = (PHONE_HEADER_LIVE or not LIVE) and not os.environ.get('TTS_NO_PHONE_HEADER')
 if PHONE_HEADER:
     import phone_header; s = phone_header.apply(s)

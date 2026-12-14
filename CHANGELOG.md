@@ -5,6 +5,14 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 3:31 PM CST: LIVE RELEASE: compact header on phones (smaller icon, title on one line) and "Free" dropped from the header subtitle
+- **Published to https://theologytimeline.com/:** `PHONE_HEADER_LIVE = True` in `tools/build_preview.py`; the live `index.html` was rebuilt with `python3 tools/build_preview.py --live`. John approved at 3:30 PM CST [pt378u] "Awesome. Go ahead".
+- **Change (phones only, max-width 639 px):** the open-book header icon goes from 3.5 rem (56 px) to 2.35 rem (about 38 px), the title "Theology Timeline Studio" stays on one line, and the header's vertical padding is 0.85 rem (was 1.25 rem). Screens 640 px and wider keep the current icon and title sizes.
+- **Change (all screen sizes):** the header subtitle goes from "Free Chronological Bible Study · Creation to Revelation · Choose Your Canon" to "Chronological Bible Study · Creation to Revelation · Choose Your Canon".
+- **Staging:** `preview/index.html` rebuilt and unchanged (staging already had the change). The CSS comment still reads "staging only until PHONE_HEADER_LIVE = True"; left as is.
+- **Files / commits:** `tools/build_preview.py`, rebuilt `index.html`, `CHANGELOG.md`. Staging commit: b3a8226. **Google Drive:** copies prepared in `/workspace/drive_upload/`, not uploaded here.
+- `scripture/*.json` untouched.
+
 ### 3:27 PM CST: STAGING: compact header on phones (smaller icon, title on one line) and "Free" dropped from the header subtitle
 - **Change (phones only, max-width 639 px):** the open-book header icon goes from 3.5 rem (56 px) to 2.35 rem (about 38 px, about 67%), the title "Theology Timeline Studio" stays on one line (`white-space: nowrap`, font size `clamp(1.05rem, calc((100vw - 5.6rem) / 10.75), 2rem)`: about 25.2 px at 360 px, about 27.9 px at 390 px, the current 32 px from about 434 px up), the icon sits next to the title, the gap between them is 0.6 rem, and the header's vertical padding is 0.85 rem (was 1.25 rem). Header height on a 390 px phone: about 192 px before, about 146 px after. Screens 640 px and wider keep the current icon and title sizes.
 - **Change (all screen sizes):** the header subtitle goes from "Free Chronological Bible Study · Creation to Revelation · Choose Your Canon" to "Chronological Bible Study · Creation to Revelation · Choose Your Canon". Only the visible header subtitle; the `<noscript>` crawler summary and other "free" wording are unchanged.

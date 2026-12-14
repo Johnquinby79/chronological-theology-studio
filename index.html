@@ -1283,6 +1283,12 @@
     #ccQrDialog .cc-qr-row { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 0.75rem; }
     #ccToast { position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%); z-index: 70; max-width: calc(100vw - 2rem); padding: 0.55rem 1rem; border-radius: 9999px; background: #1c1917; color: #fff; font: 600 0.875rem/1.2 Inter, system-ui, sans-serif; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); }
     #ccToast[hidden] { display: none; }
+    /* Phone header: smaller icon, title on one line, less vertical padding (phones only, max-width 639px; staging only until PHONE_HEADER_LIVE = True) */
+    @media (max-width: 639px) {
+      .tts-brand > div:first-child { column-gap: 0.6rem; padding-top: 0.85rem; padding-bottom: 0.85rem; }
+      .tts-brand-book { width: 2.35rem; height: 2.35rem; justify-self: end; }
+      .tts-brand h1 { white-space: nowrap; font-size: clamp(1.05rem, calc((100vw - 5.6rem) / 10.75), 2rem); }
+    }
   </style>
   <script>function ttsMotion() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }</script>
 </head>
@@ -1299,7 +1305,7 @@
         </div>
         <div>
           <h1 class="font-serif-display text-lg font-semibold leading-tight tracking-tight text-stone-900 sm:text-xl">Theology Timeline Studio</h1>
-          <p class="text-xs text-stone-500">Free Chronological Bible Study · Creation to Revelation · Choose Your Canon</p>
+          <p class="text-xs text-stone-500">Chronological Bible Study · Creation to Revelation · Choose Your Canon</p>
         </div>
       </div>
 
