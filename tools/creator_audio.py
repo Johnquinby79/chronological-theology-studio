@@ -1,4 +1,5 @@
-# "Listen to John" pill on the About the creator card (2026-12-14): John's own recording of the card text, preview/audio/creator-john.mp3.
+# "Listen to John" pill on the About the creator card (2026-12-14): John's own recording of the card text, preview/audio/creator-john.mp3 (denoised version B, DeepFilterNet, John picked it [pt352u]).
+# While John's clip is the current audio, the mini player shows a "Read by John" label instead of the Brian/Emma voice buttons; other audio is unchanged.
 # Staging only until CREATOR_AUDIO_LIVE = True in tools/build_preview.py (TTS_NO_CREATOR_AUDIO=1 builds staging without it).
 # The pill uses the welcome Listen pill's markup and classes (tools/audio.js audioSecListenHtml: button.tts-au-listen.tts-au-listen-sec in a
 # .tts-au-listen-row) and plays through the same shared player (mini player, seek, speed, one clip at a time). preview/audio/manifest.json is NOT changed,
@@ -8,6 +9,9 @@ CSS = r'''
     /* Listen to John pill on the About the creator card (tools/creator_audio.py) */
     #creatorNote .cn-listen { margin: -0.35rem 0 0.9rem; }
     @media (max-width: 480px) { #creatorNote .cn-listen { justify-content: center; margin-top: -0.4rem; } }
+    /* While John's clip plays, the mini player shows "Read by John" instead of the Brian/Emma buttons (other audio keeps them) */
+    #ttsAuMini .cn-readby { display: inline-flex; align-items: center; font-size: 0.72rem; font-weight: 600; line-height: 1; border-radius: 9999px; border: 1px solid #57534e; color: #f5f5f4; padding: 0.35rem 0.65rem; min-height: 1.75rem; white-space: nowrap; }
+    #ttsAuMini .cn-readby[hidden], #ttsAuMini .tts-au-voice[hidden] { display: none; }
 '''
 JS = r'''
     // ---- Listen to John: About the creator card audio (tools/creator_audio.py, staging only)
@@ -34,6 +38,22 @@ JS = r'''
       }
       addPill();
       if (!document.getElementById('ttsAuCreator')) document.addEventListener('DOMContentLoaded', addPill);
+      // mini player: "Read by John" label in place of the Brian/Emma voice buttons while the creator clip is the current audio
+      function paintVoiceSlot() {
+        try {
+          const m = document.getElementById('ttsAuMini'); const slot = m && m.querySelector('.tts-au-vslot'); if (!slot) return;
+          const john = typeof AU !== 'undefined' && AU.mode === 'sec' && AU.eraKey === 'creator' && !!AU.seg;
+          let lab = slot.querySelector('.cn-readby');
+          if (john && !lab) { lab = document.createElement('span'); lab.className = 'cn-readby'; lab.textContent = 'Read by John'; slot.appendChild(lab); }
+          if (lab) lab.hidden = !john;
+          slot.querySelectorAll('.tts-au-voice').forEach((v) => { v.hidden = john; });
+        } catch (e) { /* leave the player as it is */ }
+      }
+      if (typeof auRefresh === 'function') {
+        const _refresh = auRefresh;
+        auRefresh = function () { const out = _refresh.apply(this, arguments); paintVoiceSlot(); return out; };
+      }
+      paintVoiceSlot();
     })();
 '''
 def apply(s, duration, size):

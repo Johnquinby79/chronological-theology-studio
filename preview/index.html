@@ -1263,6 +1263,9 @@
     /* Listen to John pill on the About the creator card (tools/creator_audio.py) */
     #creatorNote .cn-listen { margin: -0.35rem 0 0.9rem; }
     @media (max-width: 480px) { #creatorNote .cn-listen { justify-content: center; margin-top: -0.4rem; } }
+    /* While John's clip plays, the mini player shows "Read by John" instead of the Brian/Emma buttons (other audio keeps them) */
+    #ttsAuMini .cn-readby { display: inline-flex; align-items: center; font-size: 0.72rem; font-weight: 600; line-height: 1; border-radius: 9999px; border: 1px solid #57534e; color: #f5f5f4; padding: 0.35rem 0.65rem; min-height: 1.75rem; white-space: nowrap; }
+    #ttsAuMini .cn-readby[hidden], #ttsAuMini .tts-au-voice[hidden] { display: none; }
   </style>
   <script>function ttsMotion() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }</script>
 </head>
@@ -23074,6 +23077,22 @@
       }
       addPill();
       if (!document.getElementById('ttsAuCreator')) document.addEventListener('DOMContentLoaded', addPill);
+      // mini player: "Read by John" label in place of the Brian/Emma voice buttons while the creator clip is the current audio
+      function paintVoiceSlot() {
+        try {
+          const m = document.getElementById('ttsAuMini'); const slot = m && m.querySelector('.tts-au-vslot'); if (!slot) return;
+          const john = typeof AU !== 'undefined' && AU.mode === 'sec' && AU.eraKey === 'creator' && !!AU.seg;
+          let lab = slot.querySelector('.cn-readby');
+          if (john && !lab) { lab = document.createElement('span'); lab.className = 'cn-readby'; lab.textContent = 'Read by John'; slot.appendChild(lab); }
+          if (lab) lab.hidden = !john;
+          slot.querySelectorAll('.tts-au-voice').forEach((v) => { v.hidden = john; });
+        } catch (e) { /* leave the player as it is */ }
+      }
+      if (typeof auRefresh === 'function') {
+        const _refresh = auRefresh;
+        auRefresh = function () { const out = _refresh.apply(this, arguments); paintVoiceSlot(); return out; };
+      }
+      paintVoiceSlot();
     })();
   </script>
 </body>
