@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 12:51 PM CST: LIVE RELEASE: “About the creator” card in 5. References & Tools
+- **Change (John approved pushing the About the creator card live):** `CREATOR_NOTE_LIVE = True` in `tools/build_preview.py`; the photo copied byte for byte from `preview/john-quinby-creator.webp` to the site root as `john-quinby-creator.webp` (6.5 KB), so the card’s relative image path works on live; `python3 tools/build_preview.py --live` rebuilt `index.html`. The staging rebuild left `preview/index.html` unchanged. Live `index.html` equals staging `preview/index.html` apart from the title prefix, the noindex tag and the staging banner. The Privacy “no ads” sentence and the “non-commercial” wording in Credits are unchanged. `scripture/*.json` untouched.
+- **Live now:** the **About the creator** card (staging b814361, 027eeca, and the copy fix 992c8d3) in tab 5. References & Tools, directly before Credits & Licenses, with John’s photo and the text ending “It’s free to use, and it’s my way of giving back some time, talent, and treasure.”
+- **Files / commits:** `tools/build_preview.py`, `john-quinby-creator.webp` (new), rebuilt `index.html`, `CHANGELOG.md`. **Google Drive:** not refreshed here (the parent will handle it).
+
 ### 12:21 PM CST: STAGING: “About the creator” card no longer says “no ads” (staging only; live untouched)
 - **Change (John [pt340u]):** “I don't want to say ‘no ads’ as that may change later on. My goal would be to eventually monetize the site for growth and to give away the earnings to needy causes and the church.” In `tools/creator_note.py`, the last sentence of the creator card, “It’s completely free, with no ads and no catch: my way of giving back some time, talent, and treasure.”, is now “It’s free to use, and it’s my way of giving back some time, talent, and treasure.” The card text is now 85 words. Still behind `CREATOR_NOTE_LIVE = False`. A `--live` rebuild of `index.html` is byte-identical to the live page. `scripture/*.json` untouched. Other “no ads” or “free” wording elsewhere in the repo was only listed for John, not changed.
 - **Files / commits:** `tools/creator_note.py`, rebuilt `preview/index.html`, `CHANGELOG.md`.
