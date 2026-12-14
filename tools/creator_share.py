@@ -164,6 +164,14 @@ PAGE_CSS = r'''
     .foot { margin: 1.25rem 0 0; font-size: 0.8125rem; color: #57534e; text-align: center; }
     .foot a { color: #0c4a6e; }
     @media (max-width: 380px) { h1 { font-size: 1.75rem; } .row { flex-direction: column; } }
+    /* One-tap QR mode (2026-12-14, John [pt369u]): ?qr=1 or #qr opens the creator page with a full-screen, high-contrast QR view */
+    #ccQrFull { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; padding: max(3.5rem, env(safe-area-inset-top)) 0.5rem max(1rem, env(safe-area-inset-bottom)); background: #ffffff; color: #000000; }
+    #ccQrFull[hidden] { display: none; }
+    #ccQrFull .qf-qr { display: block; width: min(96vw, calc(100vh - 9.5rem)); width: min(96vw, calc(100dvh - 9.5rem)); height: auto; aspect-ratio: 1 / 1; background: #fff; image-rendering: pixelated; }
+    #ccQrFull .qf-text { margin: 0; font: 600 1.25rem/1.3 Inter, system-ui, sans-serif; text-align: center; color: #000; }
+    #ccQrFull .qf-close { position: absolute; top: max(0.6rem, env(safe-area-inset-top)); right: 0.6rem; width: 2.75rem; height: 2.75rem; display: flex; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid #a8a29e; background: #fff; color: #1c1917; font: 400 1.6rem/1 system-ui, sans-serif; cursor: pointer; }
+    #ccQrFull .qf-close:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+    html.qf-open, html.qf-open body { overflow: hidden; background: #ffffff; }
 '''
 BOOK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="#F7931A" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>'
 SPK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
@@ -208,7 +216,12 @@ def page_html(live):
          '  <title>' + E(title) + '</title>\n' + head_extra +
          '  <meta name="description" content="' + E(DESC, True) + '" />\n'
          '  <link rel="canonical" href="' + url + '" />\n'
-         '  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />\n  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />\n'
+         '  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />\n  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />\n'
+         '  <link rel="manifest" href="manifest.webmanifest" />\n'
+         '  <meta name="apple-mobile-web-app-title" content="John&#x27;s Card" />\n'
+         '  <meta name="apple-mobile-web-app-capable" content="yes" />\n'
+         '  <meta name="mobile-web-app-capable" content="yes" />\n'
+         '  <meta name="theme-color" content="#4A4A4A" />\n'
          '  <meta property="og:type" content="profile" />\n  <meta property="og:site_name" content="' + SITE_NAME + '" />\n'
          '  <meta property="og:title" content="' + E(TITLE, True) + '" />\n  <meta property="og:description" content="' + E(DESC, True) + '" />\n'
          '  <meta property="og:url" content="' + url + '" />\n  <meta property="og:locale" content="en_US" />\n'
@@ -236,7 +249,52 @@ def page_html(live):
          '  <p class="foot">' + SITE_NAME + ' is free to use. <a href="' + FB + '" target="_blank" rel="noopener">Facebook<span class="sr-only"> (opens in a new tab)</span></a></p>\n'
          '</main>\n' + qr +
          '<script>' + PAGE_JS.replace('__SPK__', json.dumps(SPK)).replace('__PAUSE__', json.dumps(PAUSE)) + share_js(live) + '</script>\n</body>\n</html>\n')
+    qf = ('<div id="ccQrFull" hidden role="dialog" aria-modal="true" aria-labelledby="ccQrFullT">\n'
+          '  <button type="button" class="qf-close" data-qf-close aria-label="Close the QR code and show John&#x27;s card">&times;</button>\n'
+          '  <img class="qf-qr" src="qr.svg" alt="QR code that opens the Theology Timeline Studio creator page (' + E(url.replace('https://', '')) + ')" />\n'
+          '  <p class="qf-text" id="ccQrFullT">Scan to open John&#x27;s card</p>\n'
+          '</div>\n')
+    h = h.replace('<body>\n', '<body>\n' + qf, 1)
+    h = h.replace('</body>\n</html>\n', '<script>' + QR_FULL_JS + '</script>\n</body>\n</html>\n', 1)
     return h
+
+QR_FULL_JS = r'''
+    (function () {
+      const box = document.getElementById('ccQrFull'); if (!box) return;
+      const want = () => new URLSearchParams(location.search).get('qr') === '1' || location.hash.toLowerCase() === '#qr';
+      let lock = null;
+      async function keepAwake() { try { if ('wakeLock' in navigator && !lock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); } } catch (e) { /* not supported or not allowed: the QR still shows */ } }
+      function releaseAwake() { try { if (lock) lock.release(); } catch (e) {} lock = null; }
+      function show() { box.hidden = false; document.documentElement.classList.add('qf-open'); const c = box.querySelector('[data-qf-close]'); if (c) c.focus({ preventScroll: true }); keepAwake(); }
+      function hide() {
+        if (box.hidden) return;
+        box.hidden = true; document.documentElement.classList.remove('qf-open'); releaseAwake();
+        try { const u = new URL(location.href); let ch = false; if (u.searchParams.get('qr') === '1') { u.searchParams.delete('qr'); ch = true; } if (u.hash.toLowerCase() === '#qr') { u.hash = ''; ch = true; } if (ch) history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) {}
+      }
+      box.querySelector('[data-qf-close]').addEventListener('click', hide);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) { e.preventDefault(); hide(); } });
+      window.addEventListener('hashchange', () => { if (want() && box.hidden) show(); });
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !box.hidden) keepAwake(); });
+      if (want()) show();
+    })();
+'''
+
+def manifest_json():
+    # Relative URLs, so the same file works in preview/creator/ (staging) and creator/ (live): start_url ./?qr=1&ref=homescreen, scope ./ (the creator folder only).
+    return json.dumps({
+        'name': "John's Card \u2013 " + SITE_NAME, 'short_name': "John's Card",
+        'description': 'Open ' + NAME + "'s card for " + SITE_NAME + ' with its QR code ready to scan.',
+        'id': './', 'start_url': './?qr=1&ref=homescreen', 'scope': './', 'display': 'standalone',
+        'background_color': '#FBF9F5', 'theme_color': '#4A4A4A', 'lang': 'en',
+        'icons': [
+            {'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any'},
+            {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any'},
+            {'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'maskable'},
+            {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'},
+        ],
+    }, ensure_ascii=False, indent=2) + '\n'
+
+APP_FILES = ('apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest')
 
 def write_page(live):
     d = os.path.join(REPO, 'creator' if live else os.path.join('preview', 'creator')); os.makedirs(d, exist_ok=True)
@@ -244,6 +302,10 @@ def write_page(live):
     if live:  # live flip: assets are copied from the staging card image and the live-URL QR files
         shutil.copyfile(os.path.join(REPO, 'preview', 'creator', 'creator-card.png'), os.path.join(d, 'creator-card.png'))
         for f in ('qr.svg', 'qr.png'): shutil.copyfile(os.path.join(TOOLS, 'creator_share_live', f), os.path.join(d, f))
+    for f in APP_FILES:  # home-screen icons: staging copies live in preview/creator/; the live build copies them to creator/
+        src = os.path.join(REPO, 'preview', 'creator', f)
+        if os.path.abspath(src) != os.path.abspath(os.path.join(d, f)): shutil.copyfile(src, os.path.join(d, f))
+    open(os.path.join(d, 'manifest.webmanifest'), 'w', encoding='utf-8').write(manifest_json())
 
 # ---------------------------------------------------------------- static assets (run once, with segno + Pillow installed)
 def make_qr(url, outdir):
@@ -280,8 +342,33 @@ def make_og(path):
     d.text((x, 462), 'A free-to-use, chronological Bible study', font=vf(sans, 30, [28, 500]), fill='#E5E5E5')
     d.text((x, 508), 'Creation to Revelation  ·  theologytimeline.com', font=vf(sans, 26, [28, 400]), fill='#BDBDBD')
     img.save(path, 'PNG', optimize=True)
+HEADSHOT_SRC = '/workspace/fb-art/john_headshot_real_v8.jpg'  # 864x1152; the card photo john-quinby-creator.webp is the square crop (72, 0)-(792, 720) of it
+def make_icons(outdir):
+    # Home-screen icon (2026-12-14, John [pt369u]): John's headshot, the same square crop as the card, taken from the full-resolution source (his face is not altered),
+    # scaled to 84% and bottom-aligned so it sits inside the maskable safe zone (central circle, 80% diameter); the grey studio background is extended around it with soft edges.
+    from PIL import Image, ImageDraw, ImageFilter
+    import numpy as np
+    sq = Image.open(HEADSHOT_SRC).convert('RGB').crop((72, 0, 792, 720))
+    a = np.asarray(sq, dtype=float)
+    edges = np.concatenate([a[:520, :30], a[:520, -30:]], axis=1)
+    row = np.median(edges, axis=1)
+    row = np.concatenate([row, np.repeat(row[-1:], a.shape[0] - len(row), axis=0)])
+    bg = np.repeat(row[:, None, :], a.shape[1], axis=1)
+    def icon(n, frac=0.84, feather=0.07):
+        s = round(n * frac)
+        ph = Image.fromarray(a.astype('uint8')).resize((s, s), Image.LANCZOS)
+        bgi = Image.fromarray(bg.astype('uint8')).resize((s, s), Image.LANCZOS)
+        m = Image.new('L', (s, s), 0); f = round(s * feather)
+        ImageDraw.Draw(m).rectangle([f, f, s - 1 - f, s + f], fill=255); m = m.filter(ImageFilter.GaussianBlur(f / 2.2))
+        canvas = bgi.resize((n, n), Image.LANCZOS)
+        canvas.paste(Image.composite(ph, bgi, m), ((n - s) // 2, n - s))
+        return canvas
+    for n, name in ((180, 'apple-touch-icon.png'), (192, 'icon-192.png'), (512, 'icon-512.png')):
+        icon(n).save(os.path.join(outdir, name), 'PNG', optimize=True)
+
 def assets():
     out = os.path.join(REPO, 'preview', 'creator'); os.makedirs(out, exist_ok=True)
+    make_icons(out)
     make_og(os.path.join(out, 'creator-card.png'))
     print('staging QR', make_qr(page_url(False) + '?ref=qr', out))
     print('live-flip QR', make_qr(page_url(True) + '?ref=qr', os.path.join(TOOLS, 'creator_share_live')))
