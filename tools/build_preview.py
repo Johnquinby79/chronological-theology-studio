@@ -812,7 +812,7 @@ if START_WELCOME:  # after the funnel step, which creates the drawer
 # in 5. References & Tools, directly before Credits & Licenses (tools/creator_note.py; photo preview/john-quinby-creator.webp).
 # CREATOR_NOTE_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build
 # (a live release also needs preview/john-quinby-creator.webp copied to the site root). TTS_NO_CREATOR_NOTE=1: staging without it (tools/seo_geo_test.py compares staging against live).
-CREATOR_NOTE_LIVE = False
+CREATOR_NOTE_LIVE = True  # live release 2026-12-14, John approved
 CREATOR_NOTE = (CREATOR_NOTE_LIVE or not LIVE) and not os.environ.get('TTS_NO_CREATOR_NOTE')
 if CREATOR_NOTE:  # after Credits & Privacy, which places #cpWrap
     import creator_note; s = creator_note.apply(s)
