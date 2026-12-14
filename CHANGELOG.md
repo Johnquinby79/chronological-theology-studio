@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 2:23 PM CST: STAGING: creator home-screen icon generator: full-bleed headshot crop with a seamless background extension (staging only; live untouched)
+- **Change:** the 84% padded icon showed a visible rectangular edge where the photo met the fill. `make_icons` in `tools/creator_share.py` now makes a full-bleed square of John’s headshot from `/workspace/fb-art/john_headshot_real_v8.jpg` (his face is not altered). The photo is 864 px wide and the cap starts close to its top edge, so the canvas is extended 60 px upward with the photo’s own background: the top rows are mirrored upward and blurred, fading back into the original over 24 px, so there is no seam and no rectangle. In the 864×864 square the cap top sits at about 14% and the bottom of the beard at about 87% of the height, inside the maskable safe zone (central circle, 80% diameter).
+- **Live flip:** unchanged path: the `--live` build copies the icons from `preview/creator/` to `creator/`.
+- **Files / commits:** `tools/creator_share.py`, `CHANGELOG.md`.
+- **Live (https://theologytimeline.com/):** untouched. `CREATOR_SHARE_LIVE = False`; a `--live` rebuild of `index.html` is byte-identical to the live page. `scripture/*.json` untouched.
+
 ### 2:16 PM CST: STAGING: creator page: rebuilt /preview/creator/ with QR mode and the home-screen manifest, test extended (staging only; live untouched)
 - **Creator page:** rebuilt `preview/creator/index.html` with the QR mode view and the manifest / Apple home-screen tags. `preview/creator/manifest.webmanifest` is new.
 - **Test:** `tools/creator_share_test.py` adds checks for `?qr=1`, `#qr` and `?qr=1&ref=homescreen` (big QR shows at once, white background, no sideways scroll, the displayed QR decodes to `https://theologytimeline.com/preview/creator/?ref=qr`, × reveals the card, no console errors), the manifest (200, valid JSON, fields, icons 200 at the right sizes), the apple-touch-icon (200, 180×180) and that the main site has no manifest.

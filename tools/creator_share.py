@@ -344,27 +344,22 @@ def make_og(path):
     img.save(path, 'PNG', optimize=True)
 HEADSHOT_SRC = '/workspace/fb-art/john_headshot_real_v8.jpg'  # 864x1152; the card photo john-quinby-creator.webp is the square crop (72, 0)-(792, 720) of it
 def make_icons(outdir):
-    # Home-screen icon (2026-12-14, John [pt369u]): John's headshot, the same square crop as the card, taken from the full-resolution source (his face is not altered),
-    # scaled to 84% and bottom-aligned so it sits inside the maskable safe zone (central circle, 80% diameter); the grey studio background is extended around it with soft edges.
-    from PIL import Image, ImageDraw, ImageFilter
+    # Home-screen icon (2026-12-14, revised the same day): a full-bleed square of John's headshot from the full-resolution source (his face is not altered).
+    # The photo is 864 px wide and the cap starts close to its top edge, so the canvas is extended 60 px upward with the photo's own background: the top rows are
+    # mirrored upward and blurred, fading back into the original over 24 px, which leaves no seam and no rectangle. The 864x864 square then puts the cap top at about 14%
+    # and the bottom of the beard at about 87% of the height, inside the maskable safe zone (central circle, 80% diameter: 10% to 90%).
+    from PIL import Image, ImageFilter
     import numpy as np
-    sq = Image.open(HEADSHOT_SRC).convert('RGB').crop((72, 0, 792, 720))
-    a = np.asarray(sq, dtype=float)
-    edges = np.concatenate([a[:520, :30], a[:520, -30:]], axis=1)
-    row = np.median(edges, axis=1)
-    row = np.concatenate([row, np.repeat(row[-1:], a.shape[0] - len(row), axis=0)])
-    bg = np.repeat(row[:, None, :], a.shape[1], axis=1)
-    def icon(n, frac=0.84, feather=0.07):
-        s = round(n * frac)
-        ph = Image.fromarray(a.astype('uint8')).resize((s, s), Image.LANCZOS)
-        bgi = Image.fromarray(bg.astype('uint8')).resize((s, s), Image.LANCZOS)
-        m = Image.new('L', (s, s), 0); f = round(s * feather)
-        ImageDraw.Draw(m).rectangle([f, f, s - 1 - f, s + f], fill=255); m = m.filter(ImageFilter.GaussianBlur(f / 2.2))
-        canvas = bgi.resize((n, n), Image.LANCZOS)
-        canvas.paste(Image.composite(ph, bgi, m), ((n - s) // 2, n - s))
-        return canvas
+    a = np.asarray(Image.open(HEADSHOT_SRC).convert('RGB'), dtype=float)
+    T = 60
+    ext = np.concatenate([a[1:T + 1][::-1], a], axis=0)
+    img = Image.fromarray(ext.astype('uint8'))
+    bl = np.asarray(img.filter(ImageFilter.GaussianBlur(18)), dtype=float)
+    m = np.clip((T + 24 - np.arange(ext.shape[0])) / 24.0, 0.0, 1.0)[:, None, None]
+    full = Image.fromarray((ext * (1 - m) + bl * m).clip(0, 255).astype('uint8'))
+    sq = full.crop((0, 0, 864, 864))
     for n, name in ((180, 'apple-touch-icon.png'), (192, 'icon-192.png'), (512, 'icon-512.png')):
-        icon(n).save(os.path.join(outdir, name), 'PNG', optimize=True)
+        sq.resize((n, n), Image.LANCZOS).save(os.path.join(outdir, name), 'PNG', optimize=True)
 
 def assets():
     out = os.path.join(REPO, 'preview', 'creator'); os.makedirs(out, exist_ok=True)
