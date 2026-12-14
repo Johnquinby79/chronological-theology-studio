@@ -1239,6 +1239,7 @@
     @media (min-width: 640px) { .sw-welcome { padding: 1.5rem; } }
     .sw-welcome-h { margin: 0 0 0.5rem; font-family: Newsreader, Georgia, serif; font-size: 1.5rem; line-height: 1.2; font-weight: 600; color: #022c22; }
     @media (max-width: 639px) { .sw-welcome-h { font-size: 1.35rem; } }
+    .sw-welcome .sw-listen { margin: 0 0 0.75rem; }
     .sw-welcome #startIntro { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
   </style>
   <script>function ttsMotion() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }</script>
@@ -1309,6 +1310,7 @@
       <!-- Start Here welcome (tools/start_welcome.py): always open, first on the tab, above the canon picker -->
       <section class="sw-welcome" id="startWelcome" aria-labelledby="startWelcomeH">
         <h2 class="sw-welcome-h" id="startWelcomeH">Welcome to Theology Timeline Studio</h2>
+        <div class="tts-au-listen-row sw-listen" id="ttsAuWelcome"></div>
         <div id="startIntro" class="space-y-2.5 text-sm leading-relaxed">
           <p>This free, non-denominational companion helps you read and understand the Bible in chronological order. Printed Bibles group books by type rather than by date, so it can be hard to see how history, prophecy, poetry, and letters fit together. Here, Scripture is arranged in story order across nine historical eras, from Genesis to Revelation.</p>
           <p>Along the way, you will find a Timeline and Reading Plan with historical background, Scripture reading on this page, Scripture Search, and audio narration; Red Threads that trace five major biblical themes; a Seminar Tutor with Key Word Studies in Hebrew, Aramaic, and Greek, balanced perspectives from different Christian traditions, practice checks, and a Scripture-grounded Study Guide AI; plus References and Tools and optional Sync. To get started, choose your canon below, then select Begin with Era 1.</p>
@@ -1319,7 +1321,6 @@
         <p class="text-xs font-semibold uppercase tracking-wider text-amber-700">Start Here · For First-Time Readers</p>
         <h2 class="font-serif-display mt-1 text-2xl font-semibold text-stone-900">Read the Bible in the order it happened</h2>
         <p class="fn-lede">Follow the whole story of Scripture, Creation to Revelation, with history, tools and study helps beside every reading.</p>
-        <div class="tts-au-listen-row" id="ttsAuWelcome"></div>
         <div id="canonPickStartWrap" class="canon-pick mt-4"></div>
         <div class="canon-begin mt-3">
           <p class="canon-begin-cue text-sm font-semibold text-stone-800">Choose your canon, then begin.</p>
@@ -3762,7 +3763,7 @@
     // Cache-busting (2026-12-11, John [pt182u]): AU_VER is the first 8 hex chars of the SHA-256 of this build's audio/manifest.json,
     // baked in by tools/build_preview.py, so a changed manifest (and the MP3s it describes) is fetched under a new ?v= URL.
     // Only same-site studio files are versioned; external URLs (human BSB audio on openbible.com) are left unchanged.
-    const AU_VER = '9c570413';
+    const AU_VER = '5a281540';
     const auUrl = (p) => (AU_VER && !/^https?:/i.test(p) ? `${p}?v=${AU_VER}` : p);
     function auPrefs() { try { const p = JSON.parse(localStorage.getItem(AU_KEY) || '{}'); return { voice: p.voice === 'emma' ? 'emma' : 'brian', speed: AU_SPEEDS.includes(p.speed) ? p.speed : 1, narrator: BSB_NARRATORS.some((n) => n.id === p.narrator) ? p.narrator : BSB_NARRATORS[0].id }; } catch (e) { return { voice: 'brian', speed: 1, narrator: BSB_NARRATORS[0].id }; } }
     function auSave(patch) { const p = Object.assign(auPrefs(), patch); try { localStorage.setItem(AU_KEY, JSON.stringify(p)); } catch (e) {} return p; }
