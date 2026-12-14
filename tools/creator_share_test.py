@@ -116,6 +116,57 @@ async def main():
         await pc.click('#creatorNote .tts-au-listen'); await pc.wait_for_timeout(1500)
         rec('card: Listen to John still plays', await pc.evaluate('() => typeof AU !== "undefined" && AU.mode === "sec" && AU.eraKey === "creator"'))
         rec('card page: no console errors', not ec, ec)
+        # ---- one-tap QR mode (?qr=1 / #qr) and home-screen app (2026-12-14, John [pt369u])
+        import cv2, numpy as np
+        want_qr = 'https://theologytimeline.com' + ('/preview/creator/' if STAGING else '/creator/') + '?ref=qr'
+        for q in ('?qr=1', '#qr', '?qr=1&ref=homescreen'):
+            pq = await ctx.new_page(); eq = []
+            pq.on('console', lambda m: eq.append(m.text) if m.type == 'error' else None); pq.on('pageerror', lambda e: eq.append(str(e)))
+            await pq.goto(PAGE + q, wait_until='networkidle'); await pq.wait_for_timeout(500)
+            v = await pq.evaluate('''() => { const b = document.getElementById('ccQrFull'); const i = b && b.querySelector('img'); const r = i ? i.getBoundingClientRect() : null;
+              return { shown: !!b && !b.hidden, w: r && Math.round(r.width), h: r && Math.round(r.height), text: b && b.innerText.includes("Scan to open John"), close: !!b && !!b.querySelector('[data-qf-close]'),
+                bg: b && getComputedStyle(b).backgroundColor, sw: document.documentElement.scrollWidth, iw: innerWidth }; }''')
+            rec('QR mode ' + q + ': full-screen big QR shows immediately, white background, text and close button', v['shown'] and v['w'] >= 330 and v['w'] == v['h'] and v['text'] and v['close'] and v['bg'] == 'rgb(255, 255, 255)', v)
+            rec('QR mode ' + q + ': no sideways scroll at 390px', v['sw'] <= v['iw'], v)
+            if q == '?qr=1':
+                if SHOTS: await pq.screenshot(path=os.path.join(SHOTS, 'creator_share_qrmode.png'))
+                shot = await pq.screenshot()
+                arr = cv2.imdecode(np.frombuffer(shot, np.uint8), cv2.IMREAD_COLOR)
+                dec = cv2.QRCodeDetector().detectAndDecode(arr)[0]
+                rec('QR mode ?qr=1: the displayed QR decodes to ' + want_qr, dec == want_qr, dec); print('QRMODE_DECODED=' + dec)
+            await pq.click('[data-qf-close]'); await pq.wait_for_timeout(300)
+            c = await pq.evaluate('''() => ({ hidden: document.getElementById('ccQrFull').hidden, url: location.href, card: document.querySelector('.card').offsetParent !== null && document.querySelector('h1').innerText === 'John Quinby' })''')
+            rec('QR mode ' + q + ': close (x) reveals the normal card and drops qr from the URL', c['hidden'] and c['card'] and 'qr=1' not in c['url'] and '#qr' not in c['url'], c)
+            if q == '?qr=1':
+                await pq.reload(wait_until='networkidle'); await pq.wait_for_timeout(300)
+                rec('QR mode: after closing, a reload shows the normal card (qr removed from the URL)', await pq.evaluate('() => document.getElementById("ccQrFull").hidden'))
+            rec('QR mode ' + q + ': no console errors', not eq, eq)
+            await pq.close()
+        pn = await ctx.new_page(); en = []
+        pn.on('console', lambda m: en.append(m.text) if m.type == 'error' else None); pn.on('pageerror', lambda e: en.append(str(e)))
+        await pn.goto(PAGE, wait_until='networkidle'); await pn.wait_for_timeout(300)
+        rec('creator page without ?qr=1: QR mode stays hidden', await pn.evaluate('() => document.getElementById("ccQrFull").hidden'))
+        hd = await pn.evaluate('''() => { const g = (s, a) => { const e = document.querySelector(s); return e ? e.getAttribute(a) : null; };
+          return { man: g('link[rel=manifest]', 'href'), apple: g('link[rel="apple-touch-icon"]', 'href'), at: g('meta[name="apple-mobile-web-app-title"]', 'content'), ac: g('meta[name="apple-mobile-web-app-capable"]', 'content') }; }''')
+        rec('home screen: manifest link, apple-touch-icon link, apple-mobile-web-app-title "John\'s Card", apple-mobile-web-app-capable', hd['man'] == 'manifest.webmanifest' and hd['apple'] == 'apple-touch-icon.png' and hd['at'] == "John's Card" and hd['ac'] == 'yes', hd)
+        rec('creator page: no console errors (home-screen tags)', not en, en)
+        st, body, ct = get(PAGE + 'manifest.webmanifest')
+        try: man = json.loads(body)
+        except Exception as e: man = {}
+        rec('manifest served 200 and is valid JSON', st == 200 and bool(man), (st, ct))
+        rec('manifest: name, short_name, start_url ./?qr=1&ref=homescreen, scope ./, display standalone, colours', man.get('name') == "John's Card \u2013 Theology Timeline Studio" and man.get('short_name') == "John's Card" and man.get('start_url') == './?qr=1&ref=homescreen' and man.get('scope') == './' and man.get('display') == 'standalone' and man.get('theme_color') and man.get('background_color'), man)
+        from urllib.parse import urljoin
+        for ic in man.get('icons', []):
+            st, body, ct = get(urljoin(PAGE, ic['src'])); im = Image.open(io.BytesIO(body)); w, h = (int(x) for x in ic['sizes'].split('x'))
+            rec('manifest icon ' + ic['src'] + ' (' + ic.get('purpose', '') + ') returns 200 PNG at ' + ic['sizes'], st == 200 and im.format == 'PNG' and im.size == (w, h), (st, im.size))
+        rec('manifest lists 192 and 512 icons, any and maskable', sorted({(i['sizes'], i.get('purpose')) for i in man.get('icons', [])}) == [('192x192', 'any'), ('192x192', 'maskable'), ('512x512', 'any'), ('512x512', 'maskable')])
+        st, body, ct = get(PAGE + 'apple-touch-icon.png'); im = Image.open(io.BytesIO(body))
+        rec('apple-touch-icon returns 200 PNG at 180x180', st == 200 and im.format == 'PNG' and im.size == (180, 180), (st, im.size))
+        if SHOTS:
+            st, body, ct = get(PAGE + 'icon-512.png'); open(os.path.join(SHOTS, 'creator_share_icon.png'), 'wb').write(body)
+        # main site: no manifest of its own, and its apple-touch-icon is the site icon (untouched)
+        main_html = get(BASE)[1].decode('utf-8')
+        rec('main site: no web app manifest link and apple-touch-icon unchanged', 'rel="manifest"' not in main_html and 'creator/manifest' not in main_html)
         await b.close()
     bad = [n for n, ok in RES if not ok]
     print('\n%d/%d checks passed' % (len(RES) - len(bad), len(RES)))

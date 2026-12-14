@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 2:16 PM CST: STAGING: creator page: rebuilt /preview/creator/ with QR mode and the home-screen manifest, test extended (staging only; live untouched)
+- **Creator page:** rebuilt `preview/creator/index.html` with the QR mode view and the manifest / Apple home-screen tags. `preview/creator/manifest.webmanifest` is new.
+- **Test:** `tools/creator_share_test.py` adds checks for `?qr=1`, `#qr` and `?qr=1&ref=homescreen` (big QR shows at once, white background, no sideways scroll, the displayed QR decodes to `https://theologytimeline.com/preview/creator/?ref=qr`, × reveals the card, no console errors), the manifest (200, valid JSON, fields, icons 200 at the right sizes), the apple-touch-icon (200, 180×180) and that the main site has no manifest.
+- **Files / commits:** `preview/creator/manifest.webmanifest`, `preview/creator/index.html`, `tools/creator_share_test.py`, `CHANGELOG.md`.
+- **Live (https://theologytimeline.com/):** untouched. `CREATOR_SHARE_LIVE = False`; a `--live` rebuild of `index.html` is byte-identical to the live page. `scripture/*.json` untouched.
+
 ### 2:16 PM CST: STAGING: creator page: home-screen icons from John’s headshot (180, 192, 512) (staging only; live untouched)
 - **Icons:** `preview/creator/apple-touch-icon.png` (180×180), `icon-192.png` (192×192) and `icon-512.png` (512×512), made by `tools/creator_share.py --assets`. Square, John’s headshot on the grey studio background, scaled to 84% and bottom-aligned so the head stays inside the maskable safe zone (central circle, 80% diameter). The face is not altered.
 - **Main site:** the root `apple-touch-icon.png`, favicons and `icon-512.png` are untouched; the main site has no web app manifest.
