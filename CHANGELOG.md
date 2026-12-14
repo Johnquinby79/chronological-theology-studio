@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 1:50 PM CST: STAGING: shareable creator card (1/4): tools/creator_share.py and the live-flip QR files (staging only; live untouched)
+- **Change (John [pt357u] approved a shareable “digital business card”):** new `tools/creator_share.py` builds the standalone creator page, the Share + QR code buttons and QR panel on the About the creator card, and (with `--assets`, run once with segno + Pillow) the 1200×630 link-preview image and the QR code files. Nothing is wired into the build yet.
+- **Live-flip QR:** `tools/creator_share_live/qr.svg` and `qr.png` encode `https://theologytimeline.com/creator/?ref=qr` (1107 px PNG, 4-module quiet zone). They sit in `tools/` and are copied to `creator/` only by a `--live` build once `CREATOR_SHARE_LIVE = True`. QR codes are made locally with the Python segno library; no third-party QR service.
+- **Files / commits:** `tools/creator_share.py`, `tools/creator_share_live/qr.svg`, `tools/creator_share_live/qr.png`, `CHANGELOG.md`.
+- **Live (https://theologytimeline.com/):** untouched. `CREATOR_SHARE_LIVE = False`; a `--live` rebuild of `index.html` is byte-identical to the live page. `scripture/*.json` untouched.
+
 ### 1:28 PM CST: LIVE RELEASE: “Listen to John” pill and recording, “Read by John” player label, and “Enjoy.” on the About the creator card
 - **Change (John approved publishing):** `CREATOR_AUDIO_LIVE = True` in `tools/build_preview.py`; `preview/audio/creator-john.mp3` (denoised version B, SHA-256 afcc1951…f6eb) copied byte for byte to `audio/creator-john.mp3`, so the relative path `audio/creator-john.mp3` works on live; `python3 tools/build_preview.py --live` rebuilt `index.html`. The staging rebuild left `preview/index.html` unchanged. Live `index.html` equals staging `preview/index.html` apart from the title prefix, the noindex tag and the staging banner. `scripture/*.json` untouched.
 - **Live now:** the **Listen to John** pill on the About the creator card, playing John’s own recording (staging 2827a16, 2e953aa, denoised B and “Read by John” label c09d935). While his clip plays, the mini player shows “Read by John” instead of the Brian/Emma buttons; other audio still shows Brian/Emma. The card text ends with **Enjoy.** on its own closing line (staging 1c97426).
