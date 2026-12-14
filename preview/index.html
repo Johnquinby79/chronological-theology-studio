@@ -1290,6 +1290,10 @@
       .tts-brand-book { width: 2.35rem; height: 2.35rem; justify-self: end; }
       .tts-brand h1 { white-space: nowrap; font-size: clamp(1.05rem, calc((100vw - 5.6rem) / 10.75), 2rem); }
     }
+
+    /* Book line on the Meet the creator card (tools/creator_book.py) */
+    #creatorNote .cn-book { margin-top: 0.6rem !important; font-size: 0.875rem !important; line-height: 1.55 !important; color: #57534e !important; }
+    #creatorNote .cn-book a { color: #0c4a6e; text-decoration: underline; }
   </style>
   <script>function ttsMotion() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }</script>
 </head>
@@ -1936,6 +1940,7 @@
             <div class="cn-text">
               <p>Hi, I’m John, the creator of Theology Timeline Studio. I started my faith journey about two years ago, and a couple of months ago I began reading the Bible in chronological order, which I found the easier path. I’m a data, history, and numbers nerd, so I built this free, non-denominational tool to walk through Scripture in order across nine eras, with reading, audio, maps, a glossary, and questions. It’s free to use, and it’s my way of giving back some time, talent, and treasure.</p>
               <p class="cn-enjoy">Enjoy.</p>
+              <p class="cn-book">If you'd like to hear how I came to faith, I wrote a short book about it, <a href="https://a.co/d/0cT299ma" target="_blank" rel="noopener">Sound Money, Living Water<span class="sr-only"> (opens in a new tab)</span></a>, available on Amazon.</p>
               <p class="cn-link"><a href="https://www.facebook.com/theologytimelinestudio" target="_blank" rel="noopener">Theology Timeline Studio on Facebook<span class="sr-only"> (opens in a new tab)</span></a></p>
               <div class="cn-actions">
                 <button type="button" class="cn-btn" data-cc-share><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share</button>

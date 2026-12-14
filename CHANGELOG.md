@@ -5,6 +5,14 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 3:54 PM CST: STAGING: book line on the Meet the creator card (staging only; live untouched)
+- **Change (John [pt382u]):** the "Meet the creator" card (About the creator, bottom of 5. References & Tools) gets one small, warm line after the "Enjoy." sign-off and before the Facebook link and the Share / QR code buttons: "If you'd like to hear how I came to faith, I wrote a short book about it, Sound Money, Living Water, available on Amazon." The title "Sound Money, Living Water" links to https://a.co/d/0cT299ma (opens in a new tab, `rel="noopener"`). Same font as the card body (Inter), 0.875 rem (body is 0.9375 rem), muted colour #57534e. No banner, image or button.
+- **Scope:** only the card in the main page. The shareable creator page (`preview/creator/`, `/creator/`) is not changed (John's follow-up at 3:53 PM).
+- **Link check:** `curl -sIL` on the short link returns HTTP 404 (Amazon rejects HEAD), but a GET follows it (HTTP 200) to `https://www.amazon.com/dp/B0H6RF63F6`, whose product title is "Sound Money, Living Water: An Atheist’s Unexpected Path from Bitcoin to God" by John Quinby, so the title matches.
+- **Flag:** new `CREATOR_BOOK_LIVE = False` in `tools/build_preview.py` (new `tools/creator_book.py`), so the line is on staging (`/preview/`) only; a `--live` build is byte-identical to the live `index.html`.
+- **Files / commits:** `tools/creator_book.py`, `tools/build_preview.py`, `preview/index.html`, `CHANGELOG.md`.
+- `scripture/*.json` untouched.
+
 ### 3:43 PM CST: LIVE RELEASE: Privacy text no longer says "no ads"
 - **Published to https://theologytimeline.com/:** the live `index.html` was rebuilt with `python3 tools/build_preview.py --live`, so the Privacy section now reads "Last updated December 14, 2026. This study is free to use. The site sets no cookies of its own and runs no analytics or advertising scripts. ...". John directed this at 3:42 PM CST [pt380u].
 - **Files / commits:** rebuilt `index.html`, `CHANGELOG.md`. Staging commit: 5049846. **Google Drive:** copies prepared in `/workspace/drive_upload/`, not uploaded here.
