@@ -1291,8 +1291,11 @@
       .tts-brand h1 { white-space: nowrap; font-size: clamp(1.05rem, calc((100vw - 5.6rem) / 10.75), 2rem); }
     }
 
-    /* Book line on the Meet the creator card (tools/creator_book.py) */
-    #creatorNote .cn-book { margin-top: 0.6rem !important; font-size: 0.875rem !important; line-height: 1.55 !important; color: #57534e !important; }
+    /* Book line on the Meet the creator card, below the Share / QR code buttons, under a decorative divider (tools/creator_book.py) */
+    #creatorNote .cn-book-sep { display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin: 1.15rem 0 0.75rem; }
+    #creatorNote .cn-book-sep::before, #creatorNote .cn-book-sep::after { content: ""; width: 3.25rem; height: 1px; background: #d6d3d1; }
+    #creatorNote .cn-book-sep span { width: 0.42rem; height: 0.42rem; background: #F7931A; transform: rotate(45deg); border-radius: 1px; }
+    #creatorNote .cn-book { margin: 0 !important; font-size: 0.875rem !important; line-height: 1.55 !important; color: #57534e !important; text-align: center; }
     #creatorNote .cn-book a { color: #0c4a6e; text-decoration: underline; }
   </style>
   <script>function ttsMotion() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }</script>
@@ -1940,13 +1943,14 @@
             <div class="cn-text">
               <p>Hi, I’m John, the creator of Theology Timeline Studio. I started my faith journey about two years ago, and a couple of months ago I began reading the Bible in chronological order, which I found the easier path. I’m a data, history, and numbers nerd, so I built this free, non-denominational tool to walk through Scripture in order across nine eras, with reading, audio, maps, a glossary, and questions. It’s free to use, and it’s my way of giving back some time, talent, and treasure.</p>
               <p class="cn-enjoy">Enjoy.</p>
-              <p class="cn-book">If you'd like to hear how I came to faith, I wrote a short book about it, <a href="https://a.co/d/0cT299ma" target="_blank" rel="noopener">Sound Money, Living Water<span class="sr-only"> (opens in a new tab)</span></a>, available on Amazon.</p>
               <p class="cn-link"><a href="https://www.facebook.com/theologytimelinestudio" target="_blank" rel="noopener">Theology Timeline Studio on Facebook<span class="sr-only"> (opens in a new tab)</span></a></p>
               <div class="cn-actions">
                 <button type="button" class="cn-btn" data-cc-share><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share</button>
                 <button type="button" class="cn-btn" data-cc-qr aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM18 14h2.5M14 18v2.5"/></svg>QR code</button>
                 <a class="cn-open" href="creator/">Open the shareable card</a>
               </div>
+              <div class="cn-book-sep" aria-hidden="true"><span></span></div>
+              <p class="cn-book">If you’d like to hear how I came to faith, I wrote a short book about it, <a href="https://a.co/d/0cT299ma" target="_blank" rel="noopener">Sound Money, Living Water<span class="sr-only"> (opens in a new tab)</span></a>, available on Amazon.</p>
             </div>
           </div>
         </section>

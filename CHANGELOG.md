@@ -5,6 +5,13 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 4:06 PM CST: STAGING: book line on the Meet the creator card moved below the Share / QR code buttons, under a decorative divider (staging only; live untouched)
+- **Change (John [pt385u], 4:05 PM: "lets move the context and the book link below the Share QR Code buttons with a decorative line separating it from the TTS content"):** on the "Meet the creator" card in the main page, the book line is now the last thing in the card, below the Share / QR code buttons and the "Open the shareable card" link. A small decorative divider separates it from the content above: two short thin rules (#d6d3d1) with a small orange #F7931A diamond in the middle, centred, with modest spacing.
+- **Text:** unchanged except a curly apostrophe in "you’d" to match the card: "If you’d like to hear how I came to faith, I wrote a short book about it, Sound Money, Living Water, available on Amazon." Still small (0.875 rem) and muted (#57534e), centred under the divider.
+- **Scope:** only the card in the main page; the shareable creator page (`preview/creator/`, `/creator/`) is unchanged. Same flag `CREATOR_BOOK_LIVE = False`, so a `--live` build is byte-identical to the live `index.html`.
+- **Files / commits:** `tools/creator_book.py`, `preview/index.html`, `CHANGELOG.md`. Earlier staging commit: 1baaee4.
+- `scripture/*.json` untouched.
+
 ### 3:54 PM CST: STAGING: book line on the Meet the creator card (staging only; live untouched)
 - **Change (John [pt382u]):** the "Meet the creator" card (About the creator, bottom of 5. References & Tools) gets one small, warm line after the "Enjoy." sign-off and before the Facebook link and the Share / QR code buttons: "If you'd like to hear how I came to faith, I wrote a short book about it, Sound Money, Living Water, available on Amazon." The title "Sound Money, Living Water" links to https://a.co/d/0cT299ma (opens in a new tab, `rel="noopener"`). Same font as the card body (Inter), 0.875 rem (body is 0.9375 rem), muted colour #57534e. No banner, image or button.
 - **Scope:** only the card in the main page. The shareable creator page (`preview/creator/`, `/creator/`) is not changed (John's follow-up at 3:53 PM).
