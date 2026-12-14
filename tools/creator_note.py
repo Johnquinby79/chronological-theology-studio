@@ -25,7 +25,7 @@ CSS = r'''
 '''
 TEXT = ('Hi, I’m John, the creator of Theology Timeline Studio. I started my faith journey about two years ago, and a couple of months ago I began reading the Bible in chronological order, which I found the easier path. '
         'I’m a data, history, and numbers nerd, so I built this free, non-denominational tool to walk through Scripture in order across nine eras, with reading, audio, maps, a glossary, and questions. '
-        'It’s completely free, with no ads and no catch: my way of giving back some time, talent, and treasure.')
+        'It’s free to use, and it’s my way of giving back some time, talent, and treasure.')
 def card_html():
     return ('        <section id="creatorNote" aria-labelledby="creatorNoteH">\n'
             '          <p class="cn-kicker">Meet the creator</p>\n'

@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 12:21 PM CST: STAGING: “About the creator” card no longer says “no ads” (staging only; live untouched)
+- **Change (John [pt340u]):** “I don't want to say ‘no ads’ as that may change later on. My goal would be to eventually monetize the site for growth and to give away the earnings to needy causes and the church.” In `tools/creator_note.py`, the last sentence of the creator card, “It’s completely free, with no ads and no catch: my way of giving back some time, talent, and treasure.”, is now “It’s free to use, and it’s my way of giving back some time, talent, and treasure.” The card text is now 85 words. Still behind `CREATOR_NOTE_LIVE = False`. A `--live` rebuild of `index.html` is byte-identical to the live page. `scripture/*.json` untouched. Other “no ads” or “free” wording elsewhere in the repo was only listed for John, not changed.
+- **Files / commits:** `tools/creator_note.py`, rebuilt `preview/index.html`, `CHANGELOG.md`.
+- **Live (https://theologytimeline.com/):** untouched.
+
 ### 12:14 PM CST: STAGING: “About the creator” card in 5. References & Tools (staging only; live untouched)
 - **Change (John [t339u], chose the website “About the creator” note, staging first):** new `tools/creator_note.py`, behind a new `CREATOR_NOTE_LIVE = False` in `tools/build_preview.py` (`TTS_NO_CREATOR_NOTE=1` builds staging without it; `tools/seo_geo_test.py` now reads the flag and uses that override when comparing staging with live). A `--live` rebuild of `index.html` is byte-identical to the live page. `scripture/*.json` untouched.
 - **Card:** in tab 5. References & Tools, directly before the Credits & Licenses / Privacy block at the bottom of the tab, under the “Ask the Study Guide AI” drawer. Small label “Meet the creator”, heading “About the creator”, John’s photo (rounded square) and a short first-person note based on his approved Facebook “Meet the creator” caption (88 words, no Scripture quotes, no hashtags), plus a link to the Theology Timeline Studio Facebook Page (opens in a new tab). Styled like the Credits card (white, stone border, 1rem rounded corners, serif heading). On phones 480 px wide or less the photo sits centered above left-aligned text. The site has no dark theme, so there is no dark variant. The header is unchanged.
