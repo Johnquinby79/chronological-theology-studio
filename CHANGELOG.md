@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 1:55 PM CST: STAGING: Brian's warmer, deeper mix: recipe and tools (staging only; live untouched)
+- **Change (John [pt364u], sample brian-3-deeper-warmth-faster):** Brian's mastering filter in `tools/audio_build.py` is now `equalizer=f=110:t=q:w=1.0:g=6.5, equalizer=f=250:t=q:w=1.2:g=2.0, equalizer=f=2600:t=q:w=1.2:g=0.5, treble=g=-3:f=6000, loudnorm=I=-16:TP=-1.5:LRA=12` (more body, less treble). New `tools/brian_remix.py` re-masters every Brian clip from the cached raw edge-tts output (so nothing is EQ'd twice) with the same concat lists and 0.35 s gaps; `tools/welcome_brian_build.py` gains `--raw=` to re-master a cached read. Emma's recipe is unchanged.
+- **Files / commits:** `tools/audio_build.py`, `tools/brian_remix.py`, `tools/welcome_brian_build.py`, `CHANGELOG.md`. The re-mixed MP3s follow in the next commits.
+- **Live (https://theologytimeline.com/):** untouched.
+
 ### 1:50 PM CST: STAGING: shareable creator card (4/4): Share and QR code buttons on the About the creator card, behind CREATOR_SHARE_LIVE = False (staging only; live untouched)
 - **Card:** the About the creator card in `preview/index.html` gets **Share** and **QR code** buttons and an “Open the shareable card” link (to `creator/`). Share uses `navigator.share` with a copy-link fallback and “Link copied” toast (`?ref=creator-share`). The QR code button opens a small panel (a plain `role="dialog"` overlay, so the existing “no dialog” Credits & Privacy check still holds) with the QR and **Download QR (PNG)**. The Listen to John pill is unchanged.
 - **Flag:** new `CREATOR_SHARE_LIVE = False` in `tools/build_preview.py` (`TTS_NO_CREATOR_SHARE=1` builds staging without it); `tools/seo_geo_test.py` reads the flag and uses that override when comparing staging with live. The staging build also writes `preview/creator/index.html`; a `--live` build with the flag False changes nothing and writes no `creator/` folder.

@@ -5,7 +5,8 @@
 # processed tone. This script: one edge-tts call (no stitching), Brian at rate -5% and his natural pitch (+0Hz), the same EQ / loudnorm mastering as
 # before, then every internal pause of 0.15 s or more is shortened to 78% of its length (at most 0.62 s), which matches Emma's pause pattern.
 # Writes preview/audio/welcome-brian.mp3 and updates the "welcome" brian entry in preview/audio/manifest.json. welcome-emma.mp3 is not touched.
-#   python3 tools/welcome_brian_build.py
+#   python3 tools/welcome_brian_build.py [--raw=<cached raw.mp3>]
+# The mastering 'af' is AB.VOICES['brian']['af'], so since 2026-12-14 (John [pt364u]) this also gives the warmer, deeper Brian mix.
 import json, os, subprocess, sys, wave, tempfile
 import numpy as np
 TOOLS = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, TOOLS)
@@ -14,7 +15,9 @@ TEXT = X.say(X.WELCOME)
 AF = AB.VOICES['brian']['af']
 def main():
     d = tempfile.mkdtemp(); raw = os.path.join(d, 'raw.mp3'); m = os.path.join(d, 'm.wav'); cap = os.path.join(d, 'cap.wav')
-    AB.run([AB.EDGE, '--voice', AB.VOICES['brian']['voice'], '--rate=-5%', '--pitch=+0Hz', '--text', TEXT, '--write-media', raw])
+    RAW = next((x[6:] for x in sys.argv[1:] if x.startswith('--raw=')), None)  # --raw=<raw.mp3>: re-master a cached raw TTS read (used for the 2026-12-14 warmer mix) instead of speaking again
+    if RAW: raw = RAW
+    else: AB.run([AB.EDGE, '--voice', AB.VOICES['brian']['voice'], '--rate=-5%', '--pitch=+0Hz', '--text', TEXT, '--write-media', raw])
     AB.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af', AF, '-ac', '1', '-ar', str(AB.SR), '-c:a', 'pcm_s16le', m])
     w = wave.open(m); sr = w.getframerate(); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32)
     thr = 32768 * 10 ** (-40 / 20); fr = int(sr * 0.01); n = len(x) // fr

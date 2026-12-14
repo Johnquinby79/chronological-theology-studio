@@ -14,9 +14,10 @@ for a in sys.argv[1:]:
     if a.startswith('--work='): WORK = a[7:]
     if a.startswith('--edge-tts='): EDGE = a[11:]
 GAP = 0.35; SR = 24000
+# Brian's 'af' = the warmer, deeper mix (2026-12-14, John [pt364u]): more 110/250 Hz body, less treble. To re-master existing clips from the cached raw TTS: python3 tools/brian_remix.py
 VOICES = {
     'brian': {'voice': 'en-US-BrianMultilingualNeural', 'rate': '-7%', 'pitch': '-10Hz',
-              'af': 'equalizer=f=120:t=q:w=1.1:g=4.0,equalizer=f=2600:t=q:w=1.2:g=1.5,treble=g=-1.5:f=6500,loudnorm=I=-16:TP=-1.5:LRA=12'},
+              'af': 'equalizer=f=110:t=q:w=1.0:g=6.5,equalizer=f=250:t=q:w=1.2:g=2.0,equalizer=f=2600:t=q:w=1.2:g=0.5,treble=g=-3:f=6000,loudnorm=I=-16:TP=-1.5:LRA=12'},
     'emma':  {'voice': 'en-US-EmmaMultilingualNeural', 'rate': '-7%', 'pitch': '-3Hz',
               'af': 'equalizer=f=190:t=q:w=1.1:g=2.5,equalizer=f=2800:t=q:w=1.2:g=1.5,treble=g=-1.5:f=6500,loudnorm=I=-16:TP=-1.5:LRA=12'},
 }
