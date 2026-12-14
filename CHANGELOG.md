@@ -5,6 +5,13 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 4:20 PM CST: LIVE RELEASE: book line on the Meet the creator card
+- **Published to https://theologytimeline.com/:** `CREATOR_BOOK_LIVE = True` in `tools/build_preview.py`; the live `index.html` was rebuilt with `python3 tools/build_preview.py --live`. John approved at 4:20 PM CST [pt389u]: "and I like this, go ahead and push it unless you can think of another way to add this?"
+- **What is live:** on the "Meet the creator" card in the main page, below the Share / QR code buttons and the "Open the shareable card" link, a centred decorative divider (two short thin rules with a small orange #F7931A diamond) and the centred line "If you’d like to hear how I came to faith, I wrote a short book about it, Sound Money, Living Water, available on Amazon." The title links to https://a.co/d/0cT299ma (new tab, `rel="noopener"`). Only the card in the main page; the shareable `/creator/` page is unchanged.
+- **Staging:** `preview/index.html` rebuilt and unchanged.
+- **Files / commits:** `tools/build_preview.py`, rebuilt `index.html`, `CHANGELOG.md`. Staging commits: 1baaee4, f20af96, e6d7e5e. **Google Drive:** copies prepared in `/workspace/drive_upload/`, not uploaded here.
+- `scripture/*.json` untouched.
+
 ### 4:14 PM CST: STAGING: creator card divider and book line centred on the card, with more spacing (staging only; live untouched)
 - **Feedback (John [pt386u], 4:13 PM):** "The decorative line is not centered to the card and neither is the book link content. I'd also like some more spacing between the TTS content and decorative line and the decorative line and the book content line."
 - **Cause:** the divider and book line were inside the text column (`.cn-text`), which on wider screens sits to the right of the photo, so they were centred on that column, not the card (off by 74 px at 768 and 1280). On phones up to 480 px the rule `#creatorNote .cn-text p { text-align: left }` overrode the line's `text-align: center`.

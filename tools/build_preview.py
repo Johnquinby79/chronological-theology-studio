@@ -858,7 +858,7 @@ if PHONE_HEADER:
 # ---- Book line on the Meet the creator card (2026-12-14, John [pt382u]): one warm line after "Enjoy." linking "Sound Money, Living Water" to Amazon (tools/creator_book.py).
 # Only the card in the main page; the shareable creator page is not changed. CREATOR_BOOK_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff).
 # TTS_NO_CREATOR_BOOK=1: staging without it.
-CREATOR_BOOK_LIVE = False
+CREATOR_BOOK_LIVE = True  # live release 2026-12-14, John approved [pt389u] "go ahead and push it"
 CREATOR_BOOK = (CREATOR_BOOK_LIVE or not LIVE) and CREATOR_NOTE and not os.environ.get('TTS_NO_CREATOR_BOOK')
 if CREATOR_BOOK:
     import creator_book; s = creator_book.apply(s)
