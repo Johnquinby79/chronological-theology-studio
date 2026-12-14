@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-14
 
+### 1:55 PM CST: STAGING: Brian's warmer, deeper mix, part 1 of 6: era-1, era-2, era-3 (staging only)
+- **Change (John [pt364u]):** Brian's warmer, deeper mix, part 1 of 6: , ,  re-mastered from the cached raw edge-tts output with the new recipe (). Same format (mono, 24 kHz, MP3 64 kbps); duration identical to the old file to the millisecond, so  timings stay valid. Emma's files untouched.\n- **Files / commits:** , , , .
+- **Live (https://theologytimeline.com/):** untouched.
+
 ### 1:55 PM CST: STAGING: Brian's warmer, deeper mix: recipe and tools (staging only; live untouched)
 - **Change (John [pt364u], sample brian-3-deeper-warmth-faster):** Brian's mastering filter in `tools/audio_build.py` is now `equalizer=f=110:t=q:w=1.0:g=6.5, equalizer=f=250:t=q:w=1.2:g=2.0, equalizer=f=2600:t=q:w=1.2:g=0.5, treble=g=-3:f=6000, loudnorm=I=-16:TP=-1.5:LRA=12` (more body, less treble). New `tools/brian_remix.py` re-masters every Brian clip from the cached raw edge-tts output (so nothing is EQ'd twice) with the same concat lists and 0.35 s gaps; `tools/welcome_brian_build.py` gains `--raw=` to re-master a cached read. Emma's recipe is unchanged.
 - **Files / commits:** `tools/audio_build.py`, `tools/brian_remix.py`, `tools/welcome_brian_build.py`, `CHANGELOG.md`. The re-mixed MP3s follow in the next commits.
