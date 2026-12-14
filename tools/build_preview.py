@@ -804,7 +804,7 @@ if CREDITS_PRIVACY:  # last: footer, dialog, link line
 # START_WELCOME_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build
 # (a live release also needs preview/audio/welcome-*.mp3 + the manifest "welcome" section copied to audio/).
 # TTS_NO_START_WELCOME=1: staging without it (tools/seo_geo_test.py compares staging against live).
-START_WELCOME_LIVE = False
+START_WELCOME_LIVE = True  # live release 2026-12-14, John approved [pt310u] "This is great, go ahead and publish it"
 START_WELCOME = (START_WELCOME_LIVE or not LIVE) and FUNNEL_STREAMLINE and not os.environ.get('TTS_NO_START_WELCOME')
 if START_WELCOME:  # after the funnel step, which creates the drawer
     import start_welcome; s = start_welcome.apply(s)
