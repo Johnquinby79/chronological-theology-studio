@@ -35,6 +35,12 @@ const SYSTEM_PROMPT = [
   '7. Do not name or recommend other websites, apps or search engines.'
 ].join('\n');
 
+// Prompt version 2 (2026-12-13, John [pt248u] copyright audit): quote only public-domain translations (BSB, WEB); NLT / NRSVUE by reference only.
+// Used only when a request carries promptV: 2. The staging page sends it; the live page does not until a live release, so live answers are unchanged.
+const SYSTEM_PROMPT_V2 = SYSTEM_PROMPT.replace(
+  'Quote the NLT (New Living Translation) for the 66 books of the Protestant canon; quote the NRSVUE for deuterocanonical books.',
+  'When you quote, quote only the Berean Standard Bible (BSB) for the 66 books of the Protestant canon and the World English Bible (WEB) for deuterocanonical books, keep quotes short, and name the translation (BSB or WEB) after each quotation. Never quote the NLT, NRSVUE or any other copyrighted translation; refer to them by book, chapter and verse only.');
+
 const counts = new Map(); // best-effort per-instance daily counter, keyed by a salted hash of the visitor IP (no raw IP kept)
 
 function allowedOrigin(o) {
@@ -190,7 +196,7 @@ module.exports = async function handler(req, res) {
       return send(res, 429, { ok: false, code: 'DAILY_LIMIT', limit: DAILY_LIMIT, remaining: 0, message: 'You have used today’s ' + DAILY_LIMIT + ' live questions. Instant verified search on this page is still unlimited, and the Grok / ChatGPT / Claude launchers or your own free Groq key keep the conversation going.' });
     }
   }
-  const messages = [{ role: 'system', content: SYSTEM_PROMPT }, { role: 'user', content: buildUserMessage(b) }];
+  const messages = [{ role: 'system', content: Number(raw.promptV) === 2 ? SYSTEM_PROMPT_V2 : SYSTEM_PROMPT }, { role: 'user', content: buildUserMessage(b) }];
   const out = await callGroq(key, messages, Date.now() + 27000);
   if (out.authError) {
     return byok ? send(res, 401, { ok: false, code: 'BAD_KEY', message: 'Groq did not accept that API key. Check it or clear it to use the site’s daily questions.' })
