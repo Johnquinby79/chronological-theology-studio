@@ -5,6 +5,14 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-15
 
+### 11:52 AM CST: STAGING: Start Here first-screen button: canon picker moved up with it, so the picker still comes before the button (START_FIRST_CTA_LIVE = False)
+- **Staging only**; the live `index.html` is unchanged (a `--live` rebuild is byte-identical).
+- **Change:** the canon picker ("Your canon") now moves into the welcome card together with the `.canon-begin` block, placed right under the welcome heading and its Listen button and above the cue, the "Begin with Era 1 →" button and the Sync link. The order stays "Your canon", then "Choose your canon, then begin.", then the button, all in normal document flow. The hero keeps its look-alike Begin button copy.
+- **Result (local staging):** button bottom about 603 px at 1280x900, 694 px at 390x844 and 736 px at 360x800; the Sync link is on the first screen too.
+- **Tests:** `tools/canon_test.py` is back to its original "Start Here order" check (picker, then cue, then button), which passes again. `tools/funnel_test.py` checks the canon picker where it now is (in the welcome card) when the feature is on the page, and in the hero otherwise. funnel_test 353/353, canon_test ALL PASS, seo_geo_test 77/77.
+- **Files / commits:** `tools/start_cta.py`, rebuilt `preview/index.html`, `CHANGELOG.md`; `tools/funnel_test.py`, `tools/canon_test.py`, `CHANGELOG.md`.
+- `scripture/*.json` untouched.
+
 ### 11:26 AM CST: reader_test and audio_test run to completion again (test fixes only)
 - **Why they stopped:** both were written before chapter swipe and the reader space-savers went live (2026-12-13). They did not hang; they stopped with a Playwright timeout. `reader_test.py` waited for the first `.rdr-panel .rdr-ch` to be *visible*, but with chapter swipe a reopened block resumes on a later chapter, so the first chapter is hidden (`csw-hidden`). `audio_test.py` clicked the chapter-audio Play button, which is now collapsed behind the reader's "Listen" pill.
 - **`tools/reader_test.py`:** waits for the chapter to be attached instead of visible. Stale expectations updated to the live behaviour: the muted "Or read on ..." links are `#57534e` since the 2026-12-12 a11y contrast fix; a chapter pill *shows* that chapter (one chapter per screen) instead of scrolling to it; the progress section now follows chapter swipe (the bar counts chapters checked with "Complete & Next", scrolling never checks or completes, the block is Done with "Complete final chapter").

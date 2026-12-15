@@ -5,8 +5,9 @@
 # first screen (desktop 1280x900: bottom 974; phones 390x844 and 360x800: 1363 and 1450), so tools/funnel_test.py failed its
 # "Start Here: primary CTA reachable on the first screen" check.
 # What it does, at build time, in normal document flow (the welcome card stays first, as John asked on 2026-12-14; the header is untouched):
-#   1. moves the hero's .canon-begin block (cue, the real Begin button, and the returning-reader Sync link added by sync.js to the first
-#      .canon-begin) into the welcome card, right under the welcome heading and its Listen button;
+#   1. moves the canon picker (#canonPickStartWrap) and the hero's .canon-begin block (cue, the real Begin button, and the returning-reader
+#      Sync link added by sync.js to the first .canon-begin) into the welcome card, right under the welcome heading and its Listen button,
+#      in that order, so the canon picker still comes before the Begin button ("Choose your canon, then begin.");
 #   2. leaves a look-alike copy of the cue and the Begin button in the hero under the canon picker (class sc-hero-copy, no ids), so
 #      "choose your canon, then begin" still has its button there;
 #   3. a tiny script keeps the hero copy's label and cue in step with the real ones (they follow the reader's progress) and forwards a click
@@ -15,7 +16,11 @@
 import re
 
 CSS = '''    /* Start Here first-screen CTA (tools/start_cta.py) */
-    #startWelcome > .canon-begin.sc-top-cta { margin: 0 0 1rem; max-width: 40rem; }
+    #startWelcome > .canon-begin.sc-top-cta { margin: 0.6rem 0 1rem; max-width: 40rem; }
+    #startWelcome > #canonPickStartWrap.sc-top-pick { margin-top: 0; max-width: 40rem; padding: 0.6rem 0.9rem 0.7rem 1rem; }
+    #startWelcome > #canonPickStartWrap.sc-top-pick .canon-label { font-size: 0.9rem; margin: 0; }
+    #startWelcome > #canonPickStartWrap.sc-top-pick .mt-2 { margin-top: 0.3rem; }
+    @media (max-width: 639px) { #startWelcome > #canonPickStartWrap.sc-top-pick { padding: 0.5rem 0.8rem 0.55rem 0.9rem; } }
     #startWelcome > .canon-begin.sc-top-cta .canon-begin-cue { margin: 0; font-size: 0.8125rem; font-weight: 600; color: #064e3b; }
     #startWelcome > .canon-begin.sc-top-cta .tts-cta-btn { margin-top: 0.4rem; }
     #startWelcome > .canon-begin.sc-top-cta .cts-sync-start { margin: 0.45rem 0 0; }
@@ -68,6 +73,11 @@ def apply(s):
     copy = copy.replace('guide-jump-btn ', '').replace(' data-goto-tab="timeline"', '')
     s = s[:b0] + copy + s[b1:]
     moved = begin.replace('<div class="canon-begin mt-3">', '<div class="canon-begin sc-top-cta">', 1)
+    # the canon picker moves with it and stays above the button
+    pk = '        <div id="canonPickStartWrap" class="canon-pick mt-4"></div>'
+    assert s.count(pk) == 1 and s.index(pk) > s.index('id="fnHero"')
+    s = s.replace(pk + chr(10), '', 1)
+    moved = pk.replace(' class="canon-pick mt-4"', ' class="canon-pick sc-top-pick"') + chr(10) + moved
     anchor = '        <div class="tts-au-listen-row sw-listen" id="ttsAuWelcome"></div>\n'
     assert s.count(anchor) == 1 and s.index(anchor) < s.index('id="fnHero"')
     s = s.replace(anchor, anchor + moved + '\n', 1)
@@ -76,5 +86,5 @@ def apply(s):
     s = s.replace(a, CSS + a, 1)
     assert s.count('</body>') == 1
     s = s.replace('</body>', JS + '</body>', 1)
-    assert s.count('<div class="canon-begin') == 1 and s.index('sc-top-cta') < s.index('id="fnHero"')
+    assert s.count('<div class="canon-begin') == 1 and s.index('sc-top-cta') < s.index('id="fnHero"') and s.count('<div id="canonPickStartWrap"') == 1 and s.index('<div id="canonPickStartWrap"') < s.index('<div class="canon-begin sc-top-cta"')
     return s

@@ -1338,7 +1338,11 @@
     .nc-ws-gloss { grid-area: gloss; font-size: 0.78rem; color: #115e59; overflow-wrap: anywhere; }
     .nc-ws-open { grid-area: open; align-self: center; font-size: 0.75rem; font-weight: 600; color: #0c4a6e; white-space: nowrap; }
     /* Start Here first-screen CTA (tools/start_cta.py) */
-    #startWelcome > .canon-begin.sc-top-cta { margin: 0 0 1rem; max-width: 40rem; }
+    #startWelcome > .canon-begin.sc-top-cta { margin: 0.6rem 0 1rem; max-width: 40rem; }
+    #startWelcome > #canonPickStartWrap.sc-top-pick { margin-top: 0; max-width: 40rem; padding: 0.6rem 0.9rem 0.7rem 1rem; }
+    #startWelcome > #canonPickStartWrap.sc-top-pick .canon-label { font-size: 0.9rem; margin: 0; }
+    #startWelcome > #canonPickStartWrap.sc-top-pick .mt-2 { margin-top: 0.3rem; }
+    @media (max-width: 639px) { #startWelcome > #canonPickStartWrap.sc-top-pick { padding: 0.5rem 0.8rem 0.55rem 0.9rem; } }
     #startWelcome > .canon-begin.sc-top-cta .canon-begin-cue { margin: 0; font-size: 0.8125rem; font-weight: 600; color: #064e3b; }
     #startWelcome > .canon-begin.sc-top-cta .tts-cta-btn { margin-top: 0.4rem; }
     #startWelcome > .canon-begin.sc-top-cta .cts-sync-start { margin: 0.45rem 0 0; }
@@ -1415,6 +1419,7 @@
       <section class="sw-welcome" id="startWelcome" aria-labelledby="startWelcomeH">
         <h2 class="sw-welcome-h" id="startWelcomeH">Welcome to Theology Timeline Studio</h2>
         <div class="tts-au-listen-row sw-listen" id="ttsAuWelcome"></div>
+        <div id="canonPickStartWrap" class="canon-pick sc-top-pick"></div>
         <div class="canon-begin sc-top-cta">
           <p class="canon-begin-cue text-sm font-semibold text-stone-800">Choose your canon, then begin.</p>
           <button type="button" data-goto-tab="timeline" class="guide-jump-btn tts-cta-btn">Begin with Era 1 →</button>
@@ -1429,7 +1434,6 @@
         <p class="text-xs font-semibold uppercase tracking-wider text-amber-700">Start Here · For First-Time Readers</p>
         <h2 class="font-serif-display mt-1 text-2xl font-semibold text-stone-900">Read the Bible in the order it happened</h2>
         <p class="fn-lede">Follow the whole story of Scripture, Creation to Revelation, with history, tools and study helps beside every reading.</p>
-        <div id="canonPickStartWrap" class="canon-pick mt-4"></div>
         <div class="sc-hero-copy mt-3" id="scHeroCopy">
           <p class="canon-begin-cue text-sm font-semibold text-stone-800">Choose your canon, then begin.</p>
           <button type="button" class="tts-cta-btn">Begin with Era 1 →</button>
