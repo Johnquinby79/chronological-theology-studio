@@ -5,6 +5,14 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-15
 
+### 1:52 PM CST: STAGING: "About canon settings": new sentence on 3 Enoch's overview card (CANON_EXPLAINER_LIVE = False)
+- **Staging only**; the live `index.html` and `llms-full.txt` are unchanged (a `--live` rebuild is byte-identical). John approved [pt413u] ("yes, lets make that verbiage change").
+- **Change:** in the "About canon settings" text, the sentence "2 Enoch and 3 Enoch are not in any church’s canon, so they appear only under Show everything." stays, and this sentence follows it: "3 Enoch has an overview card there, but its text isn’t built in." Curly apostrophes match the surrounding text.
+- **Where:** the text comes from `tools/canon_ui.js` (the picker's note, moved into the "About canon settings" drawer at runtime) and is copied into the no-JS summary and `llms-full.txt`. Because that source is shared with live, the change is made at build time in `tools/canon_explainer.py` behind `CANON_EXPLAINER_LIVE = False`, on every copy in `preview/index.html` and in `preview/llms-full.txt`.
+- **Tests (local staging):** canon_test ALL PASS, funnel_test 353/353, seo_geo_test 77/77, ui_test no errors, site_search_test 38/38. No test checks this exact text, so no test changed.
+- **Files:** `tools/canon_explainer.py`, `tools/build_preview.py`, rebuilt `preview/index.html` and `preview/llms-full.txt`, `CHANGELOG.md`. No Google Drive change.
+- `scripture/*.json` untouched.
+
 ### 1:17 PM CST: STAGING: Start Here hero: short "What's a canon?" explainer before the canon picker (CANON_EXPLAINER_LIVE = False)
 - **Staging only**; the live `index.html` is unchanged (a `--live` rebuild is byte-identical). John [pt411u]: "Under the, Read the Bible in the order it happened title, I see a gap. There needs to be a quick explain on what the canon is and why its important before the vistor selects it."
 - **The gap:** between the hero lede and the canon picker there is only the picker's own top margin (`mt-4`: 16 px on desktop, 9.6 px on phones). No hidden element or empty block sits there.
