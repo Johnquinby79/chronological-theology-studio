@@ -83,7 +83,7 @@ async def run_sections(b, man):
     rec('Start Here: one welcome Listen button', await pg.locator('#view-start .tts-au-listen[data-au-sec="welcome"][data-au-seg="start"]').count() == 1)
     await pg.click('#view-start .tts-au-listen[data-au-sec="welcome"]')
     ok = await play_ok(pg, 'welcome', 'start')
-    rec('welcome plays welcome-brian.mp3 in the mini player', ok and await pg.evaluate("AU.el.src.split('?')[0].endsWith('audio/welcome-brian.mp3') && !document.getElementById('ttsAuMini').hidden && document.querySelector('.tts-au-mini-title').textContent === 'Welcome to the studio'"))
+    rec('welcome plays welcome-brian.mp3 in the mini player', ok and await pg.evaluate("AU.el.src.split('?')[0].endsWith('audio/welcome-brian.mp3') && !document.getElementById('ttsAuMini').hidden && document.querySelector('.tts-au-mini-title').textContent === 'Welcome to Theology Timeline Studio'"))
     d = S['welcome']['brian']['segments']['start']['duration']
     rec('welcome length 35-60 s (Brian)', 35 <= d <= 60, d)
     await pg.evaluate("AU.el.currentTime = AU.seg.start + AU.seg.duration * 0.5"); await pg.wait_for_timeout(300)
@@ -254,8 +254,11 @@ async def run(b, man):
     async def open_rdr(eid, bid):
         await era(pg, eid)
         await pg.locator(f'.rdr-open[data-rdr="{bid}"]').scroll_into_view_if_needed(); await pg.click(f'.rdr-open[data-rdr="{bid}"]')
-        await pg.wait_for_selector('.rdr-panel .rdr-ch', timeout=20000); await pg.wait_for_timeout(200)
+        await pg.wait_for_selector('.rdr-panel .rdr-ch', state='attached', timeout=20000); await pg.wait_for_timeout(200)
     async def close_rdr(): await pg.click('.rdr-x'); await pg.wait_for_timeout(150)
+    async def show_audio():  # reader space-savers (READER_SLIM_LIVE): the chapter-audio player is collapsed behind the Listen pill until it is opened
+        if await pg.evaluate("(() => { const b = document.querySelector('.rs-listen-btn'); return !!b && b.getAttribute('aria-expanded') !== 'true'; })()"):
+            await pg.click('.rs-listen-btn'); await pg.wait_for_timeout(400)
     for eid, bid, label, src in [('era-1', 'e1-1', 'Genesis 1', 'BSB_01_Gen_001_G.mp3'), ('era-6', 'e6-1', 'Matthew 1', 'BSB_40_Mat_001_G.mp3'), ('era-8', 'e8-3', 'Revelation 17', 'BSB_66_Rev_017_G.mp3')]:
         await open_rdr(eid, bid)
         info = await pg.evaluate("[!!document.querySelector('.rdr-audio .rdr-au-bar'), (document.querySelector('.rdr-au-ch')||{}).textContent, BSB.el && BSB.el.src, (document.querySelector('.rdr-au-credit')||{}).textContent, document.querySelectorAll('.rdr-au-nar option').length]")
@@ -264,10 +267,10 @@ async def run(b, man):
             await pg.click('.rdr-pill[data-rdr-ch="22"]'); await pg.wait_for_timeout(200)
             rec('chapter pill 22 loads Revelation 22 audio', await pg.evaluate("BSB.el.src.endsWith('BSB_66_Rev_022_G.mp3') && document.querySelector('.rdr-au-ch').textContent === 'Revelation 22'"))
             # play: one clip at a time (start era narration first)
-            await pg.click('.rdr-audio [data-bsb-act="play"]')
+            await show_audio(); await pg.click('.rdr-audio [data-bsb-act="play"]')
             ok = await wait_ready(pg, "BSB.el.readyState >= 1 && BSB.el.duration > 0 && !BSB.el.paused")
             rec('Revelation 22 human audio plays (readyState >= 1, duration > 0)', ok, await pg.evaluate("[BSB.el.readyState, BSB.el.duration]"))
-            await pg.select_option('.rdr-au-nar', 'hays'); await pg.wait_for_timeout(300)
+            await show_audio(); await pg.select_option('.rdr-au-nar', 'hays'); await pg.wait_for_timeout(300)
             rec('narrator switch to Barry Hays', await pg.evaluate("BSB.el.src.endsWith('BSB_66_Rev_022_H.mp3') && JSON.parse(localStorage.getItem('tts-audio-v1')).narrator === 'hays'"))
             await pg.select_option('.rdr-au-nar', 'gilbert')
         await close_rdr()
@@ -283,7 +286,7 @@ async def run(b, man):
     # one clip at a time: era narration then BSB
     await era(pg, 'era-1'); await pg.click('#eraDetailContainer .tts-au-bar .tts-au-play')
     await wait_ready(pg, "!AU.el.paused && AU.el.readyState >= 1")
-    await open_rdr('era-1', 'e1-1'); await pg.click('.rdr-audio [data-bsb-act="play"]')
+    await open_rdr('era-1', 'e1-1'); await show_audio(); await pg.click('.rdr-audio [data-bsb-act="play"]')
     ok = await wait_ready(pg, "!BSB.el.paused && BSB.el.readyState >= 1")
     rec('starting chapter audio pauses the era narration', ok and await pg.evaluate("AU.el.paused"))
     await close_rdr()
@@ -305,7 +308,7 @@ async def run(b, man):
     rec('390 px: mini player fits', w[0] <= 390 and w[1] <= 390, w)
     for eid, bid in [('era-1', 'e1-1'), ('era-8', 'e8-3'), ('era-bridge', 'eb-5')]:
         await era(pg, eid); await pg.locator(f'.rdr-open[data-rdr="{bid}"]').scroll_into_view_if_needed(); await pg.click(f'.rdr-open[data-rdr="{bid}"]')
-        await pg.wait_for_selector('.rdr-panel .rdr-ch', timeout=20000); await pg.wait_for_timeout(250)
+        await pg.wait_for_selector('.rdr-panel .rdr-ch', state='attached', timeout=20000); await pg.wait_for_timeout(250)
         w = await pg.evaluate("[document.documentElement.scrollWidth, document.querySelector('.rdr-panel').scrollWidth, document.querySelector('.rdr-head').scrollWidth]")
         rec(f'390 px reader {bid}: no sideways scrolling', max(w) <= 390, w)
         await pg.click('.rdr-x'); await pg.wait_for_timeout(150)

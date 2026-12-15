@@ -35,7 +35,7 @@ async def overflow(pg): return await pg.evaluate("document.documentElement.scrol
 async def open_block(pg, bid):
     await pg.locator(f'.rdr-open[data-rdr="{bid}"]').scroll_into_view_if_needed()
     await pg.click(f'.rdr-open[data-rdr="{bid}"]')
-    await pg.wait_for_selector('.rdr-panel .rdr-ch', timeout=20000)
+    await pg.wait_for_selector('.rdr-panel .rdr-ch', state='attached', timeout=20000)
 CARDS_JS = """() => [...document.querySelectorAll('#eraDetailContainer .block-row')].map(row => {
   const id = row.id.replace('block-',''); const btn = row.querySelector('.rdr-open'); const cs = getComputedStyle(row);
   const inner = row.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
@@ -74,7 +74,7 @@ async def run(b):
                 wired.append(c['id'])
                 if not (c['w'] is not None and abs(c['w'] - c['inner']) <= 1 and c['h'] >= 44 and c['below'] and c['statusBelow'] and c['bg'] == 'rgb(247, 147, 26)'): bad_layout.append((c['id'], c['w'], c['inner'], c['h'], c['below'], c['statusBelow'], c['bg']))
                 labels = await pg.evaluate(f"(ERAS.flatMap(e => e._allBlocks || e.blocks).find(x => x.id === '{c['id']}').links).map(l => [l.url, l.label])")
-                want = [[ext_label(u, l), u, '_blank', 'rgb(120, 113, 108)'] for u, l in labels]
+                want = [[ext_label(u, l), u, '_blank', 'rgb(87, 83, 78)'] for u, l in labels]  # #57534e since the a11y follow-up of 2026-12-12 (contrast on tinted cards)
                 if c['ext'] != want or c['otherLinks'] != 0: bad_links.append((c['id'], c['ext'], want))
                 if c['titleTag'] != 'BUTTON' or c['title'] != c['ref']: bad_title.append((c['id'], c['title'], c['ref']))
         total_wired[canon] = wired
@@ -123,7 +123,7 @@ async def run(b):
     rec('e4-3: psalms passage: Ps pills, "Psalm 73" heading, BSB, NLT psalm link', await pg.evaluate("[...document.querySelectorAll('.rdr-pill')].map(x => x.textContent).join(',')") == 'Ps 73,Ps 75,Ps 77,Ps 78,Ps 80,Ps 81,Ps 88'
         and (await pg.inner_text('#rdr-h-73')) == 'Psalm 73' and await pg.evaluate("document.querySelector('.rdr-expect a').href.includes('search=Psalm%2073%3B%20Psalm%2075')"))
     await pg.click('.rdr-pill[data-rdr-ch="88"]'); await pg.wait_for_timeout(100)
-    rec('e4-3: Ps 88 pill scrolls to Psalm 88', await pg.evaluate("Math.abs(document.getElementById('rdr-ch-88').getBoundingClientRect().top - document.querySelector('.rdr-body').getBoundingClientRect().top) < 4"))
+    rec('e4-3: Ps 88 pill shows Psalm 88', await pg.evaluate("(() => { const s = document.getElementById('rdr-ch-88'); return !s.classList.contains('csw-hidden') && s.getBoundingClientRect().height > 0 && document.querySelector('.rdr-pill[data-rdr-ch=\"88\"]').getAttribute('aria-current') === 'true'; })()")  )  # chapter swipe: the pill shows Psalm 88 (one chapter per screen)
     rec('e4-3: last passage has no Next button', await pg.locator('.rdr-next').count() == 0)
     rec('e4-3: jumping with a pill (not reading) did not mark the block Done', await pg.evaluate("state.blockStatuses['e4-3'] === 'reading'"))
     await pg.keyboard.press('Escape'); await pg.wait_for_timeout(60)
@@ -167,7 +167,7 @@ async def run(b):
         rec(p('no extra-canonical tag on Genesis'), await pg.locator('.rdr-badge-canon').count() == 0)
         rec(p('body scroll locked'), await pg.evaluate("getComputedStyle(document.documentElement).overflow === 'hidden'"))
         await pg.click('.rdr-pill[data-rdr-ch="9"]'); await pg.wait_for_timeout(150)
-        rec(p('Ch 9 pill scrolls to chapter 9'), await pg.evaluate("(() => { const b = document.querySelector('.rdr-body'); const s = document.getElementById('rdr-ch-9'); return Math.abs(s.getBoundingClientRect().top - b.getBoundingClientRect().top) < 4; })()"))
+        rec(p('Ch 9 pill shows chapter 9'), await pg.evaluate("(() => { const s = document.getElementById('rdr-ch-9'); return !s.classList.contains('csw-hidden') && s.getBoundingClientRect().height > 0 && document.querySelector('.rdr-pill[data-rdr-ch=\"9\"]').getAttribute('aria-current') === 'true'; })()"))
         f0 = await pg.evaluate("parseFloat(getComputedStyle(document.querySelector('.rdr-body')).fontSize)")
         await pg.click('[data-rdr-font="1"]'); f1 = await pg.evaluate("parseFloat(getComputedStyle(document.querySelector('.rdr-body')).fontSize)")
         await pg.click('[data-rdr-font="-1"]'); await pg.click('[data-rdr-font="-1"]'); f2 = await pg.evaluate("parseFloat(getComputedStyle(document.querySelector('.rdr-body')).fontSize)")
@@ -225,7 +225,7 @@ async def run(b):
             if not await pg.locator('.rdr-title-btn').count(): continue
             tb = pg.locator('.rdr-title-btn').first; bid = await tb.get_attribute('data-rdr')
             await tb.scroll_into_view_if_needed(); await tb.focus(); await pg.keyboard.press('Enter' if eid != 'era-5' else ' ')
-            await pg.wait_for_selector('.rdr-panel .rdr-ch', timeout=20000)
+            await pg.wait_for_selector('.rdr-panel .rdr-ch', state='attached', timeout=20000)
             ok1 = (await pg.inner_text('#rdr-title')) == await pg.evaluate(f"ERAS.flatMap(e => e._allBlocks || e.blocks).find(x => x.id === '{bid}').ref")
             await pg.keyboard.press('Escape'); await pg.wait_for_timeout(60)
             ok2 = await pg.evaluate(f"document.activeElement && document.activeElement.classList.contains('rdr-title-btn') && document.activeElement.dataset.rdr === '{bid}' && parseFloat(getComputedStyle(document.activeElement).outlineWidth) >= 2")
@@ -251,46 +251,61 @@ async def run(b):
         rec(p('e3-3 card starts on Not started'), await pg.evaluate(card(BID)) == 'upcoming')
         await open_block(pg, BID); await pg.wait_for_timeout(450); i0 = await info(pg)
         rec(p('opening a Not started block sets the card to Reading now'), await pg.evaluate("state.blockStatuses['e3-3']") == 'reading' and await pg.evaluate(card(BID)) == 'reading')
-        rec(p('progress bar: Section 1 of 3 · 2 Samuel 6–10, 0%, orange fill on a light stone track'), i0['label'] == 'Section 1 of 3 · 2 Samuel 6–10' and i0['pct'] == '0%' and i0['now'] == 0 and i0['fillBg'] == 'rgb(247, 147, 26)' and i0['track'] == 'rgb(231, 229, 228)', i0)
+        CSW_NEXT = '.rdr-ch:not(.csw-hidden) .csw-next'
+        async def csw_next():
+            await pg.click(CSW_NEXT); await pg.wait_for_timeout(350)
+        # Chapter swipe (CHAPTER_SWIPE_LIVE, live since 2026-12-13): one chapter per screen; the bar counts chapters checked with
+        # "Complete & Next" / swipe / Right arrow, scrolling never checks anything, and the pills only jump.
+        rec(p('progress bar: 2 Samuel 6–10 · 0 of 26 checked, 0%, orange fill on a light stone track'), i0['label'] == '2 Samuel 6–10 · 0 of 26 checked' and i0['pct'] == '0%' and i0['now'] == 0 and i0['fillBg'] == 'rgb(247, 147, 26)' and i0['track'] == 'rgb(231, 229, 228)', i0)
         rec(p('mid-block footer: only "Next: … →" (orange) and Close, no Mark Completed'), len(i0['btns']) == 2 and i0['btns'][0].startswith('Next: 1 Chronicles 13–19') and i0['btns'][0].endswith('→') and i0['btns'][1] == 'Close' and await pg.locator('.rdr-done').count() == 0 and await pg.locator('.rdr-next-row').count() == 0
             and await pg.evaluate("getComputedStyle(document.querySelector('.rdr-next')).backgroundColor") == 'rgb(247, 147, 26)', i0['btns'])
         rec(p('the Next button sits in the footer, not in the reading area'), await pg.evaluate("!!document.querySelector('.rdr-foot .rdr-next') && !document.querySelector('.rdr-body .rdr-next')"))
         rec(p('the footer fits the screen (no horizontal overflow, Next label ellipsised if long)'), await pg.evaluate("(() => { const f = document.querySelector('.rdr-foot'); const n = document.querySelector('.rdr-next'); return f.scrollWidth <= f.clientWidth + 1 && n.getBoundingClientRect().right <= innerWidth && document.querySelector('.rdr-close').getBoundingClientRect().right <= innerWidth; })()") and await overflow(pg) <= 0)
+        rec(p('one chapter per screen, with "Complete & Next" under it'), await pg.evaluate("document.querySelectorAll('.rdr-body .rdr-ch:not(.csw-hidden)').length") == 1 and (await pg.inner_text(CSW_NEXT)).startswith('Complete & Next: Ch 7'), await pg.evaluate("[...document.querySelectorAll('.rdr-body .rdr-ch:not(.csw-hidden)')].map(x => x.id)"))
         await pg.evaluate("document.querySelector('.rdr-body').scrollTop = 600"); await pg.wait_for_timeout(300); i1 = await info(pg)
-        rec(p('scrolling a section fills the bar proportionally (more than 0%, less than a third)'), 0 < i1['now'] < 34, i1)
-        await pg.click('.rdr-next'); await pg.wait_for_selector('#rdr-h-13'); await pg.wait_for_timeout(300); i2 = await info(pg)
-        rec(p('Next -> Section 2 of 3 · 1 Chronicles 13–19; section 1 pill gets a check mark; bar at least 33%'), i2['label'] == 'Section 2 of 3 · 1 Chronicles 13–19' and i2['pills'] == [True, False, False] and i2['now'] >= 33 and i2['cur'] == 1, i2)
-        rec(p('Next label is now Psalms …, body scrolled to top, still no Mark Completed'), i2['btns'][0].startswith('Next: Psalms') and await pg.evaluate("document.querySelector('.rdr-body').scrollTop") == 0 and await pg.locator('.rdr-done').count() == 0, i2['btns'])
+        rec(p('scrolling a chapter never checks it (bar stays 0%)'), i1['now'] == 0 and i1['pct'] == '0%', i1)
+        await csw_next(); i1b = await info(pg)
+        rec(p('Complete & Next checks chapter 6 and shows chapter 7 (1 of 26, 4%)'), i1b['label'] == '2 Samuel 6–10 · 1 of 26 checked' and i1b['now'] == 4 and await pg.evaluate("[...document.querySelectorAll('.rdr-body .rdr-ch:not(.csw-hidden)')].map(x => x.id)") == ['rdr-ch-7'], i1b)
+        for _ in range(4): await csw_next()
+        i2 = await info(pg)
+        rec(p('after 2 Samuel 10: 1 Chronicles 13 shown, passage 1 pill checked, 5 of 26 (19%)'), i2['label'] == '1 Chronicles 13–19 · 5 of 26 checked' and i2['pills'] == [True, False, False] and i2['now'] == 19 and i2['cur'] == 1, i2)
+        rec(p('footer Next label is now Psalms …, still no Mark Completed'), i2['btns'][0].startswith('Next: Psalms') and await pg.locator('.rdr-done').count() == 0, i2['btns'])
         rec(p('status stays Reading now mid-block'), await pg.evaluate("state.blockStatuses['e3-3']") == 'reading')
-        await pg.click('.rdr-next'); await pg.wait_for_selector('#rdr-h-15'); await pg.wait_for_timeout(300); i3 = await info(pg)
-        rec(p('final section: Section 3 of 3, primary button is Mark Completed (no Next), pills 1-2 checked'), i3['label'].startswith('Section 3 of 3 · Psalms') and i3['btns'] == ['Mark Completed', 'Close'] and i3['pills'] == [True, True, False] and await pg.locator('.rdr-next').count() == 0, i3)
-        rec(p('arriving on the last section does not complete the block'), await pg.evaluate("state.blockStatuses['e3-3']") == 'reading' and i3['now'] < 100)
-        await pg.click('.rdr-book[data-rdr-p="1"]'); await pg.wait_for_selector('#rdr-h-13'); await pg.click('.rdr-book[data-rdr-p="2"]'); await pg.wait_for_selector('#rdr-h-15'); await pg.wait_for_timeout(300)
+        for _ in range(7): await csw_next()
+        i3 = await info(pg)
+        rec(p('last passage: Psalms …, footer primary button is Mark Completed (no Next), pills 1-2 checked, 12 of 26'), i3['label'].startswith('Psalms 15, 23–24') and i3['label'].endswith('12 of 26 checked') and i3['btns'] == ['Mark Completed', 'Close'] and i3['pills'] == [True, True, False] and await pg.locator('.rdr-next').count() == 0, i3)
+        rec(p('arriving on the last passage does not complete the block'), await pg.evaluate("state.blockStatuses['e3-3']") == 'reading' and i3['now'] < 100)
+        await pg.click('.rdr-book[data-rdr-p="1"]'); await pg.wait_for_selector('#rdr-h-13', state='attached'); await pg.click('.rdr-book[data-rdr-p="2"]'); await pg.wait_for_selector('#rdr-h-15', state='attached'); await pg.wait_for_timeout(300)
         await pg.click('.rdr-pill[data-rdr-ch="106"]'); await pg.wait_for_timeout(450)
-        rec(p('jumping to the last psalm with a pill does not count as reading it'), await pg.evaluate("state.blockStatuses['e3-3']") == 'reading')
+        rec(p('jumping to the last psalm with a pill does not count as reading it'), await pg.evaluate("state.blockStatuses['e3-3']") == 'reading' and (await info(pg))['now'] == 46, await info(pg))
         await bottom(pg); i4 = await info(pg)
-        rec(p('scrolling to the bottom of the last section: bar 100%, card Done, footer Completed ✓ (green)'), await pg.evaluate("state.blockStatuses['e3-3']") == 'completed' and await pg.evaluate(card(BID)) == 'completed' and i4['now'] == 100 and i4['label'] == 'Completed ✓' and i4['btns'][0] == 'Completed ✓'
+        rec(p('scrolling to the bottom of the last chapter does not complete the block'), await pg.evaluate("state.blockStatuses['e3-3']") == 'reading' and i4['now'] == 46, i4)
+        await pg.click('.rdr-pill[data-rdr-ch="15"]'); await pg.wait_for_timeout(450)
+        _n = 0
+        while (await pg.inner_text(CSW_NEXT)) != 'Complete final chapter ✓' and _n < 20:
+            await csw_next(); _n += 1
+        rec(p('Complete & Next through the last passage reaches "Complete final chapter ✓" (after %d more chapters)' % _n), (await pg.inner_text(CSW_NEXT)) == 'Complete final chapter ✓' and await pg.evaluate("state.blockStatuses['e3-3']") == 'reading', await info(pg))
+        await csw_next(); i4 = await info(pg)
+        rec(p('Complete final chapter: bar 100%, card Done, footer Completed ✓ (green)'), await pg.evaluate("state.blockStatuses['e3-3']") == 'completed' and await pg.evaluate(card(BID)) == 'completed' and i4['now'] == 100 and i4['label'] == 'Completed ✓' and i4['btns'][0] == 'Completed ✓'
             and await pg.evaluate("getComputedStyle(document.querySelector('.rdr-done')).backgroundColor") == 'rgb(5, 150, 105)' and all(i4['pills']), i4)
-        rec(p('reader still open and focus still inside it after the auto-complete'), await pg.locator('.rdr-panel').count() == 1 and await pg.evaluate("document.querySelector('.rdr-panel').contains(document.activeElement)"))
+        rec(p('reader still open and focus still inside it after the completion'), await pg.locator('.rdr-panel').count() == 1 and await pg.evaluate("document.querySelector('.rdr-panel').contains(document.activeElement)"))
         await pg.click('.rdr-done'); await pg.wait_for_timeout(500)
         rec(p('clicking Completed ✓ undoes it: back to Reading now, and it does not complete again by itself'), await pg.evaluate("state.blockStatuses['e3-3']") == 'reading' and await pg.evaluate(card(BID)) == 'reading' and (await pg.inner_text('.rdr-done')) == 'Mark Completed')
         await pg.evaluate("(() => { const b = document.querySelector('.rdr-body'); b.scrollTop = b.scrollHeight - b.clientHeight - 2; })()"); await pg.wait_for_timeout(400)
         rec(p('  ... even after a scroll that stays at the bottom'), await pg.evaluate("state.blockStatuses['e3-3']") == 'reading')
         await pg.evaluate("document.querySelector('.rdr-body').scrollTop = 300"); await pg.wait_for_timeout(300); await bottom(pg)
-        rec(p('scrolling away and back to the bottom completes it again'), await pg.evaluate("state.blockStatuses['e3-3']") == 'completed')
-        await pg.click('.rdr-done'); await pg.wait_for_timeout(300)
-        # per-block memory: the reader resumes on the last section
-        await pg.evaluate("document.querySelector('.rdr-body').scrollTop = 500"); await pg.wait_for_timeout(500)
+        rec(p('scrolling away and back to the bottom does not complete it again (only Complete final chapter does)'), await pg.evaluate("state.blockStatuses['e3-3']") == 'reading')
+        # per-block memory: the reader resumes on the last passage
         saved = await pg.evaluate(f"JSON.parse(localStorage.getItem('{PK}'))['e3-3']")
-        rec(p('progress saved in localStorage (done sections, last section, furthest scroll)'), saved['last'] == 2 and saved['done'] and 0 in saved['done'] and 0 < saved['pos'] <= 1, saved)
+        rec(p('progress saved in localStorage (passages done, last passage, chapters checked)'), saved['last'] == 2 and saved['done'] == [0, 1] and len(saved.get('chDone', {}).get('2', [])) == 13, saved)
         await reopen(pg, BID); i5 = await info(pg)
-        rec(p('reopening resumes on section 3 with its check marks (status unchanged: Reading now)'), i5['cur'] == 2 and i5['pills'][:2] == [True, True] and await pg.evaluate("state.blockStatuses['e3-3']") == 'reading' and await pg.evaluate("document.querySelector('.rdr-body').scrollTop") > 100, i5)
+        rec(p('reopening resumes on the last passage with its check marks (status unchanged: Reading now)'), i5['cur'] == 2 and i5['pills'][:2] == [True, True] and await pg.evaluate("state.blockStatuses['e3-3']") == 'reading' and i5['label'].endswith('25 of 26 checked'), i5)
         await pg.click('.rdr-close'); await pg.wait_for_timeout(100)
         # manual Not started resets the saved progress to 0
         await pg.click(f'.status-btn[data-block-id="{BID}"][data-status="upcoming"]'); await pg.wait_for_timeout(150)
         rec(p('card Not started: card shows it and the saved reader progress is cleared'), await pg.evaluate(card(BID)) == 'upcoming' and await pg.evaluate(f"!(JSON.parse(localStorage.getItem('{PK}') || '{{}}')['e3-3'])"))
         await open_block(pg, BID); await pg.wait_for_timeout(450); i6 = await info(pg)
-        rec(p('after Not started the reader reopens at Section 1, 0% (and the card becomes Reading now again)'), i6['label'] == 'Section 1 of 3 · 2 Samuel 6–10' and i6['now'] == 0 and i6['pills'] == [False] * 3 and await pg.evaluate("state.blockStatuses['e3-3']") == 'reading', i6)
+        rec(p('after Not started the reader reopens at 2 Samuel 6, 0 of 26 checked (and the card becomes Reading now again)'), i6['label'] == '2 Samuel 6–10 · 0 of 26 checked' and i6['now'] == 0 and i6['pills'] == [False] * 3 and await pg.evaluate("state.blockStatuses['e3-3']") == 'reading', i6)
         await pg.click('.rdr-close'); await pg.wait_for_timeout(100)
         # manual Done: 100% when reopened, and reopening never downgrades it
         await pg.click(f'.status-btn[data-block-id="{BID}"][data-status="completed"]'); await pg.wait_for_timeout(150)

@@ -5,6 +5,14 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-15
 
+### 11:26 AM CST: reader_test and audio_test run to completion again (test fixes only)
+- **Why they stopped:** both were written before chapter swipe and the reader space-savers went live (2026-12-13). They did not hang; they stopped with a Playwright timeout. `reader_test.py` waited for the first `.rdr-panel .rdr-ch` to be *visible*, but with chapter swipe a reopened block resumes on a later chapter, so the first chapter is hidden (`csw-hidden`). `audio_test.py` clicked the chapter-audio Play button, which is now collapsed behind the reader's "Listen" pill.
+- **`tools/reader_test.py`:** waits for the chapter to be attached instead of visible. Stale expectations updated to the live behaviour: the muted "Or read on ..." links are `#57534e` since the 2026-12-12 a11y contrast fix; a chapter pill *shows* that chapter (one chapter per screen) instead of scrolling to it; the progress section now follows chapter swipe (the bar counts chapters checked with "Complete & Next", scrolling never checks or completes, the block is Done with "Complete final chapter").
+- **`tools/audio_test.py`:** opens the reader's Listen pill before using the chapter-audio Play button or narrator menu. The welcome check expected the mini-player title "Welcome to the studio"; it is now "Welcome to Theology Timeline Studio" (the welcome heading since 2026-12-14).
+- **Results:** reader_test 301/301, audio_test 223/223.
+- **`tools/creator_share_test.py`:** `opencv-python-headless` installed on the box; 67/67 on staging and live, no changes needed.
+- **Files / commits:** `tools/reader_test.py`, `tools/audio_test.py`, `CHANGELOG.md`.
+
 ### 11:26 AM CST: STAGING: tests follow the Start Here first-screen button and fix the SEO staging/live comparison
 - **`tools/funnel_test.py`:** the Start Here CTA checks (label, Sync link, first-screen position, opening Tab 1, returning-reader label) looked for `#fnHero .canon-begin`. With the first-screen change on the page (`START_FIRST_CTA_LIVE`, staging), the real `.canon-begin` block now sits in the welcome card (`#startWelcome > .canon-begin.sc-top-cta`), so the checks use it there and keep the old selector when the feature is absent (live). The thresholds are unchanged.
 - **`tools/canon_test.py`:** the "Start Here order" check expected the cue after the canon picker; with the first-screen change the cue and button are in the welcome card above the picker, so the check expects that order only when the feature is on the page.
