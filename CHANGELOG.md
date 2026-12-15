@@ -5,6 +5,24 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-15
 
+### 1:17 PM CST: STAGING: Start Here hero: short "What's a canon?" explainer before the canon picker (CANON_EXPLAINER_LIVE = False)
+- **Staging only**; the live `index.html` is unchanged (a `--live` rebuild is byte-identical). John [pt411u]: "Under the, Read the Bible in the order it happened title, I see a gap. There needs to be a quick explain on what the canon is and why its important before the vistor selects it."
+- **The gap:** between the hero lede and the canon picker there is only the picker's own top margin (`mt-4`: 16 px on desktop, 9.6 px on phones). No hidden element or empty block sits there.
+- **New (tools/canon_explainer.py, hooked in `tools/build_preview.py` behind `CANON_EXPLAINER_LIVE = False`; `TTS_NO_CANON_EXPLAINER=1` builds staging without it):** a paragraph `#canonExplainer` before the picker: "**What's a canon?** It's the list of books a church tradition accepts as Scripture. Protestant Bibles have 66 books, while Catholic, Eastern Orthodox and Ethiopian Orthodox Bibles include additional books. Your choice sets which of these readings appear in your plan, and you can change it anytime without losing your progress." It follows the picker's options and the "About canon settings" text (progress kept when switching). Same type size and colour as the hero lede (0.85rem, #44403c), the lead question in bold. Order unchanged: welcome heading, Listen pill, intro text, hero title and lede, explainer, canon picker, cue, Begin button, Sync link.
+- **`tools/seo_geo_test.py`:** its local live-vs-staging comparison builds staging without the explainer while `CANON_EXPLAINER_LIVE` is False.
+- **Tests (local staging):** funnel_test 353/353, canon_test ALL PASS, ui_test no errors, seo_geo_test 77/77, site_search_test 38/38, audit_polish_test 49/50 (known welcome-brian duration).
+- **Files / commits:** `tools/canon_explainer.py`, `tools/build_preview.py`, rebuilt `preview/index.html`, `CHANGELOG.md`; `tools/seo_geo_test.py`, `CHANGELOG.md`. No Google Drive change.
+- `scripture/*.json` untouched.
+
+### 1:17 PM CST: STAGING: Start Here hero: short "What's a canon?" explainer before the canon picker (CANON_EXPLAINER_LIVE = False)
+- **Staging only**; the live `index.html` is unchanged (a `--live` rebuild is byte-identical). John [pt411u]: "Under the, Read the Bible in the order it happened title, I see a gap. There needs to be a quick explain on what the canon is and why its important before the vistor selects it."
+- **The gap:** between the hero lede and the canon picker there is only the picker's own top margin (`mt-4`: 16 px on desktop, 9.6 px on phones). No hidden element or empty block sits there.
+- **New (tools/canon_explainer.py, hooked in `tools/build_preview.py` behind `CANON_EXPLAINER_LIVE = False`; `TTS_NO_CANON_EXPLAINER=1` builds staging without it):** a paragraph `#canonExplainer` before the picker: "**What's a canon?** It's the list of books a church tradition accepts as Scripture. Protestant Bibles have 66 books, while Catholic, Eastern Orthodox and Ethiopian Orthodox Bibles include additional books. Your choice sets which of these readings appear in your plan, and you can change it anytime without losing your progress." It follows the picker's options and the "About canon settings" text (progress kept when switching). Same type size and colour as the hero lede (0.85rem, #44403c), the lead question in bold. Order unchanged: welcome heading, Listen pill, intro text, hero title and lede, explainer, canon picker, cue, Begin button, Sync link.
+- **`tools/seo_geo_test.py`:** its local live-vs-staging comparison builds staging without the explainer while `CANON_EXPLAINER_LIVE` is False.
+- **Tests (local staging):** funnel_test 353/353, canon_test ALL PASS, ui_test no errors, seo_geo_test 77/77, site_search_test 38/38, audit_polish_test 49/50 (known welcome-brian duration).
+- **Files / commits:** `tools/canon_explainer.py`, `tools/build_preview.py`, rebuilt `preview/index.html`, `CHANGELOG.md`; `tools/seo_geo_test.py`, `CHANGELOG.md`. No Google Drive change.
+- `scripture/*.json` untouched.
+
 ### 12:41 PM CST: STAGING: Start Here first-screen button change backed out; Start Here matches live again
 - **Staging only**; the live `index.html` is unchanged (a `--live` rebuild is byte-identical). John asked to keep Start Here as it is on the live site now [pt410u] ("As it is now basically").
 - **Backed out:** the Start Here first-screen button change (tools/start_cta.py, `START_FIRST_CTA_LIVE`) is removed from staging entirely: the hookup and the flag are gone from `tools/build_preview.py`, `tools/start_cta.py` is deleted, and the `START_FIRST_CTA_LIVE` handling added to `tools/seo_geo_test.py` is removed (its `/preview/creator/` vs `/creator/` fix stays). Rebuilt `preview/index.html` is identical to the staging page before that change.

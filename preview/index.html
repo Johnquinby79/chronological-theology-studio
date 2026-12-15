@@ -1337,6 +1337,11 @@
     .nc-ws-lang { font-size: 0.7rem; color: #57534e; }
     .nc-ws-gloss { grid-area: gloss; font-size: 0.78rem; color: #115e59; overflow-wrap: anywhere; }
     .nc-ws-open { grid-area: open; align-self: center; font-size: 0.75rem; font-weight: 600; color: #0c4a6e; white-space: nowrap; }
+    /* Start Here canon explainer (tools/canon_explainer.py) */
+    #fnHero .ce-canon { margin: 0.75rem 0 0; max-width: 40rem; font-size: 0.85rem; line-height: 1.5; color: #44403c; }
+    #fnHero .ce-canon strong { font-weight: 600; color: #1c1917; }
+    #fnHero #canonPickStartWrap.ce-after { margin-top: 0.75rem; }
+    @media (max-width: 639px) { #fnHero .ce-canon { margin-top: 0.6rem; font-size: 0.85rem; } #fnHero #canonPickStartWrap.ce-after { margin-top: 0.6rem; } }
   </style>
   <script>function ttsMotion() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }</script>
 </head>
@@ -1417,7 +1422,8 @@
         <p class="text-xs font-semibold uppercase tracking-wider text-amber-700">Start Here · For First-Time Readers</p>
         <h2 class="font-serif-display mt-1 text-2xl font-semibold text-stone-900">Read the Bible in the order it happened</h2>
         <p class="fn-lede">Follow the whole story of Scripture, Creation to Revelation, with history, tools and study helps beside every reading.</p>
-        <div id="canonPickStartWrap" class="canon-pick mt-4"></div>
+        <p class="ce-canon" id="canonExplainer"><strong>What’s a canon?</strong> It’s the list of books a church tradition accepts as Scripture. Protestant Bibles have 66 books, while Catholic, Eastern Orthodox and Ethiopian Orthodox Bibles include additional books. Your choice sets which of these readings appear in your plan, and you can change it anytime without losing your progress.</p>
+        <div id="canonPickStartWrap" class="canon-pick mt-4 ce-after"></div>
         <div class="canon-begin mt-3">
           <p class="canon-begin-cue text-sm font-semibold text-stone-800">Choose your canon, then begin.</p>
           <button type="button" data-goto-tab="timeline" class="guide-jump-btn tts-cta-btn">Begin with Era 1 →</button>
