@@ -866,7 +866,7 @@ if CREATOR_BOOK:
 # era lessons, Seminar Tutor, Go Deeper, Red Threads, and every References & Tools section, including each Kings & Prophets and Weights, Measures & Money row).
 # tools/site_search.py + tools/site_search.js + tools/site_search.css. SITE_SEARCH_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff).
 # TTS_NO_SITE_SEARCH=1: staging without it.
-SITE_SEARCH_LIVE = False
+SITE_SEARCH_LIVE = True  # live release 2026-12-15, John approved [pt398u] "push it"
 SITE_SEARCH = (SITE_SEARCH_LIVE or not LIVE) and not os.environ.get('TTS_NO_SITE_SEARCH')
 if SITE_SEARCH:
     import site_search; s = site_search.apply(s)

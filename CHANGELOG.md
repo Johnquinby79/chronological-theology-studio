@@ -5,6 +5,13 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-15
 
+### 8:56 AM CST: LIVE RELEASE: site-wide search (SITE_SEARCH_LIVE = True)
+- **Published to https://theologytimeline.com/:** `SITE_SEARCH_LIVE = True` in `tools/build_preview.py`; the live `index.html` was rebuilt with `python3 tools/build_preview.py --live`. John approved at [pt398u]: "push it".
+- **What is live:** the search panel (Tab 5 card, Tab 1 dialog) now searches the studio's own content as well as Scripture: Key Word Studies, Glossary, Timeline era lessons and reading blocks, Gospel harmony, letter order, Seminar Tutor, Go Deeper, Think it through, Comprehension Check, Red Threads, Maps & Places, every Kings & Prophets row, every Weights, Measures & Money unit, Start Here and 4. How to Use. Site matches come first under "On this site", labeled with where they live; tapping one opens and highlights the item. Verses follow; a Key Word Study query also shows verses for its English gloss and its key verses. The panel is titled "Search the Study". The header is unchanged.
+- **Staging:** `preview/index.html` rebuilt and unchanged.
+- **Files / commits:** `tools/build_preview.py`, rebuilt `index.html`, `CHANGELOG.md`. Staging commits: eec63c3, 600868d.
+- `scripture/*.json` untouched.
+
 ### 8:39 AM CST: STAGING: site-wide search (SITE_SEARCH_LIVE = False)
 - **Staging only** (https://theologytimeline.com/preview/); the live `index.html` is unchanged. John approved building it at [pt394u] ("Yes"), after searching "Tselem" found nothing [t392u], [t393u].
 - **What changed:** the search panel (Tab 5 card, Tab 1 "Search the Study" dialog) now searches the studio's own content as well as Scripture. Site matches come first under "On this site", each labeled with where it lives (for example "Key Word Study · Era 1", "Glossary · 5. References & Tools", "Kings · Judah", "Measures · Weight"). Tapping a match opens that tab or era and highlights the item or table row. Bible verse results follow. When the query names a Key Word Study, verses for its English gloss (Tselem → "image") and its key verses are added. Matching ignores case and accents.
