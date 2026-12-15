@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-15
 
+### 11:26 AM CST: STAGING: tests follow the Start Here first-screen button and fix the SEO staging/live comparison
+- **`tools/funnel_test.py`:** the Start Here CTA checks (label, Sync link, first-screen position, opening Tab 1, returning-reader label) looked for `#fnHero .canon-begin`. With the first-screen change on the page (`START_FIRST_CTA_LIVE`, staging), the real `.canon-begin` block now sits in the welcome card (`#startWelcome > .canon-begin.sc-top-cta`), so the checks use it there and keep the old selector when the feature is absent (live). The thresholds are unchanged.
+- **`tools/canon_test.py`:** the "Start Here order" check expected the cue after the canon picker; with the first-screen change the cue and button are in the welcome card above the picker, so the check expects that order only when the feature is on the page.
+- **`tools/seo_geo_test.py`:** the one failure (local run) was "live and staging pages differ only by the title prefix, noindex tag and staging banner". The only differences were the shareable creator card's links to its own page: `/preview/creator/` on staging and `/creator/` on live, by design since the creator card went live on 2026-12-14. The comparison now treats those two addresses as equal. The comparison also rebuilds staging without the new first-screen button while `START_FIRST_CTA_LIVE = False` (`TTS_NO_START_CTA=1`). No site metadata problem.
+- **Files / commits:** `tools/funnel_test.py`, `tools/canon_test.py`, `tools/seo_geo_test.py`, `CHANGELOG.md`.
+
 ### 11:26 AM CST: STAGING: Start Here "Begin with Era 1" button on the first screen (START_FIRST_CTA_LIVE = False)
 - **Staging only** (https://theologytimeline.com/preview/); the live `index.html` is unchanged (a `--live` rebuild is byte-identical). John asked to fix the known test problems at [pt408u] ("Fix all except the audio length issue in bullet 2").
 - **Why:** since the welcome card moved to the top of Start Here (2026-12-14), the hero's "Begin with Era 1 →" button sat below the first screen (desktop 1280x900: bottom 974; phones 390 and 360: 1363 and 1450), and `tools/funnel_test.py` failed "Start Here: primary CTA reachable on the first screen" at all three sizes.
