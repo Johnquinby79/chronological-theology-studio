@@ -55,7 +55,7 @@ async def run(b, tag, vp, shots):
         rec(P('Start Here: Brian & Emma welcome audio button right under the welcome heading, none left in the hero'), await vis(pg, '#startWelcome #startWelcomeH + #ttsAuWelcome .tts-au-listen') and await pg.evaluate("!document.querySelector('#fnHero #ttsAuWelcome') && document.querySelectorAll('#view-start .tts-au-listen-sec[data-au-sec=\"welcome\"]').length === 1"))
     else:
         rec(P('Start Here: Brian & Emma welcome audio button kept in the hero'), await vis(pg, '#fnHero #ttsAuWelcome .tts-au-listen'))
-    rec(P('Start Here: canon picker #canonPickStartWrap / #canonPick-start in the hero and usable'), await vis(pg, '#fnHero #canonPickStartWrap #canonPick-start'))
+    rec(P('Start Here: canon picker #canonPickStartWrap / #canonPick-start ' + ('in the welcome card, above the Begin button,' if SC else 'in the hero') + ' and usable'), await vis(pg, ('#startWelcome > #canonPickStartWrap.sc-top-pick #canonPick-start' if SC else '#fnHero #canonPickStartWrap #canonPick-start')))
     cta = await txt(pg, HERO + ' .tts-cta-btn')
     rec(P('Start Here: new reader CTA "Begin with Era 1 →"'), cta == 'Begin with Era 1 →', cta)
     syn = await txt(pg, ('#startWelcome #ctsSyncStartLink' if SC else '#fnHero #ctsSyncStartLink'))

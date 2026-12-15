@@ -187,11 +187,7 @@ async def run(b, mode, vpname):
       return {boxHasButton: !!(box && box.querySelector('.guide-jump-btn')), listThenPick: after(box, pick), pickThenList: after(pick, box), pickThenCue: after(pick, cue), cueThenBtn: after(cue, btn),
               cue: cue ? cue.textContent.trim() : '', btnText: btn ? btn.textContent.trim() : '', goto: btn ? btn.dataset.gotoTab : ''};
     }""")
-    # Start Here first-screen CTA (tools/start_cta.py, START_FIRST_CTA_LIVE): the .canon-begin block (cue + Begin button) moves into the welcome card at the top,
-    # above the canon picker, so there the cue comes before the picker instead of after it.
-    _sc = await pg.evaluate("!!document.querySelector('#startWelcome > .canon-begin.sc-top-cta')")
-    _cue_order = (not order['pickThenCue']) if _sc else order['pickThenCue']
-    chk(not order['boxHasButton'] and (order['pickThenList'] if flipped else order['listThenPick']) and _cue_order and order['cueThenBtn'], f'Start Here order wrong: {order}')
+    chk(not order['boxHasButton'] and (order['pickThenList'] if flipped else order['listThenPick']) and order['pickThenCue'] and order['cueThenBtn'], f'Start Here order wrong: {order}')
     # Study-funnel streamlining (staging, 2026-12-13): the cue and button follow the saved progress. A new reader sees "Choose your canon, then begin." and
     # "Begin with Era 1 →"; a returning reader (this test has already marked blocks Done) sees "Welcome back. Pick up where you left off." and "Continue: Era N · <ref> →".
     _new = order['cue'] == 'Choose your canon, then begin.' and order['btnText'] == 'Begin with Era 1 →'
