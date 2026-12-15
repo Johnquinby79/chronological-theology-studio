@@ -56,8 +56,25 @@ async def run(b, tag, vp, shots):
     rec(P('Start Here: new reader CTA "Begin with Era 1 →"'), cta == 'Begin with Era 1 →', cta)
     syn = await txt(pg, '#fnHero #ctsSyncStartLink')
     rec(P('Start Here: quiet "Returning reader? Sync your progress" link under the CTA (id ctsSyncStartLink)'), syn == 'Returning reader? Sync your progress' and await vis(pg, '#fnHero #ctsSyncStartLink'), syn)
-    box = await pg.evaluate("(() => { const c = document.querySelector('#fnHero .canon-begin .tts-cta-btn').getBoundingClientRect(); return {top: c.top, bottom: c.bottom, vh: innerHeight} })()")
-    rec(P('Start Here: primary CTA reachable on the first screen (bottom %d vs %d)' % (box['bottom'], box['vh'] + (60 if mobile else 0))), box['bottom'] <= box['vh'] + (60 if mobile else 0), box)
+    # John [pt410u]: Start Here stays as it is on the live site. Order top to bottom: "Welcome to Theology Timeline Studio" heading, the Listen pill,
+    # the intro text the Listen pill reads (#startIntro), the canon picker (#canonPickStartWrap, in the hero), then the "Begin with Era N" button
+    # (with its cue above it and the Sync link below it). Checked in document order and by position on the page. Replaces the former
+    # "primary CTA reachable on the first screen" check.
+    order = await pg.evaluate("""(() => {
+      const q = (s) => document.querySelector(s);
+      const els = { heading: q('#startWelcome #startWelcomeH'), listen: q('#startWelcome #ttsAuWelcome .tts-au-listen'), intro: q('#startWelcome #startIntro'),
+                    picker: q('#fnHero #canonPickStartWrap'), cue: q('#fnHero .canon-begin .canon-begin-cue'), button: q('#fnHero .canon-begin .tts-cta-btn'), sync: q('#fnHero #ctsSyncStartLink') };
+      const missing = Object.keys(els).filter((k) => !els[k]);
+      const seq = ['heading', 'listen', 'intro', 'picker', 'cue', 'button', 'sync'];
+      const follows = (a, b) => !!(a && b && (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING));
+      const docOk = seq.every((k, i) => i === 0 || follows(els[seq[i - 1]], els[k]));
+      const top = (e) => e ? e.getBoundingClientRect().top + window.scrollY : null;
+      const posOk = seq.every((k, i) => i === 0 || (top(els[seq[i - 1]]) !== null && top(els[k]) !== null && top(els[k]) >= top(els[seq[i - 1]])));
+      const stray = !!document.querySelector('#startWelcome .canon-begin, #startWelcome #canonPickStartWrap, .sc-top-cta, .sc-top-pick, #scHeroCopy');
+      return { missing, docOk, posOk, stray, heading: els.heading ? els.heading.textContent.trim() : null, tops: Object.fromEntries(seq.map((k) => [k, top(els[k]) === null ? null : Math.round(top(els[k]))])) };
+    })()""")
+    rec(P('Start Here order: welcome heading, Listen pill, intro text, canon picker, Begin button (cue above, Sync link below)'),
+        not order['missing'] and order['docOk'] and order['posOk'] and not order['stray'] and order['heading'] == 'Welcome to Theology Timeline Studio', order)
     SW = await pg.evaluate("!!document.getElementById('startWelcome')")  # Start Here welcome (START_WELCOME_LIVE): the former 'What's inside the studio' drawer is an always-open section at the top
     nd = await pg.evaluate("[...document.querySelectorAll('#view-start details.fn-drawer')].map(d => [d.id, d.open])")
     rec(P('Start Here: %d secondary drawers, all closed by default' % (3 if SW else 4)), len(nd) == (3 if SW else 4) and not any(o for _, o in nd), nd)
