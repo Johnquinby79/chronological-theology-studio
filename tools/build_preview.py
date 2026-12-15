@@ -870,6 +870,15 @@ SITE_SEARCH_LIVE = True  # live release 2026-12-15, John approved [pt398u] "push
 SITE_SEARCH = (SITE_SEARCH_LIVE or not LIVE) and not os.environ.get('TTS_NO_SITE_SEARCH')
 if SITE_SEARCH:
     import site_search; s = site_search.apply(s)
+# ---- Naming cleanup (2026-12-15, John [t403u], [pt404u]): Tab 3 "Seminar Tutor" everywhere, Tab 2 "Themes Across Scripture", Tab 5 sub-tab
+# "Weights, Measures & Money", and a new Tab 5 "Word Studies" index of the 109 Key Word Studies. tools/naming_cleanup.py + .js + .css.
+# NAMING_CLEANUP_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
+# TTS_NO_NAMING_CLEANUP=1: staging without it.
+NAMING_CLEANUP_LIVE = False
+NAMING_CLEANUP = (NAMING_CLEANUP_LIVE or not LIVE) and SITE_SEARCH and not os.environ.get('TTS_NO_NAMING_CLEANUP')
+if NAMING_CLEANUP:
+    import naming_cleanup; s = naming_cleanup.apply(s)
+    naming_cleanup.apply_llms(os.path.dirname(OUT))
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))
