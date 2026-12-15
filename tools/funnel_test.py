@@ -39,10 +39,6 @@ async def run(b, tag, vp, shots):
     P = lambda n: '[%s] %s' % (tag, n)
     ctx, pg, errs = await newpage(b, vp)
     await pg.goto(URL, wait_until='networkidle'); await pg.wait_for_timeout(600)
-    # Start Here first-screen CTA (tools/start_cta.py, START_FIRST_CTA_LIVE): the hero's real .canon-begin block (cue, Begin button, Sync link) moves into the
-    # welcome card, right under the heading and Listen row, and the hero keeps a look-alike copy. The checks below then look at the real block where it now is.
-    SC = await pg.evaluate("!!document.querySelector('#startWelcome > .canon-begin.sc-top-cta')")
-    HERO = '#startWelcome > .canon-begin.sc-top-cta' if SC else '#fnHero .canon-begin'
     # ---------------- header stays clean
     hdr = await pg.evaluate("(() => { const h = document.querySelector('header'); return h ? h.querySelectorAll('button, a[href]').length : -1 })()")
     rec(P('header has no extra buttons/pills (at most the position badge + report link): %s' % hdr), 0 <= hdr <= 3, hdr)
@@ -55,12 +51,12 @@ async def run(b, tag, vp, shots):
         rec(P('Start Here: Brian & Emma welcome audio button right under the welcome heading, none left in the hero'), await vis(pg, '#startWelcome #startWelcomeH + #ttsAuWelcome .tts-au-listen') and await pg.evaluate("!document.querySelector('#fnHero #ttsAuWelcome') && document.querySelectorAll('#view-start .tts-au-listen-sec[data-au-sec=\"welcome\"]').length === 1"))
     else:
         rec(P('Start Here: Brian & Emma welcome audio button kept in the hero'), await vis(pg, '#fnHero #ttsAuWelcome .tts-au-listen'))
-    rec(P('Start Here: canon picker #canonPickStartWrap / #canonPick-start ' + ('in the welcome card, above the Begin button,' if SC else 'in the hero') + ' and usable'), await vis(pg, ('#startWelcome > #canonPickStartWrap.sc-top-pick #canonPick-start' if SC else '#fnHero #canonPickStartWrap #canonPick-start')))
-    cta = await txt(pg, HERO + ' .tts-cta-btn')
+    rec(P('Start Here: canon picker #canonPickStartWrap / #canonPick-start in the hero and usable'), await vis(pg, '#fnHero #canonPickStartWrap #canonPick-start'))
+    cta = await txt(pg, '#fnHero .canon-begin .tts-cta-btn')
     rec(P('Start Here: new reader CTA "Begin with Era 1 →"'), cta == 'Begin with Era 1 →', cta)
-    syn = await txt(pg, ('#startWelcome #ctsSyncStartLink' if SC else '#fnHero #ctsSyncStartLink'))
-    rec(P('Start Here: quiet "Returning reader? Sync your progress" link under the CTA (id ctsSyncStartLink)'), syn == 'Returning reader? Sync your progress' and await vis(pg, ('#startWelcome #ctsSyncStartLink' if SC else '#fnHero #ctsSyncStartLink')), syn)
-    box = await pg.evaluate("(() => { const c = document.querySelector('" + HERO + " .tts-cta-btn').getBoundingClientRect(); return {top: c.top, bottom: c.bottom, vh: innerHeight} })()")
+    syn = await txt(pg, '#fnHero #ctsSyncStartLink')
+    rec(P('Start Here: quiet "Returning reader? Sync your progress" link under the CTA (id ctsSyncStartLink)'), syn == 'Returning reader? Sync your progress' and await vis(pg, '#fnHero #ctsSyncStartLink'), syn)
+    box = await pg.evaluate("(() => { const c = document.querySelector('#fnHero .canon-begin .tts-cta-btn').getBoundingClientRect(); return {top: c.top, bottom: c.bottom, vh: innerHeight} })()")
     rec(P('Start Here: primary CTA reachable on the first screen (bottom %d vs %d)' % (box['bottom'], box['vh'] + (60 if mobile else 0))), box['bottom'] <= box['vh'] + (60 if mobile else 0), box)
     SW = await pg.evaluate("!!document.getElementById('startWelcome')")  # Start Here welcome (START_WELCOME_LIVE): the former 'What's inside the studio' drawer is an always-open section at the top
     nd = await pg.evaluate("[...document.querySelectorAll('#view-start details.fn-drawer')].map(d => [d.id, d.open])")
@@ -83,7 +79,7 @@ async def run(b, tag, vp, shots):
     rec(P('Start Here: canon note + status drawer still holds the hidden-books status'), await vis(pg, '#canonPickStartWrap .fn-mini > summary'))
     await pg.select_option('#canonPick-start', 'protestant'); await pg.wait_for_timeout(250)
     # CTA goes to the Timeline for a new reader
-    await pg.click(HERO + ' .tts-cta-btn'); await pg.wait_for_timeout(300)
+    await pg.click('#fnHero .canon-begin .tts-cta-btn'); await pg.wait_for_timeout(300)
     rec(P('Start Here: Begin with Era 1 opens Tab 1'), await vis(pg, '#view-timeline') and not await vis(pg, '#view-start'))
     # ---------------- Tab 1: compact top
     await tab(pg, 'timeline'); await pg.evaluate('window.scrollTo(0, 0)')
@@ -177,9 +173,9 @@ async def run(b, tag, vp, shots):
     rec(P('Up Next: Jump to block scrolls the Job 1–42 reading block into view %s' % (jb,)), jb is not None and jb[0] < jb[2] and jb[1] > 0, jb)
     # Start Here CTA follows the progress
     await tab(pg, 'start')
-    cta2 = await txt(pg, HERO + ' .tts-cta-btn'); cue2 = await txt(pg, (HERO + ' .canon-begin-cue' if SC else '#fnHero .canon-begin-cue'))
+    cta2 = await txt(pg, '#fnHero .canon-begin .tts-cta-btn'); cue2 = await txt(pg, '#fnHero .canon-begin-cue')
     rec(P('Start Here returning reader: "Continue: Era 1 · Job 1–42 →" + welcome-back cue'), cta2 == 'Continue: Era 1 · Job 1–42 →' and 'Welcome back' in cue2, (cta2, cue2))
-    await pg.click(HERO + ' .tts-cta-btn'); await pg.wait_for_timeout(1300)
+    await pg.click('#fnHero .canon-begin .tts-cta-btn'); await pg.wait_for_timeout(1300)
     jb = await pg.evaluate("(() => { const r = document.getElementById('block-e1-4'); const b = r.getBoundingClientRect(); return [document.getElementById('view-timeline').classList.contains('hidden'), b.top, b.bottom, innerHeight] })()")
     rec(P('Start Here Continue button jumps into Tab 1 at that block'), jb[0] is False and jb[1] < jb[3] and jb[2] > 0, jb)
     # mark every tracked block Done -> finished card

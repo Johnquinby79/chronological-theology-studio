@@ -5,6 +5,15 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-15
 
+### 12:41 PM CST: STAGING: Start Here first-screen button change backed out; Start Here matches live again
+- **Staging only**; the live `index.html` is unchanged (a `--live` rebuild is byte-identical). John asked to keep Start Here as it is on the live site now [pt410u] ("As it is now basically").
+- **Backed out:** the Start Here first-screen button change (tools/start_cta.py, `START_FIRST_CTA_LIVE`) is removed from staging entirely: the hookup and the flag are gone from `tools/build_preview.py`, `tools/start_cta.py` is deleted, and the `START_FIRST_CTA_LIVE` handling added to `tools/seo_geo_test.py` is removed (its `/preview/creator/` vs `/creator/` fix stays). Rebuilt `preview/index.html` is identical to the staging page before that change.
+- **Order on staging = live, at 360, 390 and 1280:** "Welcome to Theology Timeline Studio" heading, Listen pill, intro text, then the hero card ("Start Here · For First-Time Readers", "Read the Bible in the order it happened", one-sentence intro), the canon picker, the cue "Choose your canon, then begin.", the "Begin with Era 1 →" button and the Sync link.
+- **`tools/funnel_test.py`:** the welcome-card selectors added for the backed-out change are reverted. The "primary CTA reachable on the first screen" check is replaced by a check of John's order: welcome heading, Listen pill, intro text, canon picker, then the Begin button (cue above it, Sync link below), in document order and by position, with nothing from the backed-out change left in the welcome card.
+- **Tests:** local staging: funnel_test 353/353, canon_test ALL PASS, seo_geo_test 77/77, ui_test no errors, audit_polish_test 49/50 (known welcome-brian duration). Live: funnel_test 353/353, canon_test ALL PASS, seo_geo_test 73/73, ui_test no errors, audit_polish_test 49/50 (same known check).
+- **Files / commits:** `tools/build_preview.py`, rebuilt `preview/index.html`, deleted `tools/start_cta.py`, `CHANGELOG.md`; `tools/funnel_test.py`, `tools/seo_geo_test.py`, `CHANGELOG.md`. No Google Drive change.
+- `scripture/*.json` untouched.
+
 ### 11:52 AM CST: STAGING: Start Here first-screen button: canon picker moved up with it, so the picker still comes before the button (START_FIRST_CTA_LIVE = False)
 - **Staging only**; the live `index.html` is unchanged (a `--live` rebuild is byte-identical).
 - **Change:** the canon picker ("Your canon") now moves into the welcome card together with the `.canon-begin` block, placed right under the welcome heading and its Listen button and above the cue, the "Begin with Era 1 →" button and the Sync link. The order stays "Your canon", then "Choose your canon, then begin.", then the button, all in normal document flow. The hero keeps its look-alike Begin button copy.
