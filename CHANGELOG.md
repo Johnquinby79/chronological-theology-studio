@@ -5,6 +5,15 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-15
 
+### 2:48 PM CST: STAGING: "About canon settings": the "display choice" sentence removed (CANON_EXPLAINER_LIVE = False)
+- **Staging only**; the live `index.html` and `llms-full.txt` are unchanged (a `--live` rebuild is byte-identical). John [pt414u]: "Drop this sentence, "The setting is a display choice and makes no judgment about any tradition.""
+- **Change:** that sentence, which closed the "About canon settings" paragraph, is removed together with the space before it, so the paragraph now ends cleanly with "...3 Enoch has an overview card there, but its text isn’t built in." Done at build time in `tools/canon_explainer.py` behind `CANON_EXPLAINER_LIVE = False` (same way as the 3 Enoch sentence; `tools/canon_ui.js` not edited), in both copies in `preview/index.html` (the picker's note that becomes the drawer, and the no-JS summary) and in `preview/llms-full.txt`.
+- **`tools/seo_geo.py`:** its pattern for the About paragraph was anchored on the removed sentence, which made `seo_geo_test.py` stop with an error on staging. It now also accepts the new closing sentence "…isn’t built in." The build output is unchanged.
+- **Other places:** no other copy or close variant on the staging site. `docs/CANON_FILTER.md` (internal doc) still describes the old note.
+- **Tests (local staging):** canon_test ALL PASS, funnel_test 353/353, seo_geo_test 77/77, ui_test no errors, site_search_test 38/38.
+- **Files:** `tools/canon_explainer.py`, `tools/seo_geo.py`, rebuilt `preview/index.html` and `preview/llms-full.txt`, `CHANGELOG.md`. No Google Drive change.
+- `scripture/*.json` untouched.
+
 ### 1:52 PM CST: STAGING: "About canon settings": new sentence on 3 Enoch's overview card (CANON_EXPLAINER_LIVE = False)
 - **Staging only**; the live `index.html` and `llms-full.txt` are unchanged (a `--live` rebuild is byte-identical). John approved [pt413u] ("yes, lets make that verbiage change").
 - **Change:** in the "About canon settings" text, the sentence "2 Enoch and 3 Enoch are not in any church’s canon, so they appear only under Show everything." stays, and this sentence follows it: "3 Enoch has an overview card there, but its text isn’t built in." Curly apostrophes match the surrounding text.
