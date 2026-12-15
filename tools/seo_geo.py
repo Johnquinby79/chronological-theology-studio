@@ -83,7 +83,7 @@ def build_data(s):
     rows = [[c.strip() for c in ln.strip().strip('|').split('|')] for ln in doc.splitlines() if ln.startswith('| ') and not ln.startswith('| Canon') and not ln.startswith('|---')]
     rows = [r for r in rows if len(r) == 3 and r[0] in ('Protestant', 'Catholic', 'Eastern Orthodox', 'Ethiopian Orthodox', 'Show everything')]
     assert [r[0] for r in rows] == [SHORT_CANON_NAME[o['id']] for o in d['CANON_OPTIONS']], rows
-    para = re.search(r'Christian traditions differ on which books belong in the Old Testament\..*?makes no judgment about any tradition\.', s, re.S)
+    para = re.search(r'Christian traditions differ on which books belong in the Old Testament\..*?(?:makes no judgment about any tradition\.|isn’t built in\.)', s, re.S)  # staging drops the closing sentence (2026-12-15)
     assert para and '${' not in para.group(0)
     canons = []
     for o, r in zip(d['CANON_OPTIONS'], rows):

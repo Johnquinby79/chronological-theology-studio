@@ -22,11 +22,18 @@ CSS = '''    /* Start Here canon explainer (tools/canon_explainer.py) */
 ABOUT_OLD = "2 Enoch and 3 Enoch are not in any church’s canon, so they appear only under Show everything."
 ABOUT_NEW = ABOUT_OLD + " 3 Enoch has an overview card there, but its text isn’t built in."
 
+# 2026-12-15, John [pt414u] ("Drop this sentence, ..."): the sentence "The setting is a display choice and makes no judgment about any tradition."
+# is removed from the same About canon settings copies (drawer, no-JS summary, llms-full.txt). It is the last sentence of that paragraph,
+# so the preceding space goes with it and the paragraph ends cleanly after "...its text isn’t built in."
+DROP = " The setting is a display choice and makes no judgment about any tradition."
+
 def apply(s):
     assert 'ce-canon' not in s
     n = s.count(ABOUT_OLD)
     assert n >= 1 and ABOUT_NEW not in s, n
     s = s.replace(ABOUT_OLD, ABOUT_NEW)
+    assert s.count(DROP) >= 1
+    s = s.replace(DROP, '')
     pk = '<div id="canonPickStartWrap" class="canon-pick mt-4"></div>'
     assert s.count(pk) == 1
     html = ('<p class="ce-canon" id="canonExplainer"><strong>What\u2019s a canon?</strong>' + TEXT[len("What\u2019s a canon?"):] + '</p>\n        ')
@@ -42,5 +49,9 @@ def apply_llms(outdir):
     if not os.path.exists(p):
         return
     t = open(p, encoding='utf-8').read()
-    if ABOUT_OLD in t and ABOUT_NEW not in t:
-        open(p, 'w', encoding='utf-8').write(t.replace(ABOUT_OLD, ABOUT_NEW))
+    t2 = t
+    if ABOUT_OLD in t2 and ABOUT_NEW not in t2:
+        t2 = t2.replace(ABOUT_OLD, ABOUT_NEW)
+    t2 = t2.replace(DROP, '')
+    if t2 != t:
+        open(p, 'w', encoding='utf-8').write(t2)
