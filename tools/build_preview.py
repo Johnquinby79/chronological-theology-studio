@@ -862,6 +862,14 @@ CREATOR_BOOK_LIVE = True  # live release 2026-12-14, John approved [pt389u] "go 
 CREATOR_BOOK = (CREATOR_BOOK_LIVE or not LIVE) and CREATOR_NOTE and not os.environ.get('TTS_NO_CREATOR_BOOK')
 if CREATOR_BOOK:
     import creator_book; s = creator_book.apply(s)
+# ---- Site-wide search (2026-12-15, John [t392u]-[pt394u]): the Search Scripture panel also searches the studio's own content (Key Word Studies, Glossary,
+# era lessons, Seminar Tutor, Go Deeper, Red Threads, and every References & Tools section, including each Kings & Prophets and Weights, Measures & Money row).
+# tools/site_search.py + tools/site_search.js + tools/site_search.css. SITE_SEARCH_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff).
+# TTS_NO_SITE_SEARCH=1: staging without it.
+SITE_SEARCH_LIVE = False
+SITE_SEARCH = (SITE_SEARCH_LIVE or not LIVE) and not os.environ.get('TTS_NO_SITE_SEARCH')
+if SITE_SEARCH:
+    import site_search; s = site_search.apply(s)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))

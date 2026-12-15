@@ -3,6 +3,17 @@
 All changes to the Theology Timeline Studio repository (formerly Chronological Theology Studio; the repository keeps its name, `chronological-theology-studio`), newest first. Times are America/Chicago (CST, UTC−6). Commit links point to this repository.
 The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-10 it was https://johnquinby79.github.io/chronological-theology-studio/); the entries below dated before the 10:05 PM CST go-live on 2026-12-09 describe work that was staged at [`/preview/`](https://johnquinby79.github.io/chronological-theology-studio/preview/) first. The pre-go-live page is kept as `archive/v2-index.html`.
 
+## 2026-12-15
+
+### 8:39 AM CST: STAGING: site-wide search (SITE_SEARCH_LIVE = False)
+- **Staging only** (https://theologytimeline.com/preview/); the live `index.html` is unchanged. John approved building it at [pt394u] ("Yes"), after searching "Tselem" found nothing [t392u], [t393u].
+- **What changed:** the search panel (Tab 5 card, Tab 1 "Search the Study" dialog) now searches the studio's own content as well as Scripture. Site matches come first under "On this site", each labeled with where it lives (for example "Key Word Study · Era 1", "Glossary · 5. References & Tools", "Kings · Judah", "Measures · Weight"). Tapping a match opens that tab or era and highlights the item or table row. Bible verse results follow. When the query names a Key Word Study, verses for its English gloss (Tselem → "image") and its key verses are added. Matching ignores case and accents.
+- **Covered:** Key Word Studies (every era and the Bridge), Glossary, Timeline era lessons and reading blocks, Gospel harmony, letter order, Seminar Tutor (modules, insights, tradition perspectives), Go Deeper, Think it through, Comprehension Check, Red Threads, Maps & Places, every Kings & Prophets row, every Weights, Measures & Money unit, Start Here and 4. How to Use.
+- **Labels:** the panel title and the Tab 1 button now read "Search the Study", and the Tab 5 sub-tab reads "Search". The header is unchanged and stays clean.
+- **Test:** `tools/site_search_test.py`: 38/38 passed. `tools/search_test.py`: 166/166 passed.
+- **Files / commits:** `tools/site_search.js`, `tools/site_search.css`, `tools/site_search.py`, `tools/site_search_test.py`; `tools/build_preview.py`, rebuilt `preview/index.html`, `CHANGELOG.md`. No Google Drive refresh (staging only).
+- `scripture/*.json` untouched.
+
 ## 2026-12-14
 
 ### 4:20 PM CST: LIVE RELEASE: book line on the Meet the creator card
