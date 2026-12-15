@@ -879,6 +879,12 @@ NAMING_CLEANUP = (NAMING_CLEANUP_LIVE or not LIVE) and SITE_SEARCH and not os.en
 if NAMING_CLEANUP:
     import naming_cleanup; s = naming_cleanup.apply(s)
     naming_cleanup.apply_llms(os.path.dirname(OUT))
+# START_FIRST_CTA_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
+# Start Here: the primary "Begin with Era 1" button on the first screen, in the welcome card (tools/start_cta.py). TTS_NO_START_CTA=1: staging without it.
+START_FIRST_CTA_LIVE = False
+START_FIRST_CTA = (START_FIRST_CTA_LIVE or not LIVE) and START_WELCOME and not os.environ.get('TTS_NO_START_CTA')
+if START_FIRST_CTA:
+    import start_cta; s = start_cta.apply(s)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))
