@@ -881,7 +881,7 @@ if NAMING_CLEANUP:
     naming_cleanup.apply_llms(os.path.dirname(OUT))
 # CANON_EXPLAINER_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
 # Start Here hero: short "What's a canon?" explainer before the canon picker (tools/canon_explainer.py). TTS_NO_CANON_EXPLAINER=1: staging without it.
-CANON_EXPLAINER_LIVE = False
+CANON_EXPLAINER_LIVE = True  # live release 2026-12-15, John approved [pt415u] "push it"
 CANON_EXPLAINER = (CANON_EXPLAINER_LIVE or not LIVE) and not os.environ.get('TTS_NO_CANON_EXPLAINER')
 if CANON_EXPLAINER:
     import canon_explainer; s = canon_explainer.apply(s)

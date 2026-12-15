@@ -5,6 +5,16 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-15
 
+### 3:00 PM CST: LIVE RELEASE: Start Here canon explainer, the 3 Enoch sentence, and the "display choice" sentence removed (CANON_EXPLAINER_LIVE = True)
+- **Live**, John approved [pt415u] ("push it", 2:54 PM CST). `CANON_EXPLAINER_LIVE` is set to True in `tools/build_preview.py`; the live build now has the three changes that were on staging.
+- **Canon explainer** (John [pt411u]): in the Start Here hero, before the canon picker: "**What's a canon?** It's the list of books a church tradition accepts as Scripture. Protestant Bibles have 66 books, while Catholic, Eastern Orthodox and Ethiopian Orthodox Bibles include additional books. Your choice sets which of these readings appear in your plan, and you can change it anytime without losing your progress."
+- **"About canon settings"** (John [pt413u], [pt414u]): "3 Enoch has an overview card there, but its text isn’t built in." follows the 2 Enoch / 3 Enoch sentence, and "The setting is a display choice and makes no judgment about any tradition." is removed. Both copies in `index.html` (the drawer and the no-JS summary) and `llms-full.txt` have these changes.
+- **Start Here order unchanged:** welcome heading, Listen pill, intro text, hero title and lede, explainer, canon picker, cue, Begin button, Sync link (checked at 360, 390 and 1280).
+- **Staging** rebuilt: `preview/index.html` and `preview/llms-full.txt` unchanged.
+- **Tests (local live build):** canon_test ALL PASS, funnel_test 353/353, seo_geo_test 79/79, ui_test no errors, site_search_test 38/38, audit_polish_test 49/50 (known welcome-brian duration).
+- **Files:** `tools/build_preview.py`, rebuilt `index.html` and `llms-full.txt`, `CHANGELOG.md`.
+- `scripture/*.json` untouched.
+
 ### 2:48 PM CST: STAGING: "About canon settings": the "display choice" sentence removed (CANON_EXPLAINER_LIVE = False)
 - **Staging only**; the live `index.html` and `llms-full.txt` are unchanged (a `--live` rebuild is byte-identical). John [pt414u]: "Drop this sentence, "The setting is a display choice and makes no judgment about any tradition.""
 - **Change:** that sentence, which closed the "About canon settings" paragraph, is removed together with the space before it, so the paragraph now ends cleanly with "...3 Enoch has an overview card there, but its text isn’t built in." Done at build time in `tools/canon_explainer.py` behind `CANON_EXPLAINER_LIVE = False` (same way as the 3 Enoch sentence; `tools/canon_ui.js` not edited), in both copies in `preview/index.html` (the picker's note that becomes the drawer, and the no-JS summary) and in `preview/llms-full.txt`.

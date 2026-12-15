@@ -1336,6 +1336,11 @@
     .nc-ws-lang { font-size: 0.7rem; color: #57534e; }
     .nc-ws-gloss { grid-area: gloss; font-size: 0.78rem; color: #115e59; overflow-wrap: anywhere; }
     .nc-ws-open { grid-area: open; align-self: center; font-size: 0.75rem; font-weight: 600; color: #0c4a6e; white-space: nowrap; }
+    /* Start Here canon explainer (tools/canon_explainer.py) */
+    #fnHero .ce-canon { margin: 0.75rem 0 0; max-width: 40rem; font-size: 0.85rem; line-height: 1.5; color: #44403c; }
+    #fnHero .ce-canon strong { font-weight: 600; color: #1c1917; }
+    #fnHero #canonPickStartWrap.ce-after { margin-top: 0.75rem; }
+    @media (max-width: 639px) { #fnHero .ce-canon { margin-top: 0.6rem; font-size: 0.85rem; } #fnHero #canonPickStartWrap.ce-after { margin-top: 0.6rem; } }
   </style>
   <script>function ttsMotion() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }</script>
 </head>
@@ -1415,7 +1420,8 @@
         <p class="text-xs font-semibold uppercase tracking-wider text-amber-700">Start Here · For First-Time Readers</p>
         <h2 class="font-serif-display mt-1 text-2xl font-semibold text-stone-900">Read the Bible in the order it happened</h2>
         <p class="fn-lede">Follow the whole story of Scripture, Creation to Revelation, with history, tools and study helps beside every reading.</p>
-        <div id="canonPickStartWrap" class="canon-pick mt-4"></div>
+        <p class="ce-canon" id="canonExplainer"><strong>What’s a canon?</strong> It’s the list of books a church tradition accepts as Scripture. Protestant Bibles have 66 books, while Catholic, Eastern Orthodox and Ethiopian Orthodox Bibles include additional books. Your choice sets which of these readings appear in your plan, and you can change it anytime without losing your progress.</p>
+        <div id="canonPickStartWrap" class="canon-pick mt-4 ce-after"></div>
         <div class="canon-begin mt-3">
           <p class="canon-begin-cue text-sm font-semibold text-stone-800">Choose your canon, then begin.</p>
           <button type="button" data-goto-tab="timeline" class="guide-jump-btn tts-cta-btn">Begin with Era 1 →</button>
@@ -2083,7 +2089,7 @@
       <li>5. References &amp; Tools: Scripture Search, a glossary, maps and places, a Kings &amp; Prophets chart (Eras 3–5), and biblical weights, measures and money with a quick converter.</li>
     </ul>
     <h2>Choose your canon</h2>
-    <p>Christian traditions differ on which books belong in the Old Testament. Choose a setting to show the readings and quoted passages for that canon. The studio starts with the Protestant canon (66 books); the other settings add the books those traditions read. History in the 400-Year Context stays visible in every setting, and your saved progress is kept when you switch. 2 Enoch and 3 Enoch are not in any church’s canon, so they appear only under Show everything. The setting is a display choice and makes no judgment about any tradition.</p>
+    <p>Christian traditions differ on which books belong in the Old Testament. Choose a setting to show the readings and quoted passages for that canon. The studio starts with the Protestant canon (66 books); the other settings add the books those traditions read. History in the 400-Year Context stays visible in every setting, and your saved progress is kept when you switch. 2 Enoch and 3 Enoch are not in any church’s canon, so they appear only under Show everything. 3 Enoch has an overview card there, but its text isn’t built in.</p>
     <ul>
       <li><strong>Protestant (66 books)</strong>. Adds to the 66 books: none. Readings on this site shown: none of the six. Reading plan in this setting: 1,189 chapters (each psalm counts as one).</li>
       <li><strong>Catholic (66 + the deuterocanonical books)</strong>. Adds to the 66 books: Tobit, Judith, the Greek additions to Esther, 1 and 2 Maccabees, Wisdom, Sirach, Baruch (with the Letter of Jeremiah as Baruch 6), the Greek additions to Daniel. Readings on this site shown: 1 Maccabees, 2 Maccabees, Wisdom. Reading plan in this setting: 1,239 chapters (each psalm counts as one).</li>
@@ -21105,7 +21111,7 @@
         return `<div class="canon-pick canon-pick-plan"><label for="canonPick-plan" class="canon-label">Your canon</label>${canonSelectHtml('canonPick-plan', 'canon-select-sm')}<p class="canon-status">${canonStatus()}</p></div>`;
       }
       return `<h3 class="canon-label"><label for="canonPick-start">Your canon</label></h3>
-        <p class="mt-1.5 text-sm leading-relaxed text-stone-700">Christian traditions differ on which books belong in the Old Testament. Choose a setting to show the readings and quoted passages for that canon. The studio starts with the Protestant canon (66 books); the other settings add the books those traditions read. History in the 400-Year Context stays visible in every setting, and your saved progress is kept when you switch. 2 Enoch and 3 Enoch are not in any church’s canon, so they appear only under Show everything. The setting is a display choice and makes no judgment about any tradition.</p>
+        <p class="mt-1.5 text-sm leading-relaxed text-stone-700">Christian traditions differ on which books belong in the Old Testament. Choose a setting to show the readings and quoted passages for that canon. The studio starts with the Protestant canon (66 books); the other settings add the books those traditions read. History in the 400-Year Context stays visible in every setting, and your saved progress is kept when you switch. 2 Enoch and 3 Enoch are not in any church’s canon, so they appear only under Show everything. 3 Enoch has an overview card there, but its text isn’t built in.</p>
         <div class="mt-2">${canonSelectHtml('canonPick-start', '')}</div>
         <p class="canon-status mt-1.5 text-xs leading-relaxed">${canonStatus()}</p>`;
     }
