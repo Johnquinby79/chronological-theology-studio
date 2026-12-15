@@ -874,7 +874,7 @@ if SITE_SEARCH:
 # "Weights, Measures & Money", and a new Tab 5 "Word Studies" index of the 109 Key Word Studies. tools/naming_cleanup.py + .js + .css.
 # NAMING_CLEANUP_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
 # TTS_NO_NAMING_CLEANUP=1: staging without it.
-NAMING_CLEANUP_LIVE = False
+NAMING_CLEANUP_LIVE = True  # live release 2026-12-15, John approved [pt406u] "after staging you can just push this update to the live site"
 NAMING_CLEANUP = (NAMING_CLEANUP_LIVE or not LIVE) and SITE_SEARCH and not os.environ.get('TTS_NO_NAMING_CLEANUP')
 if NAMING_CLEANUP:
     import naming_cleanup; s = naming_cleanup.apply(s)

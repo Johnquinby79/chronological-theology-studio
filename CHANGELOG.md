@@ -5,6 +5,15 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-15
 
+### 10:09 AM CST: LIVE RELEASE: naming cleanup and Word Studies index (NAMING_CLEANUP_LIVE = True)
+- **Published to https://theologytimeline.com/:** `NAMING_CLEANUP_LIVE = True` in `tools/build_preview.py`; the live `index.html` and `llms.txt` were rebuilt with `python3 tools/build_preview.py --live`. John approved at [pt406u]: "after staging you can just push this update to the live site". The Tab 2 name "Themes Across Scripture" was John's choice at [pt405u].
+- **What is live:** Tab 3 is "Seminar Tutor" everywhere (heading and Tab 4 card; the eyebrow reads "Full-Canon · All Nine Phases"). Tab 2 is "2. Themes Across Scripture", with the heading "Trace the Themes Across Scripture, From Genesis to Revelation", the Tab 4 card "Themes Across Scripture", the buttons "Explore the Themes →" and "Trace the Themes", and matching quick-ask, Study Guide AI, site search and llms.txt labels. The Tab 5 sub-tab "Weights & Measures" is "Weights, Measures & Money". New Tab 5 sub-tab **Word Studies**, right after Glossary: all 109 Key Word Studies grouped by era, including the Bridge; tapping one opens its word study card in its era. Tab 4 has a "Word Studies →" link next to Glossary, and the site search returns the index as a "Word Studies" result. Ids and anchors are unchanged. The header stays clean.
+- **Test fix:** `tools/funnel_test.py` Tab 5 tablist check now expects the sub-tabs as shown: "Search" first (renamed by the site-wide search), and, when the Word Studies sub-tab is present, the six sub-tabs in order with "Weights, Measures & Money". The Word Studies panel is included in the one-panel-at-a-time checks.
+- **Tests (local live build):** site_search_test 38/38, search_test 166/166, era_nav_test 400/400, ui_test no errors, audit_polish_test 49/50 (known welcome-brian duration), funnel_test 350/353 (only the 3 known Start Here CTA failures).
+- **Staging:** `preview/index.html` rebuilt and unchanged.
+- **Files / commits:** `tools/funnel_test.py`; `tools/build_preview.py`, rebuilt `index.html`, `llms.txt`, `CHANGELOG.md`. Staging commits: b104ba1, bd9670a.
+- `scripture/*.json` untouched.
+
 ### 9:33 AM CST: STAGING: naming cleanup and Word Studies index (NAMING_CLEANUP_LIVE = False)
 - **Staging only** (https://theologytimeline.com/preview/); the live `index.html` is unchanged (a `--live` rebuild is byte-identical). John asked for the naming fixes at [pt404u] ("yes, make the suggested updates...") and chose the new Tab 2 name, "Themes Across Scripture".
 - **Tab 3 "Seminar Tutor" everywhere:** the Tab 3 heading "Full-Canon Interactive Seminar Lab" is now "Seminar Tutor", with the eyebrow "Full-Canon · All Nine Phases"; Tab 4's "On-Demand Seminar Tutor" card title is now "Seminar Tutor". The "Ask the Study Guide AI" button stays inside Tab 3.
