@@ -185,9 +185,11 @@ async def run(b, tag, vp, shots):
     rec(P('Up Next: un-marking a block updates the card (next unread = Genesis 1–11)'), 'Genesis 1–11' in await up(), await up())
     # ---------------- Tab 5 sub-tabs
     await tab(pg, 'glossary')
-    keys = ['scriptureSearchCard', 'glossaryCard', 'mapsCard', 'refKings', 'refMeasures']
     labels = await pg.evaluate("[...document.querySelectorAll('#fnT5Tabs [role=tab]')].map(t => t.textContent.trim())")
-    rec(P('Tab 5: tablist with the 5 tools in order'), labels == ['Scripture Search', 'Glossary', 'Maps & Places', 'Kings & Prophets', 'Weights & Measures'], labels)
+    ws = await pg.evaluate("!!document.getElementById('fnTab-wordStudiesCard')")  # Word Studies sub-tab (naming cleanup)
+    keys = ['scriptureSearchCard', 'glossaryCard'] + (['wordStudiesCard'] if ws else []) + ['mapsCard', 'refKings', 'refMeasures']
+    want = ['Search', 'Glossary'] + (['Word Studies'] if ws else []) + ['Maps & Places', 'Kings & Prophets', 'Weights, Measures & Money' if ws else 'Weights & Measures']
+    rec(P('Tab 5: tablist with the %d tools in order' % len(want)), labels == want, labels)
     async def state5():
         return await pg.evaluate("(() => ({sel: [...document.querySelectorAll('#fnT5Tabs [role=tab]')].filter(t => t.getAttribute('aria-selected') === 'true').map(t => t.getAttribute('aria-controls')), vis: %s.filter(k => { const e = document.getElementById(k); const r = e.getBoundingClientRect(); return !e.hidden && r.height > 0 && !e.closest('[hidden]') }) }))()" % keys)
     s5 = await state5()
