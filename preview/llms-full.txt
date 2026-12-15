@@ -35,7 +35,7 @@ Printed Bibles group books by type, not by date: Law (Genesis–Deuteronomy), Hi
 
 ## Choose your canon
 
-Christian traditions differ on which books belong in the Old Testament. Choose a setting to show the readings and quoted passages for that canon. The studio starts with the Protestant canon (66 books); the other settings add the books those traditions read. History in the 400-Year Context stays visible in every setting, and your saved progress is kept when you switch. 2 Enoch and 3 Enoch are not in any church’s canon, so they appear only under Show everything. The setting is a display choice and makes no judgment about any tradition.
+Christian traditions differ on which books belong in the Old Testament. Choose a setting to show the readings and quoted passages for that canon. The studio starts with the Protestant canon (66 books); the other settings add the books those traditions read. History in the 400-Year Context stays visible in every setting, and your saved progress is kept when you switch. 2 Enoch and 3 Enoch are not in any church’s canon, so they appear only under Show everything. 3 Enoch has an overview card there, but its text isn’t built in. The setting is a display choice and makes no judgment about any tradition.
 
 ### Protestant (66 books)
 

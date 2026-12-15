@@ -15,8 +15,18 @@ CSS = '''    /* Start Here canon explainer (tools/canon_explainer.py) */
     @media (max-width: 639px) { #fnHero .ce-canon { margin-top: 0.6rem; font-size: 0.85rem; } #fnHero #canonPickStartWrap.ce-after { margin-top: 0.6rem; } }
 '''
 
+# 2026-12-15, John approved [pt413u] ("yes, lets make that verbiage change"): in the "About canon settings" text, the sentence
+# "2 Enoch and 3 Enoch are not in any church’s canon, so they appear only under Show everything." is kept and followed by a new sentence.
+# The same text appears in the picker's note (tools/canon_ui.js, moved into the drawer at runtime), in the no-JS summary, in the inlined script and in
+# llms-full.txt, so every copy on the page is changed here, and apply_llms() changes the staging llms-full.txt.
+ABOUT_OLD = "2 Enoch and 3 Enoch are not in any church’s canon, so they appear only under Show everything."
+ABOUT_NEW = ABOUT_OLD + " 3 Enoch has an overview card there, but its text isn’t built in."
+
 def apply(s):
     assert 'ce-canon' not in s
+    n = s.count(ABOUT_OLD)
+    assert n >= 1 and ABOUT_NEW not in s, n
+    s = s.replace(ABOUT_OLD, ABOUT_NEW)
     pk = '<div id="canonPickStartWrap" class="canon-pick mt-4"></div>'
     assert s.count(pk) == 1
     html = ('<p class="ce-canon" id="canonExplainer"><strong>What\u2019s a canon?</strong>' + TEXT[len("What\u2019s a canon?"):] + '</p>\n        ')
@@ -25,3 +35,12 @@ def apply(s):
     assert s.count(a) == 1
     s = s.replace(a, CSS + a, 1)
     return s
+
+def apply_llms(outdir):
+    import os
+    p = os.path.join(outdir, 'llms-full.txt')
+    if not os.path.exists(p):
+        return
+    t = open(p, encoding='utf-8').read()
+    if ABOUT_OLD in t and ABOUT_NEW not in t:
+        open(p, 'w', encoding='utf-8').write(t.replace(ABOUT_OLD, ABOUT_NEW))
