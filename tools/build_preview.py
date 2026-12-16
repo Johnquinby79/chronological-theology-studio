@@ -922,8 +922,25 @@ SYNC_COPY_LIVE = True  # live release 2026-12-16, John approved [pt441u]
 SYNC_COPY = (SYNC_COPY_LIVE or not LIVE) and not os.environ.get('TTS_NO_SYNC_COPY')
 if SYNC_COPY:
     import sync_copy; s = sync_copy.apply(s, code=SYNC_CODE, google=SYNC_GOOGLE)
+# ---- Spanish Phase 1 (2026-12-16, John approved [pt446u] at 1:17 PM CST): a generated Spanish page (tools/spanish.py + tools/i18n/es/).
+# SPANISH_LIVE = False: staging only. The staging build writes preview/es/index.html and adds the language switcher (footer and Sync pop-up)
+# and the first-visit Spanish banner to preview/index.html; a --live build is unchanged (index.html has zero diff, no es/ page).
+# Set True to also build es/index.html on a live release (then copy preview/es/scripture/ to es/scripture/, add study-ai/qa-bank-es.json
+# and /es/ to sitemap.xml). TTS_NO_SPANISH=1: staging without it (tools/seo_geo_test.py compares staging against live).
+SPANISH_LIVE = False
+SPANISH = (SPANISH_LIVE or not LIVE) and not os.environ.get('TTS_NO_SPANISH')
+WRITE_ES = SPANISH and not any(a.startswith('--out=') for a in sys.argv[1:])
+if SPANISH:
+    import spanish
+    s_es = spanish.build_es(s, LIVE)
+    s = spanish.english_additions(s, LIVE)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))
+if WRITE_ES:
+    ES_OUT = os.path.join(os.path.dirname(OUT), 'es', 'index.html')
+    os.makedirs(os.path.dirname(ES_OUT), exist_ok=True)
+    open(ES_OUT, 'w', encoding='utf-8').write(s_es)
+    print('wrote', ES_OUT, len(s_es))
 if DARK_THEME and not any(a.startswith('--out=') for a in sys.argv[1:]):  # the creator page is written above by creator_share
     dark_theme.apply_creator(os.path.join(os.path.dirname(OUT), 'creator', 'index.html'))

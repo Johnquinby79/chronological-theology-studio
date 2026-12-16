@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 2:07 PM CST: STAGING (9/10) Spanish Phase 1: staging page at /preview/es/
+- tools/build_preview.py: SPANISH_LIVE = False. The staging build writes preview/es/index.html (html lang="es", noindex, hreflang en / es / x-default for live) and adds the switcher and banner to preview/index.html; a --live build is unchanged.
+- preview/study-ai/qa-bank-es.json: the 20 instant answers in Spanish, quoting the BLL (quotes taken from the bundles).
+- Tests on staging: canon all pass, funnel 353/353, seo_geo 77/77, site_search 38/38, ui no errors, audit_polish 49/50 (known welcome-brian length check). Spanish smoke test 40/40 (dark and light, 412 px and desktop).
+
 ### 2:07 PM CST: STAGING (8/10) Spanish Phase 1: BLL bundles (3 of 3)
 - preview/es/scripture/: BLL bundles built by tools/i18n/es/scripture_es.py.
 
