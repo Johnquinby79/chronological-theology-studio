@@ -5,6 +5,9 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 2:47 PM CST: LIVE RELEASE (3/5) Spanish Phase 1: BLL bundles for /es/ (1 of 3)
+- es/scripture/: Santa Biblia libre Latinoamericano (BLL, public domain) bundles for the live Spanish reader, copied unchanged from preview/es/scripture/. scripture/*.json is untouched.
+
 ### 2:47 PM CST: LIVE RELEASE (2/5) Spanish Phase 1: instant answers and sitemap
 - study-ai/qa-bank-es.json: the 20 Spanish instant answers for the live /es/ page (same file as preview/study-ai/qa-bank-es.json).
 - sitemap.xml: adds https://theologytimeline.com/es/ with hreflang alternates (en, es, x-default) on both language URLs.
