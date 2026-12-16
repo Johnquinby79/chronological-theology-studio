@@ -1966,6 +1966,24 @@ img.cn-photo, .photo, .qf-photo { filter: brightness(0.88); }
       .cts-code-note { color: #d6d3d1 !important; }
     }
     </style>
+  <link rel="alternate" hreflang="en" href="https://theologytimeline.com/" />
+  <link rel="alternate" hreflang="es" href="https://theologytimeline.com/es/" />
+  <link rel="alternate" hreflang="x-default" href="https://theologytimeline.com/" />
+<style id="ttsLangCss">
+.tts-lang-sw { white-space: nowrap; }
+.tts-lang-sw a, .tts-lang-sync a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.tts-lang-sw [aria-current], .tts-lang-sync [aria-current] { font-weight: 600; }
+.tts-lang-sync { margin: 0.6rem 0 0; font-size: 0.8rem; color: #57534e; }
+.tts-lang-lbl { margin-right: 0.25rem; }
+.tts-lang-banner { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin: 0 0 1rem; padding: 0.7rem 0.9rem; border: 1px solid #fcd34d; background: #fffbeb; color: #44403c; border-radius: 0.9rem; font-size: 0.9rem; line-height: 1.4; }
+.tts-lang-banner p { margin: 0; flex: 1 1 14rem; }
+.tts-lang-banner a.tts-lang-go { display: inline-block; padding: 0.4rem 0.8rem; border-radius: 0.6rem; background: #b45309; color: #fff; font-weight: 600; text-decoration: none; }
+.tts-lang-banner button { border: 1px solid #d6d3d1; background: transparent; color: inherit; border-radius: 0.6rem; padding: 0.35rem 0.7rem; font: inherit; cursor: pointer; }
+html.dark .tts-lang-banner, [data-theme="dark"] .tts-lang-banner { background: #292524; border-color: #92400e; color: #e7e5e4; }
+html.dark .tts-lang-banner button, [data-theme="dark"] .tts-lang-banner button { border-color: #57534e; }
+html.dark .tts-lang-sync, [data-theme="dark"] .tts-lang-sync { color: #d6d3d1; }
+@media (prefers-color-scheme: dark) { html:not(.light) .tts-lang-banner { background: #292524; border-color: #92400e; color: #e7e5e4; } html:not(.light) .tts-lang-sync { color: #d6d3d1; } }
+</style>
 </head>
 <body class="min-h-screen antialiased selection:bg-amber-100 selection:text-amber-900">
   <a href="#mainContent" class="a11y-skip">Skip to main content</a>
@@ -2953,7 +2971,7 @@ img.cn-photo, .photo, .qf-photo { filter: brightness(0.88); }
   </article>
 </noscript>
 
-  <footer class="cp-foot" id="cpFoot"><p>© 2026 John N. Quinby. Original text all rights reserved. · <button type="button" class="cp-link" data-cp-go="cpCredits">Credits &amp; Privacy</button></p></footer>
+  <footer class="cp-foot" id="cpFoot"><p>© 2026 John N. Quinby. Original text all rights reserved. · <button type="button" class="cp-link" data-cp-go="cpCredits">Credits &amp; Privacy</button> · <span class="tts-lang-sw"><span aria-current="true">English</span> · <a href="es/" hreflang="es" lang="es" data-lang-set="es">Español</a></span></p></footer>
 
   <!-- Toast Notification -->
   <div id="toast" role="status" aria-live="polite" aria-atomic="true" class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-4 rounded-xl bg-stone-900 px-4 py-2.5 text-xs font-medium text-white opacity-0 shadow-lg transition-all duration-200"></div>
@@ -24491,5 +24509,47 @@ img.cn-photo, .photo, .qf-photo { filter: brightness(0.88); }
       window.ttsNaming = { render: ncRender, count: () => panel.querySelectorAll('[data-nc-word]').length };
     })();
   </script>
-<!-- syncCopyApplied --></body>
+<!-- syncCopyApplied --><script id="ttsLangJs">
+// Language switch (Spanish Phase 1, staging): footer + Sync pop-up switcher, first-visit Spanish banner on the English page.
+// The choice is saved on this device only (localStorage tts-lang); nothing is synced and nothing ever redirects.
+(function () {
+  var ES = document.documentElement.lang === 'es';
+  var KEY = 'tts-lang', DKEY = 'tts-lang-banner-dismissed';
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* storage blocked */ } }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('[data-lang-set]') : null;
+    if (a) set(KEY, a.getAttribute('data-lang-set'));
+  }, true);
+  function sw() {
+    return ES ? '<a href="../" hreflang="en" lang="en" data-lang-set="en">English</a> · <span aria-current="true">Español</span>'
+      : '<span aria-current="true">English</span> · <a href="es/" hreflang="es" lang="es" data-lang-set="es">Español</a>';
+  }
+  function addSync() {
+    var d = document.querySelector('.cts-sync-dialog');
+    if (!d || d.querySelector('.tts-lang-sync')) return;
+    var p = document.createElement('p'); p.className = 'tts-lang-sync';
+    p.innerHTML = '<span class="tts-lang-lbl">' + (ES ? 'Idioma:' : 'Language:') + '</span> ' + sw();
+    var pr = d.querySelector('#ctsSyncPrivacy');
+    if (pr && pr.parentNode) pr.parentNode.insertBefore(p, pr.nextSibling); else d.appendChild(p);
+  }
+  function init() {
+    addSync();
+    new MutationObserver(addSync).observe(document.body, { childList: true });
+    if (ES) return;
+    var nl = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    if (!/^es(-|$)/i.test(nl) || get(DKEY) || get(KEY)) return;
+    var main = document.getElementById('mainContent') || document.querySelector('main');
+    if (!main) return;
+    var b = document.createElement('div'); b.className = 'tts-lang-banner'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Español'); b.lang = 'es';
+    b.innerHTML = '<p>¿Prefieres leer en español? Theology Timeline Studio también está disponible en español.</p>' +
+      '<a class="tts-lang-go" href="es/" hreflang="es" data-lang-set="es">Ver en español</a>' +
+      '<button type="button" class="tts-lang-x">No, gracias</button>';
+    main.insertBefore(b, main.firstChild);
+    b.querySelector('.tts-lang-x').addEventListener('click', function () { set(DKEY, '1'); b.remove(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</body>
 </html>

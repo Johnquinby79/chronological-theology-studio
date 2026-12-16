@@ -927,7 +927,7 @@ if SYNC_COPY:
 # and the first-visit Spanish banner to preview/index.html; a --live build is unchanged (index.html has zero diff, no es/ page).
 # Set True to also build es/index.html on a live release (then copy preview/es/scripture/ to es/scripture/, add study-ai/qa-bank-es.json
 # and /es/ to sitemap.xml). TTS_NO_SPANISH=1: staging without it (tools/seo_geo_test.py compares staging against live).
-SPANISH_LIVE = False
+SPANISH_LIVE = True  # live release 2026-12-16, John approved [pt452u] ("if the translation is as accurate as possible ... you can push it")
 SPANISH = (SPANISH_LIVE or not LIVE) and not os.environ.get('TTS_NO_SPANISH')
 WRITE_ES = SPANISH and not any(a.startswith('--out=') for a in sys.argv[1:])
 if SPANISH:

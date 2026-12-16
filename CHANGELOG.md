@@ -5,6 +5,13 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 2:47 PM CST: LIVE RELEASE (1/5) Spanish Phase 1 at theologytimeline.com/es/ (SPANISH_LIVE = True)
+- **LIVE RELEASE.** John approved in chat ([pt452u]: "if the translation is as accurate as possible, then this looks good and you can push it"), after the proofreading pass above.
+- index.html: hreflang en / es / x-default, English · Español switcher in the footer and in the Sync pop-up, and the dismissible first-visit Spanish banner for browsers set to Spanish (never redirects). The header is unchanged.
+- es/index.html: html lang="es", indexable, canonical https://theologytimeline.com/es/, hreflang tags, Listen buttons hidden, BLL reader from es/scripture/ (deuterocanonical and extra-canonical books from ../scripture/), NTV links for the 66 books and DHH links for deuterocanonical books. scripture/*.json is untouched.
+- Tests (local live build): canon ALL PASS, funnel 353/353, seo_geo 79/79, site_search 38/38, ui no errors, audit_polish 49/50 (known welcome-brian duration), Spanish smoke test 48/48 on /es/ and the English page (dark and light, 412 px and desktop, 0 JS errors, BLL chapter opens, NTV / DHH links, switcher, banner with es-MX, clean header).
+- The Study Guide AI relay on Vercel has not been redeployed yet, so live Spanish AI answers do not get the Spanish rules in api/study-chat.js until it is.
+
 ### 2:47 PM CST: STAGING (3/3) Spanish: fix double-encoded Bible Gateway links, rebuilt /preview/es/
 - tools/spanish.py: static Bible Gateway links on the Spanish page were double-encoded ("%3A" became "%253A"), so verse links such as Mateo 13:33 opened a Bible Gateway "No results" page. The query is now fully decoded before re-encoding; all 117 unique static NTV / DHH links were checked against Bible Gateway and return the passage. A live build skips staging_only blocks.
 - preview/es/index.html rebuilt with the proofreading fixes. preview/index.html is unchanged.
