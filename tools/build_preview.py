@@ -915,6 +915,13 @@ SYNC_GOOGLE = (SYNC_GOOGLE_LIVE or not LIVE) and not os.environ.get('TTS_NO_SYNC
 SYNC_CODE = (SYNC_CODE_LIVE or not LIVE) and not os.environ.get('TTS_NO_SYNC_CODE')
 if SYNC_GOOGLE or SYNC_CODE:
     import sync_signin2; s = sync_signin2.apply(s, google=SYNC_GOOGLE, code=SYNC_CODE)
+# SYNC_COPY_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
+# Sync pop-up wording reviewed against the real sign-in process (tools/sync_copy.py). Code wording only where the emailed code is built in.
+# TTS_NO_SYNC_COPY=1: staging without it.
+SYNC_COPY_LIVE = False
+SYNC_COPY = (SYNC_COPY_LIVE or not LIVE) and not os.environ.get('TTS_NO_SYNC_COPY')
+if SYNC_COPY:
+    import sync_copy; s = sync_copy.apply(s, code=SYNC_CODE, google=SYNC_GOOGLE)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))

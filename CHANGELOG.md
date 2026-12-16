@@ -5,6 +5,14 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 12:35 PM CST: STAGING: Sync pop-up wording reviewed against the real sign-in process (SYNC_COPY_LIVE = False)
+- **STAGING** (`/preview/` only), asked by John at 12:20 PM CST ([pt439u]: "review the verbiage within the pop up windows to ensure the instructions match the process"). New `tools/sync_copy.py`, applied at build time behind a new flag `SYNC_COPY_LIVE = False`, so a `--live` build leaves `index.html` byte-identical to the live file. Wording that mentions the emailed code is applied only when the code field is in the build (`SYNC_CODE`), and the Google line only when the Google button is built in (`SYNC_GOOGLE`).
+- **Signed-out form:** the intro and the automatic prompt now say "Sign in with your email" instead of "1-click email link", and add "Your progress is tied to your email, so use the same email, or the same Google account, on every device." A short line under "Continue with Google" reads "Google signs you in with your Google account’s email."
+- **Check your email:** names the two possible subjects ("Your sign-in link", or "Confirm your email address" if the address is new), says the email has a sign-in link and a 6-digit code, says to open the link on this device or type the code here if the email is opened somewhere else (like a phone), and suggests checking the spam folder. The code hint, and the wrong, expired, too-short and too-many-tries code messages, now point to the newest email. The expired-link message and the Google start error were updated to match. Send failures caused by rate limits now say a sign-in email was sent recently.
+- **Signed-in panel:** adds the same-email sentence. **Change email:** says the email changes only after it is confirmed, and that progress moves to the new email; the sent state adds a spam-folder reminder and keeps the note about a second confirmation email at the current address.
+- `tools/seo_geo_test.py` knows about the new staging-only flag.
+- **Tests (local staging):** canon ALL PASS, funnel 353/353, seo_geo 77/77, site_search 38/38, ui no errors, audit_polish 49/50 (known welcome-brian duration).
+
 ### 12:13 PM CST: STAGING CHANGELOG: staging build with "Continue with Google" and the emailed code
 - **STAGING** (`/preview/`): commit 529d5ed rebuilt `preview/index.html` with the staging-only sign-in additions from a6f681d. Live is unchanged.
 
