@@ -155,7 +155,7 @@ def build_es(s, live, p2=False):
     eras = _cat('eras.json')
     if eras: s = _apply_data(s, eras, ['ERAS', 'THREADS', 'CANON_THREAD_BOOK'])
     if p2:
-        s, n = spanish_p2.translate_data(s); s, ns = spanish_p2.static(s)
+        s, n = spanish_p2.translate_data(s); s, ns = spanish_p2.static(s, live)
         print('spanish p2: translated', n, 'data strings,', ns, 'static strings; deuterocanonical books in Spanish:', P2_DEUT)
     # Static Bible Gateway links (reference tables): NTV / DHH with Spanish book names
     bg = names['bg']; keys = sorted(bg, key=len, reverse=True)

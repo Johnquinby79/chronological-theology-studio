@@ -96,7 +96,7 @@ def creator(s, live):
     s = _rep(s, '"Meet John, the creator of Theology Timeline Studio, a free-to-use, chronological Bible study. Tap to hear his note."',
              '"Conoce a John, el creador de Theology Timeline Studio, un estudio bíblico cronológico de uso gratuito. Toca para escuchar su nota (en inglés)."', 0)
     return s
-def static(s):
+def static(s, live=False):
     """static_p2.json (hand-written: Phase 1 Spanish lines that change with Phase 2) and p2/static_auto.json (the page's remaining
     English text blocks and attributes, tools/i18n/es/p2/static_extract.py). Longest first; every English block must be found."""
     if os.environ.get('TTS_P2_DUMP'): open(os.environ['TTS_P2_DUMP'], 'w', encoding='utf-8').write(s)
@@ -107,6 +107,8 @@ def static(s):
     def tidy(t):  # wording the drafts keep in English: screen-reader hint, and the Bible Gateway version (NTV on /es/)
         return t.replace(' (opens in a new tab)', ' (se abre en una pestaña nueva)').replace('Bible Gateway (NLT)', 'Bible Gateway (NTV)').replace('la NLT', 'la NTV')
     auto = [dict(e, es=fixes.get(e['en'], tidy(e['es']))) for e in (_j(os.path.join('p2', 'static_auto.json')) or [])]
+    if live:  # the extracted catalog was made from staging (preview/); on live the creator QR alt names theologytimeline.com/creator/
+        auto = [dict(e, en=e['en'].replace('theologytimeline.com/preview/', 'theologytimeline.com/'), es=e['es'].replace('theologytimeline.com/preview/', 'theologytimeline.com/')) for e in auto]
     miss = []
     for e in sorted(auto, key=lambda e: -len(e['en'])):
         en = e['en']; attr = re.match(r'^[a-z-]+="', en)

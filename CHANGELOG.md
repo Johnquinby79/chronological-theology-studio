@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 5:36 PM CST: LIVE RELEASE (1/5) Spanish Phase 2: build flag and live Spanish build fixes
+- **LIVE RELEASE.** John approved in chat ([pt455u]: "Food to go").
+- tools/build_preview.py: SPANISH_P2_LIVE = True, so the live build writes the Spanish Phase 2 content to es/index.html, builds es/creator/, and adds the English · Español switcher to creator/index.html.
+- tools/spanish_p2.py and tools/spanish.py: the extracted Phase 2 static catalog names the staging creator URL (theologytimeline.com/preview/creator/) in the Meet the Creator QR alt text; on a live build that entry now matches the live URL (theologytimeline.com/creator/), so the live build no longer stops. Staging output is unchanged.
+
 ### 5:08 PM CST: STAGING (12/12) Spanish Phase 2: rebuilt /preview/es/ and the English card switcher
 - preview/es/index.html rebuilt with Phase 2; preview/creator/index.html gains the English · Español switcher. preview/index.html is unchanged.
 - Tests (local staging): Spanish Phase 2 smoke 122/122 ALL PASS (412 px and 1280 px, light and dark; the prefilled Spanish form opens with era, section and item filled); canon ALL PASS; funnel 353/353; seo_geo 77/77; site_search 38/38; ui 0 errors; creator_share 67/67; reader 301/301; search 166/166; words 620/620; think_quiz 1384/1384; gd_all 1162/1162; audit_polish 49/50 (known welcome-brian duration); credits_privacy 25/26 (the Sync sign-in Credits link check fails on the unchanged English staging page; not related to this work).

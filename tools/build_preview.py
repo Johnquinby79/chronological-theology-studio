@@ -936,7 +936,7 @@ WRITE_ES = SPANISH and not any(a.startswith('--out=') for a in sys.argv[1:])
 # SPANISH_P2_LIVE = False: staging only (preview/es/index.html, preview/es/creator/, and the English · Español switcher on preview/creator/);
 # a --live build is unchanged (index.html, es/index.html and creator/index.html have zero diff). Set True on a live release (then copy
 # preview/es/scripture/deuterocanon.json to es/scripture/). TTS_NO_SPANISH_P2=1: staging without it.
-SPANISH_P2_LIVE = False
+SPANISH_P2_LIVE = True  # live release 2026-12-16, John approved [pt455u] ("Food to go")
 SPANISH_P2 = SPANISH and (SPANISH_P2_LIVE or not LIVE) and not os.environ.get('TTS_NO_SPANISH_P2')
 if SPANISH:
     import spanish
