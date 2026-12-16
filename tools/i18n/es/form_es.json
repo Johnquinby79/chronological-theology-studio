@@ -1,0 +1,34 @@
+{
+ "note": "Spanish 'Reportar un posible error' Google Form for /es/ (Spanish Phase 2). The form's dropdown answers must match an option's text exactly, so era and section prefills use these maps (not the page's own titles). Entry ids from John's form (2026-12-16).",
+ "url": "https://docs.google.com/forms/d/e/1FAIpQLScIgpkiAnv_VbbMlbqFqttAGu4uDdJOhCLL38mPSu8-d8zepg/viewform",
+ "entries": {
+  "era": "entry.1070561459",
+  "section": "entry.1814019426",
+  "item": "entry.459049632",
+  "type": "entry.1594457328",
+  "wrong": "entry.982615841",
+  "source": "entry.1472530779",
+  "email": "entry.784526526"
+ },
+ "eras": {
+  "era-1": "1. Comienzos y patriarcas",
+  "era-2": "2. Éxodo y Tierra Prometida",
+  "era-3": "3. Reino unido",
+  "era-4": "4. Reino dividido y los profetas",
+  "era-5": "5. Exilio y regreso",
+  "era-bridge": "El puente intertestamentario de 400 años (período del Segundo Templo)",
+  "era-6": "6. Vida de Jesús (los Evangelios)",
+  "era-7": "7. Iglesia primitiva y epístolas",
+  "era-8": "8. El fin (Apocalipsis)",
+  "general": "General / todo el sitio"
+ },
+ "sections": {
+  "plan": "Plan de lectura y enlaces a las Escrituras",
+  "gd": "Profundiza más",
+  "ti": "Reflexiona",
+  "ws": "Estudios de palabras clave",
+  "quiz": "Evaluación de comprensión del seminario",
+  "threads": "Temas del hilo rojo",
+  "other": "Otro / no estoy seguro"
+ }
+}

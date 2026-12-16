@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 5:08 PM CST: STAGING (6/12) Spanish Phase 2: Spanish Phase 2 form config, deuterocanon builder, creator card builder
+- form_es.json: the Spanish Google Form (responder URL and entry ids for era, section, item, type, wrong, source, email) plus the Spanish era and section option labels. Change the form here.
+- scripture_es_deutero.py: builds preview/es/scripture/deuterocanon.json from the eBible BLL USFM (cross-checked with HelloAO: 0 mismatches).
+- creator_es.py: builds the Spanish creator card (English · Español switcher, CTA to theologytimeline.com/es/, no book line).
+- Files: `tools/i18n/es/form_es.json`, `tools/i18n/es/scripture_es_deutero.py`, `tools/i18n/es/creator_es.py`.
+
 ### 5:08 PM CST: STAGING (5/12) Spanish Phase 2: Spanish Phase 2 runtime dictionary and rules
 - Runtime wording for the staging Spanish page only (the live es.js output is unchanged): Listen labels, word counts, reader and search notes now that BLL covers the deuterocanon.
 - Files: `tools/i18n/es/dict_p2.json`, `tools/i18n/es/es_p2_rules.js`, `tools/i18n/es/static_p2.json`.
