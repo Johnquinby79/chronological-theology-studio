@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 5:08 PM CST: STAGING (12/12) Spanish Phase 2: rebuilt /preview/es/ and the English card switcher
+- preview/es/index.html rebuilt with Phase 2; preview/creator/index.html gains the English · Español switcher. preview/index.html is unchanged.
+- Tests (local staging): Spanish Phase 2 smoke 122/122 ALL PASS (412 px and 1280 px, light and dark; the prefilled Spanish form opens with era, section and item filled); canon ALL PASS; funnel 353/353; seo_geo 77/77; site_search 38/38; ui 0 errors; creator_share 67/67; reader 301/301; search 166/166; words 620/620; think_quiz 1384/1384; gd_all 1162/1162; audit_polish 49/50 (known welcome-brian duration); credits_privacy 25/26 (the Sync sign-in Credits link check fails on the unchanged English staging page; not related to this work).
+- Files: `preview/es/creator/creator-card-es.png`, `preview/creator/index.html`, `preview/es/index.html`.
+
 ### 5:08 PM CST: STAGING (11/12) Spanish Phase 2: Spanish creator card images
 - QR codes and the story-size card image for /preview/es/creator/.
 - Files: `preview/es/creator/qr.png`, `preview/es/creator/qr.svg`, `preview/es/creator/tarjeta-de-john-qr-1080x1920.png`.
