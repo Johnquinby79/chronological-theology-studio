@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 2:07 PM CST: STAGING (5/10) Spanish Phase 1: run-time dictionary, seo_geo flag, relay lang support
+- dict.json: run-time interface strings for the Spanish page.
+- tools/seo_geo_test.py knows SPANISH_LIVE (TTS_NO_SPANISH) so the staging-vs-live comparison still holds.
+- api/study-chat.js: a request with lang: es gets the version 2 rules plus a Spanish instruction (answer in Spanish, Spanish book names, quote only the public-domain BLL, NTV / DHH by reference only, Spanish off-topic sentence). Requests without lang are unchanged. The relay on Vercel needs a deploy before live Spanish answers use this.
+
 ### 2:07 PM CST: STAGING (4/10) Spanish Phase 1: translation catalogs
 - static.json: 177 page blocks (title, tabs, Start Here, Welcome, canon explainer, primer, pacing, Timeline header, Themes intro, Study Guide AI panel, How to Use, Credits & Privacy, footer).
 - eras.json: 312 Timeline and Themes strings (era titles, overviews, backdrops, method notes, turning points, ruling powers, reading block titles and notes, Red Threads). Reader queries stay English so the reader still parses them.

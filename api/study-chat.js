@@ -1,5 +1,5 @@
 // Theology Timeline Studio · Study Guide AI relay (Tier 2) · Vercel Node.js serverless function, no dependencies.
-// POST /api/study-chat  { question, canon, era, block, context: [{title, text, cite}], visitorKey? }
+// POST /api/study-chat  { question, canon, era, block, context: [{title, text, cite}], visitorKey?, promptV?, lang? ('es': Spanish answers) }
 // GET  /api/study-chat  -> { ok, configured, limit }  (status only; no AI call)
 // Env: GROQ_API_KEY (site key, optional), GITHUB_LOG_TOKEN (fine-grained, contents:write on the private Q&A log repo only, optional),
 //      IP_HASH_SALT (optional extra salt for the anonymized per-visitor counter).
@@ -40,6 +40,18 @@ const SYSTEM_PROMPT = [
 const SYSTEM_PROMPT_V2 = SYSTEM_PROMPT.replace(
   'Quote the NLT (New Living Translation) for the 66 books of the Protestant canon; quote the NRSVUE for deuterocanonical books.',
   'When you quote, quote only the Berean Standard Bible (BSB) for the 66 books of the Protestant canon and the World English Bible (WEB) for deuterocanonical books, keep quotes short, and name the translation (BSB or WEB) after each quotation. Never quote the NLT, NRSVUE or any other copyrighted translation; refer to them by book, chapter and verse only.');
+
+// Spanish page (2026-12-16, John [pt446u]): a request with lang: 'es' (sent only by /es/ and /preview/es/) gets the version 2 rules plus
+// a Spanish instruction. Requests without lang are unchanged, so the English pages keep today's answers.
+const OFF_TOPIC_ES = 'Esta Guía de estudio con IA solo responde preguntas de estudio bíblico y teológico. Para otros temas, prueba un buscador no afiliado.';
+const LANG_ES = [
+  '',
+  'Language: the visitor is reading the Spanish version of the site. Answer in natural, neutral Latin American Spanish, and use Spanish book names in every reference (for example, Génesis 15:6, Juan 3:16, Apocalipsis 21:3).',
+  'This replaces the quotation rule above: when you quote, quote only the Santa Biblia libre Latinoamericano (BLL, public domain), keep quotes short and write (BLL) after each quotation. For deuterocanonical books, paraphrase and refer to the DHH (Dios Habla Hoy) by book, chapter and verse only. Never quote the NTV, DHH, RVR1960 or any other copyrighted translation; refer to them by book, chapter and verse only.',
+  'If a question is outside the scope, reply with exactly this Spanish sentence and nothing else, instead of the English one:',
+  OFF_TOPIC_ES
+].join('\n');
+const SYSTEM_PROMPT_ES = SYSTEM_PROMPT_V2 + '\n' + LANG_ES;
 
 const counts = new Map(); // best-effort per-instance daily counter, keyed by a salted hash of the visitor IP (no raw IP kept)
 
@@ -196,7 +208,8 @@ module.exports = async function handler(req, res) {
       return send(res, 429, { ok: false, code: 'DAILY_LIMIT', limit: DAILY_LIMIT, remaining: 0, message: 'You have used today’s ' + DAILY_LIMIT + ' live questions. Instant verified search on this page is still unlimited, and the Grok / ChatGPT / Claude launchers or your own free Groq key keep the conversation going.' });
     }
   }
-  const messages = [{ role: 'system', content: Number(raw.promptV) === 2 ? SYSTEM_PROMPT_V2 : SYSTEM_PROMPT }, { role: 'user', content: buildUserMessage(b) }];
+  const es = raw.lang === 'es';
+  const messages = [{ role: 'system', content: es ? SYSTEM_PROMPT_ES : Number(raw.promptV) === 2 ? SYSTEM_PROMPT_V2 : SYSTEM_PROMPT }, { role: 'user', content: buildUserMessage(b) }];
   const out = await callGroq(key, messages, Date.now() + 27000);
   if (out.authError) {
     return byok ? send(res, 401, { ok: false, code: 'BAD_KEY', message: 'Groq did not accept that API key. Check it or clear it to use the site’s daily questions.' })
@@ -204,8 +217,8 @@ module.exports = async function handler(req, res) {
   }
   if (out.error) return send(res, 502, { ok: false, code: 'UPSTREAM', message: 'The live AI is busy right now. Instant verified search and the prompt launchers still work; please try again in a minute.' });
   if (!byok) { bump(h); used += 1; }
-  const offTopic = out.answer.indexOf(OFF_TOPIC) === 0 || out.answer.trim() === OFF_TOPIC;
-  const payload = { ok: true, answer: offTopic ? OFF_TOPIC : out.answer, model: out.model, offTopic, byok, limit: DAILY_LIMIT, remaining: byok ? null : Math.max(0, DAILY_LIMIT - used) };
+  const offTopic = out.answer.indexOf(OFF_TOPIC) === 0 || out.answer.trim() === OFF_TOPIC || (es && (out.answer.indexOf(OFF_TOPIC_ES) === 0 || out.answer.trim() === OFF_TOPIC_ES));
+  const payload = { ok: true, answer: offTopic ? (es ? OFF_TOPIC_ES : OFF_TOPIC) : out.answer, model: out.model, offTopic, byok, limit: DAILY_LIMIT, remaining: byok ? null : Math.max(0, DAILY_LIMIT - used) };
   let wait = null;
   if (!offTopic && process.env.GITHUB_LOG_TOKEN) {
     const entry = { ts: new Date().toISOString(), canon: b.canon, era: b.era, block: b.block, question: b.question, answer: payload.answer, model: out.model, status: 'pending-review' };
