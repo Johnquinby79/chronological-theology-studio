@@ -9,7 +9,7 @@
 # Phase 1 leaves the Go Deeper guides, Key Word Studies, quizzes, Think prompts, Tradition Perspectives and References in English,
 # each with a short Spanish note. Audio is hidden on the Spanish page until Phase 3.
 import json, os, re
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 I18N = os.path.join(TOOLS, 'i18n', 'es')
 SITE_URL = 'https://theologytimeline.com/'
@@ -144,6 +144,7 @@ def build_es(s, live):
     s = s[:a] + '<noscript>\n' + _read('summary.html') + '</noscript>' + s[b:]
     # ---- catalogs
     for e in sorted(_cat('static.json'), key=lambda e: -len(e['en'])):  # longest first: a short label can sit inside a longer block
+        if live and e.get('staging_only'): continue  # the staging notice is not on the live page
         s = _rep(s, '>' + e['en'] + '</', '>' + e['es'] + '</', 0)
     for e in _cat('ui.json'):
         s = _rep(s, e['en'], e['es'], e.get('n', 0))
@@ -152,7 +153,7 @@ def build_es(s, live):
     # Static Bible Gateway links (reference tables): NTV / DHH with Spanish book names
     bg = names['bg']; keys = sorted(bg, key=len, reverse=True)
     def bglink(m):
-        q = m.group(1).replace('%20', ' ').replace('%3B', ';').replace('%2C', ',')
+        q = unquote(m.group(1))  # decode fully (%3A too) so quote() below does not double-encode
         q = ''.join(next((bg[k] + p[len(k):] for k in keys if p == k or p.startswith(k + ' ')), p) for p in re.split(r'(;\s*)', q))
         return 'biblegateway.com/passage/?search=' + quote(q, safe='') + '&amp;version=' + {'NLT': 'NTV', 'NRSVUE': 'DHH'}[m.group(2)]
     s = re.sub(r'biblegateway\.com/passage/\?search=([^"&]*)&amp;version=(NLT|NRSVUE)', bglink, s)

@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 2:47 PM CST: STAGING (3/3) Spanish: fix double-encoded Bible Gateway links, rebuilt /preview/es/
+- tools/spanish.py: static Bible Gateway links on the Spanish page were double-encoded ("%3A" became "%253A"), so verse links such as Mateo 13:33 opened a Bible Gateway "No results" page. The query is now fully decoded before re-encoding; all 117 unique static NTV / DHH links were checked against Bible Gateway and return the passage. A live build skips staging_only blocks.
+- preview/es/index.html rebuilt with the proofreading fixes. preview/index.html is unchanged.
+- Tests on staging: canon ALL PASS, funnel 353/353, seo_geo 77/77, site_search 38/38, ui no errors, audit_polish 49/50 (known welcome-brian duration), Spanish smoke test 48/48 (dark and light, 412 px and desktop).
+
 ### 2:47 PM CST: STAGING (2/3) Spanish proofreading pass: instant answers, summary, runtime
 - qa-bank-es.json: Lucas 22:20 and Marcos 1:15 no longer repeat the BLL narrative lead-in inside the quotation; "la administración regia de la creación"; "Hebreos 8:8-12 cita completo este pasaje de Jeremías"; theosis glossed as divinización; tag "retorno" added.
 - summary.html: sync line mentions Google sign-in.
