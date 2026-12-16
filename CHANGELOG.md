@@ -3,6 +3,17 @@
 All changes to the Theology Timeline Studio repository (formerly Chronological Theology Studio; the repository keeps its name, `chronological-theology-studio`), newest first. Times are America/Chicago (CST, UTC−6). Commit links point to this repository.
 The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-10 it was https://johnquinby79.github.io/chronological-theology-studio/); the entries below dated before the 10:05 PM CST go-live on 2026-12-09 describe work that was staged at [`/preview/`](https://johnquinby79.github.io/chronological-theology-studio/preview/) first. The pre-go-live page is kept as `archive/v2-index.html`.
 
+## 2026-12-16
+
+### 7:19 AM CST: STAGING: dark theme fixes after John's Android review (header pill, header bar, canon picker, purple accents)
+- **STAGING** (`/preview/` only), John [pt425u]. Changes are in `tools/dark_theme.py`; `DARK_THEME_LIVE` stays False, so a `--live` build leaves `index.html`, `creator/index.html` and `llms-full.txt` byte-identical to f36a575.
+- **Borders restored:** the generated dark CSS turned Tailwind's preflight reset `border: 0 solid <colour>` into an `!important` shorthand, which set every border width to 0 in dark mode. That removed the outline of the header reading pill, the active-tab underline, tags and card borders. The reset now changes only the border colour.
+- **Header reading pill:** "Reading: Era N ..." and "Start: Era 1 ..." are the same outlined pill as in light mode again (1 px orange border, rounded), with a faint amber fill so it reads as a button.
+- **Header and sticky tab bar:** warm dark `#1c1917` instead of the flat mid-gray `#4A4A4A`, with a subtle bottom border. Tab labels stay light, and the active tab keeps its orange underline. The creator page header gets the same surface, and its "Meet the creator" kicker becomes amber. The gray translation badges in the reader and search (`.rdr-badge-tr`, `.scr-tr`) become warm dark gray.
+- **Canon picker:** warm dark panel with an amber left accent; the "Your canon" label, the select text and the "About canon settings" link are amber, and the select arrow is amber.
+- **Purple accents:** indigo (Lens Comparator eyebrow, "Primary Emphasis" box, tradition badges) becomes warm amber. The selected tradition chip is filled amber with dark text, so it is clearly selected. Purple (400-Yr Bridge card, "Intertestamental Context" tag, bridge pills) becomes warm copper. Fuchsia (extra-canonical / deuterocanonical tags and notes) becomes a softer warm rose, still distinct from the bridge.
+- **Checks:** light mode pixel-identical to the previous staging build (the views John shot at 390 and 1280, plus full-page tabs, reader and creator). Dark-mode contrast scans found no text below WCAG AA. canon ALL PASS, funnel 353/353, seo_geo 77/77 on staging and 79/79 on live, site_search 38/38, ui no errors, audit_polish 49/50 (known welcome-brian duration). Not released live; Drive not touched.
+
 ## 2026-12-15
 
 ### 12:22 AM CST: STAGING: staging build with the automatic dark theme (preview/index.html, preview/creator/index.html)
