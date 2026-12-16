@@ -5,6 +5,9 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 5:36 PM CST: LIVE RELEASE (4/5) Spanish Phase 2: Spanish creator card images (1 of 2)
+- QR codes for /es/creator/, copied from tools/i18n/es/creator_live/.
+
 ### 5:36 PM CST: LIVE RELEASE (3/5) Spanish Phase 2: Spanish creator card /es/creator/ and sitemap
 - es/creator/: the Spanish digital contact card (same layout as /creator/, English · Español switcher, QR code that opens theologytimeline.com/es/creator/, no book line), indexable, with hreflang alternates to /creator/.
 - sitemap.xml: adds https://theologytimeline.com/es/creator/.
