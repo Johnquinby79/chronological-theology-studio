@@ -1,0 +1,699 @@
+{
+ "version": 1,
+ "updated": "2026-12-16",
+ "lang": "es",
+ "note": "Respuestas escritas y revisadas de antemano para las respuestas instantáneas de la Guía de estudio con IA (página en español). Las citas textuales son de la Santa Biblia libre Latinoamericano (BLL, dominio público); la NTV y la DHH se enlazan en Bible Gateway, no se citan. Traducción de study-ai/qa-bank.json.",
+ "items": [
+  {
+   "id": "q01",
+   "era": "era-1",
+   "topic": "Creación",
+   "q": "¿Qué significa que los seres humanos fueron creados a imagen de Dios?",
+   "tags": [
+    "creación",
+    "imagen de dios",
+    "génesis",
+    "creation",
+    "image of god",
+    "imago dei",
+    "tselem",
+    "genesis"
+   ],
+   "a": "El texto dice: “Y Dios creó al hombre a su imagen, a imagen de Dios lo creó; hombre y mujer los creó” (Génesis 1:27). Dios también les dio responsabilidad sobre el resto de la creación (Génesis 1:26, 28), y después del Diluvio, Génesis 9:6 sigue basando el valor de la vida humana en esa imagen. La palabra hebrea es tselem (ver Estudios de palabras clave, Era 1, en inglés por ahora). Las tradiciones describen la imagen de distintas maneras (la razón, la relación, la administración regia de la creación o, en la enseñanza ortodoxa, el llamado a crecer en semejanza a Dios), pero todas afirman la dignidad de cada persona.",
+   "refs": [
+    "Genesis 1:26-28",
+    "Genesis 9:6"
+   ],
+   "jump": {
+    "tab": "timeline",
+    "era": "era-1"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q02",
+   "era": "era-1",
+   "topic": "Pacto",
+   "q": "¿Qué le prometió Dios a Abraham?",
+   "tags": [
+    "abraham",
+    "pacto",
+    "promesa",
+    "abraham",
+    "covenant",
+    "berit",
+    "promise",
+    "abrahamic covenant",
+    "genesis 12"
+   ],
+   "a": "Dios prometió hacer de Abram una gran nación y bendecirlo: “Bendeciré a los que te bendigan y maldeciré a los que te maldigan; ¡por medio de ti serán benditas todas las familias de la tierra!” (Génesis 12:3). Luego Dios hizo un pacto con Abram y le prometió la tierra (Génesis 15:18), y un pacto eterno con su descendencia (Génesis 17:7-8). Más tarde, Pablo lee la promesa de bendición para las naciones como un anuncio del evangelio (Gálatas 3:8).",
+   "refs": [
+    "Genesis 12:1-3",
+    "Genesis 15:18",
+    "Genesis 17:7-8",
+    "Galatians 3:8"
+   ],
+   "jump": {
+    "tab": "timeline",
+    "era": "era-1"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q03",
+   "era": "era-2",
+   "topic": "Éxodo",
+   "q": "¿Por qué Dios rescató a Israel antes de darle los Diez Mandamientos?",
+   "tags": [
+    "éxodo",
+    "pascua",
+    "ley",
+    "diez mandamientos",
+    "sinaí",
+    "redención",
+    "exodus",
+    "passover",
+    "law",
+    "ten commandments",
+    "sinai",
+    "redemption"
+   ],
+   "a": "Los Diez Mandamientos comienzan con un rescate: “Yo soy Yahvé, tu Dios, que te saqué de la tierra de Egipto, donde eras esclavo” (Éxodo 20:2). El texto da a entender que la ley se da a un pueblo que Dios ya redimió, como la forma de la vida con él, no como el precio del rescate. La Pascua (Éxodo 12:13-14) es el acontecimiento que Israel debe recordar cada año.",
+   "refs": [
+    "Exodus 20:1-3",
+    "Exodus 12:13-14"
+   ],
+   "jump": {
+    "tab": "timeline",
+    "era": "era-2"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q04",
+   "era": "era-2",
+   "topic": "Expiación",
+   "q": "¿Qué ocurría en el Día de la Expiación?",
+   "tags": [
+    "día de la expiación",
+    "levítico",
+    "sacrificio",
+    "expiación",
+    "day of atonement",
+    "yom kippur",
+    "leviticus",
+    "sacrifice",
+    "atonement",
+    "scapegoat"
+   ],
+   "a": "Levítico 16 describe el día anual en que el sumo sacerdote entraba en el Lugar Santísimo con la sangre de la ofrenda por el pecado (Levítico 16:14-15) y ponía los pecados del pueblo sobre un macho cabrío vivo que se enviaba al desierto (Levítico 16:21-22). El texto dice: “Porque en ese día se hará la expiación por ustedes para purificarlos, y quedarán limpios de todos sus pecados delante de Yahvé” (Levítico 16:30). Hebreos 9:11-12 lee la obra de Cristo a la luz de este día.",
+   "refs": [
+    "Leviticus 16:14-16",
+    "Leviticus 16:21-22",
+    "Leviticus 16:29-30",
+    "Hebrews 9:11-12"
+   ],
+   "jump": {
+    "tab": "timeline",
+    "era": "era-2"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q05",
+   "era": "era-3",
+   "topic": "Pacto davídico",
+   "q": "¿Cuál es el pacto que Dios hizo con David?",
+   "tags": [
+    "david",
+    "pacto davídico",
+    "reino",
+    "trono",
+    "mesías",
+    "david",
+    "davidic covenant",
+    "kingdom",
+    "throne",
+    "messiah",
+    "2 samuel 7"
+   ],
+   "a": "Por medio del profeta Natán, Dios prometió a David que uno de sus descendientes reinaría: “Tu casa y tu reino permanecerán para siempre ante mis ojos, y tu trono quedará afirmado para siempre” (2 Samuel 7:16). El Salmo 89:3-4 celebra la promesa, y el Nuevo Testamento presenta a Jesús como el heredero del trono de David (Lucas 1:32-33). Ver el Hilo rojo “Reino y realeza mesiánica”.",
+   "refs": [
+    "2 Samuel 7:12-16",
+    "Psalm 89:3-4",
+    "Luke 1:32-33"
+   ],
+   "jump": {
+    "tab": "threads",
+    "thread": "kingdom"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q06",
+   "era": "era-3",
+   "topic": "Mesías",
+   "q": "¿Qué significa “Mesías” (Mashíaj)?",
+   "tags": [
+    "mesías",
+    "mashíaj",
+    "ungido",
+    "cristo",
+    "mashiach",
+    "messiah",
+    "anointed",
+    "christ",
+    "christos",
+    "key word"
+   ],
+   "a": "La palabra hebrea mashíaj significa “ungido”. Se usa para los reyes ungidos con aceite, como cuando David llama a Saúl ungido del Señor (1 Samuel 24:6). Daniel 9:25 habla de un ungido que vendrá. El equivalente griego es Christós, por eso Juan 1:41 explica que “Mesías” quiere decir “Cristo”. Los cristianos de todas las tradiciones confiesan a Jesús como este Rey ungido; la tradición judía sigue esperando al Mesías.",
+   "refs": [
+    "1 Samuel 24:6",
+    "Daniel 9:25",
+    "John 1:41"
+   ],
+   "jump": {
+    "tab": "seminar",
+    "era": "era-3"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q07",
+   "era": "era-4",
+   "topic": "Pacto",
+   "q": "¿Qué es el “nuevo pacto” que prometió Jeremías?",
+   "tags": [
+    "nuevo pacto",
+    "jeremías",
+    "pacto",
+    "new covenant",
+    "jeremiah 31",
+    "covenant",
+    "heart",
+    "prophets"
+   ],
+   "a": "Jeremías anuncia un nuevo pacto con la casa de Israel y la casa de Judá, distinto del que quebrantaron: “Pero este es el pacto que haré con la casa de Israel después de aquellos días — dice Yahvé —: Pondré mi ley en su mente y la escribiré en su corazón; yo seré su Dios, y ellos serán mi pueblo” (Jeremías 31:33). Termina con el perdón: “Ya no tendrá nadie que enseñar a su prójimo, ni nadie a su hermano, diciendo: ‘Conoce a Yahvé’; porque todos me conocerán, desde el más pequeño hasta el más grande — dice Yahvé —; porque perdonaré su maldad y no me acordaré más de su pecado” (Jeremías 31:34). Jesús habla del “nuevo pacto” en la Última Cena (Lucas 22:20), y Hebreos 8:8-12 cita completo este pasaje de Jeremías.",
+   "refs": [
+    "Jeremiah 31:31-34",
+    "Luke 22:20",
+    "Hebrews 8:8-12"
+   ],
+   "jump": {
+    "tab": "threads",
+    "thread": "covenants"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q08",
+   "era": "era-4",
+   "topic": "Siervo sufriente",
+   "q": "¿Quién es el Siervo sufriente de Isaías 53?",
+   "tags": [
+    "siervo sufriente",
+    "isaías 53",
+    "siervo",
+    "isaiah 53",
+    "suffering servant",
+    "servant",
+    "prophets",
+    "tradition"
+   ],
+   "a": "El texto describe a un siervo: “Pero él fue traspasado por nuestras rebeliones y aplastado por nuestras maldades; el castigo que nos trajo la paz cayó sobre él, y por sus heridas fuimos nosotros sanados” (Isaías 53:5), que además cargó con el pecado de muchos (Isaías 53:12). En Hechos 8:32-35, Felipe explica este pasaje como referido a Jesús, y las tradiciones cristianas (protestante, católica, ortodoxa y etíope) lo leen así. Los intérpretes judíos suelen leer al siervo como Israel, una lectura ligada a pasajes que llaman a Israel siervo de Dios (Isaías 49:3).",
+   "refs": [
+    "Isaiah 53:4-6",
+    "Isaiah 53:12",
+    "Acts 8:32-35",
+    "Isaiah 49:3"
+   ],
+   "jump": {
+    "tab": "timeline",
+    "era": "era-4"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q09",
+   "era": "era-5",
+   "topic": "Exilio",
+   "q": "¿Por qué se permitió a los judíos volver del exilio en Babilonia?",
+   "tags": [
+    "exilio",
+    "babilonia",
+    "ciro",
+    "regreso",
+    "retorno",
+    "exile",
+    "return",
+    "cyrus",
+    "ezra",
+    "babylon",
+    "persia"
+   ],
+   "a": "Esdras cuenta que, para cumplir la palabra del Señor dada por medio de Jeremías, el Señor movió el espíritu de Ciro, rey de Persia, que decretó que los judíos podían volver y reconstruir el Templo en Jerusalén (Esdras 1:1-4). Isaías 44:28 nombra a Ciro como quien diría que Jerusalén sería reconstruida. Jeremías había hablado de setenta años en Babilonia (Jeremías 29:10). Contexto histórico: Ciro conquistó Babilonia en 539 a.e.c.",
+   "refs": [
+    "Ezra 1:1-4",
+    "Jeremiah 29:10",
+    "Isaiah 44:28"
+   ],
+   "jump": {
+    "tab": "threads",
+    "thread": "exile"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q10",
+   "era": "era-bridge",
+   "topic": "Puente de 400 años",
+   "q": "¿Qué pasó en los 400 años entre Malaquías y Mateo?",
+   "tags": [
+    "400 años",
+    "macabeos",
+    "período intertestamentario",
+    "janucá",
+    "400 years",
+    "intertestamental",
+    "silence",
+    "maccabees",
+    "hanukkah",
+    "second temple",
+    "bridge"
+   ],
+   "a": "Contexto histórico: Judea pasó del dominio persa a Alejandro Magno y sus sucesores, luego a la revuelta de los Macabeos (hacia 167-160 a.e.c.) y la independencia asmonea, y finalmente al dominio romano desde el 63 a.e.c. 1 Macabeos (deuterocanónico) cuenta cómo se volvió a dedicar el Templo después de su profanación (1 Macabeos 4:52-59), el origen de Janucá, que Juan 10:22 llama la fiesta de la Dedicación. Los protestantes leen 1 Macabeos como historia, no como Escritura; católicos y ortodoxos lo incluyen en el Antiguo Testamento.",
+   "refs": [
+    "1 Maccabees 4:52-59",
+    "John 10:22"
+   ],
+   "deutero": true,
+   "jump": {
+    "tab": "timeline",
+    "era": "era-bridge"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q11",
+   "era": "era-6",
+   "topic": "Última Cena",
+   "q": "¿Qué quiso decir Jesús con “el nuevo pacto en mi sangre”?",
+   "tags": [
+    "nuevo pacto",
+    "última cena",
+    "eucaristía",
+    "santa cena",
+    "last supper",
+    "lord's supper",
+    "communion",
+    "eucharist",
+    "new covenant",
+    "luke 22"
+   ],
+   "a": "En la cena de Pascua, después de cenar, Jesús tomó la copa y dijo: “Esta copa es el nuevo pacto en mi sangre, que por ustedes se derrama” (Lucas 22:20), con ecos de Jeremías 31:31 y de la sangre del pacto en Éxodo 24:8. Las tradiciones describen la cena de distintas maneras: la enseñanza católica y la ortodoxa afirman la presencia real de Cristo (la doctrina católica habla de transubstanciación), los luteranos enseñan una presencia sacramental real, las iglesias reformadas una presencia espiritual y muchos otros protestantes un memorial (1 Corintios 11:24-26).",
+   "refs": [
+    "Luke 22:19-20",
+    "Exodus 24:8",
+    "Jeremiah 31:31",
+    "1 Corinthians 11:23-26"
+   ],
+   "jump": {
+    "tab": "timeline",
+    "era": "era-6"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q12",
+   "era": "era-6",
+   "topic": "Reino",
+   "q": "¿Qué quiso decir Jesús con “el Reino de Dios”?",
+   "tags": [
+    "reino de dios",
+    "reino",
+    "kingdom of god",
+    "kingdom",
+    "gospel",
+    "jesus",
+    "mark 1"
+   ],
+   "a": "Jesús comenzó a predicar en Galilea: “¡El tiempo se ha cumplido y el Reino de Dios está cerca! Arrepiéntanse y crean en la Buena Nueva” (Marcos 1:15). Habló del Reino como ya presente en su ministerio (Lucas 11:20; Lucas 17:21) y todavía por venir en plenitud, y enseñó a sus seguidores a orar “venga tu reino” (Mateo 6:10). Las tradiciones difieren en cómo se relacionan el “ya” y el “todavía no”, pero todas leen el Reino como el gobierno de Dios por medio del Mesías.",
+   "refs": [
+    "Mark 1:15",
+    "Luke 11:20",
+    "Luke 17:21",
+    "Matthew 6:10"
+   ],
+   "jump": {
+    "tab": "threads",
+    "thread": "kingdom"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q13",
+   "era": "era-7",
+   "topic": "Pentecostés",
+   "q": "¿Qué pasó en Pentecostés?",
+   "tags": [
+    "pentecostés",
+    "espíritu santo",
+    "hechos 2",
+    "pentecost",
+    "holy spirit",
+    "acts 2",
+    "church",
+    "joel"
+   ],
+   "a": "El texto dice que los creyentes estaban reunidos cuando un estruendo como de viento recio llenó la casa y aparecieron lenguas como de fuego: “Todos fueron llenos del Espíritu Santo y comenzaron a hablar en diferentes lenguas, según el Espíritu les concedía expresarse” (Hechos 2:4). Pedro lo explicó como el cumplimiento de la profecía de Joel de que Dios derramaría su Espíritu sobre toda la humanidad (Hechos 2:16-18; Joel 2:28-29). Unas 3.000 personas fueron bautizadas ese día (Hechos 2:41).",
+   "refs": [
+    "Acts 2:1-4",
+    "Acts 2:16-18",
+    "Joel 2:28-29",
+    "Acts 2:41"
+   ],
+   "jump": {
+    "tab": "timeline",
+    "era": "era-7"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q14",
+   "era": "era-7",
+   "topic": "Justificación",
+   "q": "¿Cómo entienden las tradiciones la justificación por la fe?",
+   "tags": [
+    "justificación",
+    "fe",
+    "obras",
+    "gracia",
+    "justification",
+    "faith",
+    "works",
+    "grace",
+    "romans",
+    "james",
+    "tradition"
+   ],
+   "a": "Pablo escribe que la justicia de Dios llega por medio de la fe en Jesucristo (Romanos 3:22) y que nadie es justificado por las obras de la ley (Gálatas 2:16); Santiago escribe: “Ven, pues, que el hombre es justificado por las obras, y no solamente por la fe” (Santiago 2:24). Las tradiciones protestantes enseñan la justificación por gracia mediante la fe sola, con las buenas obras como su fruto. La enseñanza católica (Concilio de Trento) describe la justificación como una gracia que hace justa a la persona por dentro, recibida en el bautismo y que crece con las buenas obras hechas en gracia. La enseñanza ortodoxa presenta la salvación como theosis (divinización), una unión creciente con Dios por gracia.",
+   "refs": [
+    "Romans 3:21-26",
+    "Galatians 2:16",
+    "James 2:24",
+    "Ephesians 2:8-10"
+   ],
+   "jump": {
+    "tab": "seminar",
+    "era": "era-7"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q15",
+   "era": "era-8",
+   "topic": "Apocalipsis",
+   "q": "¿Cómo termina la Biblia?",
+   "tags": [
+    "apocalipsis",
+    "nueva creación",
+    "fin",
+    "revelation",
+    "new creation",
+    "new heaven",
+    "new earth",
+    "end",
+    "revelation 21"
+   ],
+   "a": "El Apocalipsis termina con un cielo nuevo y una tierra nueva (Apocalipsis 21:1), con ecos de Isaías 65:17, y Juan escribe: “Oí una fuerte voz del cielo que decía: ‘He aquí que la morada de Dios está con el pueblo; y él habitará con ellos, y ellos serán su pueblo, y Dios mismo estará con ellos como su Dios’” (Apocalipsis 21:3). El árbol de la vida de Génesis reaparece (Apocalipsis 22:2), así que la historia termina donde empezó: con Dios habitando con su pueblo. Las tradiciones difieren en cuán literalmente leer la cronología del Apocalipsis, pero coinciden en su esperanza.",
+   "refs": [
+    "Revelation 21:1-5",
+    "Isaiah 65:17",
+    "Revelation 22:1-5",
+    "Genesis 2:9"
+   ],
+   "jump": {
+    "tab": "timeline",
+    "era": "era-8"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q16",
+   "era": "canon",
+   "topic": "Canon",
+   "q": "¿Por qué las Biblias católicas y protestantes tienen un número distinto de libros?",
+   "tags": [
+    "canon",
+    "católica",
+    "protestante",
+    "deuterocanónicos",
+    "canon",
+    "deuterocanonical",
+    "apocrypha",
+    "catholic",
+    "protestant",
+    "73",
+    "66",
+    "trent"
+   ],
+   "a": "Contexto histórico: las Biblias protestantes siguen los libros de la Biblia hebrea para el Antiguo Testamento (66 libros en total). Las Biblias católicas tienen 73: añaden Tobit, Judit, 1–2 Macabeos, Sabiduría, Eclesiástico (Sirácida) y Baruc, además de formas más largas de Ester y Daniel. Estos libros (deuterocanónicos) circulaban en colecciones judías en griego y los leía la iglesia primitiva. Los reformadores los separaron (Lutero los imprimió como apéndice, “Apócrifos”), y el Concilio de Trento (1546) los afirmó como Escritura para los católicos. Los 27 libros del Nuevo Testamento son los mismos en todas estas tradiciones.",
+   "refs": [],
+   "deutero": true,
+   "jump": {
+    "tab": "start"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q17",
+   "era": "canon",
+   "topic": "Canon",
+   "q": "¿Qué libros incluye la Biblia ortodoxa oriental?",
+   "tags": [
+    "ortodoxa",
+    "canon",
+    "septuaginta",
+    "orthodox",
+    "canon",
+    "esdras",
+    "3 maccabees",
+    "prayer of manasseh",
+    "psalm 151",
+    "septuagint"
+   ],
+   "a": "Contexto histórico: las iglesias ortodoxas orientales leen el Antiguo Testamento según la tradición de la Septuaginta griega. Además de los deuterocanónicos católicos, las Biblias ortodoxas suelen incluir 1 Esdras, 3 Macabeos, la Oración de Manasés y el Salmo 151, y a menudo 4 Macabeos como apéndice (todos deuterocanónicos para los lectores ortodoxos; no están en las Biblias protestantes). Las listas exactas varían un poco entre las iglesias ortodoxas.",
+   "refs": [],
+   "deutero": true,
+   "jump": {
+    "tab": "start"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q18",
+   "era": "canon",
+   "topic": "Canon",
+   "q": "¿Por qué la Biblia ortodoxa etíope incluye 1 Enoc?",
+   "tags": [
+    "etíope",
+    "enoc",
+    "1 enoc",
+    "canon",
+    "ethiopian",
+    "1 enoch",
+    "enoch",
+    "jubilees",
+    "canon",
+    "jude",
+    "extra-canonical",
+    "meqabyan"
+   ],
+   "a": "Contexto histórico: la Iglesia ortodoxa etíope Tewahedo tiene el canon más amplio, que incluye 1 Enoc y Jubileos (canon etíope; extracanónicos para otras tradiciones) y los tres libros de Meqabyan, que son obras distintas de 1–2 Macabeos. Judas 14-15 cita una profecía de “Enoc, el séptimo desde Adán”, que coincide con 1 Enoc 1:9. Otras tradiciones entienden que Judas cita un escrito conocido sin convertir todo el libro en Escritura.",
+   "refs": [
+    "Jude 1:14-15",
+    "Genesis 5:21-24"
+   ],
+   "extra": true,
+   "jump": {
+    "tab": "start"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q19",
+   "era": "canon",
+   "topic": "Canon",
+   "q": "¿Qué significa “deuterocanónico”? ¿Es lo mismo que “apócrifo”?",
+   "tags": [
+    "deuterocanónico",
+    "apócrifos",
+    "canon",
+    "deuterocanonical",
+    "apocrypha",
+    "canon",
+    "second canon",
+    "definition"
+   ],
+   "a": "“Deuterocanónico” significa “del segundo canon”. Autores católicos empezaron a usar el término en el siglo XVI para los libros y pasajes del Antiguo Testamento cuyo lugar en el canon se definió más tarde que el de los demás. Católicos y ortodoxos los consideran Escritura. Los protestantes suelen llamar a esos mismos libros “apócrifos” y los leen como historia y devoción útiles, no como Escritura. En esta página van señalados como deuterocanónicos y se abren en la Dios Habla Hoy (DHH) en Bible Gateway, que los incluye.",
+   "refs": [],
+   "deutero": true,
+   "jump": {
+    "tab": "start"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  },
+  {
+   "id": "q20",
+   "era": "threads",
+   "topic": "Hilos rojos",
+   "q": "¿Qué son los Hilos rojos?",
+   "tags": [
+    "hilos rojos",
+    "temas",
+    "pactos",
+    "templo",
+    "reino",
+    "exilio",
+    "red thread",
+    "red threads",
+    "themes",
+    "covenants",
+    "sacred space",
+    "temple",
+    "kingdom",
+    "exile",
+    "apocalyptic"
+   ],
+   "a": "Los Hilos rojos son cinco temas que el sitio sigue de Génesis al Apocalipsis: Pactos; Espacio sagrado (Templo); Reino y realeza mesiánica; Exilio y retorno; y Enoc, lo apocalíptico y el conflicto cósmico. Cada hilo muestra sus hitos era por era con los pasajes, para que veas, por ejemplo, cómo la presencia de Dios en el Edén y en el Tabernáculo (Éxodo 40:34) lleva a Apocalipsis 21:3: “Oí una fuerte voz del cielo que decía: ‘He aquí que la morada de Dios está con el pueblo; y él habitará con ellos, y ellos serán su pueblo, y Dios mismo estará con ellos como su Dios’”. Abre la pestaña Temas a lo largo de la Escritura para seguir uno.",
+   "refs": [
+    "Exodus 40:34",
+    "Revelation 21:3"
+   ],
+   "jump": {
+    "tab": "threads"
+   },
+   "canon": [
+    "protestant",
+    "catholic",
+    "orthodox",
+    "ethiopian",
+    "all"
+   ]
+  }
+ ]
+}

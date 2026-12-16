@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 2:47 PM CST: LIVE RELEASE (2/5) Spanish Phase 1: instant answers and sitemap
+- study-ai/qa-bank-es.json: the 20 Spanish instant answers for the live /es/ page (same file as preview/study-ai/qa-bank-es.json).
+- sitemap.xml: adds https://theologytimeline.com/es/ with hreflang alternates (en, es, x-default) on both language URLs.
+
 ### 2:47 PM CST: LIVE RELEASE (1/5) Spanish Phase 1 at theologytimeline.com/es/ (SPANISH_LIVE = True)
 - **LIVE RELEASE.** John approved in chat ([pt452u]: "if the translation is as accurate as possible, then this looks good and you can push it"), after the proofreading pass above.
 - index.html: hreflang en / es / x-default, English · Español switcher in the footer and in the Sync pop-up, and the dismissible first-visit Spanish banner for browsers set to Spanish (never redirects). The header is unchanged.
