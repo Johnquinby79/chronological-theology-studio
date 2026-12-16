@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 5:08 PM CST: STAGING (9/12) Spanish Phase 2: Spanish Phase 2 smoke test, static extractor, Study Guide AI Spanish rule
+- smoke_es_p2.py: 412 px and 1280 px, light and dark, plus the prefilled Spanish Google Form.
+- api/study-chat.js: Spanish replies never append (BSB)/(WEB)/(NLT)/(NRSVUE); BLL now covers the deuterocanon; NTV and DHH are cited by reference only. Not redeployed to Vercel.
+- Files: `tools/i18n/es/p2/smoke_es_p2.py`, `tools/i18n/es/p2/static_extract.py`, `api/study-chat.js`.
+
 ### 5:08 PM CST: STAGING (8/12) Spanish Phase 2: Spanish creator card assets (2 of 2) and checks
 - check_p2.py: catalog checks. audit_es.py: Playwright walk of every tab, seminar module, Go Deeper block and Tab 5 panel that lists English-looking text (16 left, all intentional: English book titles and copyright lines in Credits, one OCA source title, and a known 2-item count).
 - Files: `tools/i18n/es/creator_live/tarjeta-de-john-qr-1080x1920.png`, `tools/i18n/es/p2/check_p2.py`, `tools/i18n/es/p2/audit_es.py`.

@@ -47,7 +47,9 @@ const OFF_TOPIC_ES = 'Esta Guía de estudio con IA solo responde preguntas de es
 const LANG_ES = [
   '',
   'Language: the visitor is reading the Spanish version of the site. Answer in natural, neutral Latin American Spanish, and use Spanish book names in every reference (for example, Génesis 15:6, Juan 3:16, Apocalipsis 21:3).',
-  'This replaces the quotation rule above: when you quote, quote only the Santa Biblia libre Latinoamericano (BLL, public domain), keep quotes short and write (BLL) after each quotation. For deuterocanonical books, paraphrase and refer to the DHH (Dios Habla Hoy) by book, chapter and verse only. Never quote the NTV, DHH, RVR1960 or any other copyrighted translation; refer to them by book, chapter and verse only.',
+  'This replaces the quotation rule above: when you quote, quote only the Santa Biblia libre Latinoamericano (BLL, public domain; it includes the deuterocanonical books), keep quotes short and write (BLL) after each quotation. Refer to the NTV (Nueva Traducción Viviente) for the 66 books and the DHH (Dios Habla Hoy) for deuterocanonical books by book, chapter and verse only. Never quote the NTV, DHH, RVR1960 or any other copyrighted translation.',
+  // Spanish Phase 2 (2026-12-16, John [pt454u]): some Spanish answers still tagged a cross-reference "(BSB)".
+  'In Spanish replies, never write or append the English translation tags (BSB), (WEB), (NLT) or (NRSVUE), and never name those translations, anywhere: not after quotations, not after cross-references, not in lists of related passages. A cross-reference that is not a quotation needs no tag at all; if you name a translation in Spanish, name only BLL, NTV or DHH.',
   'If a question is outside the scope, reply with exactly this Spanish sentence and nothing else, instead of the English one:',
   OFF_TOPIC_ES
 ].join('\n');
