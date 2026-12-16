@@ -5,6 +5,9 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 2:07 PM CST: STAGING (7/10) Spanish Phase 1: BLL bundles (2 of 3)
+- preview/es/scripture/: BLL bundles built by tools/i18n/es/scripture_es.py.
+
 ### 2:07 PM CST: STAGING (6/10) Spanish Phase 1: BLL bundles (1 of 3)
 - preview/es/scripture/: BLL bundles built by tools/i18n/es/scripture_es.py.
 
