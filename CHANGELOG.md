@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 5:08 PM CST: STAGING (5/12) Spanish Phase 2: Spanish Phase 2 runtime dictionary and rules
+- Runtime wording for the staging Spanish page only (the live es.js output is unchanged): Listen labels, word counts, reader and search notes now that BLL covers the deuterocanon.
+- Files: `tools/i18n/es/dict_p2.json`, `tools/i18n/es/es_p2_rules.js`, `tools/i18n/es/static_p2.json`.
+
 ### 5:08 PM CST: STAGING (4/12) Spanish Phase 2: Spanish Phase 2 catalogs (static text and tables)
 - Spanish names for the Kings & Prophets and Weights & Measures tables, and the page's remaining static English blocks with hand corrections.
 - Files: `tools/i18n/es/p2/ref_names.json`, `tools/i18n/es/p2/static_auto.json`, `tools/i18n/es/p2/static_fixes.json`.

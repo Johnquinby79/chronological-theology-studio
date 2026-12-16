@@ -1,0 +1,10 @@
+    // ---- Spanish Phase 2 rules (tools/i18n/es/es_p2_rules.js, added by tools/spanish_p2.py on staging until SPANISH_P2_LIVE)
+    [/^(.*) — go to this reading block$/, function (m) { var a = translate(m[1]); return (a == null ? conv(m[1]) : a) + ' — ir a este bloque de lectura'; }],
+    [/^Listen to the guide for (.+)$/, function (m) { return 'Escuchar la guía de ' + conv(m[1]); }],
+    [/^Listen to the word study (.+)$/, function (m) { return 'Escuchar el estudio de palabra ' + m[1]; }],
+    [/^Listen to how different traditions read (.+)$/, function (m) { return 'Escuchar cómo leen las distintas tradiciones la ' + m[1]; }],
+    [/^Listen to the Era (\d) lesson$/, function (m) { return 'Escuchar la lección de la Era ' + m[1]; }],
+    [/^Listen to the Red Thread (.+)$/, function (m) { return 'Escuchar el Hilo rojo ' + m[1]; }],
+    [/^Lexicon: (.+)$/, function (m) { return 'Léxico: ' + m[1]; }],
+    [/^Primary Emphasis: (.+)$/, function (m) { return 'Énfasis principal: ' + m[1]; }],
+    [/^(\d+) words$/, function (m) { return m[1] + ' palabras'; }],
