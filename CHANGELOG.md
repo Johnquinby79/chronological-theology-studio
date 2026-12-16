@@ -5,6 +5,9 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 5:36 PM CST: LIVE RELEASE (5/5) Spanish Phase 2: Spanish creator card images (2 of 2)
+- The story-size card image and the link-preview image for /es/creator/, copied from tools/i18n/es/creator_live/.
+
 ### 5:36 PM CST: LIVE RELEASE (4/5) Spanish Phase 2: Spanish creator card images (1 of 2)
 - QR codes for /es/creator/, copied from tools/i18n/es/creator_live/.
 
