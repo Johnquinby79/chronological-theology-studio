@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 5:08 PM CST: STAGING (11/12) Spanish Phase 2: Spanish creator card images
+- QR codes and the story-size card image for /preview/es/creator/.
+- Files: `preview/es/creator/qr.png`, `preview/es/creator/qr.svg`, `preview/es/creator/tarjeta-de-john-qr-1080x1920.png`.
+
 ### 5:08 PM CST: STAGING (10/12) Spanish Phase 2: Spanish deuterocanon bundle and /preview/es/creator/ page
 - preview/es/scripture/deuterocanon.json: BLL Tobit, Judit, Ester (griego), 1–4 Macabeos, Sabiduría, Eclesiástico, Baruc (with the Carta de Jeremías as chapter 6), Daniel (griego), 1 Esdras, Oración de Manasés, Salmo 151 (14 books, 197 chapters).
 - preview/es/creator/: the Spanish creator card (staging, noindex).
