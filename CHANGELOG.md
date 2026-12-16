@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 2:07 PM CST: STAGING (2/10) Spanish Phase 1: language switcher, first-visit banner, Spanish runtime
+- lang.js: English · Español switcher in the footer (next to Credits & Privacy) and inside the Sync pop-up; the header is unchanged. The choice is saved on this device only (localStorage), with no Supabase change.
+- First-visit banner on English staging when the browser language is Spanish: "¿Prefieres leer en español?" with Ver en español and No, gracias. It never redirects, and a dismissal is remembered.
+- es.js (Spanish page only): translates interface text that the page builds at run time (Sync pop-up, reader, Scripture Search, timeline labels) from dict.json, with English book names in references switched to Spanish.
+
 ### 2:07 PM CST: STAGING (1/10) Spanish Phase 1: page generator and BLL bundle builder
 - **Spanish Phase 1 (staging only, SPANISH_LIVE = False).** John approved the four scoping recommendations at 1:17 PM CST ([pt446u]). The live index.html is unchanged (a --live build is byte-identical), scripture/*.json is untouched.
 - tools/spanish.py builds /preview/es/index.html from the finished English staging page using catalogs in tools/i18n/es/. Every English string in a catalog must still be found in the page, so an English edit without a Spanish update stops the build instead of leaving a stale translation.

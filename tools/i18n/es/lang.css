@@ -1,0 +1,13 @@
+.tts-lang-sw { white-space: nowrap; }
+.tts-lang-sw a, .tts-lang-sync a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.tts-lang-sw [aria-current], .tts-lang-sync [aria-current] { font-weight: 600; }
+.tts-lang-sync { margin: 0.6rem 0 0; font-size: 0.8rem; color: #57534e; }
+.tts-lang-lbl { margin-right: 0.25rem; }
+.tts-lang-banner { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin: 0 0 1rem; padding: 0.7rem 0.9rem; border: 1px solid #fcd34d; background: #fffbeb; color: #44403c; border-radius: 0.9rem; font-size: 0.9rem; line-height: 1.4; }
+.tts-lang-banner p { margin: 0; flex: 1 1 14rem; }
+.tts-lang-banner a.tts-lang-go { display: inline-block; padding: 0.4rem 0.8rem; border-radius: 0.6rem; background: #b45309; color: #fff; font-weight: 600; text-decoration: none; }
+.tts-lang-banner button { border: 1px solid #d6d3d1; background: transparent; color: inherit; border-radius: 0.6rem; padding: 0.35rem 0.7rem; font: inherit; cursor: pointer; }
+html.dark .tts-lang-banner, [data-theme="dark"] .tts-lang-banner { background: #292524; border-color: #92400e; color: #e7e5e4; }
+html.dark .tts-lang-banner button, [data-theme="dark"] .tts-lang-banner button { border-color: #57534e; }
+html.dark .tts-lang-sync, [data-theme="dark"] .tts-lang-sync { color: #d6d3d1; }
+@media (prefers-color-scheme: dark) { html:not(.light) .tts-lang-banner { background: #292524; border-color: #92400e; color: #e7e5e4; } html:not(.light) .tts-lang-sync { color: #d6d3d1; } }
