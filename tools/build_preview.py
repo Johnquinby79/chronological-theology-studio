@@ -906,6 +906,15 @@ DARK_CHIP_CONTRAST_LIVE = True
 DARK_CHIP_CONTRAST = (DARK_CHIP_CONTRAST_LIVE or not LIVE) and not os.environ.get('TTS_NO_DARK_CHIP_CONTRAST')
 if DARK_CHIP_CONTRAST:
     import dark_chip_contrast; s = dark_chip_contrast.apply(s)
+# SYNC_GOOGLE_LIVE / SYNC_CODE_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
+# Signed-out Sync dialog: "Continue with Google" (Supabase Google OAuth; shown only when the Google provider is enabled) and
+# "Or enter the 6-digit code from the email" after a sign-in link is sent (tools/sync_signin2.py). TTS_NO_SYNC_GOOGLE=1 / TTS_NO_SYNC_CODE=1: staging without it.
+SYNC_GOOGLE_LIVE = False
+SYNC_CODE_LIVE = False
+SYNC_GOOGLE = (SYNC_GOOGLE_LIVE or not LIVE) and not os.environ.get('TTS_NO_SYNC_GOOGLE')
+SYNC_CODE = (SYNC_CODE_LIVE or not LIVE) and not os.environ.get('TTS_NO_SYNC_CODE')
+if SYNC_GOOGLE or SYNC_CODE:
+    import sync_signin2; s = sync_signin2.apply(s, google=SYNC_GOOGLE, code=SYNC_CODE)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))

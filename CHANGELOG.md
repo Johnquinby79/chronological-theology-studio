@@ -5,6 +5,14 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 12:13 PM CST: STAGING: "Continue with Google" and an emailed 6-digit code in the Sync sign-in dialog (SYNC_GOOGLE_LIVE = False, SYNC_CODE_LIVE = False)
+- **STAGING** (`/preview/` only), approved by John at 12:03 PM CST ([pt438u]). New `tools/sync_signin2.py`, applied at build time behind two new flags, both False, so a `--live` build leaves `index.html` byte-identical to the live file.
+- **Continue with Google:** a "Continue with Google" button above the email form in the signed-out Sync dialog. It calls `signInWithOAuth({ provider: 'google' })` with `redirectTo` set to the page it started from (`/` or `/preview/`). The button only appears when the project's public auth settings report the Google provider as enabled. Google is not enabled yet, so the button stays hidden on staging for now.
+- **Emailed code:** after a sign-in link is sent, the dialog shows "Or enter the 6-digit code from the email" with a numeric code field and a Sign in button. It verifies with `verifyOtp({ email, token, type: 'email' })`, and on success the signed-in status panel opens. The magic link keeps working. The code only works once the Supabase email templates include `{{ .Token }}`.
+- Dark mode: the Google button and code box use the warm dark surfaces, and the dialog keeps its amber outline.
+- `tools/seo_geo_test.py` knows about the two new staging-only flags.
+- **Tests (local staging):** canon ALL PASS, funnel 353/353, seo_geo 77/77, site_search 38/38, ui no errors, audit_polish 49/50 (known welcome-brian duration).
+
 ### 11:48 AM CST: LIVE RELEASE: Sync status panel for signed-in readers, dark-mode outline on the Sync dialog, and the dark-mode reader chip contrast fix (SYNC_STATUS_PANEL_LIVE = True, DARK_CHIP_CONTRAST_LIVE = True)
 - **LIVE RELEASE.** John said "go ahead and publish and I will check it live" (11:42 AM CST) and noted it can be rolled back if there are issues. Both flags are now True in `tools/build_preview.py`, so the live `index.html` includes the two changes reviewed on staging (18ae7d9 / 81caca0).
 - **Sync status panel:** signed-in readers get "Your progress is synced" with the masked email, last-synced time, Sync now, Change email, Sign out on this device and Credits & Privacy. Signed-out visitors keep the sign-up form. In dark mode the Sync dialog has a thin warm amber outline and a soft shadow.
