@@ -36,6 +36,7 @@
     [/^(\d+) of (\d+) checked$/, function (m) { return m[1] + ' de ' + m[2] + ' marcados'; }],
     [/^Start: (.+)$/, function (m) { return 'Inicio: ' + conv(m[1]); }],
     [/^Up next: (.+)$/, function (m) { return 'Lo siguiente: ' + conv(m[1]); }],
+    [/^(.*?)\s*Last backup: (.+)\.$/, function (m) { var a = m[1] ? translate(m[1]) : ''; return ((a == null ? m[1] : a) + ' Última copia de seguridad: ' + m[2] + '.').trim(); }],
     [/^Psalms? (.+)$/, function (m) { return (/[,–-]/.test(m[1]) ? 'Salmos ' : 'Salmo ') + m[1]; }]
   ];
   function translate(t) {

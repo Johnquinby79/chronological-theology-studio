@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 2:47 PM CST: STAGING (2/3) Spanish proofreading pass: instant answers, summary, runtime
+- qa-bank-es.json: Lucas 22:20 and Marcos 1:15 no longer repeat the BLL narrative lead-in inside the quotation; "la administración regia de la creación"; "Hebreos 8:8-12 cita completo este pasaje de Jeremías"; theosis glossed as divinización; tag "retorno" added.
+- summary.html: sync line mentions Google sign-in.
+- es.js: a "Last backup: …" suffix on the storage notice is translated (Última copia de seguridad).
+
 ### 2:47 PM CST: STAGING (1/3) Spanish proofreading pass: catalogs
 - **Spanish accuracy pass before the live release** (John [pt452u]: push it if the translation is as accurate as possible). Every Spanish string in the catalogs and the instant answers was read against the English.
 - eras.json: "royal" now reads regio/regia (portadores regios de la imagen de Dios, dignidad regia, promesa regia, imagen regia) instead of the ambiguous "real"; "limita la riqueza del rey", "la mula del rey David"; Genesis 1–11 "subvierte" (not "contradice") the Enuma Elish; "tratados de alianza" for the covenant definition; Songs of Ascents line reworded; the 1 Enoch canon sentence restructured (the Ethiopian Orthodox Church does count it as Scripture).
