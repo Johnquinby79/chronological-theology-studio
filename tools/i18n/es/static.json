@@ -2,7 +2,8 @@
 {
 "id": 1,
 "en": "Staging copy: changes are tried here before they go to the live site. It is not indexed and may be ahead of, or different from, the live page at <a href=\"https://theologytimeline.com/\" target=\"_blank\" rel=\"noopener\">theologytimeline.com<span class=\"sr-only\"> (opens in a new tab)</span></a>. <a href=\"https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform\" target=\"_blank\" rel=\"noopener\">Report a possible error<span class=\"sr-only\"> (opens in a new tab)</span></a>",
-"es": "Copia de prueba (staging): aquí se prueban los cambios antes de pasar al sitio en vivo. No se indexa y puede ir por delante o ser distinta de la página en vivo en <a href=\"https://theologytimeline.com/\" target=\"_blank\" rel=\"noopener\">theologytimeline.com<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a>. <a href=\"https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform\" target=\"_blank\" rel=\"noopener\">Reportar un posible error<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a>"
+"es": "Copia de prueba (staging): aquí se prueban los cambios antes de pasar al sitio en vivo. No se indexa y puede ir por delante o ser distinta de la página en vivo en <a href=\"https://theologytimeline.com/\" target=\"_blank\" rel=\"noopener\">theologytimeline.com<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a>. <a href=\"https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform\" target=\"_blank\" rel=\"noopener\">Reportar un posible error<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a>",
+"staging_only": true
 },
 {
 "id": 3,
@@ -507,7 +508,7 @@
 {
 "id": 116,
 "en": "• Choose one of five unifying threads: <em>Covenants, Sacred Space, Kingdom, Exile &amp; Return, or Apocalyptic/Enoch</em>.",
-"es": "• Elige uno de cinco hilos unificadores: <em>Pactos, Espacio sagrado, Reino, Exilio y regreso, o Apocalíptica/Enoc</em>."
+"es": "• Elige uno de cinco hilos unificadores: <em>Pactos, Espacio sagrado, Reino, Exilio y retorno, o Apocalíptica/Enoc</em>."
 },
 {
 "id": 117,
@@ -667,7 +668,7 @@
 {
 "id": 149,
 "en": "\n            The amber pill at the top shows the block you marked <strong>Reading now</strong>, or otherwise your next unfinished block. Click it to jump straight to that block in Tab 1. When the page is opened directly, progress saves in your browser; inside an embedded frame such as Google Sites it is usually cleared on reload. To keep your progress across devices, use <strong>Sync progress</strong> in Tab 1 (a one-click email sign-in link, no password), and use <strong>Export progress</strong> and <strong>Import progress</strong> for an offline backup. <span id=\"guideStorageText\"></span> <strong>Reset</strong> asks for confirmation before clearing anything.\n          ",
-"es": "La píldora ámbar de arriba muestra el bloque que marcaste como <strong>Leyendo</strong> o, si no, tu siguiente bloque sin terminar. Haz clic en ella para ir directo a ese bloque en la pestaña 1. Si abres la página directamente, el progreso se guarda en tu navegador; dentro de un marco incrustado, como Google Sites, normalmente se borra al recargar. Para conservar tu progreso en todos tus dispositivos, usa <strong>Sincronizar progreso</strong> en la pestaña 1 (con un enlace de inicio de sesión por correo, sin contraseña), y usa <strong>Exportar progreso</strong> e <strong>Importar progreso</strong> para una copia de seguridad. <span id=\"guideStorageText\"></span> <strong>Reiniciar</strong> pide confirmación antes de borrar nada."
+"es": "La píldora ámbar de arriba muestra el bloque que marcaste como <strong>Leyendo</strong> o, si no, tu siguiente bloque sin terminar. Haz clic en ella para ir directo a ese bloque en la pestaña 1. Si abres la página directamente, el progreso se guarda en tu navegador; dentro de un marco incrustado, como Google Sites, normalmente se borra al recargar. Para conservar tu progreso en todos tus dispositivos, usa <strong>Sincronizar progreso</strong> en la pestaña 1 (con un enlace o un código de 6 dígitos que llega a tu correo, o con Google; sin contraseña), y usa <strong>Exportar progreso</strong> e <strong>Importar progreso</strong> para una copia de seguridad. <span id=\"guideStorageText\"></span> <strong>Reiniciar</strong> pide confirmación antes de borrar nada."
 },
 {
 "id": 150,
@@ -787,7 +788,7 @@
 {
 "id": 588,
 "en": "<strong>New Revised Standard Version Updated Edition (NRSVUE).</strong> No NRSVUE text is reproduced here; deuterocanonical links open it on Bible Gateway. Bible Gateway is run by HarperCollins Christian Publishing, and this studio is not affiliated with it, Tyndale or the National Council of Churches.",
-"es": "<strong>New Revised Standard Version Updated Edition (NRSVUE).</strong> No se reproduce aquí texto de la NRSVUE. Bible Gateway es operado por HarperCollins Christian Publishing, y este estudio no está afiliado a esa empresa, ni a Tyndale, ni a la Sociedad Bíblica, ni al National Council of Churches."
+"es": "<strong>New Revised Standard Version Updated Edition (NRSVUE).</strong> No se reproduce aquí texto de la NRSVUE. Bible Gateway es operado por HarperCollins Christian Publishing, y este estudio no está afiliado a esa empresa, ni a Tyndale, ni a las Sociedades Bíblicas Unidas, ni al National Council of Churches."
 },
 {
 "id": 589,
@@ -862,7 +863,7 @@
 {
 "id": 616,
 "en": "<strong>Sync (optional).</strong> If you sign in, your email address, your saved progress (completed readings, quiz answers, reader position, canon and audio choices) and your yes/no choice about occasional updates are stored with Supabase, our hosted database. We use them to email you a sign-in link, sync your progress and, only if you ticked the box, send occasional updates. We never sell or share them. Your personal Groq key, if you add one, is never synced. To have your sync record deleted, ask through the Report a possible error form.",
-"es": "<strong>Sincronización (opcional).</strong> Si inicias sesión, tu correo electrónico, tu progreso guardado (lecturas completadas, respuestas de las pruebas, posición del lector, canon y opciones de audio) y tu respuesta sí/no sobre novedades ocasionales se guardan en Supabase, nuestra base de datos alojada. Los usamos para enviarte un enlace de inicio de sesión, sincronizar tu progreso y, solo si marcaste la casilla, enviarte novedades ocasionales. Nunca los vendemos ni los compartimos. Tu clave personal de Groq, si agregas una, nunca se sincroniza. Para que borremos tu registro de sincronización, pídelo con el formulario Reportar un posible error."
+"es": "<strong>Sincronización (opcional).</strong> Si inicias sesión, tu correo electrónico, tu progreso guardado (lecturas completadas, respuestas de las pruebas, posición del lector, canon y opciones de audio) y tu respuesta sí/no sobre novedades ocasionales se guardan en Supabase, nuestra base de datos alojada. Los usamos para enviarte el enlace o el código de inicio de sesión, sincronizar tu progreso y, solo si marcaste la casilla, enviarte novedades ocasionales. Nunca los vendemos ni los compartimos. Tu clave personal de Groq, si agregas una, nunca se sincroniza. Para que borremos tu registro de sincronización, pídelo con el formulario Reportar un posible error."
 },
 {
 "id": 617,
@@ -872,7 +873,7 @@
 {
 "id": 618,
 "en": "<strong>Study Guide AI.</strong> When you ask the live AI a question, the question you type, your canon setting, the era or reading you have open and a few short excerpts from this site are sent through this site’s relay on Vercel to Groq, an AI provider, which writes the answer. Please do not type personal details. If you use your own Groq key, it is sent only with that question and is not stored or logged. The relay limits daily questions using a salted, hashed form of your IP address, kept in memory only. Questions and answers may be saved in a private log, without your IP address or email, so we can review answer quality. Logging may be switched on or off over time. Answers are AI-generated and can be wrong, so check them against Scripture.",
-"es": "<strong>Guía de estudio con IA.</strong> Cuando haces una pregunta a la IA en vivo, la pregunta que escribes, tu canon, la era o lectura que tienes abierta y algunos extractos breves de este sitio se envían por el relé del sitio en Vercel a Groq, un proveedor de IA, que escribe la respuesta. Por favor, no escribas datos personales. Si usas tu propia clave de Groq, solo se envía con esa pregunta y no se guarda ni se registra. El relé limita las preguntas diarias con una forma cifrada (con sal y hash) de tu dirección IP, guardada solo en memoria. Las preguntas y respuestas pueden guardarse en un registro privado, sin tu dirección IP ni tu correo, para revisar la calidad de las respuestas. El registro puede activarse o desactivarse con el tiempo. Las respuestas son generadas por IA y pueden tener errores, así que compáralas con la Escritura."
+"es": "<strong>Guía de estudio con IA.</strong> Cuando haces una pregunta a la IA en vivo, la pregunta que escribes, tu canon, la era o lectura que tienes abierta y algunos extractos breves de este sitio se envían por el relé del sitio en Vercel a Groq, un proveedor de IA, que escribe la respuesta. Por favor, no escribas datos personales. Si usas tu propia clave de Groq, solo se envía con esa pregunta y no se guarda ni se registra. El relé limita las preguntas diarias con un resumen (hash con sal) de tu dirección IP, no la dirección en sí,, guardada solo en memoria. Las preguntas y respuestas pueden guardarse en un registro privado, sin tu dirección IP ni tu correo, para revisar la calidad de las respuestas. El registro puede activarse o desactivarse con el tiempo. Las respuestas son generadas por IA y pueden tener errores, así que compáralas con la Escritura."
 },
 {
 "id": 619,

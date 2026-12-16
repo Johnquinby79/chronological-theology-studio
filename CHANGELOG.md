@@ -5,6 +5,13 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 2:47 PM CST: STAGING (1/3) Spanish proofreading pass: catalogs
+- **Spanish accuracy pass before the live release** (John [pt452u]: push it if the translation is as accurate as possible). Every Spanish string in the catalogs and the instant answers was read against the English.
+- eras.json: "royal" now reads regio/regia (portadores regios de la imagen de Dios, dignidad regia, promesa regia, imagen regia) instead of the ambiguous "real"; "limita la riqueza del rey", "la mula del rey David"; Genesis 1–11 "subvierte" (not "contradice") the Enuma Elish; "tratados de alianza" for the covenant definition; Songs of Ascents line reworded; the 1 Enoch canon sentence restructured (the Ethiopian Orthodox Church does count it as Scripture).
+- Quotations on the Spanish page now use the public-domain BLL wording instead of NTV-like wording (Jueces 21:25 "Cada uno hacía lo que bien le parecía"; Apocalipsis 21:3 "He aquí que la morada de Dios está con el pueblo").
+- "Exile & Return" is now "Exilio y retorno" everywhere (era 5 title, Red Thread, Seminar labels). static.json: sign-in described as link, 6-digit code or Google; "Sociedades Bíblicas Unidas" (publisher of DHH) in the non-affiliation line; the IP hashing sentence no longer says "cifrada" (hashing is not encryption). The staging notice block is marked staging_only so a live build skips it.
+- dict.json: 30 strings that were still English on the Spanish page: skip link, the Meet the creator card (John's note, Share, Facebook, book line marked "en inglés"), the Era 7 letter-order Reflection questions, the progress-storage notices (including the embedded-frame and blocked-storage warnings), and the Sefaria and public-domain-documents credits.
+
 ### 2:07 PM CST: STAGING (10/10) Spanish Phase 1: English staging gets the switcher and banner
 - preview/index.html: footer English · Español switcher, Sync pop-up language row and the first-visit Spanish banner. The header has no language control.
 
