@@ -951,6 +951,7 @@
     .cts-g-btn:hover { background: #f5f5f4; }
     .cts-g-btn:disabled { opacity: 0.7; cursor: progress; }
     .cts-g-btn svg { flex-shrink: 0; }
+    .cts-g-note { margin: 0.4rem 0 0; font-size: 0.78rem; line-height: 1.4; text-align: center; color: #57534e; }
     .cts-g-or { display: flex; align-items: center; gap: 0.6rem; margin: 0.8rem 0 0.7rem; font-size: 0.78rem; color: #57534e; }
     .cts-g-or::before, .cts-g-or::after { content: ''; flex: 1; border-top: 1px solid #e7e5e4; }
     .cts-code-box { margin: 0.8rem 0 0; padding: 0.8rem 0.85rem; border: 1px solid #e7e5e4; border-radius: 0.6rem; background: #fafaf9; }
@@ -1960,7 +1961,7 @@ img.cn-photo, .photo, .qf-photo { filter: brightness(0.88); }
     @media (prefers-color-scheme: dark) {
       .cts-g-btn { background: #262220 !important; border-color: #8a8178 !important; color: #fafaf9 !important; }
       .cts-g-btn:hover { background: #332e2a !important; }
-      .cts-g-or { color: #d6d3d1 !important; }
+      .cts-g-or, .cts-g-note { color: #d6d3d1 !important; }
       .cts-g-or::before, .cts-g-or::after { border-top-color: #4a423b !important; }
       .cts-code-box { background: #262220 !important; border-color: #4a423b !important; }
       .cts-code-note { color: #d6d3d1 !important; }
@@ -22382,7 +22383,7 @@ img.cn-photo, .photo, .qf-photo { filter: brightness(0.88); }
           var target = pend || spSentTo;
           document.getElementById('ctsSpEmailSentP').textContent = 'We sent a confirmation link to ' + (target ? spMask(target) : 'your new address') +
             '. Open it to finish changing your email. If a confirmation email also arrives at your current address (' + spMask(user && user.email) + '), open that link too. ' +
-            'Until the change is confirmed, your current email keeps working, and your progress stays on the same account.';
+            'Until the change is confirmed, your current email keeps working, and your progress stays on the same account. No email after a few minutes? Check the spam folder of the new address.';
         }
       }
       var spSentTo = '';
@@ -22448,7 +22449,7 @@ img.cn-photo, .photo, .qf-photo { filter: brightness(0.88); }
               if (r.error) throw r.error;
             } catch (err) {
               gb.disabled = false;
-              setStatus('formerr', 'Google sign-in couldn\u2019t start (' + ((err && err.message) || 'network error') + '). You can use the email link instead.');
+              setStatus('formerr', 'Google sign-in couldn\u2019t start (' + ((err && err.message) || 'network error') + '). You can sign in with your email instead.');
             }
           });
           // Only show the button when the Google provider is enabled for this project.
@@ -22465,7 +22466,7 @@ img.cn-photo, .photo, .qf-photo { filter: brightness(0.88); }
           cf.addEventListener('submit', async function (e) {
             e.preventDefault();
             var code = (inp.value || '').replace(/\D+/g, '');
-            if (code.length !== S2_CODE_LEN) { inp.setAttribute('aria-invalid', 'true'); s2Msg('Please enter the ' + S2_CODE_LEN + '-digit code from the email.', 'is-warn'); inp.focus(); return; }
+            if (code.length !== S2_CODE_LEN) { inp.setAttribute('aria-invalid', 'true'); s2Msg('Please enter all ' + S2_CODE_LEN + ' digits of the code from the email.', 'is-warn'); inp.focus(); return; }
             inp.removeAttribute('aria-invalid');
             if (navigator.onLine === false) { s2Msg('You\u2019re offline. Connect to the internet and try again.', 'is-warn'); return; }
             var btn = document.getElementById('ctsCodeBtn'); btn.disabled = true; s2Msg('Checking the code\u2026');
@@ -22479,8 +22480,8 @@ img.cn-photo, .photo, .qf-photo { filter: brightness(0.88); }
               setTimeout(function () { if (user && els.ctsSyncNow) els.ctsSyncNow.focus(); }, 0);
             } catch (err) {
               var m = (err && err.message) || 'network error';
-              if (/expired|invalid/i.test(m)) m = 'That code didn\u2019t work. It may have expired or been mistyped. Check the newest email, or send a new link.';
-              else if (/rate|limit/i.test(m)) m = 'Too many tries just now. Please wait a few minutes and try again.';
+              if (/expired|invalid/i.test(m)) m = 'That code didn\u2019t work. It may be mistyped or expired, or from an older email. Enter the 6-digit code from the newest email, or tap Send sign-in link to get a new one.';
+              else if (/rate|limit/i.test(m)) m = 'Too many tries just now. Please wait a few minutes, then enter the code from the newest email.';
               else m = 'The code couldn\u2019t be checked (' + m + '). Please try again.';
               s2Msg(m, 'is-warn'); inp.focus();
             } finally { btn.disabled = false; }
@@ -22509,7 +22510,7 @@ img.cn-photo, .photo, .qf-photo { filter: brightness(0.88); }
           '<div id="ctsSyncOut"><p id="ctsSyncDescOut" class="cts-sync-p">Sign in with a 1-click email link—no password needed—to keep your reading progress, reader position, canon, and audio preferences synced across all your devices.</p>' +
           '<div id="ctsGoogleWrap" class="cts-g-wrap" hidden><button type="button" id="ctsGoogleBtn" class="cts-g-btn">' +
           '<svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.7 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.3 0 11.6-2.1 15.5-5.8l-7.7-6c-2.1 1.4-4.8 2.3-7.8 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>' +
-          '<span>Continue with Google</span></button><p class="cts-g-or"><span>or use your email</span></p></div>' +
+          '<span>Continue with Google</span></button><p class="cts-g-note">Google signs you in with your Google account\u2019s email.</p><p class="cts-g-or"><span>or use your email</span></p></div>' +
           '<form id="ctsSyncForm" novalidate><label for="ctsSyncEmail" class="cts-sync-label">Email address</label>' +
           '<input id="ctsSyncEmail" class="cts-sync-input" type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required aria-describedby="ctsSyncStatus">' +
           '<label class="cts-sync-check"><input type="checkbox" id="ctsSyncOptOut"> <span>Send occasional Theology Timeline Studio updates (optional)</span></label>' +
@@ -22519,14 +22520,14 @@ img.cn-photo, .photo, .qf-photo { filter: brightness(0.88); }
           '<div class="cts-code-row"><input id="ctsCodeInput" class="cts-sync-input cts-code-input" type="text" name="one-time-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" spellcheck="false" aria-describedby="ctsCodeMsg">' +
           '<button type="submit" class="cts-sync-primary" id="ctsCodeBtn">Sign in</button></div>' +
           '<p id="ctsCodeMsg" class="cts-sync-status" role="status" aria-live="polite"></p>' +
-          '<p class="cts-code-note">Asked for the link on another device, like your computer? Enter the code here to sign in on this device.</p></form></div>' +
+          '<p class="cts-code-note">The code signs in this device, wherever you read the email. Use the code from the newest email.</p></form></div>' +
           '<p id="ctsSyncPrivacy" class="cts-sync-privacy">Your email is used only to sign you in and sync your progress. We never sell or share it, and any personal Groq key stays only in this browser.</p></div>' +
-          '<div id="ctsSyncIn" class="cts-sp" hidden><p id="ctsSyncDescIn" class="cts-sync-p">Your reading progress, reader position, canon, and audio preferences sync automatically across your devices.</p>' +
+          '<div id="ctsSyncIn" class="cts-sp" hidden><p id="ctsSyncDescIn" class="cts-sync-p">Your reading progress, reader position, canon, and audio preferences sync automatically across your devices. Your progress is tied to your email, so use the same email, or the same Google account, on every device.</p>' +
           '<dl class="cts-sp-facts"><div><dt>Account</dt><dd id="ctsSyncWho"></dd></div><div><dt>Last synced</dt><dd id="ctsSpLast"></dd></div></dl>' +
           '<div class="cts-sync-row cts-sp-actions"><button type="button" class="cts-sync-primary" id="ctsSyncNow">Sync now</button><button type="button" class="cts-sp-linkbtn" id="ctsSpChange" aria-expanded="false" aria-controls="ctsSpEmailBox">Change email</button></div>' +
           '<div id="ctsSpEmailBox" class="cts-sp-box" hidden><form id="ctsSpEmailForm" novalidate><label for="ctsSpNewEmail" class="cts-sync-label">New email address</label>' +
           '<input id="ctsSpNewEmail" class="cts-sync-input" type="email" name="new-email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required aria-describedby="ctsSpEmailMsg">' +
-          '<p class="cts-sp-note">We\u2019ll send a confirmation link to the new address. Your email changes only after that link is clicked, and until then your current email keeps working. Your progress stays on the same account.</p>' +
+          '<p class="cts-sp-note">We\u2019ll email a confirmation link to the new address. Your email changes only after it is confirmed, and until then your current email keeps working. Your progress stays on the same account and moves to the new email.</p>' +
           '<div class="cts-sync-row"><button type="submit" class="cts-sync-primary" id="ctsSpEmailSend">Send confirmation link</button><button type="button" class="cts-sync-secondary" id="ctsSpEmailCancel">Cancel</button></div></form>' +
           '<div id="ctsSpEmailSent" hidden><p class="cts-sp-sent-h">Check your new inbox</p><p class="cts-sync-p" id="ctsSpEmailSentP"></p>' +
           '<div class="cts-sync-row"><button type="button" class="cts-sync-secondary" id="ctsSpEmailDone">Done</button></div></div>' +
@@ -22571,9 +22572,10 @@ img.cn-photo, .photo, .qf-photo { filter: brightness(0.88); }
           var r = await sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true, data: { updates_opt_in: !!els.ctsSyncOptOut.checked } } });
           if (r.error) throw r.error;
           promptMarkUsed(); s2SentEmail = email;
-          setStatus('sent', 'Check your inbox at ' + email + ' and tap the sign-in link on this or any device' + (S2_CODE ? ', or enter the code from the email below' : '') + '. You can close this window.');
+          setStatus('sent', S2_CODE ? 'Check your email at ' + email + ' for \u201cYour sign-in link\u201d (or \u201cConfirm your email address\u201d if this address is new). The email has a sign-in link and a 6-digit code. Open the link on this device, or, if you open the email somewhere else (like your phone), type the code here. No email after a few minutes? Check your spam folder.' : 'Check your email at ' + email + ' and open the sign-in link on this device. If you open it on another device, that device is signed in instead. No email after a few minutes? Check your spam folder.');
         } catch (err) {
-          setStatus('formerr', 'The sign-in link couldn’t be sent (' + ((err && err.message) || 'network error') + '). Please try again in a few minutes.');
+          var sxpMsg = (err && err.message) || 'network error';
+            setStatus('formerr', /rate|limit|seconds/i.test(sxpMsg) ? 'A sign-in email was sent recently. Please wait a minute, then check your inbox and spam folder, or try again.' : 'The sign-in email couldn’t be sent (' + sxpMsg + '). Please try again in a few minutes.');
         } finally { els.ctsSyncSend.disabled = false; }
       }
       function render() {
@@ -22638,9 +22640,9 @@ img.cn-photo, .photo, .qf-photo { filter: brightness(0.88); }
       // while any <audio> plays, or while another tab is showing.
       var PROMPT_KEY = 'tts_sync_prompt_state', VISIT_FLAG = 'tts_sync_visit_counted', SHOWN_FLAG = 'tts_sync_prompt_shown', ENGAGE_MS = 20000;
       var AUTO_TITLE = 'Save your reading progress across devices';
-      var AUTO_BODY = 'You\u2019re making real progress\u2014want to keep your place across your phone, tablet, and computer? Sign in with a free 1-click email link (no password needed) so your completed readings, reader position, canon, and audio preferences stay synced automatically.';
+      var AUTO_BODY = 'You\u2019re making real progress\u2014want to keep your place across your phone, tablet, and computer? Sign in with your email so your completed readings, reader position, canon, and audio preferences stay synced automatically. Your progress is tied to your email, so use the same email, or the same Google account, on every device.';
       var AUTO_PRIVACY = 'Your email is used only to send your sign-in link and sync your progress\u2014never sold or shared. Any personal Groq key stays strictly in this browser.';
-      var MANUAL_BODY = 'Sign in with a 1-click email link\u2014no password needed\u2014to keep your reading progress, reader position, canon, and audio preferences synced across all your devices.';
+      var MANUAL_BODY = 'Sign in with your email to keep your reading progress, reader position, canon, and audio preferences synced across all your devices. Your progress is tied to your email, so use the same email, or the same Google account, on every device.';
       var MANUAL_PRIVACY = 'Your email is used only to sign you in and sync your progress. We never sell or share it, and any personal Groq key stays only in this browser.';
       var autoMode = false, pendingShow = false, engageTimer = 0, engageArmed = false, readerWasOpen = false, promptReady = false, playing = [];
       function pstate() { var s = readJSON(PROMPT_KEY); if (!s || typeof s !== 'object') s = {}; return { visits: +s.visits || 0, dismissals: +s.dismissals || 0, lastPromptVisit: +s.lastPromptVisit || 0, used: !!s.used }; }
@@ -22741,7 +22743,7 @@ img.cn-photo, .photo, .qf-photo { filter: brightness(0.88); }
         var h = location.hash || '';
         if (/error_description=/.test(h)) {
           var p = new URLSearchParams(h.slice(1));
-          hashError = 'That sign-in link didn’t work (' + (p.get('error_description') || 'it may have expired').replace(/\+/g, ' ') + '). Enter your email to get a new one.';
+          hashError = 'That sign-in link didn’t work (' + (p.get('error_description') || 'it may have expired').replace(/\+/g, ' ') + '). Enter your email to get a new sign-in link and code.';
           try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ }
           open();
         }
@@ -24491,5 +24493,5 @@ img.cn-photo, .photo, .qf-photo { filter: brightness(0.88); }
       window.ttsNaming = { render: ncRender, count: () => panel.querySelectorAll('[data-nc-word]').length };
     })();
   </script>
-</body>
+<!-- syncCopyApplied --></body>
 </html>
