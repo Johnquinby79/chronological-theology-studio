@@ -5,6 +5,13 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 11:48 AM CST: LIVE RELEASE: Sync status panel for signed-in readers, dark-mode outline on the Sync dialog, and the dark-mode reader chip contrast fix (SYNC_STATUS_PANEL_LIVE = True, DARK_CHIP_CONTRAST_LIVE = True)
+- **LIVE RELEASE.** John said "go ahead and publish and I will check it live" (11:42 AM CST) and noted it can be rolled back if there are issues. Both flags are now True in `tools/build_preview.py`, so the live `index.html` includes the two changes reviewed on staging (18ae7d9 / 81caca0).
+- **Sync status panel:** signed-in readers get "Your progress is synced" with the masked email, last-synced time, Sync now, Change email, Sign out on this device and Credits & Privacy. Signed-out visitors keep the sign-up form. In dark mode the Sync dialog has a thin warm amber outline and a soft shadow.
+- **Reader chip contrast:** in dark mode the current passage chip in the reader's chapter row (for example "2 Samuel 19–24") gets its orange fill back with dark text (about 7.6:1).
+- No sign-in debugging changes are included.
+- **Tests:** live build: canon ALL PASS, funnel 353/353, seo_geo 79/79, site_search 38/38, ui no errors, audit_polish 49/50 (known welcome-brian duration). Staging: funnel 353/353, seo_geo 77/77.
+
 ### 10:52 AM CST: STAGING CHANGELOG: staging build with the Sync status panel and the reader chip contrast fix published
 - **STAGING** (`/preview/`): commit 81caca0 rebuilt `preview/index.html` with both staging-only changes from 18ae7d9 and updated `tools/seo_geo_test.py` for the two new flags. Live is unchanged.
 - **Tests (local staging):** canon ALL PASS, funnel 353/353, seo_geo 77/77, site_search 38/38, ui no errors, audit_polish 49/50 (known welcome-brian duration).

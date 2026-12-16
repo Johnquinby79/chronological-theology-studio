@@ -892,17 +892,17 @@ DARK_THEME_LIVE = True
 DARK_THEME = (DARK_THEME_LIVE or not LIVE) and not os.environ.get('TTS_NO_DARK_THEME')
 if DARK_THEME:
     import dark_theme; s = dark_theme.apply(s)
-# SYNC_STATUS_PANEL_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build (needs SYNC_LIVE).
+# SYNC_STATUS_PANEL_LIVE = True: released live 2026-12-16 (John, [pt432u] context: "go ahead and publish and I will check it live").
 # Signed-in readers: Sync opens a status panel (masked email, last synced, Sync now, Change email, Sign out on this device) instead of the sign-up form;
 # dark mode: warm amber outline on the Sync dialog (tools/sync_status_panel.py). TTS_NO_SYNC_STATUS_PANEL=1: staging without it.
-SYNC_STATUS_PANEL_LIVE = False
+SYNC_STATUS_PANEL_LIVE = True
 SYNC_STATUS_PANEL = (SYNC_STATUS_PANEL_LIVE or not LIVE) and not os.environ.get('TTS_NO_SYNC_STATUS_PANEL')
 if SYNC_STATUS_PANEL:
     import sync_status_panel; s = sync_status_panel.apply(s)
-# DARK_CHIP_CONTRAST_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
+# DARK_CHIP_CONTRAST_LIVE = True: released live 2026-12-16.
 # Dark mode: the current passage chip in the reader's chapter row gets its orange fill back, so its dark text is readable (tools/dark_chip_contrast.py).
 # TTS_NO_DARK_CHIP_CONTRAST=1: staging without it.
-DARK_CHIP_CONTRAST_LIVE = False
+DARK_CHIP_CONTRAST_LIVE = True
 DARK_CHIP_CONTRAST = (DARK_CHIP_CONTRAST_LIVE or not LIVE) and not os.environ.get('TTS_NO_DARK_CHIP_CONTRAST')
 if DARK_CHIP_CONTRAST:
     import dark_chip_contrast; s = dark_chip_contrast.apply(s)
