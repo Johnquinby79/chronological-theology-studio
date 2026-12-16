@@ -5,6 +5,14 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 12:50 PM CST: LIVE RELEASE: "Continue with Google", the emailed 6-digit code, and the reviewed Sync pop-up wording (SYNC_GOOGLE_LIVE = True, SYNC_CODE_LIVE = True, SYNC_COPY_LIVE = True)
+- **LIVE RELEASE.** John said "cool, push it" at 12:40 PM CST ([pt441u]). All three flags are now True in `tools/build_preview.py`, so the live `index.html` includes the sign-in additions and wording reviewed on staging (a6f681d, 40a7fa3).
+- **Continue with Google:** a "Continue with Google" button above the email form, with the line "Google signs you in with your Google account’s email." It appears only when the project's public auth settings report the Google provider as enabled.
+- **Emailed code:** after a sign-in link is sent, the dialog shows "Or enter the 6-digit code from the email" with a code field and a Sign in button, so a reader who opens the email on another device can sign in on this one.
+- **Wording:** the check-your-email message names the email subjects, says the email has a sign-in link and a 6-digit code, says to open the link on this device or type the code here, and suggests checking spam. The intro, signed-in panel and change-email text explain that progress is tied to the email.
+- Staging was rebuilt; `preview/index.html` was already identical in content for these features.
+- **Tests (local live build):** canon ALL PASS, funnel 353/353, seo_geo 79/79, site_search 38/38, ui no errors, audit_polish 49/50 (known welcome-brian duration). Staging: canon ALL PASS, funnel 353/353, seo_geo 77/77, site_search 38/38, ui no errors, audit_polish 49/50.
+
 ### 12:36 PM CST: STAGING CHANGELOG: staging build with the reviewed Sync pop-up wording
 - **STAGING** (`/preview/`): commit 40a7fa3 rebuilt `preview/index.html` with the staging-only wording from 40a7fa3. Live is unchanged.
 

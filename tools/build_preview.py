@@ -909,8 +909,8 @@ if DARK_CHIP_CONTRAST:
 # SYNC_GOOGLE_LIVE / SYNC_CODE_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
 # Signed-out Sync dialog: "Continue with Google" (Supabase Google OAuth; shown only when the Google provider is enabled) and
 # "Or enter the 6-digit code from the email" after a sign-in link is sent (tools/sync_signin2.py). TTS_NO_SYNC_GOOGLE=1 / TTS_NO_SYNC_CODE=1: staging without it.
-SYNC_GOOGLE_LIVE = False
-SYNC_CODE_LIVE = False
+SYNC_GOOGLE_LIVE = True  # live release 2026-12-16, John approved [pt441u] "cool, push it"
+SYNC_CODE_LIVE = True  # live release 2026-12-16, John approved [pt441u]
 SYNC_GOOGLE = (SYNC_GOOGLE_LIVE or not LIVE) and not os.environ.get('TTS_NO_SYNC_GOOGLE')
 SYNC_CODE = (SYNC_CODE_LIVE or not LIVE) and not os.environ.get('TTS_NO_SYNC_CODE')
 if SYNC_GOOGLE or SYNC_CODE:
@@ -918,7 +918,7 @@ if SYNC_GOOGLE or SYNC_CODE:
 # SYNC_COPY_LIVE = False: staging only; a --live build is unchanged (index.html has zero diff). Set True to include it in the live build.
 # Sync pop-up wording reviewed against the real sign-in process (tools/sync_copy.py). Code wording only where the emailed code is built in.
 # TTS_NO_SYNC_COPY=1: staging without it.
-SYNC_COPY_LIVE = False
+SYNC_COPY_LIVE = True  # live release 2026-12-16, John approved [pt441u]
 SYNC_COPY = (SYNC_COPY_LIVE or not LIVE) and not os.environ.get('TTS_NO_SYNC_COPY')
 if SYNC_COPY:
     import sync_copy; s = sync_copy.apply(s, code=SYNC_CODE, google=SYNC_GOOGLE)
