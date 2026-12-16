@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 2:07 PM CST: STAGING (1/10) Spanish Phase 1: page generator and BLL bundle builder
+- **Spanish Phase 1 (staging only, SPANISH_LIVE = False).** John approved the four scoping recommendations at 1:17 PM CST ([pt446u]). The live index.html is unchanged (a --live build is byte-identical), scripture/*.json is untouched.
+- tools/spanish.py builds /preview/es/index.html from the finished English staging page using catalogs in tools/i18n/es/. Every English string in a catalog must still be found in the page, so an English edit without a Spanish update stops the build instead of leaving a stale translation.
+- tools/i18n/es/scripture_es.py builds the Santa Biblia libre Latinoamericano (BLL, public domain, eBible.org spabll) into preview/es/scripture/ in the same bundle format as scripture/: 66 books, 1,189 chapters, 31,103 verses, cross-checked against the HelloAO copy (0 mismatches). It never writes scripture/ or preview/scripture/.
+- books.json: Spanish book names and abbreviations for the reader and Scripture Search, and the Spanish Bible Gateway names (NTV for the 66 books, DHH for deuterocanonical books).
+
 ### 12:50 PM CST: LIVE RELEASE: "Continue with Google", the emailed 6-digit code, and the reviewed Sync pop-up wording (SYNC_GOOGLE_LIVE = True, SYNC_CODE_LIVE = True, SYNC_COPY_LIVE = True)
 - **LIVE RELEASE.** John said "cool, push it" at 12:40 PM CST ([pt441u]). All three flags are now True in `tools/build_preview.py`, so the live `index.html` includes the sign-in additions and wording reviewed on staging (a6f681d, 40a7fa3).
 - **Continue with Google:** a "Continue with Google" button above the email form, with the line "Google signs you in with your Google account’s email." It appears only when the project's public auth settings report the Google provider as enabled.

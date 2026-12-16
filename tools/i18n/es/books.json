@@ -1,0 +1,484 @@
+{
+ "note": "Spanish book names for the reader and Scripture Search on the Spanish page (names), extra search abbreviations (aliases), and the Spanish names used in Bible Gateway links (bg: English name in the page data -> name sent to Bible Gateway NTV/DHH).",
+ "names": {
+  "genesis": "Génesis",
+  "exodus": "Éxodo",
+  "leviticus": "Levítico",
+  "numbers": "Números",
+  "deuteronomy": "Deuteronomio",
+  "joshua": "Josué",
+  "judges": "Jueces",
+  "ruth": "Rut",
+  "1-samuel": "1 Samuel",
+  "2-samuel": "2 Samuel",
+  "1-kings": "1 Reyes",
+  "2-kings": "2 Reyes",
+  "1-chronicles": "1 Crónicas",
+  "2-chronicles": "2 Crónicas",
+  "ezra": "Esdras",
+  "nehemiah": "Nehemías",
+  "esther": "Ester",
+  "job": "Job",
+  "psalms": "Salmos",
+  "proverbs": "Proverbios",
+  "ecclesiastes": "Eclesiastés",
+  "song-of-songs": "Cantares",
+  "isaiah": "Isaías",
+  "jeremiah": "Jeremías",
+  "lamentations": "Lamentaciones",
+  "ezekiel": "Ezequiel",
+  "daniel": "Daniel",
+  "hosea": "Oseas",
+  "joel": "Joel",
+  "amos": "Amós",
+  "obadiah": "Abdías",
+  "jonah": "Jonás",
+  "micah": "Miqueas",
+  "nahum": "Nahúm",
+  "habakkuk": "Habacuc",
+  "zephaniah": "Sofonías",
+  "haggai": "Hageo",
+  "zechariah": "Zacarías",
+  "malachi": "Malaquías",
+  "matthew": "Mateo",
+  "mark": "Marcos",
+  "luke": "Lucas",
+  "john": "Juan",
+  "acts": "Hechos",
+  "romans": "Romanos",
+  "1-corinthians": "1 Corintios",
+  "2-corinthians": "2 Corintios",
+  "galatians": "Gálatas",
+  "ephesians": "Efesios",
+  "philippians": "Filipenses",
+  "colossians": "Colosenses",
+  "1-thessalonians": "1 Tesalonicenses",
+  "2-thessalonians": "2 Tesalonicenses",
+  "1-timothy": "1 Timoteo",
+  "2-timothy": "2 Timoteo",
+  "titus": "Tito",
+  "philemon": "Filemón",
+  "hebrews": "Hebreos",
+  "james": "Santiago",
+  "1-peter": "1 Pedro",
+  "2-peter": "2 Pedro",
+  "1-john": "1 Juan",
+  "2-john": "2 Juan",
+  "3-john": "3 Juan",
+  "jude": "Judas",
+  "revelation": "Apocalipsis",
+  "1-maccabees": "1 Macabeos",
+  "2-maccabees": "2 Macabeos",
+  "wisdom-of-solomon": "Sabiduría",
+  "1-enoch": "1 Enoc",
+  "2-enoch": "2 Enoc"
+ },
+ "aliases": {
+  "genesis": [
+   "gn",
+   "gen",
+   "genesis"
+  ],
+  "exodus": [
+   "ex",
+   "exodo",
+   "éx"
+  ],
+  "leviticus": [
+   "lv",
+   "lev",
+   "levitico"
+  ],
+  "numbers": [
+   "nm",
+   "nu",
+   "numeros"
+  ],
+  "deuteronomy": [
+   "dt",
+   "deut"
+  ],
+  "joshua": [
+   "jos",
+   "josue"
+  ],
+  "judges": [
+   "jue",
+   "jc",
+   "jueces"
+  ],
+  "ruth": [
+   "rt",
+   "rut"
+  ],
+  "1-samuel": [
+   "1 s",
+   "1 sam"
+  ],
+  "2-samuel": [
+   "2 s",
+   "2 sam"
+  ],
+  "1-kings": [
+   "1 r",
+   "1 re",
+   "1 rey",
+   "1 reyes"
+  ],
+  "2-kings": [
+   "2 r",
+   "2 re",
+   "2 rey",
+   "2 reyes"
+  ],
+  "1-chronicles": [
+   "1 cr",
+   "1 cro",
+   "1 cronicas"
+  ],
+  "2-chronicles": [
+   "2 cr",
+   "2 cro",
+   "2 cronicas"
+  ],
+  "ezra": [
+   "esd",
+   "esdras"
+  ],
+  "nehemiah": [
+   "neh",
+   "nehemias"
+  ],
+  "esther": [
+   "est",
+   "ester"
+  ],
+  "job": [
+   "jb"
+  ],
+  "psalms": [
+   "sal",
+   "salmo",
+   "sl"
+  ],
+  "proverbs": [
+   "pr",
+   "prov",
+   "proverbios"
+  ],
+  "ecclesiastes": [
+   "ec",
+   "ecl",
+   "eclesiastes",
+   "qohelet"
+  ],
+  "song-of-songs": [
+   "cnt",
+   "cant",
+   "cantar",
+   "cantar de los cantares",
+   "cantico de los canticos"
+  ],
+  "isaiah": [
+   "is",
+   "isa",
+   "isaias"
+  ],
+  "jeremiah": [
+   "jr",
+   "jer",
+   "jeremias"
+  ],
+  "lamentations": [
+   "lm",
+   "lam",
+   "lamentaciones"
+  ],
+  "ezekiel": [
+   "ez",
+   "eze",
+   "ezequiel"
+  ],
+  "daniel": [
+   "dn",
+   "dan"
+  ],
+  "hosea": [
+   "os",
+   "oseas"
+  ],
+  "joel": [
+   "jl"
+  ],
+  "amos": [
+   "am"
+  ],
+  "obadiah": [
+   "abd",
+   "abdias"
+  ],
+  "jonah": [
+   "jon",
+   "jonas"
+  ],
+  "micah": [
+   "mi",
+   "miq",
+   "miqueas"
+  ],
+  "nahum": [
+   "nah",
+   "nahum"
+  ],
+  "habakkuk": [
+   "hab",
+   "habacuc"
+  ],
+  "zephaniah": [
+   "sof",
+   "sofonias"
+  ],
+  "haggai": [
+   "ag",
+   "hag",
+   "hageo"
+  ],
+  "zechariah": [
+   "zac",
+   "zacarias"
+  ],
+  "malachi": [
+   "mal",
+   "malaquias"
+  ],
+  "matthew": [
+   "mt",
+   "mat",
+   "mateo"
+  ],
+  "mark": [
+   "mc",
+   "mr",
+   "mar",
+   "marcos"
+  ],
+  "luke": [
+   "lc",
+   "luc",
+   "lucas"
+  ],
+  "john": [
+   "jn",
+   "juan"
+  ],
+  "acts": [
+   "hch",
+   "hech",
+   "hechos",
+   "hechos de los apostoles"
+  ],
+  "romans": [
+   "ro",
+   "rom",
+   "romanos"
+  ],
+  "1-corinthians": [
+   "1 co",
+   "1 cor",
+   "1 corintios"
+  ],
+  "2-corinthians": [
+   "2 co",
+   "2 cor",
+   "2 corintios"
+  ],
+  "galatians": [
+   "ga",
+   "gal",
+   "galatas"
+  ],
+  "ephesians": [
+   "ef",
+   "efe",
+   "efesios"
+  ],
+  "philippians": [
+   "fil",
+   "flp",
+   "filipenses"
+  ],
+  "colossians": [
+   "col",
+   "colosenses"
+  ],
+  "1-thessalonians": [
+   "1 ts",
+   "1 tes",
+   "1 tesalonicenses"
+  ],
+  "2-thessalonians": [
+   "2 ts",
+   "2 tes",
+   "2 tesalonicenses"
+  ],
+  "1-timothy": [
+   "1 ti",
+   "1 tim",
+   "1 timoteo"
+  ],
+  "2-timothy": [
+   "2 ti",
+   "2 tim",
+   "2 timoteo"
+  ],
+  "titus": [
+   "tit",
+   "tito"
+  ],
+  "philemon": [
+   "flm",
+   "filem",
+   "filemon"
+  ],
+  "hebrews": [
+   "heb",
+   "hebreos"
+  ],
+  "james": [
+   "stg",
+   "sant",
+   "santiago"
+  ],
+  "1-peter": [
+   "1 p",
+   "1 pe",
+   "1 ped",
+   "1 pedro"
+  ],
+  "2-peter": [
+   "2 p",
+   "2 pe",
+   "2 ped",
+   "2 pedro"
+  ],
+  "1-john": [
+   "1 jn",
+   "1 juan"
+  ],
+  "2-john": [
+   "2 jn",
+   "2 juan"
+  ],
+  "3-john": [
+   "3 jn",
+   "3 juan"
+  ],
+  "jude": [
+   "jds",
+   "judas"
+  ],
+  "revelation": [
+   "ap",
+   "apoc",
+   "apocalipsis"
+  ],
+  "1-maccabees": [
+   "1 mac",
+   "1 macabeos"
+  ],
+  "2-maccabees": [
+   "2 mac",
+   "2 macabeos"
+  ],
+  "wisdom-of-solomon": [
+   "sab",
+   "sabiduria"
+  ],
+  "1-enoch": [
+   "enoc",
+   "1 enoc",
+   "libro de enoc"
+  ],
+  "2-enoch": [
+   "2 enoc"
+  ]
+ },
+ "bg": {
+  "Genesis": "Génesis",
+  "Exodus": "Éxodo",
+  "Leviticus": "Levítico",
+  "Numbers": "Números",
+  "Deuteronomy": "Deuteronomio",
+  "Joshua": "Josué",
+  "Judges": "Jueces",
+  "Ruth": "Rut",
+  "1 Samuel": "1 Samuel",
+  "2 Samuel": "2 Samuel",
+  "1 Kings": "1 Reyes",
+  "2 Kings": "2 Reyes",
+  "1 Chronicles": "1 Crónicas",
+  "2 Chronicles": "2 Crónicas",
+  "Ezra": "Esdras",
+  "Nehemiah": "Nehemías",
+  "Esther": "Ester",
+  "Job": "Job",
+  "Psalms": "Salmos",
+  "Psalm": "Salmos",
+  "Proverbs": "Proverbios",
+  "Ecclesiastes": "Eclesiastés",
+  "Song of Songs": "Cantares",
+  "Song of Solomon": "Cantares",
+  "Isaiah": "Isaías",
+  "Jeremiah": "Jeremías",
+  "Lamentations": "Lamentaciones",
+  "Ezekiel": "Ezequiel",
+  "Daniel": "Daniel",
+  "Hosea": "Oseas",
+  "Joel": "Joel",
+  "Amos": "Amós",
+  "Obadiah": "Abdías",
+  "Jonah": "Jonás",
+  "Micah": "Miqueas",
+  "Nahum": "Nahúm",
+  "Habakkuk": "Habacuc",
+  "Zephaniah": "Sofonías",
+  "Haggai": "Hageo",
+  "Zechariah": "Zacarías",
+  "Malachi": "Malaquías",
+  "Matthew": "Mateo",
+  "Mark": "Marcos",
+  "Luke": "Lucas",
+  "John": "Juan",
+  "Acts": "Hechos",
+  "Romans": "Romanos",
+  "1 Corinthians": "1 Corintios",
+  "2 Corinthians": "2 Corintios",
+  "Galatians": "Gálatas",
+  "Ephesians": "Efesios",
+  "Philippians": "Filipenses",
+  "Colossians": "Colosenses",
+  "1 Thessalonians": "1 Tesalonicenses",
+  "2 Thessalonians": "2 Tesalonicenses",
+  "1 Timothy": "1 Timoteo",
+  "2 Timothy": "2 Timoteo",
+  "Titus": "Tito",
+  "Philemon": "Filemón",
+  "Hebrews": "Hebreos",
+  "James": "Santiago",
+  "1 Peter": "1 Pedro",
+  "2 Peter": "2 Pedro",
+  "1 John": "1 Juan",
+  "2 John": "2 Juan",
+  "3 John": "3 Juan",
+  "Jude": "Judas",
+  "Revelation": "Apocalipsis",
+  "1 Maccabees": "1 Macabeos",
+  "2 Maccabees": "2 Macabeos",
+  "Wisdom of Solomon": "Sabiduría",
+  "Wisdom": "Sabiduría",
+  "Sirach": "Eclesiástico",
+  "Tobit": "Tobit",
+  "Judith": "Judit",
+  "Baruch": "Baruc"
+ }
+}
