@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 5:08 PM CST: STAGING (3/12) Spanish Phase 2: Spanish Phase 2 catalogs (data)
+- strings.json: 4,061 Spanish strings (warm Latin American Spanish, tú; Scripture quotes use ustedes, never vosotros). About 1,100 were translated by hand after the Groq daily limit; the rest were drafted and then checked (Hebrew/Greek kept, numbers, banned wording, English left over).
+- fixes.json: hand-written UI labels. code_p2.json: exact replacements in render code (quiz feedback, word-study captions, legend, canon badges).
+- Files: `tools/i18n/es/p2/strings.json`, `tools/i18n/es/p2/fixes.json`, `tools/i18n/es/p2/code_p2.json`.
+
 ### 5:08 PM CST: STAGING (2/12) Spanish Phase 2: Spanish Phase 2 translation tools
 - tools/i18n/es/p2/: JS string-literal walker, the list of translatable data fields, and the draft translator (Groq; GROQ_API_KEY read from the environment only).
 - Files: `tools/i18n/es/p2/jswalk.py`, `tools/i18n/es/p2/spec.py`, `tools/i18n/es/p2/translate_p2.py`.
