@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 5:36 PM CST: LIVE RELEASE (3/5) Spanish Phase 2: Spanish creator card /es/creator/ and sitemap
+- es/creator/: the Spanish digital contact card (same layout as /creator/, English · Español switcher, QR code that opens theologytimeline.com/es/creator/, no book line), indexable, with hreflang alternates to /creator/.
+- sitemap.xml: adds https://theologytimeline.com/es/creator/.
+
 ### 5:36 PM CST: LIVE RELEASE (2/5) Spanish Phase 2 at theologytimeline.com/es/
 - es/index.html: Go Deeper study guides, Key Word Studies, quizzes, Think It Through, Tradition Perspectives and References & Tools in Spanish (4,684 translated entries); the Catholic and Orthodox deuterocanonical books open in Spanish (BLL); the Spanish "Reportar un posible error" Google Form is linked.
 - es/scripture/deuterocanon.json: BLL Tobit, Judit, Ester (griego), 1–4 Macabeos, Sabiduría, Eclesiástico, Baruc (with the Carta de Jeremías), Daniel (griego), 1 Esdras, Oración de Manasés, Salmo 151 (14 books, 197 chapters), copied from preview/es/scripture/.
