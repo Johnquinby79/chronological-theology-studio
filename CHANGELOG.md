@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 10:52 AM CST: STAGING CHANGELOG: staging build with the Sync status panel and the reader chip contrast fix published
+- **STAGING** (`/preview/`): commit 81caca0 rebuilt `preview/index.html` with both staging-only changes from 18ae7d9 and updated `tools/seo_geo_test.py` for the two new flags. Live is unchanged.
+- **Tests (local staging):** canon ALL PASS, funnel 353/353, seo_geo 77/77, site_search 38/38, ui no errors, audit_polish 49/50 (known welcome-brian duration).
+
 ### 10:51 AM CST: STAGING: Sync status panel for signed-in readers, dark-mode outline on the Sync dialog, and the dark-mode reader chip contrast fix (SYNC_STATUS_PANEL_LIVE = False, DARK_CHIP_CONTRAST_LIVE = False)
 - **STAGING** (`/preview/` only). Both flags are False, so a `--live` build leaves `index.html` byte-identical to the live file.
 - **Sync status panel** (John: clicking Sync while already synced showed the sign-up form), `tools/sync_status_panel.py`, applied at build time. Signed in, the Sync dialog is now a status panel: heading "Your progress is synced", the email partly masked (j•••@gmail.com), the last-synced time (saved in `cts-sync-meta-v1` after each successful sync, so it survives a reload), **Sync now**, **Change email**, the existing updates checkbox, a quiet **Sign out on this device** link, and the **Credits & Privacy** link. Signed-out visitors keep the existing sign-up form and wording.
