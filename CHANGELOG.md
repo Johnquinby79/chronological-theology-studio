@@ -5,6 +5,9 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 12:13 PM CST: STAGING CHANGELOG: staging build with "Continue with Google" and the emailed code
+- **STAGING** (`/preview/`): commit 529d5ed rebuilt `preview/index.html` with the staging-only sign-in additions from a6f681d. Live is unchanged.
+
 ### 12:13 PM CST: STAGING: "Continue with Google" and an emailed 6-digit code in the Sync sign-in dialog (SYNC_GOOGLE_LIVE = False, SYNC_CODE_LIVE = False)
 - **STAGING** (`/preview/` only), approved by John at 12:03 PM CST ([pt438u]). New `tools/sync_signin2.py`, applied at build time behind two new flags, both False, so a `--live` build leaves `index.html` byte-identical to the live file.
 - **Continue with Google:** a "Continue with Google" button above the email form in the signed-out Sync dialog. It calls `signInWithOAuth({ provider: 'google' })` with `redirectTo` set to the page it started from (`/` or `/preview/`). The button only appears when the project's public auth settings report the Google provider as enabled. Google is not enabled yet, so the button stays hidden on staging for now.
