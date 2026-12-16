@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 2:07 PM CST: STAGING (3/10) Spanish Phase 1: audio hidden, noscript summary, Phase 2 notes
+- es.css hides Listen buttons and chapter audio on the Spanish page (English-only audio).
+- summary.html: Spanish no-JavaScript summary. phase2.json: short Spanish notes where sections stay in English for now (Seminar Tutor era content, Go Deeper, References & Tools).
+
 ### 2:07 PM CST: STAGING (2/10) Spanish Phase 1: language switcher, first-visit banner, Spanish runtime
 - lang.js: English · Español switcher in the footer (next to Credits & Privacy) and inside the Sync pop-up; the header is unchanged. The choice is saved on this device only (localStorage), with no Supabase change.
 - First-visit banner on English staging when the browser language is Spanish: "¿Prefieres leer en español?" with Ver en español and No, gracias. It never redirects, and a dismissal is remembered.

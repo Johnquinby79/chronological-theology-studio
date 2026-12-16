@@ -1,0 +1,7 @@
+/* Spanish page (Phase 1): narration and Bible audio are English, so audio controls are hidden until Phase 3. */
+[class^="tts-au"], [class*=" tts-au"], .rs-listen-btn, .rs-au, .rdr-audio, audio { display: none !important; }
+.es-p2 { margin: 0 0 0.9rem; padding: 0.65rem 0.85rem; border: 1px dashed #d6d3d1; border-radius: 0.8rem; background: #fafaf9; color: #44403c; font-size: 0.85rem; line-height: 1.45; }
+.es-p2 strong { color: #92400e; }
+html.dark .es-p2, [data-theme="dark"] .es-p2 { background: #1c1917; border-color: #57534e; color: #e7e5e4; }
+html.dark .es-p2 strong, [data-theme="dark"] .es-p2 strong { color: #fbbf24; }
+@media (prefers-color-scheme: dark) { html:not(.light) .es-p2 { background: #1c1917; border-color: #57534e; color: #e7e5e4; } html:not(.light) .es-p2 strong { color: #fbbf24; } }

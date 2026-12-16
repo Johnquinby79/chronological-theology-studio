@@ -1,0 +1,20 @@
+[
+ {
+  "at": "<div id=\"seminarContentContainer\" class=\"space-y-6 fade-in\">",
+  "before": true,
+  "title": "Próximamente en español.",
+  "note": "Las perspectivas de las tradiciones, los estudios de palabras clave, las preguntas socráticas y las pruebas de comprensión de cada era siguen en inglés por ahora. Su versión en español llegará en la próxima fase."
+ },
+ {
+  "at": "<div id=\"goDeeperSection\" class=\"rounded-2xl border border-stone-200 bg-white p-5 shadow-sm\">",
+  "before": false,
+  "title": "Próximamente en español.",
+  "note": "Las guías de estudio por capas de cada lectura (Go Deeper) siguen en inglés por ahora. Su versión en español llegará en la próxima fase."
+ },
+ {
+  "at": "<div class=\"ref-pills fn-subtabs mt-3\" id=\"fnT5Tabs\" role=\"tablist\" aria-label=\"References &amp; Tools\" aria-orientation=\"horizontal\">",
+  "before": true,
+  "title": "Próximamente en español.",
+  "note": "La Búsqueda de la Escritura ya funciona en español. El glosario, los estudios de palabras, los mapas, la tabla de reyes y profetas y la de pesos, medidas y monedas siguen en inglés por ahora; su versión en español llegará en la próxima fase."
+ }
+]
