@@ -5,6 +5,13 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-15
 
+### 12:21 AM CST: STAGING: automatic dark theme when the device prefers dark (DARK_THEME_LIVE = False)
+- **STAGING** (`/preview/` only), John approved [pt424u] ("Ok, go ahead but im going to bed so I'll review it tomorrow morning"). New flag `DARK_THEME_LIVE = False` in `tools/build_preview.py`; the logic is in the new `tools/dark_theme.py` (applied at build time, like `canon_explainer.py`). `TTS_NO_DARK_THEME=1` builds staging without it. A `--live` build leaves `index.html` and `creator/index.html` byte-identical.
+- **Automatic, no toggle:** every rule is inside `@media (prefers-color-scheme: dark)`, so the theme follows the phone / OS / Chrome setting. `<meta name="color-scheme" content="light dark">` and CSS `color-scheme: light dark` tell Chrome (including Chrome on Android) that the site has its own dark theme, so Auto Dark Mode no longer recolours it. No header control; the header stays clean.
+- **Theme colour:** `theme-color` metas for light (`#4A4A4A`) and dark (`#161311`) on the main page and on `/preview/creator/`.
+- **Coverage:** all six tabs, the era lessons and audio player, the in-site reader, quizzes, Seminar Tutor and Study Guide AI, the canon picker and its drawer, the Listen pill, badges and canon tags, progress UI, search, glossary, references tables, maps links, dialogs, and the creator page. Light-background photos are softened with `brightness(0.88)` (not inverted); QR codes keep a white background so they stay scannable. Orange accent buttons keep dark labels.
+- **Tests:** `tools/seo_geo_test.py` treats the staging-only dark theme like the other staging-only flags when it compares staging with live. `scripture/*.json` untouched.
+
 ### 3:00 PM CST: LIVE RELEASE: Start Here canon explainer, the 3 Enoch sentence, and the "display choice" sentence removed (CANON_EXPLAINER_LIVE = True)
 - **Live**, John approved [pt415u] ("push it", 2:54 PM CST). `CANON_EXPLAINER_LIVE` is set to True in `tools/build_preview.py`; the live build now has the three changes that were on staging.
 - **Canon explainer** (John [pt411u]): in the Start Here hero, before the canon picker: "**What's a canon?** It's the list of books a church tradition accepts as Scripture. Protestant Bibles have 66 books, while Catholic, Eastern Orthodox and Ethiopian Orthodox Bibles include additional books. Your choice sets which of these readings appear in your plan, and you can change it anytime without losing your progress."
