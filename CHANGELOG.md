@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 5:08 PM CST: STAGING (8/12) Spanish Phase 2: Spanish creator card assets (2 of 2) and checks
+- check_p2.py: catalog checks. audit_es.py: Playwright walk of every tab, seminar module, Go Deeper block and Tab 5 panel that lists English-looking text (16 left, all intentional: English book titles and copyright lines in Credits, one OCA source title, and a known 2-item count).
+- Files: `tools/i18n/es/creator_live/tarjeta-de-john-qr-1080x1920.png`, `tools/i18n/es/p2/check_p2.py`, `tools/i18n/es/p2/audit_es.py`.
+
 ### 5:08 PM CST: STAGING (7/12) Spanish Phase 2: Spanish creator card assets for a later live release (1 of 2)
 - Copies of the Spanish card image and QR codes (the QR opens theologytimeline.com/es/creator/) for the live release.
 - Files: `tools/i18n/es/creator_live/creator-card-es.png`, `tools/i18n/es/creator_live/qr.png`, `tools/i18n/es/creator_live/qr.svg`.
