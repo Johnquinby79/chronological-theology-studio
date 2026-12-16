@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 2:07 PM CST: STAGING (4/10) Spanish Phase 1: translation catalogs
+- static.json: 177 page blocks (title, tabs, Start Here, Welcome, canon explainer, primer, pacing, Timeline header, Themes intro, Study Guide AI panel, How to Use, Credits & Privacy, footer).
+- eras.json: 312 Timeline and Themes strings (era titles, overviews, backdrops, method notes, turning points, ruling powers, reading block titles and notes, Red Threads). Reader queries stay English so the reader still parses them.
+- ui.json: script changes for the Spanish page: Study Guide AI requests send lang: es, launcher and seminar prompts ask for Spanish answers citing NTV / DHH, and the reader translation line names the BLL.
+
 ### 2:07 PM CST: STAGING (3/10) Spanish Phase 1: audio hidden, noscript summary, Phase 2 notes
 - es.css hides Listen buttons and chapter audio on the Spanish page (English-only audio).
 - summary.html: Spanish no-JavaScript summary. phase2.json: short Spanish notes where sections stay in English for now (Seminar Tutor era content, Go Deeper, References & Tools).

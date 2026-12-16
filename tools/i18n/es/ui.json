@@ -1,0 +1,57 @@
+[
+ {
+  "en": "body.promptV = 2;",
+  "es": "body.promptV = 2; body.lang = 'es';",
+  "n": 1
+ },
+ {
+  "en": "'I am studying the Bible with Theology Timeline Studio (theologytimeline.com), a free, non-denominational, chronological study site.',",
+  "es": "'Estoy estudiando la Biblia con Theology Timeline Studio (theologytimeline.com/es/), un sitio de estudio bíblico cronológico, gratuito y no denominacional.',",
+  "n": 1
+ },
+ {
+  "en": "'Context: canon setting ' + c.canon + (c.era ? '; era ' + c.era : '') + (c.block ? '; reading block ' + c.block : '') + '.",
+  "es": "'Contexto: canon ' + c.canon + (c.era ? '; era ' + c.era : '') + (c.block ? '; bloque de lectura ' + c.block : '') + '.",
+  "n": 1
+ },
+ {
+  "en": "'My question: ' + (q || '(type your question here)'),",
+  "es": "'Mi pregunta: ' + (q || '(escribe aquí tu pregunta)'),",
+  "n": 1
+ },
+ {
+  "en": "'Please answer as a careful Bible tutor: Scripture first; cite book, chapter and verse; when you quote, quote only the Berean Standard Bible (BSB) for the 66 books and the World English Bible (WEB) for deuterocanonical books, keep quotes short, name the translation, and treat NLT and NRSVUE as links only (never quote them); label deuterocanonical and extra-canonical texts clearly; separate what the text says, what it implies, and what a tradition teaches; describe Protestant, Catholic, Eastern Orthodox and Ethiopian Orthodox views fairly without ranking them; say plainly when the text is silent; never invent quotations; keep it concise and in plain language.'",
+  "es": "'Por favor, responde en español como un tutor bíblico cuidadoso: primero la Escritura; cita libro, capítulo y versículo con los nombres de los libros en español (como referencia, la NTV para los 66 libros y la DHH para los libros deuterocanónicos); si citas textualmente, usa solo la Santa Biblia libre Latinoamericano (BLL, dominio público), con citas breves y el nombre de la traducción, y nunca cites la NTV ni la DHH; señala con claridad los textos deuterocanónicos y extracanónicos; separa lo que dice el texto, lo que implica y lo que enseña una tradición; describe con justicia las posturas protestante, católica, ortodoxa oriental y ortodoxa etíope sin clasificarlas; di con claridad cuando el texto guarda silencio; nunca inventes citas; sé conciso y usa un lenguaje sencillo.'",
+  "n": 1
+ },
+ {
+  "en": "      return [\n        `Please lead a seminar-style Bible study with me on ${ref}",
+  "es": "      return [\n        'Responde en español latinoamericano natural (leo la versión en español del sitio) y usa los nombres de los libros en español. Cita libro, capítulo y versículo con referencias a la NTV (66 libros) o la DHH (deuterocanónicos); si citas textualmente, usa solo la Santa Biblia libre Latinoamericano (BLL, dominio público) y escribe (BLL) después de cada cita.',\n        `Please lead a seminar-style Bible study with me on ${ref}",
+  "n": 1
+ },
+ {
+  "en": "const ver = bg ? ((bg.url.match(/version=([A-Z]+)/) || [])[1] || 'NLT') : 'NLT';",
+  "es": "const ver = bg ? ((bg.url.match(/version=([A-Z]+)/) || [])[1] || 'NTV') : 'NTV';",
+  "n": 1
+ },
+ {
+  "en": "const bgA = bg ? ` Prefer ${ver}? <a href=\"${bg.url}\" target=\"_blank\" rel=\"noopener noreferrer\">Open on Bible Gateway ↗<span class=\"sr-only\"> (opens in a new tab)</span></a>` : '';",
+  "es": "const bgA = bg ? ` ¿Prefieres la ${ver}? <a href=\"${bg.url}\" target=\"_blank\" rel=\"noopener noreferrer\">Abrir en Bible Gateway ↗<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a>` : '';",
+  "n": 1
+ },
+ {
+  "en": "if (book.tr === 'BSB') return `Reading in the public-domain Berean Standard Bible (BSB) for fast, in-site study (WEB is used for deuterocanonical books).${bgA}`;",
+  "es": "if (book.tr === 'BLL') return `Lees ${readerEsc(book.book)} en la Santa Biblia libre Latinoamericano (BLL), de dominio público, para estudiar en esta página.${bgA}`;\n      if (book.tr === 'BSB') return `Reading in the public-domain Berean Standard Bible (BSB) for fast, in-site study (WEB is used for deuterocanonical books).${bgA}`;",
+  "n": 1
+ },
+ {
+  "en": "if (book.tr === 'WEB') return `Reading ${readerEsc(book.book)} in the public-domain World English Bible (WEB), ecumenical edition, for in-site study.${bgA}`;",
+  "es": "if (book.tr === 'WEB') return `Lees ${readerEsc(book.book)} en inglés, en la World English Bible (WEB, edición ecuménica, dominio público); la versión en español de los libros deuterocanónicos llegará en una próxima fase.${bgA}`;",
+  "n": 1
+ },
+ {
+  "en": "return `Reading ${readerEsc(book.book)} in the public-domain ${readerEsc(book.meta.translationName)}. Not on Bible Gateway (NLT)${ext ? `; <a href=\"${ext.url}\" target=\"_blank\" rel=\"noopener noreferrer\">open the source page ↗<span class=\"sr-only\"> (opens in a new tab)</span></a>` : ''}.`;",
+  "es": "return `Lees ${readerEsc(book.book)} en inglés, en la traducción de dominio público ${readerEsc(book.meta.translationName)} (no hay una traducción al español con licencia abierta). No está en Bible Gateway${ext ? `; <a href=\"${ext.url}\" target=\"_blank\" rel=\"noopener noreferrer\">abrir la página de la fuente ↗<span class=\"sr-only\"> (se abre en una pestaña nueva)</span></a>` : ''}.`;",
+  "n": 1
+ }
+]
