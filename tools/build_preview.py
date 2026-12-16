@@ -930,9 +930,17 @@ if SYNC_COPY:
 SPANISH_LIVE = True  # live release 2026-12-16, John approved [pt452u] ("if the translation is as accurate as possible ... you can push it")
 SPANISH = (SPANISH_LIVE or not LIVE) and not os.environ.get('TTS_NO_SPANISH')
 WRITE_ES = SPANISH and not any(a.startswith('--out=') for a in sys.argv[1:])
+# ---- Spanish Phase 2 (2026-12-16, John approved [pt454u] "yes, phase 2 with the form and card"): tools/spanish_p2.py + tools/i18n/es/.
+# Go Deeper, Key Word Studies, quizzes, Think It Through, Tradition Perspectives and References & Tools in Spanish; the Catholic and Orthodox
+# deuterocanonical books in Spanish (BLL) in the reader; the Spanish "Reportar un posible error" form; the Spanish contact card (/es/creator/).
+# SPANISH_P2_LIVE = False: staging only (preview/es/index.html, preview/es/creator/, and the English · Español switcher on preview/creator/);
+# a --live build is unchanged (index.html, es/index.html and creator/index.html have zero diff). Set True on a live release (then copy
+# preview/es/scripture/deuterocanon.json to es/scripture/). TTS_NO_SPANISH_P2=1: staging without it.
+SPANISH_P2_LIVE = False
+SPANISH_P2 = SPANISH and (SPANISH_P2_LIVE or not LIVE) and not os.environ.get('TTS_NO_SPANISH_P2')
 if SPANISH:
     import spanish
-    s_es = spanish.build_es(s, LIVE)
+    s_es = spanish.build_es(s, LIVE, p2=SPANISH_P2)
     s = spanish.english_additions(s, LIVE)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
@@ -944,3 +952,9 @@ if WRITE_ES:
     print('wrote', ES_OUT, len(s_es))
 if DARK_THEME and not any(a.startswith('--out=') for a in sys.argv[1:]):  # the creator page is written above by creator_share
     dark_theme.apply_creator(os.path.join(os.path.dirname(OUT), 'creator', 'index.html'))
+if SPANISH_P2 and WRITE_ES and CREATOR_SHARE:  # the Spanish contact card, made from the finished English card (tools/i18n/es/creator_es.py)
+    sys.path.insert(0, os.path.join(TOOLS, 'i18n', 'es')); import creator_es
+    _cdir = os.path.join(os.path.dirname(OUT), 'creator')
+    _cen = open(os.path.join(_cdir, 'index.html'), encoding='utf-8').read()
+    print('wrote', creator_es.write(_cen, open(os.path.join(_cdir, 'manifest.webmanifest'), encoding='utf-8').read(), LIVE))
+    open(os.path.join(_cdir, 'index.html'), 'w', encoding='utf-8').write(creator_es.english_switcher(_cen))

@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 5:08 PM CST: STAGING (1/12) Spanish Phase 2: Spanish Phase 2 build wiring (SPANISH_P2_LIVE = False)
+- **STAGING only.** John approved Phase 2 in chat ([pt454u]: "yes, phase 2 with the form and card"). `SPANISH_P2_LIVE = False`: live `index.html`, `es/index.html` and `creator/index.html` are unchanged (a `--live` build in a scratch copy is byte-identical). `scripture/*.json` is untouched.
+- tools/spanish_p2.py: translates Go Deeper, Key Word Studies (Hebrew/Greek script and transliterations kept), comprehension checks, Think It Through guides, Tradition Perspectives / seminar modules, glossary, maps, gospel harmony, letter order, and the Kings & Prophets and Weights, Measures & Money tables on /preview/es/; adds the 14 BLL deuterocanonical books to the Spanish reader (tagged Deuterocanónico, DHH links); the Spanish report form; the Spanish creator card. The build fails if any English string is not found.
+- tools/spanish.py and tools/build_preview.py: call Phase 2 on the staging Spanish page only; write /preview/es/creator/.
+- Files: `tools/spanish.py`, `tools/spanish_p2.py`, `tools/build_preview.py`.
+
 ### 2:47 PM CST: LIVE RELEASE (5/5) Spanish Phase 1: BLL bundles for /es/ (3 of 3)
 - es/scripture/: Santa Biblia libre Latinoamericano (BLL, public domain) bundles for the live Spanish reader, copied unchanged from preview/es/scripture/. scripture/*.json is untouched.
 

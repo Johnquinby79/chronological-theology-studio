@@ -76,15 +76,17 @@ def _apply_data(s, entries, names):
     assert not missing, ('eras.json strings not found', len(missing), missing[:5])
     return ''.join(parts)
 
-def es_runtime(names):
+def es_runtime(names, extra=None):
     """es.js with its dictionary (dict.json) and the English-to-Spanish book names (books.json "bg") filled in."""
     js = _read('es.js')
-    d = json.dumps(_cat('dict.json') or {}, ensure_ascii=False).replace('</', '<\\/')
+    d = json.dumps(dict(_cat('dict.json') or {}, **(extra or {})), ensure_ascii=False).replace('</', '<\\/')  # Phase 2: dict_p2.json over dict.json
     b = json.dumps(names['bg'], ensure_ascii=False)
     js = _rep(js, '/*ES_DICT*/{}', d); js = _rep(js, '/*ES_BOOKS*/{}', b)
     return js
 
-def build_es(s, live):
+def build_es(s, live, p2=False):
+    # p2: Spanish Phase 2 (tools/spanish_p2.py; SPANISH_P2_LIVE in build_preview.py)
+    if p2: import spanish_p2
     head, body = s.split('</head>', 1)
     # ---- head: language, title, description, canonical, social tags, hreflang
     head = _rep(head, '<html lang="en"', '<html lang="es"')
@@ -108,6 +110,7 @@ def build_es(s, live):
     s = _rep(s, "fetch('study-ai/qa-bank.json')", "fetch('../study-ai/qa-bank-es.json')")
     # Scripture: the 66 books in Spanish (BLL) from es/scripture/; deuterocanonical and extra-canonical books stay the English bundles.
     ES_SCR = "((b) => (b === 'deuterocanon' || b === 'extra-canonical' ? '../scripture/' : 'scripture/') + b + '.json')"
+    if p2: ES_SCR = "((b) => (b === 'extra-canonical' ? '../scripture/' : 'scripture/') + b + '.json')"  # Phase 2: deuterocanonical books in Spanish (BLL)
     s = _rep(s, 'fetch(\x60scripture/${bundle}.json\x60)', 'fetch(' + ES_SCR + '(bundle))')
     s = _rep(s, "fetch('scripture/' + bundle + '.json')", 'fetch(' + ES_SCR + '(bundle))')
     # Reader book names in Spanish (search accepts Spanish and English names)
@@ -117,6 +120,7 @@ def build_es(s, live):
         assert slug in names['names'], slug
         v[1] = names['names'][slug]
     s = s[:a] + json.dumps(idx, ensure_ascii=False) + s[b:]
+    if p2: s, P2_DEUT, P2_NEW = spanish_p2.deutero(s, lambda t: _range(t, 'READER_INDEX'))
     anchor = re.search(r"    // Books people may ask for that are not in the Studio.s text files", s).group(0)
     s = _rep(s, anchor, '    (function () { const ES = ' + json.dumps(names['aliases'], ensure_ascii=False)
              + '; Object.keys(ES).forEach((k) => { SCR_ALIASES[k] = (SCR_ALIASES[k] || []).concat(ES[k]); }); })();\n' + anchor)
@@ -150,6 +154,9 @@ def build_es(s, live):
         s = _rep(s, e['en'], e['es'], e.get('n', 0))
     eras = _cat('eras.json')
     if eras: s = _apply_data(s, eras, ['ERAS', 'THREADS', 'CANON_THREAD_BOOK'])
+    if p2:
+        s, n = spanish_p2.translate_data(s); s, ns = spanish_p2.static(s)
+        print('spanish p2: translated', n, 'data strings,', ns, 'static strings; deuterocanonical books in Spanish:', P2_DEUT)
     # Static Bible Gateway links (reference tables): NTV / DHH with Spanish book names
     bg = names['bg']; keys = sorted(bg, key=len, reverse=True)
     def bglink(m):
@@ -158,11 +165,14 @@ def build_es(s, live):
         return 'biblegateway.com/passage/?search=' + quote(q, safe='') + '&amp;version=' + {'NLT': 'NTV', 'NRSVUE': 'DHH'}[m.group(2)]
     s = re.sub(r'biblegateway\.com/passage/\?search=([^"&]*)&amp;version=(NLT|NRSVUE)', bglink, s)
     # ---- Phase 2 notes (sections that stay in English for now)
-    for e in _cat('phase2.json'):
+    for e in ([] if p2 else _cat('phase2.json')):
         note = '<p class="es-p2" lang="es"><strong>' + e.get('title', 'Próximamente en español.') + '</strong> ' + e['note'] + '</p>'
         s = _rep(s, e['at'], note + e['at'] if e.get('before', True) else e['at'] + note)
     # ---- footer switcher, scripts
     foot = FOOT_ES if FOOT_ES in s else FOOT_EN
     s = _rep(s, foot, foot.replace('</p></footer>', ' · <span class="tts-lang-sw"><a href="../" hreflang="en" lang="en" data-lang-set="en">English</a> · <span aria-current="true">Español</span></span></p></footer>'))
-    s = _rep(s, '</body>', js + '<script id="ttsEsJs">\n' + es_runtime(names) + '</script>\n<!-- ttsSpanishPage -->\n</body>')
+    if p2:
+        s, nf = spanish_p2.form(s); s = spanish_p2.creator(s, live)
+        print('spanish p2: Spanish form links', nf)
+    s = _rep(s, '</body>', js + '<script id="ttsEsJs">\n' + (spanish_p2.runtime_patch(es_runtime(names, spanish_p2.dict_extra())) if p2 else es_runtime(names)) + '</script>\n<!-- ttsSpanishPage -->\n</body>')
     return s
