@@ -5,6 +5,14 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 10:51 AM CST: STAGING: Sync status panel for signed-in readers, dark-mode outline on the Sync dialog, and the dark-mode reader chip contrast fix (SYNC_STATUS_PANEL_LIVE = False, DARK_CHIP_CONTRAST_LIVE = False)
+- **STAGING** (`/preview/` only). Both flags are False, so a `--live` build leaves `index.html` byte-identical to the live file.
+- **Sync status panel** (John: clicking Sync while already synced showed the sign-up form), `tools/sync_status_panel.py`, applied at build time. Signed in, the Sync dialog is now a status panel: heading "Your progress is synced", the email partly masked (j•••@gmail.com), the last-synced time (saved in `cts-sync-meta-v1` after each successful sync, so it survives a reload), **Sync now**, **Change email**, the existing updates checkbox, a quiet **Sign out on this device** link, and the **Credits & Privacy** link. Signed-out visitors keep the existing sign-up form and wording.
+- **Change email** uses Supabase Auth's email-change flow (`updateUser({ email })`). The change takes effect only after the confirmation link is clicked; until then the current email keeps working, and progress stays on the same account. Afterwards the panel shows "Check your new inbox".
+- **Dark mode:** the Sync dialog gets a thin warm amber outline (about 35% opacity) and a soft shadow. Light mode is unchanged.
+- **Reader chip contrast in dark mode**, `tools/dark_chip_contrast.py`: the current passage chip in the reader's chapter row (for example "2 Samuel 19–24") had dark text `#1c1917` on the dark chip background `#201d1b` (about 1.04:1). It gets its orange fill back with dark text, as in light mode (about 7.6:1). The other chips, "Hide player", Previous and Next already met AA.
+- `tools/seo_geo_test.py` knows about both new staging-only flags.
+
 ### 8:20 AM CST: LIVE RELEASE: automatic dark theme when the device prefers dark (DARK_THEME_LIVE = True)
 - **LIVE RELEASE**, approved by John at 8:14 AM CST ("This is good. Push it", [pt426u]). `DARK_THEME_LIVE = True` in `tools/build_preview.py`; the live build (`index.html` and `creator/index.html`) now includes the dark theme that was reviewed on staging.
 - The dark theme follows the device setting (`prefers-color-scheme: dark`) with `<meta name="color-scheme" content="light dark">`. There is no toggle, and the header stays clean. It includes the 2026-12-16 fixes after John's Android review: the header reading pill outline restored, the warm dark header and tab bar, the warm canon picker, and the amber, copper and rose replacements for the indigo, purple and fuchsia accents.
