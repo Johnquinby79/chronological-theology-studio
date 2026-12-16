@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 5:08 PM CST: STAGING (2/12) Spanish Phase 2: Spanish Phase 2 translation tools
+- tools/i18n/es/p2/: JS string-literal walker, the list of translatable data fields, and the draft translator (Groq; GROQ_API_KEY read from the environment only).
+- Files: `tools/i18n/es/p2/jswalk.py`, `tools/i18n/es/p2/spec.py`, `tools/i18n/es/p2/translate_p2.py`.
+
 ### 5:08 PM CST: STAGING (1/12) Spanish Phase 2: Spanish Phase 2 build wiring (SPANISH_P2_LIVE = False)
 - **STAGING only.** John approved Phase 2 in chat ([pt454u]: "yes, phase 2 with the form and card"). `SPANISH_P2_LIVE = False`: live `index.html`, `es/index.html` and `creator/index.html` are unchanged (a `--live` build in a scratch copy is byte-identical). `scripture/*.json` is untouched.
 - tools/spanish_p2.py: translates Go Deeper, Key Word Studies (Hebrew/Greek script and transliterations kept), comprehension checks, Think It Through guides, Tradition Perspectives / seminar modules, glossary, maps, gospel harmony, letter order, and the Kings & Prophets and Weights, Measures & Money tables on /preview/es/; adds the 14 BLL deuterocanonical books to the Spanish reader (tagged Deuterocanónico, DHH links); the Spanish report form; the Spanish creator card. The build fails if any English string is not found.
