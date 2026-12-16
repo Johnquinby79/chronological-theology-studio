@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 5:08 PM CST: STAGING (7/12) Spanish Phase 2: Spanish creator card assets for a later live release (1 of 2)
+- Copies of the Spanish card image and QR codes (the QR opens theologytimeline.com/es/creator/) for the live release.
+- Files: `tools/i18n/es/creator_live/creator-card-es.png`, `tools/i18n/es/creator_live/qr.png`, `tools/i18n/es/creator_live/qr.svg`.
+
 ### 5:08 PM CST: STAGING (6/12) Spanish Phase 2: Spanish Phase 2 form config, deuterocanon builder, creator card builder
 - form_es.json: the Spanish Google Form (responder URL and entry ids for era, section, item, type, wrong, source, email) plus the Spanish era and section option labels. Change the form here.
 - scripture_es_deutero.py: builds preview/es/scripture/deuterocanon.json from the eBible BLL USFM (cross-checked with HelloAO: 0 mismatches).
