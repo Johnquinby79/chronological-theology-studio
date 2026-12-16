@@ -886,9 +886,9 @@ CANON_EXPLAINER = (CANON_EXPLAINER_LIVE or not LIVE) and not os.environ.get('TTS
 if CANON_EXPLAINER:
     import canon_explainer; s = canon_explainer.apply(s)
     canon_explainer.apply_llms(os.path.dirname(OUT))
-# DARK_THEME_LIVE = False: staging only; a --live build is unchanged (index.html and creator/ have zero diff). Set True to include it in the live build.
+# DARK_THEME_LIVE = True: released live 2026-12-16 (approved by John, [pt426u]).
 # Automatic dark theme when the device prefers dark (tools/dark_theme.py), main page and the creator page. TTS_NO_DARK_THEME=1: staging without it.
-DARK_THEME_LIVE = False
+DARK_THEME_LIVE = True
 DARK_THEME = (DARK_THEME_LIVE or not LIVE) and not os.environ.get('TTS_NO_DARK_THEME')
 if DARK_THEME:
     import dark_theme; s = dark_theme.apply(s)

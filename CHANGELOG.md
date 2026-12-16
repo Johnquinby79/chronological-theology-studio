@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 8:20 AM CST: LIVE RELEASE: automatic dark theme when the device prefers dark (DARK_THEME_LIVE = True)
+- **LIVE RELEASE**, approved by John at 8:14 AM CST ("This is good. Push it", [pt426u]). `DARK_THEME_LIVE = True` in `tools/build_preview.py`; the live build (`index.html` and `creator/index.html`) now includes the dark theme that was reviewed on staging.
+- The dark theme follows the device setting (`prefers-color-scheme: dark`) with `<meta name="color-scheme" content="light dark">`. There is no toggle, and the header stays clean. It includes the 2026-12-16 fixes after John's Android review: the header reading pill outline restored, the warm dark header and tab bar, the warm canon picker, and the amber, copper and rose replacements for the indigo, purple and fuchsia accents.
+- Light mode is unchanged. Staging `/preview/` matches live apart from the staging notice, title and staging links.
+- **Tests (local live build):** canon ALL PASS, funnel 353/353, seo_geo 79/79, site_search 38/38, ui no errors, audit_polish 49/50 (known welcome-brian duration). Drive not touched by this commit.
+
 ### 7:19 AM CST: STAGING: dark theme fixes after John's Android review (header pill, header bar, canon picker, purple accents)
 - **STAGING** (`/preview/` only), John [pt425u]. Changes are in `tools/dark_theme.py`; `DARK_THEME_LIVE` stays False, so a `--live` build leaves `index.html`, `creator/index.html` and `llms-full.txt` byte-identical to f36a575.
 - **Borders restored:** the generated dark CSS turned Tailwind's preflight reset `border: 0 solid <colour>` into an `!important` shorthand, which set every border width to 0 in dark mode. That removed the outline of the header reading pill, the active-tab underline, tags and card borders. The reset now changes only the border colour.
