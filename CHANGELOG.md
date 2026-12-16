@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 5:08 PM CST: STAGING (10/12) Spanish Phase 2: Spanish deuterocanon bundle and /preview/es/creator/ page
+- preview/es/scripture/deuterocanon.json: BLL Tobit, Judit, Ester (griego), 1–4 Macabeos, Sabiduría, Eclesiástico, Baruc (with the Carta de Jeremías as chapter 6), Daniel (griego), 1 Esdras, Oración de Manasés, Salmo 151 (14 books, 197 chapters).
+- preview/es/creator/: the Spanish creator card (staging, noindex).
+- Files: `preview/es/scripture/deuterocanon.json`, `preview/es/creator/index.html`, `preview/es/creator/manifest.webmanifest`.
+
 ### 5:08 PM CST: STAGING (9/12) Spanish Phase 2: Spanish Phase 2 smoke test, static extractor, Study Guide AI Spanish rule
 - smoke_es_p2.py: 412 px and 1280 px, light and dark, plus the prefilled Spanish Google Form.
 - api/study-chat.js: Spanish replies never append (BSB)/(WEB)/(NLT)/(NRSVUE); BLL now covers the deuterocanon; NTV and DHH are cited by reference only. Not redeployed to Vercel.
