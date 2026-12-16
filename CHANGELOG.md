@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-15
 
+### 12:22 AM CST: STAGING: staging build with the automatic dark theme (preview/index.html, preview/creator/index.html)
+- **STAGING** (`/preview/` only): rebuilt with `tools/build_preview.py`. `preview/index.html` and `preview/creator/index.html` now carry the `color-scheme` and light/dark `theme-color` metas and the `<style id="ttsDarkTheme">` block. Light mode is unchanged.
+- **Checks:** light mode pixel-identical to the build before the change (16 screenshots: six tabs, reader, creator at 390 and 1280). Contrast scan in dark mode found no text below WCAG AA. canon ALL PASS, funnel 353/353, seo_geo 77/77 on staging and 79/79 on live (staging runs two fewer checks), site_search 38/38, ui no errors, audit_polish 49/50 (known welcome-brian duration). A `--live` build leaves `index.html` and `creator/index.html` byte-identical to f36a575. Not released live; Drive not touched.
+
 ### 12:21 AM CST: STAGING: automatic dark theme when the device prefers dark (DARK_THEME_LIVE = False)
 - **STAGING** (`/preview/` only), John approved [pt424u] ("Ok, go ahead but im going to bed so I'll review it tomorrow morning"). New flag `DARK_THEME_LIVE = False` in `tools/build_preview.py`; the logic is in the new `tools/dark_theme.py` (applied at build time, like `canon_explainer.py`). `TTS_NO_DARK_THEME=1` builds staging without it. A `--live` build leaves `index.html` and `creator/index.html` byte-identical.
 - **Automatic, no toggle:** every rule is inside `@media (prefers-color-scheme: dark)`, so the theme follows the phone / OS / Chrome setting. `<meta name="color-scheme" content="light dark">` and CSS `color-scheme: light dark` tell Chrome (including Chrome on Android) that the site has its own dark theme, so Auto Dark Mode no longer recolours it. No header control; the header stays clean.

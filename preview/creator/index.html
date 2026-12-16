@@ -13,7 +13,9 @@
   <meta name="apple-mobile-web-app-title" content="John&#x27;s Card" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#4A4A4A" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#4A4A4A" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#161311" media="(prefers-color-scheme: dark)" />
   <meta property="og:type" content="profile" />
   <meta property="og:site_name" content="Theology Timeline Studio" />
   <meta property="og:title" content="John Quinby, creator of Theology Timeline Studio" />
@@ -131,6 +133,40 @@
     #ccToast { position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%); z-index: 70; max-width: calc(100vw - 2rem); padding: 0.55rem 1rem; border-radius: 9999px; background: #1c1917; color: #fff; font: 600 0.875rem/1.2 Inter, system-ui, sans-serif; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); }
     #ccToast[hidden] { display: none; }
   </style>
+<style id="ttsDarkTheme">
+/* Automatic dark theme (tools/dark_theme.py): only when the device prefers dark */
+:root { color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+body { background: #24211f !important; color: #dbd8d4 !important; }
+.banner { background: #463d1b !important; color: #e9a782 !important; }
+.banner a { color: #e9a782 !important; }
+.card { background: #201d1b !important; border: 1px solid #514c48 !important; }
+.photo { border: 1px solid #514c48 !important; }
+.kicker { color: #79c7f1 !important; }
+.role { color: #bfb9b1 !important; }
+.note p { color: #d5d1cc !important; }
+.btn-listen svg { color: #f1b061 !important; }
+.btn-listen.is-on { background: #3c2b17 !important; color: #e9977c !important; }
+.progress { background: #2f2b28 !important; }
+.time { color: #bfb9b1 !important; }
+.btn-start { color: #dbd8d4 !important; }
+.row .btn { background: #201d1b !important; color: #dbd8d4 !important; border-color: #5f5b59 !important; }
+.row .btn:hover { background: #3c2b17 !important; }
+.foot { color: #bfb9b1 !important; }
+.foot a { color: #83c5eb !important; }
+#ccQrFull .qf-kicker { color: #f1b061 !important; }
+#ccQrFull .qf-panel { background: #201d1b !important; }
+#ccQrFull .qf-qr { background: #201d1b !important; }
+#ccQrFull .qf-close { background: rgba(32,29,27,0.12) !important; }
+#creatorNote .cn-btn, #ccQrDialog .cn-btn { color: #dbd8d4 !important; background: #201d1b !important; border: 1px solid #5f5b59 !important; }
+#creatorNote .cn-btn:hover, #ccQrDialog .cn-btn:hover { background: #3c2b17 !important; }
+#ccQrDialog .cc-panel { border: 1px solid #57524d !important; background: #201d1b !important; color: #dbd8d4 !important; }
+#ccQrDialog p { color: #c8c3bc !important; }
+#ccQrDialog .cc-qr-img { border: 1px solid #514c48 !important; background: #201d1b !important; }
+.btn-start, .btn-start:hover { color: #1c1917 !important; }
+img.photo { filter: brightness(0.88); }
+}
+</style>
 </head>
 <body>
 <div id="ccQrFull" hidden role="dialog" aria-modal="true" aria-labelledby="ccQrFullT">
