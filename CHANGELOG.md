@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 5:36 PM CST: LIVE RELEASE (2/5) Spanish Phase 2 at theologytimeline.com/es/
+- es/index.html: Go Deeper study guides, Key Word Studies, quizzes, Think It Through, Tradition Perspectives and References & Tools in Spanish (4,684 translated entries); the Catholic and Orthodox deuterocanonical books open in Spanish (BLL); the Spanish "Reportar un posible error" Google Form is linked.
+- es/scripture/deuterocanon.json: BLL Tobit, Judit, Ester (griego), 1–4 Macabeos, Sabiduría, Eclesiástico, Baruc (with the Carta de Jeremías), Daniel (griego), 1 Esdras, Oración de Manasés, Salmo 151 (14 books, 197 chapters), copied from preview/es/scripture/.
+- creator/index.html: adds the subtle English · Español switcher in the footer, linking to /es/creator/.
+- Local tests: Spanish Phase 2 smoke on live /es/ and /es/creator/ 122/122 ALL PASS; staging smoke 122/122; canon ALL PASS; funnel 353/353; seo_geo 77/77; site_search 38/38; ui 0 errors; creator_share 67/67. English scripture/*.json unchanged.
+
 ### 5:36 PM CST: LIVE RELEASE (1/5) Spanish Phase 2: build flag and live Spanish build fixes
 - **LIVE RELEASE.** John approved in chat ([pt455u]: "Food to go").
 - tools/build_preview.py: SPANISH_P2_LIVE = True, so the live build writes the Spanish Phase 2 content to es/index.html, builds es/creator/, and adds the English · Español switcher to creator/index.html.
