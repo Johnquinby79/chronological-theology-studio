@@ -5,6 +5,9 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 2:47 PM CST: LIVE RELEASE (5/5) Spanish Phase 1: BLL bundles for /es/ (3 of 3)
+- es/scripture/: Santa Biblia libre Latinoamericano (BLL, public domain) bundles for the live Spanish reader, copied unchanged from preview/es/scripture/. scripture/*.json is untouched.
+
 ### 2:47 PM CST: LIVE RELEASE (4/5) Spanish Phase 1: BLL bundles for /es/ (2 of 3)
 - es/scripture/: Santa Biblia libre Latinoamericano (BLL, public domain) bundles for the live Spanish reader, copied unchanged from preview/es/scripture/. scripture/*.json is untouched.
 
