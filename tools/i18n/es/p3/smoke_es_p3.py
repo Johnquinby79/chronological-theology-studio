@@ -5,7 +5,7 @@
 # Start Here, the era lesson bar, reading-block cards, Go Deeper (word study), Themes / Red Threads, Tradition Perspectives, Key Word Studies,
 # References & Tools and About the creator; clicking each one plays its Spanish MP3 (readyState >= 2, duration > 0, currentTime moving);
 # the Jorge / Paloma switcher (light runs start with Jorge, dark runs with Paloma; every run switches voice mid-clip);
-# no English narration (preview/audio/, audio/) and no English Bible chapter audio (openbible.com) is requested; the reader's chapter audio stays hidden; no English labels on audio controls; clean header; no console / page errors; no sideways scroll at 412 px.
+# no English narration (preview/audio/, audio/) and no English Bible chapter audio (openbible.com) is requested; the reader offers the Spanish BLL chapter audio (Phase 4); no English labels on audio controls; clean header; no console / page errors; no sideways scroll at 412 px.
 #   python3 tools/i18n/es/p3/smoke_es_p3.py [<base URL, default: local server>] [--shots] [--live]
 # --live (live release 2026-12-16, John approved [t462u]): the same checks on the live Spanish page, <base>/es/ and es/audio/ (local repo root by default).
 # Without --live the optional second URL (e.g. https://theologytimeline.com/es/) is checked for the audio being hidden (before the live release).
@@ -145,11 +145,10 @@ async def run(p, base, width, scheme, shots):
     if await rd.count():
         await rd.first.click(); await pg.wait_for_timeout(1500)
         vis = await pg.evaluate("[...document.querySelectorAll('.rdr-audio, .rs-listen-btn, .rs-au')].filter(x => x.offsetParent !== null || getComputedStyle(x).display !== 'none').length")
-        if LIVE_MODE:  # live /es/: SPANISH_P4_LIVE = False, the reader chapter audio stays hidden
-            check(f'{tag} reader opened, Bible chapter audio hidden', vis == 0, vis)
-        else:  # staging /preview/es/: Spanish Phase 4 offers the BLL chapter audio (AudioBiblia.org / Internet Archive); see smoke_es_p4.py
-            src = await pg.evaluate("BSB.el ? BSB.el.src : ''")
-            check(f'{tag} reader opened, BLL chapter audio offered (Phase 4 staging), Listen pill visible', vis > 0 and await pg.locator('.rs-listen-btn').is_visible() and 'openbible.com' not in src, [vis, src])
+        # Spanish Phase 4 live since 2026-12-16 (John t477u): live /es/ and staging /preview/es/ offer the BLL chapter audio
+        # (AudioBiblia.org / Internet Archive); see smoke_es_p4.py. The English BSB audio (openbible.com) is never used.
+        src = await pg.evaluate("BSB.el ? BSB.el.src : ''")
+        check(f'{tag} reader opened, BLL chapter audio offered (Phase 4 live), Listen pill visible', vis > 0 and await pg.locator('.rs-listen-btn').is_visible() and 'openbible.com' not in src, [vis, src])
         await pg.keyboard.press('Escape'); await pg.wait_for_timeout(300)
     else: check(f'{tag} reader open button found', False)
     # labels, English audio, errors, overflow

@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 10:01 PM CST: LIVE RELEASE (4/4) Spanish Phase 4 live: smoke tests (John t477u)
+- tools/i18n/es/p4/smoke_es_p4.py: expects SPANISH_P4_LIVE = True and Phase 4 BLL chapter audio on live /es/ (new --live option runs every browser check on <base>/es/); still checks for zero requests to openbible.com and English /audio/.
+- tools/i18n/es/p3/smoke_es_p3.py: with --live, the reader check now expects the BLL chapter audio to be offered on live /es/ instead of hidden, and still forbids openbible.com and English narration requests.
+- Local tests: Spanish Phase 4 smoke --live on local /es/ 114/114 and default (staging) 114/114; Spanish Phase 3 smoke --live 183/183; seo_geo 79/79 on local live / and 77/77 on local /preview/. English pages, English scripture and all audio files unchanged.
+
 ### 10:01 PM CST: LIVE RELEASE (3/4) Spanish Phase 4 live: staging llms files (John t477u)
 - preview/llms.txt and preview/llms-full.txt: the same Spanish edition section as the live files, describing the live Spanish BLL chapter audio for all 66 canonical books.
 

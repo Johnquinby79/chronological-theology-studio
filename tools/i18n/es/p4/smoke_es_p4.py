@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-# Spanish Phase 4 smoke test (staging): BLL Bible chapter audio in the Scripture reader on /preview/es/ in Chrome, phone (412) and desktop (1280), light and dark.
-# Checks: SPANISH_P4_LIVE = False and live /es/ still hides the reader chapter audio; the Internet Archive fallback map in the page equals a fresh mapping
+# Spanish Phase 4 smoke test: BLL Bible chapter audio in the Scripture reader on /preview/es/ (or live /es/ with --live, since the 2026-12-16 live release, John t477u) in Chrome, phone (412) and desktop (1280), light and dark.
+# Checks: SPANISH_P4_LIVE = True and live /es/ has the Phase 4 BLL reader chapter audio; the Internet Archive fallback map in the page equals a fresh mapping
 # built from the real IA metadata (https://archive.org/metadata/01-genesis-audio-completo), 66 books / 1,189 chapters, every IA file present;
 # every one of the 1,189 AudioBiblia.org chapter URLs answers 200/206 audio (HEAD); live playback + seek of Genesis 1 (GEN01), Psalm 23 (PSA023) and
 # John 1 (JHN01) from AudioBiblia.org at 1x, Spanish labels, no narrator menu, attribution line; speed button; chapter-pill switching; next-chapter
 # auto-advance; simulated AudioBiblia.org failure (Playwright route abort) falls back once to the exact IA file and keeps playing (also mid-chapter,
 # keeping the position); both sources failing shows the Spanish error once (no loop); Sabiduría, 1 Macabeos, 1 Enoc and 2 Enoc show the Spanish note
 # without a Listen pill or player; zero requests to openbible.com or English /audio/; no console / page errors; no sideways scroll at 412 px.
-#   python3 tools/i18n/es/p4/smoke_es_p4.py [<base URL, default: local server>] [--shots] [--no-head] [--live-es=<url of live /es/>]
+#   python3 tools/i18n/es/p4/smoke_es_p4.py [<base URL, default: local server>] [--shots] [--no-head] [--live-es=<url of live /es/>] [--live]
+# --live: run every browser check on <base>/es/ (local repo root by default; pass https://theologytimeline.com to check the deployed live page).
 import asyncio, json, os, re, sys, threading, http.server, functools, urllib.request, urllib.parse, glob, unicodedata, concurrent.futures as cf
 from playwright.async_api import async_playwright
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(HERE))))
@@ -26,6 +27,8 @@ ERRTXT = 'No se pudo cargar el audio de este capítulo.'
 AB = 'https://audiobiblia.org/spabll_ab/'; IA = 'https://archive.org/download/01-genesis-audio-completo/'
 ARGS = sys.argv[1:]
 LIVE_ES = next((a.split('=', 1)[1] for a in ARGS if a.startswith('--live-es=')), None)
+LIVE_MODE = '--live' in ARGS  # live release 2026-12-16 (John t477u): the browser checks run on live /es/
+PAGE = '/es/index.html' if LIVE_MODE else '/preview/es/index.html'
 
 def expected_map():
     meta = json.loads(fetch('https://archive.org/metadata/01-genesis-audio-completo')[3])
@@ -41,7 +44,7 @@ def expected_map():
 
 def static_checks(base, page_html):
     bp = open(os.path.join(REPO, 'tools', 'build_preview.py'), encoding='utf-8').read()
-    check('SPANISH_P4_LIVE = False in tools/build_preview.py', re.search(r'^SPANISH_P4_LIVE = False\b', bp, re.M) is not None)
+    check('SPANISH_P4_LIVE = True in tools/build_preview.py (live release)', re.search(r'^SPANISH_P4_LIVE = True\b', bp, re.M) is not None)
     m = re.search(r'const ES4_MAP = (\{.*?\});\n', page_html)
     check('staging page carries the BLL chapter audio map', m is not None)
     pm = json.loads(m.group(1)) if m else {}
@@ -106,7 +109,7 @@ async def run(p, base, width, scheme, shots, pm):
     pg.on('console', lambda m: errs.append('console:' + m.text) if m.type == 'error' and 'favicon' not in m.text and 'study-chat' not in m.text and 'supabase' not in m.text.lower() else None)
     pg.on('request', lambda r: reqs.append(r.url))
     await pg.add_init_script("try{localStorage.setItem('cts-canon-v1','all');localStorage.setItem('tts_sync_prompt_state', JSON.stringify({visits: 3, dismissals: 2, lastPromptVisit: 3, used: false}))}catch(e){}")
-    await pg.goto(base + '/preview/es/index.html'); await pg.wait_for_timeout(1200)
+    await pg.goto(base + PAGE); await pg.wait_for_timeout(1200)
     # Genesis 1
     await open_reader(pg, 'e1-1')
     check(f'{tag} Genesis: Listen pill visible, "Escuchar capítulo"', await pg.evaluate(VIS, '.rs-listen-btn') and await pg.get_attribute('.rs-listen-btn', 'aria-label') == 'Escuchar capítulo', await pg.get_attribute('.rs-listen-btn', 'aria-label'))
@@ -193,7 +196,7 @@ async def fallback_runs(p, base):
         if blocked['on']: await route.abort()
         else: await route.continue_()
     await pg.route('**://audiobiblia.org/**', ab_route)
-    await pg.goto(base + '/preview/es/index.html'); await pg.wait_for_timeout(1200)
+    await pg.goto(base + PAGE); await pg.wait_for_timeout(1200)
     await open_reader(pg, 'e1-1'); await show_player(pg)
     await pg.click('.rdr-audio [data-bsb-act="play"]')
     ok, st = await wait_playing(pg, 'archive.org', 25)
@@ -217,7 +220,7 @@ async def fallback_runs(p, base):
         if state['drop']: await route.abort()
         else: await route.continue_()
     await pg.route('**://audiobiblia.org/**', ab_mid)
-    await pg.goto(base + '/preview/es/index.html'); await pg.wait_for_timeout(1200)
+    await pg.goto(base + PAGE); await pg.wait_for_timeout(1200)
     await open_reader(pg, 'e1-1'); await show_player(pg)
     await pg.click('.rdr-audio [data-bsb-act="play"]')
     ok, st = await wait_playing(pg, 'audiobiblia.org')
@@ -237,7 +240,7 @@ async def fallback_runs(p, base):
     pg.on('request', lambda r: reqs.append(r.url))
     await pg.route('**://audiobiblia.org/**', lambda route: route.abort())
     await pg.route('**archive.org/**', lambda route: route.abort())
-    await pg.goto(base + '/preview/es/index.html'); await pg.wait_for_timeout(1200)
+    await pg.goto(base + PAGE); await pg.wait_for_timeout(1200)
     await open_reader(pg, 'e1-1'); await show_player(pg)
     await pg.click('.rdr-audio [data-bsb-act="play"]'); await pg.wait_for_timeout(6000)
     st = await pg.evaluate(ST); msg = await pg.evaluate("(() => { const m = document.querySelector('.rdr-au-err'); return m && !m.hidden ? m.textContent : null; })()")
@@ -249,17 +252,20 @@ async def fallback_runs(p, base):
     check('both sources fail: no page errors', not errs, errs[:3])
     await ctx.close(); await b.close()
 
-async def live_es_hidden(p, base):
+async def live_es_has_p4(p, base):
     url = LIVE_ES or (base + '/es/index.html')
     b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
     pg = await b.new_page(viewport={'width': 412, 'height': 915}); reqs = []
     pg.on('request', lambda r: reqs.append(r.url))
     html = fetch(url)[3].decode('utf-8')
-    check(f'live {url}: no Phase 4 code (ES4_MAP absent)', 'ES4_MAP' not in html and 'audiobiblia.org/spabll_ab' not in html)
+    check(f'live {url}: Phase 4 code present (ES4_MAP, AudioBiblia.org BLL audio)', 'ES4_MAP' in html and 'audiobiblia.org/spabll_ab' in html)
+    check(f'live {url}: Credits name the BLL chapter audio from AudioBiblia.org with the Internet Archive backup', 'AudioBiblia.org' in html and '(copia de respaldo en Internet Archive)' in html and 'el audio en español estará disponible próximamente' not in html)
     await pg.goto(url); await pg.wait_for_timeout(1500)
     await pg.evaluate("readerOpen('e1-1')"); await pg.wait_for_selector('.rdr-body .rdr-ch', timeout=20000); await pg.wait_for_timeout(800)
     vis = await pg.evaluate("[...document.querySelectorAll('.rdr-audio, .rs-listen-btn, .rs-au')].filter(x => x.offsetParent !== null || getComputedStyle(x).display !== 'none').length")
-    check(f'live {url}: reader chapter audio still hidden (SPANISH_P4_LIVE = False)', vis == 0 and not any('audiobiblia' in u or ('archive.org' in u and '.m4a' in u) for u in reqs), vis)
+    check(f'live {url}: reader offers the BLL chapter audio (Phase 4 live), Listen pill visible', vis > 0 and await pg.locator('.rs-listen-btn').is_visible(), vis)
+    eng = [u for u in reqs if re.search(r'openbible\.com/audio|/preview/audio/|theologytimeline\.com/audio/|127\.0\.0\.1:\d+/audio/|localhost:\d+/audio/', u)]
+    check(f'live {url}: zero requests to openbible.com or English /audio/', not eng, eng[:3])
     await b.close()
 
 def serve():
@@ -290,13 +296,13 @@ def serve():
 async def main():
     args = [a for a in ARGS if not a.startswith('--')]
     base = args[0].rstrip('/') if args else serve()
-    page_html = fetch(base + '/preview/es/index.html')[3].decode('utf-8')
+    page_html = fetch(base + PAGE)[3].decode('utf-8')
     pm = static_checks(base, page_html)
     async with async_playwright() as p:
         for width, scheme in ((412, 'light'), (412, 'dark'), (1280, 'light'), (1280, 'dark')):
             await run(p, base, width, scheme, '--shots' in ARGS, pm)
         await fallback_runs(p, base)
-        await live_es_hidden(p, base)
+        await live_es_has_p4(p, base)
     print(('ALL PASS' if ok_all else 'SOME FAILED'), n_pass, 'passed,', n_fail, 'failed')
     sys.exit(0 if ok_all else 1)
 asyncio.run(main())
