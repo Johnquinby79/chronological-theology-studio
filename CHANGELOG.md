@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-17
 
+### 10:36 AM CST: STAGING (3/3) Engagement Wave 1: rebuilt /preview/ and /preview/es/
+- preview/index.html and preview/es/index.html: rebuilt with Engagement & Achievements Wave 1. Live index.html and es/index.html, scripture JSON and audio files are unchanged.
+- tools/seo_geo_test.py: knows ENGAGEMENT_LIVE and the new Tab 4 (progress) when it walks the tabs.
+- Local tests: smoke_engagement_w1 350/350 (static 10, and 8 runs: EN and ES, desktop and phone, light and dark); seo_geo 77/77 on local /preview/; a --live rebuild equals index.html.
+
 ### 10:36 AM CST: STAGING (2/3) Engagement Wave 1: build step and smoke test
 - tools/engagement.py: applied to the finished English and Spanish staging pages. Tab 4 becomes 4. Progress & Badges (4. Progreso y logros); How to Use (Cómo usarlo) moves into Tab 5 as its first sub-tab; #how-to-use, #guide, #como-usarlo and a saved old Tab 4 open Tab 5 > How to Use; site search still finds the How to Use sections. tts-engagement-v1 joins the synced payload (eng), merged across devices (union of study days, max longest streak, earliest badge dates, newest community choice).
 - tools/build_preview.py: ENGAGEMENT_LIVE = False (staging only; a --live build is byte-identical to index.html). TTS_NO_ENGAGEMENT=1 builds staging without it.
