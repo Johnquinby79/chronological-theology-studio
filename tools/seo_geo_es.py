@@ -4,7 +4,7 @@
 #   1. /es/ JSON-LD: Spanish era names, descriptions and dates, stops list name, canon names and descriptions; url and @id under
 #      https://theologytimeline.com/es/; dateModified 2026-12-16; image og-image-es.png.
 #   2. /es/ Credits: the study narration credit names the Spanish voices Jorge (es-MX) and Paloma (es-US); the chapter audio credit says
-#      English-only for now on live /es/ (SPANISH_P4_LIVE = False) and names the BLL audio from AudioBiblia.org on a page with Phase 4.
+#      names the BLL audio from AudioBiblia.org (Internet Archive backup) on pages with Phase 4 (live /es/ since the 2026-12-16 release, John t477u).
 #   3. Creator pages: bidirectional hreflang (en, es, x-default). sitemap.xml is edited by hand (it is not generated).
 #   4. llms.txt and llms-full.txt: a "Spanish edition" section.
 #   5. /es/ <noscript> summary expanded to the structure of the English one (key facts, study tools, canon options, the nine stops), and the
@@ -84,7 +84,7 @@ NARR_NEW = ('<li><strong>Narración de estudio</strong> (la bienvenida de Comien
             'Jorge (es-MX) y Paloma (es-US), hechas con la herramienta de código abierto edge-tts. No son grabaciones humanas. '
             'Microsoft no ha publicado términos de licencia aparte para el audio hecho así, por lo que solo se usa en este estudio gratuito y sin fines comerciales.</li>')
 def spanish_credits(s):
-    p4 = 'ES4_MAP' in s  # Phase 4 BLL chapter audio is on this page (staging while SPANISH_P4_LIVE = False)
+    p4 = 'ES4_MAP' in s  # Phase 4 BLL chapter audio is on this page
     if CH_EN_ONLY in s: s = _rep(s, CH_EN_ONLY, CH_P4 if p4 else CH_LIVE)
     else: assert (CH_P4 if p4 else CH_LIVE) in s, 'seo_geo_es credits: chapter audio line'
     if NARR_OLD in s: s = _rep(s, NARR_OLD, NARR_NEW)
@@ -256,6 +256,7 @@ LLMS = '\n'.join([
     LLMS_MARK, '',
     '- [Theology Timeline Studio en español](' + ES + '): the full study in Spanish, with the same nine chronological stops from Creation to Revelation (de la Creación al Apocalipsis), the timeline and reading plan, Red Threads (Hilos rojos), the Seminar Tutor (Tutor de seminario), Key Word Studies (Estudios de palabras clave), Tradition Perspectives and References & Tools (Referencias y herramientas). Free to use and non-denominational, like the English edition.',
     '- Scripture reader: the in-site reader on the Spanish page uses the public-domain Santa Biblia libre Latinoamericano (BLL) for the 66 canonical books and the 14 deuterocanonical books. Bible Gateway links on the Spanish page open the NTV for the canonical books and the DHH for deuterocanonical books.',
+    '- Spanish Bible chapter audio: all 66 canonical books have Spanish BLL chapter audio in the in-site reader on the Spanish page, streamed from AudioBiblia.org (public domain), with the Internet Archive copy (01-genesis-audio-completo) as an automatic fallback. The deuterocanonical books and 1–2 Enoch show a Spanish note saying chapter audio is not yet available for that book.',
     '- Spanish narration: Listen buttons read the Start Here welcome, the era lessons, the reading-block guides, the Key Word Studies, the Red Threads, the Tradition Perspectives, References & Tools and About the creator in Spanish, with a choice of two computer-generated voices, Jorge (es-MX) and Paloma (es-US).',
     '- Canon settings: the same five options, in Spanish: Protestante (66 libros), Católico, Ortodoxo oriental, Ortodoxo etíope and Mostrar todo. Deuterocanonical and extra-canonical readings are tagged in Spanish too.',
     '- [Página del creador en español](' + ES + 'creator/): the creator card of John N. Quinby in Spanish.',
@@ -275,7 +276,12 @@ def llms(folder):
         p = os.path.join(folder, name)
         if not os.path.exists(p): continue
         t = open(p, encoding='utf-8').read()
-        if LLMS_MARK in t: continue
+        if LLMS_MARK in t:  # Spanish Phase 4 live (John t477u): refresh the section text if it changed
+            end = '\n## Optional\n' if name == 'llms.txt' else '\n## Edición en español: datos clave\n'
+            a = t.index(LLMS_MARK); b = t.index(end, a)
+            nt = t[:a] + add.rstrip('\n') + '\n' + t[b:]
+            if nt != t: open(p, 'w', encoding='utf-8', newline='\n').write(nt); print('refreshed', p)
+            continue
         anchor = '\n## Optional\n' if name == 'llms.txt' else '\n## Sources and checks\n'
         assert t.count(anchor) == 1, (name, anchor)
         t = t.replace(anchor, '\n' + add + anchor, 1)

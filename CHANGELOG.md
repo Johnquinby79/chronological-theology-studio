@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 10:01 PM CST: LIVE RELEASE (1/4) Spanish Phase 4: BLL Bible chapter audio on live /es/ (John t477u)
+- tools/build_preview.py: SPANISH_P4_LIVE = True, so the live build of /es/ includes the BLL Bible chapter audio (AudioBiblia.org, Internet Archive backup) that was on staging /preview/es/.
+- tools/seo_geo_es.py: comments updated; the Spanish edition section for llms.txt and llms-full.txt now says all 66 canonical books have live Spanish BLL chapter audio in the in-site reader, and that the deuterocanonical books and 1-2 Enoch show a Spanish note saying chapter audio is not yet available. The section is refreshed on every build.
+- Local tests so far: Spanish Phase 4 smoke on local live /es/ 114/114 and on local staging 114/114; Spanish Phase 3 smoke --live on local /es/ 183/183; seo_geo 79/79 on local live / and 77/77 on local /preview/. English pages, English scripture and all audio files unchanged.
+
 ### 9:38 PM CST: LIVE RELEASE (6/6) Spanish SEO + GEO: staging llms files (John t474u)
 - preview/llms.txt and preview/llms-full.txt: the same Spanish edition section as the live files.
 - Local tests: seo_geo 79/79 on local live / and 77/77 on local /preview/; Spanish SEO checks passed on local live and staging (one check-script false alarm: it counted "Report a possible error" inside JavaScript templates, which the page translates at runtime; the header link itself reads "Reportar un posible error"); Spanish Phase 3 smoke on live /es/ 183/183 and staging 183/183; Spanish Phase 4 smoke 112/112; creator_share 67/67 on live and staging. English scripture and all audio files unchanged.

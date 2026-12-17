@@ -947,9 +947,8 @@ SPANISH_P3_LIVE = True  # live release 2026-12-16, John approved [t462u] ("Go ah
 SPANISH_P3 = SPANISH_P2 and (SPANISH_P3_LIVE or not LIVE) and not os.environ.get('TTS_NO_SPANISH_P3')
 # ---- Spanish Phase 4 (2026-12-16, John approved [t465s2222] "... build on staging"): BLL Bible chapter audio in the Spanish Scripture reader
 # (tools/spanish_p4.py): AudioBiblia.org public-domain BLL audio, Internet Archive mirror as automatic fallback, Spanish note for the deuterocanon and 1-2 Enoch.
-# SPANISH_P4_LIVE = False: staging only (preview/es/index.html); a --live build is unchanged (es/index.html keeps the chapter audio hidden, zero diff).
-# Set True on a live release. TTS_NO_SPANISH_P4=1: staging without it.
-SPANISH_P4_LIVE = False
+# SPANISH_P4_LIVE = True since the 2026-12-16 live release (John approved [t477u] "push the phase 4 Spanish live"): live /es/ offers the BLL chapter audio like /preview/es/. TTS_NO_SPANISH_P4=1: without it.
+SPANISH_P4_LIVE = True  # live release 2026-12-16, John approved [t477u]
 SPANISH_P4 = SPANISH_P3 and (SPANISH_P4_LIVE or not LIVE) and not os.environ.get('TTS_NO_SPANISH_P4')
 if SPANISH:
     import spanish
