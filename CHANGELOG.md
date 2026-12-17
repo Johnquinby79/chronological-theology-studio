@@ -5,6 +5,9 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 6:35 PM CST: STAGING (3/16) Spanish Phase 3: Spanish narration MP3s (1 of 12)
+- creator-jorge.mp3, era-1-jorge.mp3, era-2-jorge.mp3 (2.8 MB).
+
 ### 6:35 PM CST: STAGING (2/16) Spanish Phase 3: Spanish Phase 3 smoke test
 - tools/i18n/es/p3/smoke_es_p3.py: manifest and every Spanish MP3 (200, 206 range), each Listen pill (Start Here, era lesson, reading blocks, Tradition Perspectives, Key Word Studies, Red Threads, References & Tools, About the creator) plays its Jorge or Paloma MP3, voice switch mid-clip, Spanish labels, no English narration or BSB audio requested, 412 px and 1280 px, light and dark. Local run: 183/183 ALL PASS.
 
