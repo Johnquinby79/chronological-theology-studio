@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 9:37 PM CST: LIVE RELEASE (4/6) Spanish SEO + GEO: staging /preview/es/ and creator pages (John t474u)
+- preview/es/index.html: the same Spanish SEO + GEO changes as live /es/; its Credits name the BLL chapter audio from AudioBiblia.org (with the Internet Archive backup), which is on staging only.
+- creator/index.html and es/creator/index.html: bidirectional hreflang links (en https://theologytimeline.com/creator/, es https://theologytimeline.com/es/creator/, x-default https://theologytimeline.com/creator/).
+
 ### 9:37 PM CST: LIVE RELEASE (3/6) Spanish SEO + GEO: English pages and live /es/ (John t474u)
 - index.html and preview/index.html: added <meta property="og:locale:alternate" content="es_LA" />. Nothing else on the English pages changed.
 - es/index.html: Spanish JSON-LD (Spanish stops and canons, /es/ url and @id, dateModified 2026-12-16), Credits now credit the Spanish narration by Jorge (es-MX) and Paloma (es-US), and say the chapter audio is English-only for now with Spanish chapter audio coming soon; the <noscript> summary now covers key facts, study tools, the five canon options and all nine stops in Spanish (about 43,800 characters, was about 1,460); header labels in Spanish (Saltar al contenido principal, Inicio: Era 1 · Génesis 1–11, Reportar un posible error); og:image and twitter:image point to og-image-es.png with Spanish alt text; og:locale:alternate en_US. The reader chapter audio stays hidden (SPANISH_P4_LIVE = False).
