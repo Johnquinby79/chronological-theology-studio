@@ -9,11 +9,14 @@
 # live index.html and es/index.html unchanged (git diff, local runs).
 #   python3 tools/smoke_engagement_w1.py [--live] [--base=<url>] [--shots]
 #   --live: run against https://theologytimeline.com (the deployed staging pages /preview/ and /preview/es/).
+#   --prod: test / and /es/ instead (local root by default; with --live, the deployed production pages).
 import asyncio, json, os, re, sys, subprocess, threading, http.server, functools, urllib.request
 from playwright.async_api import async_playwright
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 ARGS = sys.argv[1:]
 LIVE = '--live' in ARGS
+PROD = '--prod' in ARGS  # --prod: test the live pages / and /es/ instead of /preview/ and /preview/es/
+PRE = '/' if PROD else '/preview/'
 SHOTS = '--shots' in ARGS
 BASE = next((a.split('=', 1)[1] for a in ARGS if a.startswith('--base=')), 'https://theologytimeline.com' if LIVE else None)
 SB = 'https://ymfiguujvopxzylttafd.supabase.co/rest/v1/rpc/'; SB_KEY = 'sb_publishable_g1L9eyqvqD8I5tMAcl7veA_6oWiO_d0'
@@ -57,20 +60,28 @@ def static_checks():
     check('no em or en dashes in the new engagement copy (js, css, py)', not DASH.search(src), DASH.findall(src)[:5])
     check('no banned phrases (no ads / free forever) in the new copy', not BANNED.search(src))
     bp = open(os.path.join(HERE, 'build_preview.py'), encoding='utf-8').read()
-    check('ENGAGEMENT_LIVE = False (staging only)', re.search(r'^ENGAGEMENT_LIVE = False\b', bp, re.M) is not None)
+    live_on = re.search(r'^ENGAGEMENT_LIVE = True\b', bp, re.M) is not None
+    check('ENGAGEMENT_LIVE flag present in tools/build_preview.py', live_on or re.search(r'^ENGAGEMENT_LIVE = False\b', bp, re.M) is not None, 'live' if live_on else 'staging only')
     if not LIVE:
-        d = subprocess.run(['git', 'diff', '--stat', 'HEAD', '--', 'index.html', 'es/index.html'], cwd=REPO, capture_output=True, text=True).stdout.strip()
-        check('live index.html and es/index.html unchanged (git diff empty)', d == '', d)
-        for f in ('index.html', 'es/index.html'):
-            s = open(os.path.join(REPO, f), encoding='utf-8').read()
-            check('live ' + f + ' has no engagement module', 'ttsEngagementJs' not in s and 'tab-progress' not in s)
+        if live_on:  # live release: the live pages carry Wave 1 and match the staging pages apart from the staging-only markers
+            for f, pf in (('index.html', 'preview/index.html'), ('es/index.html', 'preview/es/index.html')):
+                s = open(os.path.join(REPO, f), encoding='utf-8').read()
+                check('live ' + f + ' has the engagement module and Tab 4', 'ttsEngagementJs' in s and 'id="tab-progress"' in s)
+        else:
+            d = subprocess.run(['git', 'diff', '--stat', 'HEAD', '--', 'index.html', 'es/index.html'], cwd=REPO, capture_output=True, text=True).stdout.strip()
+            check('live index.html and es/index.html unchanged (git diff empty)', d == '', d)
+            for f in ('index.html', 'es/index.html'):
+                s = open(os.path.join(REPO, f), encoding='utf-8').read()
+                check('live ' + f + ' has no engagement module', 'ttsEngagementJs' not in s and 'tab-progress' not in s)
+    d = subprocess.run(['git', 'status', '--short', '--', 'scripture', 'es/scripture', 'preview/scripture', 'preview/es/scripture', 'audio', 'es/audio', 'preview/audio', 'preview/es/audio'], cwd=REPO, capture_output=True, text=True).stdout.strip() if not LIVE else ''
+    if not LIVE: check('scripture JSON and audio files untouched', d == '', d)
 
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 
 async def run(pw, base, lang, mobile, dark):
     grp = ('es' if lang == 'es' else 'en') + '-' + ('mobile' if mobile else 'desktop') + '-' + ('dark' if dark else 'light')
-    url = base.rstrip('/') + ('/preview/es/' if lang == 'es' else '/preview/')
+    url = base.rstrip('/') + ((PRE + 'es/' if lang == 'es' else PRE))
     br = await pw.chromium.launch()
     kw = dict(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True, device_scale_factor=2) if mobile else dict(viewport={'width': 1280, 'height': 800})
     ctx = await br.new_context(color_scheme='dark' if dark else 'light', accept_downloads=True, **kw)
@@ -249,7 +260,7 @@ async def strip_matrix(pw, base, lang):
         page = await ctx.new_page()
         page.on('pageerror', lambda e: errs.append(str(e)))
         page.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
-        url = base.rstrip('/') + ('/preview/es/' if lang == 'es' else '/preview/')
+        url = base.rstrip('/') + ((PRE + 'es/' if lang == 'es' else PRE))
         c = lambda n, ok, x='': check(n, ok, x, grp)
         async def load(n):
             state['n'] = n

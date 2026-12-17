@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-17
 
+### 11:54 AM CST: LIVE RELEASE (2/2) Engagement & Achievements Wave 1: smoke test for the live pages (John t503u)
+- tools/smoke_engagement_w1.py: new --prod option tests / and /es/ instead of /preview/ and /preview/es/ (with --live, the deployed production pages). The static checks now expect the engagement module on the live pages once ENGAGEMENT_LIVE = True, and check that scripture JSON and audio files are untouched.
+- Local tests: smoke_engagement_w1 --prod on local / and /es/ 458/458; staging /preview/ and /preview/es/ 458/458; seo_geo on local live / 79/79.
+
 ### 11:54 AM CST: LIVE RELEASE (1/2) Engagement & Achievements Wave 1 live on / and /es/ (John t503u)
 - tools/build_preview.py: ENGAGEMENT_LIVE = True, so the live build includes Wave 1 on / and /es/.
 - index.html and es/index.html: rebuilt with Wave 1. New 6-tab bar with 4. Progress & Badges (4. Progreso y logros) and How to Use (Cómo usarlo) as the first sub-tab of Tab 5; the Resume & Highlights bar at the top of Tab 1 with a 24px gap; the community celebration strip with real milestones from the first one and the sharing nudge; streaks, the 12-week heatmap, 14 badges with share cards, and opt-in community sharing synced through public.user_progress. preview/index.html and preview/es/index.html are unchanged. Scripture JSON and audio files are unchanged.
