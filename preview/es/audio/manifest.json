@@ -1,0 +1,2821 @@
+{
+ "version": 1,
+ "lang": "es",
+ "gap": 0.35,
+ "bitrate": "64k",
+ "voices": {
+  "brian": {
+   "name": "Jorge",
+   "voice": "es-MX-JorgeNeural",
+   "rate": "-5%",
+   "pitch": "+0Hz"
+  },
+  "emma": {
+   "name": "Paloma",
+   "voice": "es-US-PalomaNeural",
+   "rate": "-5%",
+   "pitch": "+0Hz"
+  }
+ },
+ "note": "Spanish narration: the \"brian\" slot is Jorge (es-MX-JorgeNeural), the \"emma\" slot is Paloma (es-US-PalomaNeural).",
+ "sections": {
+  "welcome": {
+   "brian": {
+    "files": {
+     "audio/welcome-jorge.mp3": {
+      "duration": 63.528,
+      "bytes": 508416
+     }
+    },
+    "segments": {
+     "start": {
+      "file": "audio/welcome-jorge.mp3",
+      "title": "Bienvenido a Theology Timeline Studio",
+      "start": 0.0,
+      "end": 63.48,
+      "duration": 63.48
+     }
+    }
+   },
+   "emma": {
+    "files": {
+     "audio/welcome-paloma.mp3": {
+      "duration": 57.96,
+      "bytes": 463872
+     }
+    },
+    "segments": {
+     "start": {
+      "file": "audio/welcome-paloma.mp3",
+      "title": "Bienvenido a Theology Timeline Studio",
+      "start": 0.0,
+      "end": 57.912,
+      "duration": 57.912
+     }
+    }
+   }
+  },
+  "reference": {
+   "brian": {
+    "files": {
+     "audio/reference-jorge.mp3": {
+      "duration": 25.968,
+      "bytes": 207936
+     }
+    },
+    "segments": {
+     "overview": {
+      "file": "audio/reference-jorge.mp3",
+      "title": "Resumen de Referencias y herramientas",
+      "start": 0.0,
+      "end": 25.92,
+      "duration": 25.92
+     }
+    }
+   },
+   "emma": {
+    "files": {
+     "audio/reference-paloma.mp3": {
+      "duration": 24.12,
+      "bytes": 193152
+     }
+    },
+    "segments": {
+     "overview": {
+      "file": "audio/reference-paloma.mp3",
+      "title": "Resumen de Referencias y herramientas",
+      "start": 0.0,
+      "end": 24.072,
+      "duration": 24.072
+     }
+    }
+   }
+  },
+  "words": {
+   "brian": {
+    "files": {
+     "audio/words-1-jorge.mp3": {
+      "duration": 1865.568,
+      "bytes": 14924736
+     },
+     "audio/words-2-jorge.mp3": {
+      "duration": 1818.672,
+      "bytes": 14549568
+     },
+     "audio/words-3-jorge.mp3": {
+      "duration": 1819.656,
+      "bytes": 14557440
+     },
+     "audio/words-4-jorge.mp3": {
+      "duration": 1013.472,
+      "bytes": 8107968
+     }
+    },
+    "segments": {
+     "era-1/w01": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Tselem",
+      "start": 0.0,
+      "end": 57.2,
+      "duration": 57.2
+     },
+     "era-1/w02": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Berit",
+      "start": 57.55,
+      "end": 125.3,
+      "duration": 67.75
+     },
+     "era-1/w03": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Tohu y bohu",
+      "start": 125.65,
+      "end": 191.298,
+      "duration": 65.648
+     },
+     "era-1/w04": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Ruach",
+      "start": 191.648,
+      "end": 255.976,
+      "duration": 64.328
+     },
+     "era-1/w05": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Raqia",
+      "start": 256.326,
+      "end": 302.352,
+      "duration": 46.026
+     },
+     "era-1/w06": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Shabat",
+      "start": 302.702,
+      "end": 357.862,
+      "duration": 55.16
+     },
+     "era-1/w07": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Qadash",
+      "start": 358.212,
+      "end": 402.908,
+      "duration": 44.696
+     },
+     "era-1/w08": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Toledot",
+      "start": 403.258,
+      "end": 462.196,
+      "duration": 58.938
+     },
+     "era-1/w09": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Adam and adamah",
+      "start": 462.546,
+      "end": 529.744,
+      "duration": 67.198
+     },
+     "era-1/w10": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Abad and shamar",
+      "start": 530.094,
+      "end": 597.316,
+      "duration": 67.222
+     },
+     "era-1/w11": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Arum",
+      "start": 597.666,
+      "end": 655.826,
+      "duration": 58.16
+     },
+     "era-1/w12": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Teshuqah",
+      "start": 656.176,
+      "end": 716.688,
+      "duration": 60.512
+     },
+     "era-1/w13": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Qanah",
+      "start": 717.038,
+      "end": 785.086,
+      "duration": 68.048
+     },
+     "era-1/w14": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Nephilim",
+      "start": 785.436,
+      "end": 845.074,
+      "duration": 59.638
+     },
+     "era-1/w15": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Chen",
+      "start": 845.424,
+      "end": 896.84,
+      "duration": 51.416
+     },
+     "era-1/w16": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Tamim",
+      "start": 897.19,
+      "end": 960.476,
+      "duration": 63.286
+     },
+     "era-1/w17": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Tevah",
+      "start": 960.826,
+      "end": 1004.332,
+      "duration": 43.506
+     },
+     "era-1/w18": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Kapar",
+      "start": 1004.682,
+      "end": 1066.888,
+      "duration": 62.206
+     },
+     "era-1/w19": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Nichoach",
+      "start": 1067.238,
+      "end": 1126.262,
+      "duration": 59.024
+     },
+     "era-1/w20": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Qeshet",
+      "start": 1126.612,
+      "end": 1187.186,
+      "duration": 60.574
+     },
+     "era-1/w21": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Satan",
+      "start": 1187.536,
+      "end": 1242.648,
+      "duration": 55.112
+     },
+     "era-1/w22": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Goel",
+      "start": 1242.998,
+      "end": 1315.62,
+      "duration": 72.622
+     },
+     "era-1/w23": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Chesed",
+      "start": 1315.97,
+      "end": 1377.178,
+      "duration": 61.208
+     },
+     "era-1/w24": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Sullam",
+      "start": 1377.528,
+      "end": 1417.544,
+      "duration": 40.016
+     },
+     "era-1/w25": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Yisrael",
+      "start": 1417.894,
+      "end": 1462.096,
+      "duration": 44.202
+     },
+     "era-1/w26": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Sheol",
+      "start": 1462.446,
+      "end": 1530.11,
+      "duration": 67.664
+     },
+     "era-2/w01": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Torah",
+      "start": 1530.46,
+      "end": 1590.516,
+      "duration": 60.056
+     },
+     "era-2/w02": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Goel",
+      "start": 1590.866,
+      "end": 1660.488,
+      "duration": 69.622
+     },
+     "era-2/w03": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Kavod",
+      "start": 1660.838,
+      "end": 1735.236,
+      "duration": 74.398
+     },
+     "era-2/w04": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Mishkan",
+      "start": 1735.586,
+      "end": 1797.058,
+      "duration": 61.472
+     },
+     "era-2/w05": {
+      "file": "audio/words-1-jorge.mp3",
+      "title": "Palabra clave: Pesach",
+      "start": 1797.408,
+      "end": 1865.504,
+      "duration": 68.096
+     },
+     "era-2/w06": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Man (manna)",
+      "start": 0.0,
+      "end": 53.936,
+      "duration": 53.936
+     },
+     "era-2/w07": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Yovel",
+      "start": 54.286,
+      "end": 119.694,
+      "duration": 65.408
+     },
+     "era-2/w08": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Ger",
+      "start": 120.044,
+      "end": 181.348,
+      "duration": 61.304
+     },
+     "era-2/w09": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Nazir",
+      "start": 181.698,
+      "end": 241.322,
+      "duration": 59.624
+     },
+     "era-2/w10": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Nachash",
+      "start": 241.672,
+      "end": 295.824,
+      "duration": 54.152
+     },
+     "era-2/w11": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Shema",
+      "start": 296.174,
+      "end": 346.75,
+      "duration": 50.576
+     },
+     "era-2/w12": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Tiqvah",
+      "start": 347.1,
+      "end": 406.316,
+      "duration": 59.216
+     },
+     "era-2/w13": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Shaphat",
+      "start": 406.666,
+      "end": 464.73,
+      "duration": 58.064
+     },
+     "era-2/w14": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Yashar",
+      "start": 465.08,
+      "end": 538.926,
+      "duration": 73.846
+     },
+     "era-2/w15": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Nokri",
+      "start": 539.276,
+      "end": 607.07,
+      "duration": 67.794
+     },
+     "era-3/w01": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Mashiach",
+      "start": 607.42,
+      "end": 694.178,
+      "duration": 86.758
+     },
+     "era-3/w02": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Hevel",
+      "start": 694.528,
+      "end": 756.302,
+      "duration": 61.774
+     },
+     "era-3/w03": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Ichabod",
+      "start": 756.652,
+      "end": 816.828,
+      "duration": 60.176
+     },
+     "era-3/w04": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Ebenezer",
+      "start": 817.178,
+      "end": 858.466,
+      "duration": 41.288
+     },
+     "era-3/w05": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Nabal",
+      "start": 858.816,
+      "end": 907.146,
+      "duration": 48.33
+     },
+     "era-3/w06": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Roʿeh (“shepherd”)",
+      "start": 907.496,
+      "end": 965.31,
+      "duration": 57.814
+     },
+     "era-3/w07": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Aron (“ark”)",
+      "start": 965.66,
+      "end": 1007.452,
+      "duration": 41.792
+     },
+     "era-3/w08": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Selah",
+      "start": 1007.802,
+      "end": 1060.024,
+      "duration": 52.222
+     },
+     "era-3/w09": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Bara (“create”)",
+      "start": 1060.374,
+      "end": 1109.51,
+      "duration": 49.136
+     },
+     "era-3/w10": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Absalom",
+      "start": 1109.86,
+      "end": 1162.716,
+      "duration": 52.856
+     },
+     "era-3/w11": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Shelomoh (Solomon)",
+      "start": 1163.066,
+      "end": 1219.882,
+      "duration": 56.816
+     },
+     "era-3/w12": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Dod (“beloved”) and David",
+      "start": 1220.232,
+      "end": 1270.952,
+      "duration": 50.72
+     },
+     "era-3/w13": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Chokmah (“wisdom”)",
+      "start": 1271.302,
+      "end": 1322.31,
+      "duration": 51.008
+     },
+     "era-3/w14": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Mashal (“proverb”)",
+      "start": 1322.66,
+      "end": 1385.14,
+      "duration": 62.48
+     },
+     "era-4/w01": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Mishpat & Tsedaqah",
+      "start": 1385.49,
+      "end": 1479.376,
+      "duration": 93.886
+     },
+     "era-4/w02": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Chesed",
+      "start": 1479.726,
+      "end": 1539.494,
+      "duration": 59.768
+     },
+     "era-4/w03": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Navi (“prophet”)",
+      "start": 1539.844,
+      "end": 1596.876,
+      "duration": 57.032
+     },
+     "era-4/w04": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Immanuel",
+      "start": 1597.226,
+      "end": 1649.026,
+      "duration": 51.8
+     },
+     "era-4/w05": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Shear-jashub",
+      "start": 1649.376,
+      "end": 1693.41,
+      "duration": 44.034
+     },
+     "era-4/w06": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Lo-ruhamah and Lo-ammi",
+      "start": 1693.76,
+      "end": 1757.886,
+      "duration": 64.126
+     },
+     "era-4/w07": {
+      "file": "audio/words-2-jorge.mp3",
+      "title": "Palabra clave: Nacham (“relent”)",
+      "start": 1758.236,
+      "end": 1818.604,
+      "duration": 60.368
+     },
+     "era-4/w08": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Nehushtan",
+      "start": 0.0,
+      "end": 59.816,
+      "duration": 59.816
+     },
+     "era-4/w09": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Hephzibah and Beulah",
+      "start": 60.166,
+      "end": 112.528,
+      "duration": 52.362
+     },
+     "era-4/w10": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Ebed (“servant”)",
+      "start": 112.878,
+      "end": 161.75,
+      "duration": 48.872
+     },
+     "era-4/w11": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Shuv (“return”)",
+      "start": 162.1,
+      "end": 221.364,
+      "duration": 59.264
+     },
+     "era-4/w12": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Shaqed (“almond”)",
+      "start": 221.714,
+      "end": 282.346,
+      "duration": 60.632
+     },
+     "era-4/w13": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Qayits and Qets",
+      "start": 282.696,
+      "end": 332.778,
+      "duration": 50.082
+     },
+     "era-5/w01": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Bar Enash (Aramaic)",
+      "start": 333.128,
+      "end": 403.302,
+      "duration": 70.174
+     },
+     "era-5/w02": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Raz and Gelah (“mystery,” “reveal”)",
+      "start": 403.652,
+      "end": 458.404,
+      "duration": 54.752
+     },
+     "era-5/w03": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Mene, Tekel, Peres",
+      "start": 458.754,
+      "end": 521.57,
+      "duration": 62.816
+     },
+     "era-5/w04": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Eikhah (“how”)",
+      "start": 521.92,
+      "end": 570.048,
+      "duration": 48.128
+     },
+     "era-5/w05": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Hadassah and Esther",
+      "start": 570.398,
+      "end": 613.544,
+      "duration": 43.146
+     },
+     "era-5/w06": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Pur (“lot”)",
+      "start": 613.894,
+      "end": 673.892,
+      "duration": 59.998
+     },
+     "era-5/w07": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Tsemach (“Branch”)",
+      "start": 674.242,
+      "end": 735.608,
+      "duration": 61.366
+     },
+     "era-5/w08": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Malachi (“my messenger”)",
+      "start": 735.958,
+      "end": 793.806,
+      "duration": 57.848
+     },
+     "era-5/w09": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Hallelu-Yah",
+      "start": 794.156,
+      "end": 858.004,
+      "duration": 63.848
+     },
+     "era-5/w10": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Chashmal (“amber”)",
+      "start": 858.354,
+      "end": 913.37,
+      "duration": 55.016
+     },
+     "era-bridge/w01": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Synagōgē (“synagogue,” “gathering”)",
+      "start": 913.72,
+      "end": 982.238,
+      "duration": 68.518
+     },
+     "era-bridge/w02": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Enkainia (“Dedication”)",
+      "start": 982.588,
+      "end": 1091.876,
+      "duration": 109.288,
+      "skip": [
+       {
+        "start": 1053.136,
+        "end": 1073.958,
+        "bk": "1mac"
+       }
+      ]
+     },
+     "era-6/w01": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Euangelion (“good news,” “gospel”)",
+      "start": 1092.226,
+      "end": 1154.024,
+      "duration": 61.798
+     },
+     "era-6/w02": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Metanoeō (“repent”)",
+      "start": 1154.374,
+      "end": 1213.374,
+      "duration": 59.0
+     },
+     "era-6/w03": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Basileia tōn ouranōn (“kingdom of heaven”)",
+      "start": 1213.724,
+      "end": 1295.37,
+      "duration": 81.646
+     },
+     "era-6/w04": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Logos (“Word”)",
+      "start": 1295.72,
+      "end": 1353.376,
+      "duration": 57.656
+     },
+     "era-6/w05": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Amēn (“truly”)",
+      "start": 1353.726,
+      "end": 1413.518,
+      "duration": 59.792
+     },
+     "era-6/w06": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Makarios (“blessed”)",
+      "start": 1413.868,
+      "end": 1468.14,
+      "duration": 54.272
+     },
+     "era-6/w07": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Parabolē (“parable”)",
+      "start": 1468.49,
+      "end": 1531.296,
+      "duration": 62.806
+     },
+     "era-6/w08": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Talitha koum and Ephphatha (Aramaic in Mark)",
+      "start": 1531.646,
+      "end": 1589.83,
+      "duration": 58.184
+     },
+     "era-6/w09": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Mamōnas (“money,” “mammon”)",
+      "start": 1590.18,
+      "end": 1648.844,
+      "duration": 58.664
+     },
+     "era-6/w10": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Hōsanna",
+      "start": 1649.194,
+      "end": 1720.026,
+      "duration": 70.832
+     },
+     "era-6/w11": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Abba (“Father”)",
+      "start": 1720.376,
+      "end": 1761.914,
+      "duration": 41.538
+     },
+     "era-6/w12": {
+      "file": "audio/words-3-jorge.mp3",
+      "title": "Palabra clave: Eloi, Eloi, lema sabachthani",
+      "start": 1762.264,
+      "end": 1819.598,
+      "duration": 57.334
+     },
+     "era-6/w13": {
+      "file": "audio/words-4-jorge.mp3",
+      "title": "Palabra clave: Rabbouni (“Teacher”)",
+      "start": 0.0,
+      "end": 60.752,
+      "duration": 60.752
+     },
+     "era-7/w01": {
+      "file": "audio/words-4-jorge.mp3",
+      "title": "Palabra clave: Koinōnia (“fellowship,” “partnership”)",
+      "start": 61.102,
+      "end": 125.31,
+      "duration": 64.208
+     },
+     "era-7/w02": {
+      "file": "audio/words-4-jorge.mp3",
+      "title": "Palabra clave: Christianos (“Christian”)",
+      "start": 125.66,
+      "end": 172.958,
+      "duration": 47.298
+     },
+     "era-7/w03": {
+      "file": "audio/words-4-jorge.mp3",
+      "title": "Palabra clave: Parousia (“coming,” “presence”)",
+      "start": 173.308,
+      "end": 234.228,
+      "duration": 60.92
+     },
+     "era-7/w04": {
+      "file": "audio/words-4-jorge.mp3",
+      "title": "Palabra clave: Ekklēsia (“assembly,” “church”)",
+      "start": 234.578,
+      "end": 307.954,
+      "duration": 73.376
+     },
+     "era-7/w05": {
+      "file": "audio/words-4-jorge.mp3",
+      "title": "Palabra clave: Pistis (“faith,” “faithfulness”)",
+      "start": 308.304,
+      "end": 377.576,
+      "duration": 69.272
+     },
+     "era-7/w06": {
+      "file": "audio/words-4-jorge.mp3",
+      "title": "Palabra clave: Charis and Charisma (“grace,” “gift”)",
+      "start": 377.926,
+      "end": 428.19,
+      "duration": 50.264
+     },
+     "era-7/w07": {
+      "file": "audio/words-4-jorge.mp3",
+      "title": "Palabra clave: Diakonos (“servant,” “deacon”)",
+      "start": 428.54,
+      "end": 496.53,
+      "duration": 67.99
+     },
+     "era-7/w08": {
+      "file": "audio/words-4-jorge.mp3",
+      "title": "Palabra clave: Marana tha (Aramaic)",
+      "start": 496.88,
+      "end": 561.472,
+      "duration": 64.592
+     },
+     "era-7/w09": {
+      "file": "audio/words-4-jorge.mp3",
+      "title": "Palabra clave: Apostolos (“apostle,” “messenger”)",
+      "start": 561.822,
+      "end": 628.06,
+      "duration": 66.238
+     },
+     "era-7/w10": {
+      "file": "audio/words-4-jorge.mp3",
+      "title": "Palabra clave: Hagioi (“saints,” “holy ones”)",
+      "start": 628.41,
+      "end": 690.304,
+      "duration": 61.894
+     },
+     "era-7/w11": {
+      "file": "audio/words-4-jorge.mp3",
+      "title": "Palabra clave: Presbyteros (“elder”)",
+      "start": 690.654,
+      "end": 732.686,
+      "duration": 42.032
+     },
+     "era-8/w01": {
+      "file": "audio/words-4-jorge.mp3",
+      "title": "Palabra clave: Apokalypsis (“revelation”)",
+      "start": 733.036,
+      "end": 786.588,
+      "duration": 53.552
+     },
+     "era-8/w02": {
+      "file": "audio/words-4-jorge.mp3",
+      "title": "Palabra clave: Martys (“witness”)",
+      "start": 786.938,
+      "end": 855.624,
+      "duration": 68.686
+     },
+     "era-8/w03": {
+      "file": "audio/words-4-jorge.mp3",
+      "title": "Palabra clave: Alpha and Omega",
+      "start": 855.974,
+      "end": 902.696,
+      "duration": 46.722
+     },
+     "era-8/w04": {
+      "file": "audio/words-4-jorge.mp3",
+      "title": "Palabra clave: Hallēlouia (“Hallelujah”)",
+      "start": 903.046,
+      "end": 966.318,
+      "duration": 63.272
+     },
+     "era-8/w05": {
+      "file": "audio/words-4-jorge.mp3",
+      "title": "Palabra clave: Kainos (“new”)",
+      "start": 966.668,
+      "end": 1013.418,
+      "duration": 46.75
+     }
+    }
+   },
+   "emma": {
+    "files": {
+     "audio/words-1-paloma.mp3": {
+      "duration": 1817.736,
+      "bytes": 14542080
+     },
+     "audio/words-2-paloma.mp3": {
+      "duration": 1828.752,
+      "bytes": 14630208
+     },
+     "audio/words-3-paloma.mp3": {
+      "duration": 1869.072,
+      "bytes": 14952768
+     },
+     "audio/words-4-paloma.mp3": {
+      "duration": 670.992,
+      "bytes": 5368128
+     }
+    },
+    "segments": {
+     "era-1/w01": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Tselem",
+      "start": 0.0,
+      "end": 53.384,
+      "duration": 53.384
+     },
+     "era-1/w02": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Berit",
+      "start": 53.734,
+      "end": 116.588,
+      "duration": 62.854
+     },
+     "era-1/w03": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Tohu y bohu",
+      "start": 116.938,
+      "end": 178.506,
+      "duration": 61.568
+     },
+     "era-1/w04": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Ruach",
+      "start": 178.856,
+      "end": 239.104,
+      "duration": 60.248
+     },
+     "era-1/w05": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Raqia",
+      "start": 239.454,
+      "end": 282.384,
+      "duration": 42.93
+     },
+     "era-1/w06": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Shabat",
+      "start": 282.734,
+      "end": 335.278,
+      "duration": 52.544
+     },
+     "era-1/w07": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Qadash",
+      "start": 335.628,
+      "end": 378.356,
+      "duration": 42.728
+     },
+     "era-1/w08": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Toledot",
+      "start": 378.706,
+      "end": 435.22,
+      "duration": 56.514
+     },
+     "era-1/w09": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Adam and adamah",
+      "start": 435.57,
+      "end": 498.856,
+      "duration": 63.286
+     },
+     "era-1/w10": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Abad and shamar",
+      "start": 499.206,
+      "end": 564.172,
+      "duration": 64.966
+     },
+     "era-1/w11": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Arum",
+      "start": 564.522,
+      "end": 620.234,
+      "duration": 55.712
+     },
+     "era-1/w12": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Teshuqah",
+      "start": 620.584,
+      "end": 677.448,
+      "duration": 56.864
+     },
+     "era-1/w13": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Qanah",
+      "start": 677.798,
+      "end": 741.982,
+      "duration": 64.184
+     },
+     "era-1/w14": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Nephilim",
+      "start": 742.332,
+      "end": 798.826,
+      "duration": 56.494
+     },
+     "era-1/w15": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Chen",
+      "start": 799.176,
+      "end": 847.784,
+      "duration": 48.608
+     },
+     "era-1/w16": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Tamim",
+      "start": 848.134,
+      "end": 908.3,
+      "duration": 60.166
+     },
+     "era-1/w17": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Tevah",
+      "start": 908.65,
+      "end": 950.236,
+      "duration": 41.586
+     },
+     "era-1/w18": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Kapar",
+      "start": 950.586,
+      "end": 1010.2,
+      "duration": 59.614
+     },
+     "era-1/w19": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Nichoach",
+      "start": 1010.55,
+      "end": 1067.558,
+      "duration": 57.008
+     },
+     "era-1/w20": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Qeshet",
+      "start": 1067.908,
+      "end": 1124.666,
+      "duration": 56.758
+     },
+     "era-1/w21": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Satan",
+      "start": 1125.016,
+      "end": 1177.08,
+      "duration": 52.064
+     },
+     "era-1/w22": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Goel",
+      "start": 1177.43,
+      "end": 1245.612,
+      "duration": 68.182
+     },
+     "era-1/w23": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Chesed",
+      "start": 1245.962,
+      "end": 1304.242,
+      "duration": 58.28
+     },
+     "era-1/w24": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Sullam",
+      "start": 1304.592,
+      "end": 1342.88,
+      "duration": 38.288
+     },
+     "era-1/w25": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Yisrael",
+      "start": 1343.23,
+      "end": 1385.704,
+      "duration": 42.474
+     },
+     "era-1/w26": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Sheol",
+      "start": 1386.054,
+      "end": 1449.638,
+      "duration": 63.584
+     },
+     "era-2/w01": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Torah",
+      "start": 1449.988,
+      "end": 1507.284,
+      "duration": 57.296
+     },
+     "era-2/w02": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Goel",
+      "start": 1507.634,
+      "end": 1572.528,
+      "duration": 64.894
+     },
+     "era-2/w03": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Kavod",
+      "start": 1572.878,
+      "end": 1643.484,
+      "duration": 70.606
+     },
+     "era-2/w04": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Mishkan",
+      "start": 1643.834,
+      "end": 1701.778,
+      "duration": 57.944
+     },
+     "era-2/w05": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Pesach",
+      "start": 1702.128,
+      "end": 1766.168,
+      "duration": 64.04
+     },
+     "era-2/w06": {
+      "file": "audio/words-1-paloma.mp3",
+      "title": "Palabra clave: Man (manna)",
+      "start": 1766.518,
+      "end": 1817.67,
+      "duration": 51.152
+     },
+     "era-2/w07": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Yovel",
+      "start": 0.0,
+      "end": 60.728,
+      "duration": 60.728
+     },
+     "era-2/w08": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Ger",
+      "start": 61.078,
+      "end": 118.95,
+      "duration": 57.872
+     },
+     "era-2/w09": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Nazir",
+      "start": 119.3,
+      "end": 175.54,
+      "duration": 56.24
+     },
+     "era-2/w10": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Nachash",
+      "start": 175.89,
+      "end": 226.586,
+      "duration": 50.696
+     },
+     "era-2/w11": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Shema",
+      "start": 226.936,
+      "end": 275.496,
+      "duration": 48.56
+     },
+     "era-2/w12": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Tiqvah",
+      "start": 275.846,
+      "end": 331.846,
+      "duration": 56.0
+     },
+     "era-2/w13": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Shaphat",
+      "start": 332.196,
+      "end": 386.684,
+      "duration": 54.488
+     },
+     "era-2/w14": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Yashar",
+      "start": 387.034,
+      "end": 457.28,
+      "duration": 70.246
+     },
+     "era-2/w15": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Nokri",
+      "start": 457.63,
+      "end": 522.352,
+      "duration": 64.722
+     },
+     "era-3/w01": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Mashiach",
+      "start": 522.702,
+      "end": 604.564,
+      "duration": 81.862
+     },
+     "era-3/w02": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Hevel",
+      "start": 604.914,
+      "end": 663.496,
+      "duration": 58.582
+     },
+     "era-3/w03": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Ichabod",
+      "start": 663.846,
+      "end": 721.454,
+      "duration": 57.608
+     },
+     "era-3/w04": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Ebenezer",
+      "start": 721.804,
+      "end": 761.532,
+      "duration": 39.728
+     },
+     "era-3/w05": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Nabal",
+      "start": 761.882,
+      "end": 808.34,
+      "duration": 46.458
+     },
+     "era-3/w06": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Roʿeh (“shepherd”)",
+      "start": 808.69,
+      "end": 864.608,
+      "duration": 55.918
+     },
+     "era-3/w07": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Aron (“ark”)",
+      "start": 864.958,
+      "end": 904.566,
+      "duration": 39.608
+     },
+     "era-3/w08": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Selah",
+      "start": 904.916,
+      "end": 954.786,
+      "duration": 49.87
+     },
+     "era-3/w09": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Bara (“create”)",
+      "start": 955.136,
+      "end": 1002.472,
+      "duration": 47.336
+     },
+     "era-3/w10": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Absalom",
+      "start": 1002.822,
+      "end": 1053.47,
+      "duration": 50.648
+     },
+     "era-3/w11": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Shelomoh (Solomon)",
+      "start": 1053.82,
+      "end": 1107.948,
+      "duration": 54.128
+     },
+     "era-3/w12": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Dod (“beloved”) and David",
+      "start": 1108.298,
+      "end": 1157.146,
+      "duration": 48.848
+     },
+     "era-3/w13": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Chokmah (“wisdom”)",
+      "start": 1157.496,
+      "end": 1205.84,
+      "duration": 48.344
+     },
+     "era-3/w14": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Mashal (“proverb”)",
+      "start": 1206.19,
+      "end": 1264.71,
+      "duration": 58.52
+     },
+     "era-4/w01": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Mishpat & Tsedaqah",
+      "start": 1265.06,
+      "end": 1353.762,
+      "duration": 88.702
+     },
+     "era-4/w02": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Chesed",
+      "start": 1354.112,
+      "end": 1410.88,
+      "duration": 56.768
+     },
+     "era-4/w03": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Navi (“prophet”)",
+      "start": 1411.23,
+      "end": 1465.958,
+      "duration": 54.728
+     },
+     "era-4/w04": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Immanuel",
+      "start": 1466.308,
+      "end": 1515.444,
+      "duration": 49.136
+     },
+     "era-4/w05": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Shear-jashub",
+      "start": 1515.794,
+      "end": 1557.692,
+      "duration": 41.898
+     },
+     "era-4/w06": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Lo-ruhamah and Lo-ammi",
+      "start": 1558.042,
+      "end": 1618.64,
+      "duration": 60.598
+     },
+     "era-4/w07": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Nacham (“relent”)",
+      "start": 1618.99,
+      "end": 1675.974,
+      "duration": 56.984
+     },
+     "era-4/w08": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Nehushtan",
+      "start": 1676.324,
+      "end": 1732.348,
+      "duration": 56.024
+     },
+     "era-4/w09": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Hephzibah and Beulah",
+      "start": 1732.698,
+      "end": 1781.796,
+      "duration": 49.098
+     },
+     "era-4/w10": {
+      "file": "audio/words-2-paloma.mp3",
+      "title": "Palabra clave: Ebed (“servant”)",
+      "start": 1782.146,
+      "end": 1828.69,
+      "duration": 46.544
+     },
+     "era-4/w11": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Shuv (“return”)",
+      "start": 0.0,
+      "end": 56.912,
+      "duration": 56.912
+     },
+     "era-4/w12": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Shaqed (“almond”)",
+      "start": 57.262,
+      "end": 115.638,
+      "duration": 58.376
+     },
+     "era-4/w13": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Qayits and Qets",
+      "start": 115.988,
+      "end": 164.486,
+      "duration": 48.498
+     },
+     "era-5/w01": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Bar Enash (Aramaic)",
+      "start": 164.836,
+      "end": 230.618,
+      "duration": 65.782
+     },
+     "era-5/w02": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Raz and Gelah (“mystery,” “reveal”)",
+      "start": 230.968,
+      "end": 283.656,
+      "duration": 52.688
+     },
+     "era-5/w03": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Mene, Tekel, Peres",
+      "start": 284.006,
+      "end": 344.614,
+      "duration": 60.608
+     },
+     "era-5/w04": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Eikhah (“how”)",
+      "start": 344.964,
+      "end": 391.268,
+      "duration": 46.304
+     },
+     "era-5/w05": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Hadassah and Esther",
+      "start": 391.618,
+      "end": 433.084,
+      "duration": 41.466
+     },
+     "era-5/w06": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Pur (“lot”)",
+      "start": 433.434,
+      "end": 490.336,
+      "duration": 56.902
+     },
+     "era-5/w07": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Tsemach (“Branch”)",
+      "start": 490.686,
+      "end": 549.532,
+      "duration": 58.846
+     },
+     "era-5/w08": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Malachi (“my messenger”)",
+      "start": 549.882,
+      "end": 604.298,
+      "duration": 54.416
+     },
+     "era-5/w09": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Hallelu-Yah",
+      "start": 604.648,
+      "end": 665.064,
+      "duration": 60.416
+     },
+     "era-5/w10": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Chashmal (“amber”)",
+      "start": 665.414,
+      "end": 717.694,
+      "duration": 52.28
+     },
+     "era-bridge/w01": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Synagōgē (“synagogue,” “gathering”)",
+      "start": 718.044,
+      "end": 782.074,
+      "duration": 64.03
+     },
+     "era-bridge/w02": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Enkainia (“Dedication”)",
+      "start": 782.424,
+      "end": 885.76,
+      "duration": 103.336,
+      "skip": [
+       {
+        "start": 848.892,
+        "end": 868.682,
+        "bk": "1mac"
+       }
+      ]
+     },
+     "era-6/w01": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Euangelion (“good news,” “gospel”)",
+      "start": 886.11,
+      "end": 945.46,
+      "duration": 59.35
+     },
+     "era-6/w02": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Metanoeō (“repent”)",
+      "start": 945.81,
+      "end": 1001.306,
+      "duration": 55.496
+     },
+     "era-6/w03": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Basileia tōn ouranōn (“kingdom of heaven”)",
+      "start": 1001.656,
+      "end": 1078.91,
+      "duration": 77.254
+     },
+     "era-6/w04": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Logos (“Word”)",
+      "start": 1079.26,
+      "end": 1133.748,
+      "duration": 54.488
+     },
+     "era-6/w05": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Amēn (“truly”)",
+      "start": 1134.098,
+      "end": 1190.866,
+      "duration": 56.768
+     },
+     "era-6/w06": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Makarios (“blessed”)",
+      "start": 1191.216,
+      "end": 1243.592,
+      "duration": 52.376
+     },
+     "era-6/w07": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Parabolē (“parable”)",
+      "start": 1243.942,
+      "end": 1304.156,
+      "duration": 60.214
+     },
+     "era-6/w08": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Talitha koum and Ephphatha (Aramaic in Mark)",
+      "start": 1304.506,
+      "end": 1359.282,
+      "duration": 54.776
+     },
+     "era-6/w09": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Mamōnas (“money,” “mammon”)",
+      "start": 1359.632,
+      "end": 1414.936,
+      "duration": 55.304
+     },
+     "era-6/w10": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Hōsanna",
+      "start": 1415.286,
+      "end": 1482.83,
+      "duration": 67.544
+     },
+     "era-6/w11": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Abba (“Father”)",
+      "start": 1483.18,
+      "end": 1522.942,
+      "duration": 39.762
+     },
+     "era-6/w12": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Eloi, Eloi, lema sabachthani",
+      "start": 1523.292,
+      "end": 1577.986,
+      "duration": 54.694
+     },
+     "era-6/w13": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Rabbouni (“Teacher”)",
+      "start": 1578.336,
+      "end": 1635.992,
+      "duration": 57.656
+     },
+     "era-7/w01": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Koinōnia (“fellowship,” “partnership”)",
+      "start": 1636.342,
+      "end": 1697.142,
+      "duration": 60.8
+     },
+     "era-7/w02": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Christianos (“Christian”)",
+      "start": 1697.492,
+      "end": 1742.558,
+      "duration": 45.066
+     },
+     "era-7/w03": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Parousia (“coming,” “presence”)",
+      "start": 1742.908,
+      "end": 1800.3,
+      "duration": 57.392
+     },
+     "era-7/w04": {
+      "file": "audio/words-3-paloma.mp3",
+      "title": "Palabra clave: Ekklēsia (“assembly,” “church”)",
+      "start": 1800.65,
+      "end": 1869.01,
+      "duration": 68.36
+     },
+     "era-7/w05": {
+      "file": "audio/words-4-paloma.mp3",
+      "title": "Palabra clave: Pistis (“faith,” “faithfulness”)",
+      "start": 0.0,
+      "end": 66.248,
+      "duration": 66.248
+     },
+     "era-7/w06": {
+      "file": "audio/words-4-paloma.mp3",
+      "title": "Palabra clave: Charis and Charisma (“grace,” “gift”)",
+      "start": 66.598,
+      "end": 114.366,
+      "duration": 47.768
+     },
+     "era-7/w07": {
+      "file": "audio/words-4-paloma.mp3",
+      "title": "Palabra clave: Diakonos (“servant,” “deacon”)",
+      "start": 114.716,
+      "end": 178.842,
+      "duration": 64.126
+     },
+     "era-7/w08": {
+      "file": "audio/words-4-paloma.mp3",
+      "title": "Palabra clave: Marana tha (Aramaic)",
+      "start": 179.192,
+      "end": 240.112,
+      "duration": 60.92
+     },
+     "era-7/w09": {
+      "file": "audio/words-4-paloma.mp3",
+      "title": "Palabra clave: Apostolos (“apostle,” “messenger”)",
+      "start": 240.462,
+      "end": 303.436,
+      "duration": 62.974
+     },
+     "era-7/w10": {
+      "file": "audio/words-4-paloma.mp3",
+      "title": "Palabra clave: Hagioi (“saints,” “holy ones”)",
+      "start": 303.786,
+      "end": 362.704,
+      "duration": 58.918
+     },
+     "era-7/w11": {
+      "file": "audio/words-4-paloma.mp3",
+      "title": "Palabra clave: Presbyteros (“elder”)",
+      "start": 363.054,
+      "end": 403.838,
+      "duration": 40.784
+     },
+     "era-8/w01": {
+      "file": "audio/words-4-paloma.mp3",
+      "title": "Palabra clave: Apokalypsis (“revelation”)",
+      "start": 404.188,
+      "end": 455.196,
+      "duration": 51.008
+     },
+     "era-8/w02": {
+      "file": "audio/words-4-paloma.mp3",
+      "title": "Palabra clave: Martys (“witness”)",
+      "start": 455.546,
+      "end": 520.992,
+      "duration": 65.446
+     },
+     "era-8/w03": {
+      "file": "audio/words-4-paloma.mp3",
+      "title": "Palabra clave: Alpha and Omega",
+      "start": 521.342,
+      "end": 565.304,
+      "duration": 43.962
+     },
+     "era-8/w04": {
+      "file": "audio/words-4-paloma.mp3",
+      "title": "Palabra clave: Hallēlouia (“Hallelujah”)",
+      "start": 565.654,
+      "end": 625.83,
+      "duration": 60.176
+     },
+     "era-8/w05": {
+      "file": "audio/words-4-paloma.mp3",
+      "title": "Palabra clave: Kainos (“new”)",
+      "start": 626.18,
+      "end": 670.938,
+      "duration": 44.758
+     }
+    }
+   }
+  },
+  "threads": {
+   "brian": {
+    "files": {
+     "audio/threads-jorge.mp3": {
+      "duration": 801.384,
+      "bytes": 6411264
+     }
+    },
+    "segments": {
+     "covenants": {
+      "file": "audio/threads-jorge.mp3",
+      "title": "Hilo rojo: Pactos",
+      "start": 0.0,
+      "end": 168.198,
+      "duration": 168.198
+     },
+     "sacred-space": {
+      "file": "audio/threads-jorge.mp3",
+      "title": "Hilo rojo: Espacio sagrado (Templo)",
+      "start": 168.548,
+      "end": 316.812,
+      "duration": 148.264
+     },
+     "kingdom": {
+      "file": "audio/threads-jorge.mp3",
+      "title": "Hilo rojo: Reino y realeza mesiánica",
+      "start": 317.162,
+      "end": 491.072,
+      "duration": 173.91,
+      "skip": [
+       {
+        "start": 413.52,
+        "end": 429.302,
+        "bk": "1en"
+       }
+      ]
+     },
+     "exile": {
+      "file": "audio/threads-jorge.mp3",
+      "title": "Hilo rojo: Exilio y retorno",
+      "start": 491.422,
+      "end": 641.414,
+      "duration": 149.992
+     },
+     "apocalyptic": {
+      "file": "audio/threads-jorge.mp3",
+      "title": "Hilo rojo: Enoc, lo apocalíptico y el conflicto cósmico",
+      "start": 641.764,
+      "end": 801.332,
+      "duration": 159.568,
+      "skip": [
+       {
+        "start": 693.344,
+        "end": 715.294,
+        "bk": "1en"
+       },
+       {
+        "start": 746.498,
+        "end": 763.96,
+        "bk": "3en"
+       }
+      ]
+     }
+    }
+   },
+   "emma": {
+    "files": {
+     "audio/threads-paloma.mp3": {
+      "duration": 757.248,
+      "bytes": 6058176
+     }
+    },
+    "segments": {
+     "covenants": {
+      "file": "audio/threads-paloma.mp3",
+      "title": "Hilo rojo: Pactos",
+      "start": 0.0,
+      "end": 157.902,
+      "duration": 157.902
+     },
+     "sacred-space": {
+      "file": "audio/threads-paloma.mp3",
+      "title": "Hilo rojo: Espacio sagrado (Templo)",
+      "start": 158.252,
+      "end": 299.412,
+      "duration": 141.16
+     },
+     "kingdom": {
+      "file": "audio/threads-paloma.mp3",
+      "title": "Hilo rojo: Reino y realeza mesiánica",
+      "start": 299.762,
+      "end": 465.104,
+      "duration": 165.342,
+      "skip": [
+       {
+        "start": 391.248,
+        "end": 406.214,
+        "bk": "1en"
+       }
+      ]
+     },
+     "exile": {
+      "file": "audio/threads-paloma.mp3",
+      "title": "Hilo rojo: Exilio y retorno",
+      "start": 465.454,
+      "end": 606.638,
+      "duration": 141.184
+     },
+     "apocalyptic": {
+      "file": "audio/threads-paloma.mp3",
+      "title": "Hilo rojo: Enoc, lo apocalíptico y el conflicto cósmico",
+      "start": 606.988,
+      "end": 757.196,
+      "duration": 150.208,
+      "skip": [
+       {
+        "start": 655.496,
+        "end": 675.91,
+        "bk": "1en"
+       },
+       {
+        "start": 705.674,
+        "end": 721.864,
+        "bk": "3en"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "lenses": {
+   "brian": {
+    "files": {
+     "audio/lenses-jorge.mp3": {
+      "duration": 689.616,
+      "bytes": 5517120
+     }
+    },
+    "segments": {
+     "era-1": {
+      "file": "audio/lenses-jorge.mp3",
+      "title": "Tradiciones: Era 1",
+      "start": 0.0,
+      "end": 102.118,
+      "duration": 102.118
+     },
+     "era-2": {
+      "file": "audio/lenses-jorge.mp3",
+      "title": "Tradiciones: Era 2",
+      "start": 102.468,
+      "end": 177.524,
+      "duration": 75.056
+     },
+     "era-3": {
+      "file": "audio/lenses-jorge.mp3",
+      "title": "Tradiciones: Era 3",
+      "start": 177.874,
+      "end": 257.706,
+      "duration": 79.832
+     },
+     "era-4": {
+      "file": "audio/lenses-jorge.mp3",
+      "title": "Tradiciones: Era 4",
+      "start": 258.056,
+      "end": 327.626,
+      "duration": 69.57
+     },
+     "era-5": {
+      "file": "audio/lenses-jorge.mp3",
+      "title": "Tradiciones: Era 5",
+      "start": 327.976,
+      "end": 390.97,
+      "duration": 62.994
+     },
+     "era-bridge": {
+      "file": "audio/lenses-jorge.mp3",
+      "title": "Tradiciones: 400-Yr Bridge",
+      "start": 391.32,
+      "end": 463.41,
+      "duration": 72.09
+     },
+     "era-6": {
+      "file": "audio/lenses-jorge.mp3",
+      "title": "Tradiciones: Era 6",
+      "start": 463.76,
+      "end": 539.872,
+      "duration": 76.112
+     },
+     "era-7": {
+      "file": "audio/lenses-jorge.mp3",
+      "title": "Tradiciones: Era 7",
+      "start": 540.222,
+      "end": 607.848,
+      "duration": 67.626
+     },
+     "era-8": {
+      "file": "audio/lenses-jorge.mp3",
+      "title": "Tradiciones: Era 8",
+      "start": 608.198,
+      "end": 689.566,
+      "duration": 81.368
+     }
+    }
+   },
+   "emma": {
+    "files": {
+     "audio/lenses-paloma.mp3": {
+      "duration": 650.856,
+      "bytes": 5207040
+     }
+    },
+    "segments": {
+     "era-1": {
+      "file": "audio/lenses-paloma.mp3",
+      "title": "Tradiciones: Era 1",
+      "start": 0.0,
+      "end": 96.31,
+      "duration": 96.31
+     },
+     "era-2": {
+      "file": "audio/lenses-paloma.mp3",
+      "title": "Tradiciones: Era 2",
+      "start": 96.66,
+      "end": 167.852,
+      "duration": 71.192
+     },
+     "era-3": {
+      "file": "audio/lenses-paloma.mp3",
+      "title": "Tradiciones: Era 3",
+      "start": 168.202,
+      "end": 243.738,
+      "duration": 75.536
+     },
+     "era-4": {
+      "file": "audio/lenses-paloma.mp3",
+      "title": "Tradiciones: Era 4",
+      "start": 244.088,
+      "end": 309.41,
+      "duration": 65.322
+     },
+     "era-5": {
+      "file": "audio/lenses-paloma.mp3",
+      "title": "Tradiciones: Era 5",
+      "start": 309.76,
+      "end": 369.106,
+      "duration": 59.346
+     },
+     "era-bridge": {
+      "file": "audio/lenses-paloma.mp3",
+      "title": "Tradiciones: 400-Yr Bridge",
+      "start": 369.456,
+      "end": 437.514,
+      "duration": 68.058
+     },
+     "era-6": {
+      "file": "audio/lenses-paloma.mp3",
+      "title": "Tradiciones: Era 6",
+      "start": 437.864,
+      "end": 509.608,
+      "duration": 71.744
+     },
+     "era-7": {
+      "file": "audio/lenses-paloma.mp3",
+      "title": "Tradiciones: Era 7",
+      "start": 509.958,
+      "end": 573.648,
+      "duration": 63.69
+     },
+     "era-8": {
+      "file": "audio/lenses-paloma.mp3",
+      "title": "Tradiciones: Era 8",
+      "start": 573.998,
+      "end": 650.806,
+      "duration": 76.808
+     }
+    }
+   }
+  },
+  "creator": {
+   "brian": {
+    "files": {
+     "audio/creator-jorge.mp3": {
+      "duration": 41.232,
+      "bytes": 330048
+     }
+    },
+    "segments": {
+     "about": {
+      "file": "audio/creator-jorge.mp3",
+      "title": "Acerca del creador",
+      "start": 0.0,
+      "end": 41.184,
+      "duration": 41.184
+     }
+    }
+   },
+   "emma": {
+    "files": {
+     "audio/creator-paloma.mp3": {
+      "duration": 38.424,
+      "bytes": 307584
+     }
+    },
+    "segments": {
+     "about": {
+      "file": "audio/creator-paloma.mp3",
+      "title": "Acerca del creador",
+      "start": 0.0,
+      "end": 38.376,
+      "duration": 38.376
+     }
+    }
+   }
+  }
+ },
+ "brian": {
+  "1": {
+   "file": "audio/era-1-jorge.mp3",
+   "id": "era-1",
+   "title": "1. Orígenes y patriarcas",
+   "blocks": {
+    "e1-1": {
+     "start": 94.334,
+     "end": 101.654,
+     "duration": 7.32
+    },
+    "e1-2": {
+     "start": 102.004,
+     "end": 115.468,
+     "duration": 13.464
+    },
+    "e1-3": {
+     "start": 115.818,
+     "end": 135.93,
+     "duration": 20.112
+    },
+    "e1-4": {
+     "start": 136.28,
+     "end": 147.92,
+     "duration": 11.64
+    },
+    "e1-5": {
+     "start": 148.27,
+     "end": 155.038,
+     "duration": 6.768
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 93.984,
+    "duration": 93.984
+   },
+   "duration": 155.088,
+   "bytes": 1240896
+  },
+  "2": {
+   "file": "audio/era-2-jorge.mp3",
+   "id": "era-2",
+   "title": "2. Éxodo y Tierra Prometida",
+   "blocks": {
+    "e2-1": {
+     "start": 92.702,
+     "end": 99.95,
+     "duration": 7.248
+    },
+    "e2-2": {
+     "start": 100.3,
+     "end": 107.836,
+     "duration": 7.536
+    },
+    "e2-3": {
+     "start": 108.186,
+     "end": 118.314,
+     "duration": 10.128
+    },
+    "e2-4": {
+     "start": 118.664,
+     "end": 125.72,
+     "duration": 7.056
+    },
+    "e2-5": {
+     "start": 126.07,
+     "end": 136.846,
+     "duration": 10.776
+    },
+    "e2-6": {
+     "start": 137.196,
+     "end": 143.604,
+     "duration": 6.408
+    },
+    "e2-7": {
+     "start": 143.954,
+     "end": 150.986,
+     "duration": 7.032
+    },
+    "e2-8": {
+     "start": 151.336,
+     "end": 158.224,
+     "duration": 6.888
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 92.352,
+    "duration": 92.352
+   },
+   "duration": 158.28,
+   "bytes": 1266432
+  },
+  "3": {
+   "file": "audio/era-3-jorge.mp3",
+   "id": "era-3",
+   "title": "3. Reino unido",
+   "blocks": {
+    "e3-1": {
+     "start": 92.702,
+     "end": 105.638,
+     "duration": 12.936
+    },
+    "e3-2": {
+     "start": 105.988,
+     "end": 116.62,
+     "duration": 10.632
+    },
+    "e3-3": {
+     "start": 116.97,
+     "end": 134.418,
+     "duration": 17.448
+    },
+    "e3-4": {
+     "start": 134.768,
+     "end": 144.56,
+     "duration": 9.792
+    },
+    "e3-5": {
+     "start": 144.91,
+     "end": 155.974,
+     "duration": 11.064
+    },
+    "e3-6": {
+     "start": 156.324,
+     "end": 165.156,
+     "duration": 8.832
+    },
+    "e3-7": {
+     "start": 165.506,
+     "end": 171.866,
+     "duration": 6.36
+    },
+    "e3-8": {
+     "start": 172.216,
+     "end": 187.456,
+     "duration": 15.24
+    },
+    "e3-9": {
+     "start": 187.806,
+     "end": 198.99,
+     "duration": 11.184
+    },
+    "e3-10": {
+     "start": 199.34,
+     "end": 210.212,
+     "duration": 10.872
+    },
+    "e3-11": {
+     "start": 210.562,
+     "end": 218.602,
+     "duration": 8.04
+    },
+    "e3-12": {
+     "start": 218.952,
+     "end": 232.632,
+     "duration": 13.68
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 92.352,
+    "duration": 92.352
+   },
+   "duration": 232.68,
+   "bytes": 1861632
+  },
+  "4": {
+   "file": "audio/era-4-jorge.mp3",
+   "id": "era-4",
+   "title": "4. Reino dividido y los profetas",
+   "blocks": {
+    "e4-1": {
+     "start": 95.942,
+     "end": 112.742,
+     "duration": 16.8
+    },
+    "e4-2": {
+     "start": 113.092,
+     "end": 126.316,
+     "duration": 13.224
+    },
+    "e4-3": {
+     "start": 126.666,
+     "end": 147.978,
+     "duration": 21.312
+    },
+    "e4-4": {
+     "start": 148.328,
+     "end": 169.688,
+     "duration": 21.36
+    },
+    "e4-5": {
+     "start": 170.038,
+     "end": 191.422,
+     "duration": 21.384
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 95.592,
+    "duration": 95.592
+   },
+   "duration": 191.472,
+   "bytes": 1531968
+  },
+  "5": {
+   "file": "audio/era-5-jorge.mp3",
+   "id": "era-5",
+   "title": "5. Exilio y retorno",
+   "blocks": {
+    "e5-1": {
+     "start": 84.35,
+     "end": 97.118,
+     "duration": 12.768
+    },
+    "e5-2": {
+     "start": 97.468,
+     "end": 107.5,
+     "duration": 10.032
+    },
+    "e5-3": {
+     "start": 107.85,
+     "end": 115.482,
+     "duration": 7.632
+    },
+    "e5-4": {
+     "start": 115.832,
+     "end": 142.904,
+     "duration": 27.072
+    },
+    "e5-5": {
+     "start": 143.254,
+     "end": 160.294,
+     "duration": 17.04
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 84.0,
+    "duration": 84.0
+   },
+   "duration": 160.344,
+   "bytes": 1282944
+  },
+  "6": {
+   "file": "audio/era-6-jorge.mp3",
+   "id": "era-bridge",
+   "title": "El puente intertestamentario de 400 años (período del Segundo Templo)",
+   "blocks": {
+    "eb-1": {
+     "start": 138.134,
+     "end": 153.926,
+     "duration": 15.792
+    },
+    "eb-2": {
+     "start": 154.276,
+     "end": 171.676,
+     "duration": 17.4
+    },
+    "eb-3a": {
+     "start": 172.026,
+     "end": 186.114,
+     "duration": 14.088
+    },
+    "eb-3": {
+     "start": 186.464,
+     "end": 198.416,
+     "duration": 11.952
+    },
+    "eb-4": {
+     "start": 198.766,
+     "end": 212.23,
+     "duration": 13.464
+    },
+    "eb-5": {
+     "start": 212.58,
+     "end": 228.204,
+     "duration": 15.624
+    },
+    "eb-6": {
+     "start": 228.554,
+     "end": 242.114,
+     "duration": 13.56
+    },
+    "eb-7": {
+     "start": 242.464,
+     "end": 259.72,
+     "duration": 17.256
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 137.784,
+    "duration": 137.784
+   },
+   "duration": 259.776,
+   "bytes": 2078400
+  },
+  "7": {
+   "file": "audio/era-7-jorge.mp3",
+   "id": "era-6",
+   "title": "6. Vida de Jesús (los Evangelios)",
+   "blocks": {
+    "e6-1": {
+     "start": 88.43,
+     "end": 102.446,
+     "duration": 14.016
+    },
+    "e6-2": {
+     "start": 102.796,
+     "end": 115.276,
+     "duration": 12.48
+    },
+    "e6-3": {
+     "start": 115.626,
+     "end": 131.61,
+     "duration": 15.984
+    },
+    "e6-4": {
+     "start": 131.96,
+     "end": 144.032,
+     "duration": 12.072
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 88.08,
+    "duration": 88.08
+   },
+   "duration": 144.096,
+   "bytes": 1152960
+  },
+  "8": {
+   "file": "audio/era-8-jorge.mp3",
+   "id": "era-7",
+   "title": "7. La iglesia primitiva y las epístolas",
+   "blocks": {
+    "e7-1": {
+     "start": 91.406,
+     "end": 106.55,
+     "duration": 15.144
+    },
+    "e7-2": {
+     "start": 106.9,
+     "end": 122.932,
+     "duration": 16.032
+    },
+    "e7-2b": {
+     "start": 123.282,
+     "end": 140.706,
+     "duration": 17.424
+    },
+    "e7-3": {
+     "start": 141.056,
+     "end": 158.672,
+     "duration": 17.616
+    },
+    "e7-4": {
+     "start": 159.022,
+     "end": 178.15,
+     "duration": 19.128
+    },
+    "e7-4b": {
+     "start": 178.5,
+     "end": 193.212,
+     "duration": 14.712
+    },
+    "e7-5": {
+     "start": 193.562,
+     "end": 208.274,
+     "duration": 14.712
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 91.056,
+    "duration": 91.056
+   },
+   "duration": 208.344,
+   "bytes": 1666944
+  },
+  "9": {
+   "file": "audio/era-9-jorge.mp3",
+   "id": "era-8",
+   "title": "8. El fin (Apocalipsis)",
+   "blocks": {
+    "e8-1": {
+     "start": 85.646,
+     "end": 92.822,
+     "duration": 7.176
+    },
+    "e8-2": {
+     "start": 93.172,
+     "end": 101.932,
+     "duration": 8.76
+    },
+    "e8-3": {
+     "start": 102.282,
+     "end": 110.658,
+     "duration": 8.376
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 85.296,
+    "duration": 85.296
+   },
+   "duration": 110.712,
+   "bytes": 885888
+  }
+ },
+ "emma": {
+  "1": {
+   "file": "audio/era-1-paloma.mp3",
+   "id": "era-1",
+   "title": "1. Orígenes y patriarcas",
+   "blocks": {
+    "e1-1": {
+     "start": 86.63,
+     "end": 93.71,
+     "duration": 7.08
+    },
+    "e1-2": {
+     "start": 94.06,
+     "end": 106.924,
+     "duration": 12.864
+    },
+    "e1-3": {
+     "start": 107.274,
+     "end": 126.498,
+     "duration": 19.224
+    },
+    "e1-4": {
+     "start": 126.848,
+     "end": 137.984,
+     "duration": 11.136
+    },
+    "e1-5": {
+     "start": 138.334,
+     "end": 144.982,
+     "duration": 6.648
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 86.28,
+    "duration": 86.28
+   },
+   "duration": 145.032,
+   "bytes": 1160448
+  },
+  "2": {
+   "file": "audio/era-2-paloma.mp3",
+   "id": "era-2",
+   "title": "2. Éxodo y Tierra Prometida",
+   "blocks": {
+    "e2-1": {
+     "start": 86.87,
+     "end": 93.926,
+     "duration": 7.056
+    },
+    "e2-2": {
+     "start": 94.276,
+     "end": 101.476,
+     "duration": 7.2
+    },
+    "e2-3": {
+     "start": 101.826,
+     "end": 111.522,
+     "duration": 9.696
+    },
+    "e2-4": {
+     "start": 111.872,
+     "end": 118.64,
+     "duration": 6.768
+    },
+    "e2-5": {
+     "start": 118.99,
+     "end": 129.166,
+     "duration": 10.176
+    },
+    "e2-6": {
+     "start": 129.516,
+     "end": 135.756,
+     "duration": 6.24
+    },
+    "e2-7": {
+     "start": 136.106,
+     "end": 142.922,
+     "duration": 6.816
+    },
+    "e2-8": {
+     "start": 143.272,
+     "end": 149.68,
+     "duration": 6.408
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 86.52,
+    "duration": 86.52
+   },
+   "duration": 149.736,
+   "bytes": 1198080
+  },
+  "3": {
+   "file": "audio/era-3-paloma.mp3",
+   "id": "era-3",
+   "title": "3. Reino unido",
+   "blocks": {
+    "e3-1": {
+     "start": 87.35,
+     "end": 99.998,
+     "duration": 12.648
+    },
+    "e3-2": {
+     "start": 100.348,
+     "end": 111.028,
+     "duration": 10.68
+    },
+    "e3-3": {
+     "start": 111.378,
+     "end": 128.274,
+     "duration": 16.896
+    },
+    "e3-4": {
+     "start": 128.624,
+     "end": 138.104,
+     "duration": 9.48
+    },
+    "e3-5": {
+     "start": 138.454,
+     "end": 149.326,
+     "duration": 10.872
+    },
+    "e3-6": {
+     "start": 149.676,
+     "end": 158.052,
+     "duration": 8.376
+    },
+    "e3-7": {
+     "start": 158.402,
+     "end": 164.426,
+     "duration": 6.024
+    },
+    "e3-8": {
+     "start": 164.776,
+     "end": 179.488,
+     "duration": 14.712
+    },
+    "e3-9": {
+     "start": 179.838,
+     "end": 190.422,
+     "duration": 10.584
+    },
+    "e3-10": {
+     "start": 190.772,
+     "end": 201.02,
+     "duration": 10.248
+    },
+    "e3-11": {
+     "start": 201.37,
+     "end": 209.026,
+     "duration": 7.656
+    },
+    "e3-12": {
+     "start": 209.376,
+     "end": 221.952,
+     "duration": 12.576
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 87.0,
+    "duration": 87.0
+   },
+   "duration": 222.0,
+   "bytes": 1776192
+  },
+  "4": {
+   "file": "audio/era-4-paloma.mp3",
+   "id": "era-4",
+   "title": "4. Reino dividido y los profetas",
+   "blocks": {
+    "e4-1": {
+     "start": 89.15,
+     "end": 105.182,
+     "duration": 16.032
+    },
+    "e4-2": {
+     "start": 105.532,
+     "end": 118.348,
+     "duration": 12.816
+    },
+    "e4-3": {
+     "start": 118.698,
+     "end": 138.762,
+     "duration": 20.064
+    },
+    "e4-4": {
+     "start": 139.112,
+     "end": 159.08,
+     "duration": 19.968
+    },
+    "e4-5": {
+     "start": 159.43,
+     "end": 179.782,
+     "duration": 20.352
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 88.8,
+    "duration": 88.8
+   },
+   "duration": 179.832,
+   "bytes": 1438848
+  },
+  "5": {
+   "file": "audio/era-5-paloma.mp3",
+   "id": "era-5",
+   "title": "5. Exilio y retorno",
+   "blocks": {
+    "e5-1": {
+     "start": 78.014,
+     "end": 90.062,
+     "duration": 12.048
+    },
+    "e5-2": {
+     "start": 90.412,
+     "end": 99.988,
+     "duration": 9.576
+    },
+    "e5-3": {
+     "start": 100.338,
+     "end": 107.682,
+     "duration": 7.344
+    },
+    "e5-4": {
+     "start": 108.032,
+     "end": 133.904,
+     "duration": 25.872
+    },
+    "e5-5": {
+     "start": 134.254,
+     "end": 149.974,
+     "duration": 15.72
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 77.664,
+    "duration": 77.664
+   },
+   "duration": 150.024,
+   "bytes": 1200384
+  },
+  "6": {
+   "file": "audio/era-6-paloma.mp3",
+   "id": "era-bridge",
+   "title": "El puente intertestamentario de 400 años (período del Segundo Templo)",
+   "blocks": {
+    "eb-1": {
+     "start": 126.974,
+     "end": 141.542,
+     "duration": 14.568
+    },
+    "eb-2": {
+     "start": 141.892,
+     "end": 158.164,
+     "duration": 16.272
+    },
+    "eb-3a": {
+     "start": 158.514,
+     "end": 171.426,
+     "duration": 12.912
+    },
+    "eb-3": {
+     "start": 171.776,
+     "end": 182.744,
+     "duration": 10.968
+    },
+    "eb-4": {
+     "start": 183.094,
+     "end": 196.15,
+     "duration": 13.056
+    },
+    "eb-5": {
+     "start": 196.5,
+     "end": 211.356,
+     "duration": 14.856
+    },
+    "eb-6": {
+     "start": 211.706,
+     "end": 224.834,
+     "duration": 13.128
+    },
+    "eb-7": {
+     "start": 225.184,
+     "end": 241.624,
+     "duration": 16.44
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 126.624,
+    "duration": 126.624
+   },
+   "duration": 241.68,
+   "bytes": 1933632
+  },
+  "7": {
+   "file": "audio/era-7-paloma.mp3",
+   "id": "era-6",
+   "title": "6. Vida de Jesús (los Evangelios)",
+   "blocks": {
+    "e6-1": {
+     "start": 82.67,
+     "end": 96.566,
+     "duration": 13.896
+    },
+    "e6-2": {
+     "start": 96.916,
+     "end": 108.892,
+     "duration": 11.976
+    },
+    "e6-3": {
+     "start": 109.242,
+     "end": 124.482,
+     "duration": 15.24
+    },
+    "e6-4": {
+     "start": 124.832,
+     "end": 136.592,
+     "duration": 11.76
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 82.32,
+    "duration": 82.32
+   },
+   "duration": 136.656,
+   "bytes": 1093440
+  },
+  "8": {
+   "file": "audio/era-8-paloma.mp3",
+   "id": "era-7",
+   "title": "7. La iglesia primitiva y las epístolas",
+   "blocks": {
+    "e7-1": {
+     "start": 84.302,
+     "end": 98.606,
+     "duration": 14.304
+    },
+    "e7-2": {
+     "start": 98.956,
+     "end": 114.244,
+     "duration": 15.288
+    },
+    "e7-2b": {
+     "start": 114.594,
+     "end": 131.466,
+     "duration": 16.872
+    },
+    "e7-3": {
+     "start": 131.816,
+     "end": 148.736,
+     "duration": 16.92
+    },
+    "e7-4": {
+     "start": 149.086,
+     "end": 167.206,
+     "duration": 18.12
+    },
+    "e7-4b": {
+     "start": 167.556,
+     "end": 181.86,
+     "duration": 14.304
+    },
+    "e7-5": {
+     "start": 182.21,
+     "end": 196.202,
+     "duration": 13.992
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 83.952,
+    "duration": 83.952
+   },
+   "duration": 196.272,
+   "bytes": 1570368
+  },
+  "9": {
+   "file": "audio/era-9-paloma.mp3",
+   "id": "era-8",
+   "title": "8. El fin (Apocalipsis)",
+   "blocks": {
+    "e8-1": {
+     "start": 80.342,
+     "end": 87.254,
+     "duration": 6.912
+    },
+    "e8-2": {
+     "start": 87.604,
+     "end": 95.86,
+     "duration": 8.256
+    },
+    "e8-3": {
+     "start": 96.21,
+     "end": 104.37,
+     "duration": 8.16
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 79.992,
+    "duration": 79.992
+   },
+   "duration": 104.424,
+   "bytes": 835584
+  }
+ }
+}
