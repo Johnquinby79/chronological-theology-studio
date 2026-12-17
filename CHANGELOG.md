@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 8:56 PM CST: STAGING (4/4) Spanish Phase 4: smoke tests
+- tools/i18n/es/p4/smoke_es_p4.py: checks /preview/es/ at 412 px and 1280 px, light and dark: the IA fallback map against the real IA metadata and all 1,189 AudioBiblia.org and IA files (200/206 audio); playback and seek of Genesis 1, Psalm 23 and John 1 from AudioBiblia.org at 1×; speed button, chapter pills and auto-advance; AudioBiblia.org blocked (Playwright route abort) falls back to the exact IA file; both sources failing shows the Spanish error once; Sabiduría, 1 Macabeos, 1 Enoc and 2 Enoc show the note without a player; no openbible.com or English /audio/ requests; live /es/ still hides the reader chapter audio.
+- tools/i18n/es/p3/smoke_es_p3.py: on staging /preview/es/ the reader check now expects the Phase 4 BLL chapter audio (Listen pill visible, no openbible.com); live /es/ (--live) still expects it hidden. It still forbids openbible.com and English /audio/ requests.
+- Local tests: Spanish Phase 4 smoke 112/112 ALL PASS; Spanish Phase 3 smoke on staging 183/183 and live /es/ 183/183; Spanish Phase 2 smoke ALL PASS; canon ALL PASS; funnel 353/353; seo_geo 77/77; site_search 38/38; ui 0 errors; creator_share 67/67.
+
 ### 8:56 PM CST: STAGING (3/4) Spanish Phase 4: rebuilt /preview/es/ with the BLL chapter audio
 - preview/es/index.html rebuilt: the Scripture reader offers the BLL chapter audio for the 66 canonical books (Listen pill "Escuchar", player with play, seek and speed, next-chapter auto-advance, chapter-pill switching), with the AudioBiblia.org / Internet Archive fallback and the Spanish note for the deuterocanon and 1–2 Enoch.
 - Live pages (index.html, es/index.html, creator/, es/creator/), preview/index.html, scripture and all audio files unchanged.

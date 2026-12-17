@@ -145,7 +145,11 @@ async def run(p, base, width, scheme, shots):
     if await rd.count():
         await rd.first.click(); await pg.wait_for_timeout(1500)
         vis = await pg.evaluate("[...document.querySelectorAll('.rdr-audio, .rs-listen-btn, .rs-au')].filter(x => x.offsetParent !== null || getComputedStyle(x).display !== 'none').length")
-        check(f'{tag} reader opened, Bible chapter audio hidden', vis == 0, vis)
+        if LIVE_MODE:  # live /es/: SPANISH_P4_LIVE = False, the reader chapter audio stays hidden
+            check(f'{tag} reader opened, Bible chapter audio hidden', vis == 0, vis)
+        else:  # staging /preview/es/: Spanish Phase 4 offers the BLL chapter audio (AudioBiblia.org / Internet Archive); see smoke_es_p4.py
+            src = await pg.evaluate("BSB.el ? BSB.el.src : ''")
+            check(f'{tag} reader opened, BLL chapter audio offered (Phase 4 staging), Listen pill visible', vis > 0 and await pg.locator('.rs-listen-btn').is_visible() and 'openbible.com' not in src, [vis, src])
         await pg.keyboard.press('Escape'); await pg.wait_for_timeout(300)
     else: check(f'{tag} reader open button found', False)
     # labels, English audio, errors, overflow
