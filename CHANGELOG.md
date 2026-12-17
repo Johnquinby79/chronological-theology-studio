@@ -5,6 +5,9 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 6:35 PM CST: STAGING (2/16) Spanish Phase 3: Spanish Phase 3 smoke test
+- tools/i18n/es/p3/smoke_es_p3.py: manifest and every Spanish MP3 (200, 206 range), each Listen pill (Start Here, era lesson, reading blocks, Tradition Perspectives, Key Word Studies, Red Threads, References & Tools, About the creator) plays its Jorge or Paloma MP3, voice switch mid-clip, Spanish labels, no English narration or BSB audio requested, 412 px and 1280 px, light and dark. Local run: 183/183 ALL PASS.
+
 ### 6:35 PM CST: STAGING (1/16) Spanish Phase 3: build flag, Spanish narration builder and page patch
 - **STAGING.** John approved Phase 3 in chat ([pt457u] "Let's do it") and picked the Jorge and Paloma voices, clean first version ([pt459u], [pt460u]). Live /es/ is unchanged until SPANISH_P3_LIVE = True.
 - tools/build_preview.py: SPANISH_P3_LIVE = False (staging only; a --live build leaves es/index.html unchanged). TTS_NO_SPANISH_P3=1 builds staging without it.
