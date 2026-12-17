@@ -972,9 +972,9 @@ if (ENGAGEMENT_LIVE or not LIVE) and not os.environ.get('TTS_NO_ENGAGEMENT'):
 # ---- Engagement & Achievements, Wave 2 (2026-12-17, John [t504u]-[t506u] "Add this fix to phase 2" / "Yes, start building"): the Weekly Rhythm
 # goal ring (3 / 5 / 7 days a week), the 9 Era Passport stamps, the printable Completion Certificate, and the fixed bottom button of Tab 4 that
 # returns to the lesson the reader is on. tools/engagement_w2.py + tools/engagement/ (engagement_w2.js, engagement_w2.css), applied after Wave 1.
-# ENGAGEMENT_W2_LIVE = False: staging only (/preview/ and /preview/es/); a --live build is unchanged (index.html and es/index.html, zero diff).
+# ENGAGEMENT_W2_LIVE = True since the 2026-12-17 live release (John approved [t507u] "Looks great, push it"): live / and /es/ have Wave 2 too.
 # TTS_NO_ENGAGEMENT_W2=1: staging without it.
-ENGAGEMENT_W2_LIVE = False
+ENGAGEMENT_W2_LIVE = True  # live release 2026-12-17, John approved [t507u] ("Looks great, push it")
 if (ENGAGEMENT_W2_LIVE or not LIVE) and (ENGAGEMENT_LIVE or not LIVE) and not os.environ.get('TTS_NO_ENGAGEMENT') and not os.environ.get('TTS_NO_ENGAGEMENT_W2'):
     import engagement_w2
     s = engagement_w2.apply(s, 'en')

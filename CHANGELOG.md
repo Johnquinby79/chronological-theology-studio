@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-17
 
+### 1:13 PM CST: LIVE RELEASE (1/2) Engagement & Achievements Wave 2 live on / and /es/ (John t507u)
+- tools/build_preview.py: ENGAGEMENT_W2_LIVE = True, so the live build includes Wave 2 on / and /es/.
+- index.html and es/index.html: rebuilt with Wave 2. Tab 4 gains the Weekly Rhythm ring (3 / 5 / 7 days a week), the 9 Era Passport stamps and the Completion Certificate (Sample Preview before 100%, Print Certificate and Download PNG at 100%), and the bottom button of Tab 4 now works and opens the lesson the reader is on, with that lesson in its label and the same muted dark style. preview/index.html and preview/es/index.html are unchanged (byte-identical after the rebuild). Scripture JSON and audio files are unchanged.
+
 ### 12:41 PM CST: STAGING (3/3) Engagement Wave 2: rebuilt /preview/ and /preview/es/
 - preview/index.html and preview/es/index.html: rebuilt with Wave 2. Live index.html and es/index.html, scripture JSON and audio files are unchanged (ENGAGEMENT_W2_LIVE = False).
 
