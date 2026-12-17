@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 6:35 PM CST: STAGING (16/16) Spanish Phase 3: rebuilt /preview/es/ with Spanish narration
+- preview/es/index.html rebuilt with Spanish Phase 3: Listen buttons with Jorge / Paloma narration, Era 1 word-card fixes. preview/index.html and the live pages (index.html, es/index.html, creator/index.html, es/creator/index.html) are unchanged.
+- Local tests: Spanish Phase 3 smoke 183/183 ALL PASS; canon ALL PASS; funnel 353/353; seo_geo 77/77; site_search 38/38; ui 0 errors; creator_share 67/67. English scripture/*.json and English audio unchanged.
+
 ### 6:35 PM CST: STAGING (15/16) Spanish Phase 3: Spanish narration manifest
 - preview/es/audio/manifest.json: segment times for Jorge (brian) and Paloma (emma).
 
