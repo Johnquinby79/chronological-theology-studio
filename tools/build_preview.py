@@ -945,11 +945,19 @@ SPANISH_P2 = SPANISH and (SPANISH_P2_LIVE or not LIVE) and not os.environ.get('T
 # The reader's Bible chapter audio (English BSB) stays hidden on /es/. TTS_NO_SPANISH_P3=1: staging without it.
 SPANISH_P3_LIVE = True  # live release 2026-12-16, John approved [t462u] ("Go ahead and push it")
 SPANISH_P3 = SPANISH_P2 and (SPANISH_P3_LIVE or not LIVE) and not os.environ.get('TTS_NO_SPANISH_P3')
+# ---- Spanish Phase 4 (2026-12-16, John approved [t465s2222] "... build on staging"): BLL Bible chapter audio in the Spanish Scripture reader
+# (tools/spanish_p4.py): AudioBiblia.org public-domain BLL audio, Internet Archive mirror as automatic fallback, Spanish note for the deuterocanon and 1-2 Enoch.
+# SPANISH_P4_LIVE = False: staging only (preview/es/index.html); a --live build is unchanged (es/index.html keeps the chapter audio hidden, zero diff).
+# Set True on a live release. TTS_NO_SPANISH_P4=1: staging without it.
+SPANISH_P4_LIVE = False
+SPANISH_P4 = SPANISH_P3 and (SPANISH_P4_LIVE or not LIVE) and not os.environ.get('TTS_NO_SPANISH_P4')
 if SPANISH:
     import spanish
     s_es = spanish.build_es(s, LIVE, p2=SPANISH_P2)
     if SPANISH_P3:
         import spanish_p3; s_es = spanish_p3.apply(s_es, LIVE)
+    if SPANISH_P3 and SPANISH_P4:
+        import spanish_p4; s_es = spanish_p4.apply(s_es, LIVE)
     s = spanish.english_additions(s, LIVE)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)

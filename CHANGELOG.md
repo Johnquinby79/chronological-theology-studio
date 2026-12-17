@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 8:56 PM CST: STAGING (2/4) Spanish Phase 4: BLL chapter audio module and build flag
+- tools/spanish_p4.py: adds BLL Bible chapter audio to the Spanish Scripture reader on staging. AudioBiblia.org (https://audiobiblia.org/spabll_ab/, public domain) is the primary source; if its file fails (error, or no data within 15 s) that chapter switches once to its Internet Archive copy and keeps playing from the same position. If both fail, a short Spanish message is shown and nothing retries in a loop.
+- The Phase 3 early return in audioReaderShow() and the CSS hiding the reader's Listen pill and player are undone on the staging Spanish page only. Spanish labels (Escuchar capítulo, Ocultar el reproductor, Reproducir / Pausar el audio del capítulo), one voice (no narrator menu), default 1×, and the attribution line "Audio: Santa Biblia libre Latinoamericana (BLL) · AudioBiblia.org / eBible.org · Dominio público".
+- The 14 deuterocanonical books and 1–2 Enoch: no Listen pill or player; the note "El audio de capítulos en español cubre los 66 libros canónicos y aún no está disponible para este libro." shows in the player's place.
+- tools/build_preview.py: SPANISH_P4_LIVE = False, so the module runs only on the staging build (preview/es/index.html); a --live build leaves es/index.html unchanged.
+
 ### 8:56 PM CST: STAGING (1/4) Spanish Phase 4: Internet Archive fallback map for the BLL chapter audio
 - tools/i18n/es/p4/build_map.py: reads the real Internet Archive item metadata (https://archive.org/metadata/01-genesis-audio-completo, public domain) and matches every chapter of the 66 canonical books by its Spanish book name and chapter number, so no file name is guessed (accents, the duplicate prefixes 05_ Éxodo / Deuteronomio and 34_ Nehemías / Nahúm, and the odd names 62_1Juan01.m4a and 64_3_Juan_01.m4a).
 - tools/i18n/es/p4/bll_audio_map.json: the exact IA file name of each chapter; 66 books / 1,189 chapters mapped one-to-one to the 1,189 IA audio files.
