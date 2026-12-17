@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 6:35 PM CST: STAGING (1/16) Spanish Phase 3: build flag, Spanish narration builder and page patch
+- **STAGING.** John approved Phase 3 in chat ([pt457u] "Let's do it") and picked the Jorge and Paloma voices, clean first version ([pt459u], [pt460u]). Live /es/ is unchanged until SPANISH_P3_LIVE = True.
+- tools/build_preview.py: SPANISH_P3_LIVE = False (staging only; a --live build leaves es/index.html unchanged). TTS_NO_SPANISH_P3=1 builds staging without it.
+- tools/audio_build_es.py: speaks the Spanish page text (era lessons and the 57 reading-block guides, Start Here welcome, References & Tools intro, 109 Key Word Studies, 5 Red Threads, 9 Tradition Perspectives, About the creator) with two voices John picked: Jorge (edge-tts es-MX-JorgeNeural, "brian" slot) and Paloma (es-US-PalomaNeural, "emma" slot), clean first version (rate -5%, no EQ, no pitch shift), loudnorm only, 24 kHz mono 64 kbps CBR MP3, 0.35 s gaps. Hebrew/Greek script and Strong's numbers are not spoken; dates, references and numbered books are read naturally in Spanish.
+- tools/spanish_p3.py: on the staging Spanish page the Listen pills, era lesson bar and mini player are shown with Spanish labels and aria labels, the voice switcher reads Jorge / Paloma, the page loads audio/manifest.json next to itself (AU_VER = hash of the Spanish manifest), the English BSB chapter audio stays hidden and is never loaded in the reader, and six Era 1 Key Word Study cards get their Spanish word (imagen, pacto, no tenía forma y estaba vacía, un viento, un espacio, descansó) and "Tohu and bohu" reads "Tohu y bohu".
+
 ### 5:36 PM CST: LIVE RELEASE (5/5) Spanish Phase 2: Spanish creator card images (2 of 2)
 - The story-size card image and the link-preview image for /es/creator/, copied from tools/i18n/es/creator_live/.
 

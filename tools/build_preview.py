@@ -938,9 +938,18 @@ WRITE_ES = SPANISH and not any(a.startswith('--out=') for a in sys.argv[1:])
 # preview/es/scripture/deuterocanon.json to es/scripture/). TTS_NO_SPANISH_P2=1: staging without it.
 SPANISH_P2_LIVE = True  # live release 2026-12-16, John approved [pt455u] ("Food to go")
 SPANISH_P2 = SPANISH and (SPANISH_P2_LIVE or not LIVE) and not os.environ.get('TTS_NO_SPANISH_P2')
+# ---- Spanish Phase 3 (2026-12-16, John approved [pt457u] "Let's do it"): Spanish narration on the Listen buttons of the Spanish page
+# (tools/spanish_p3.py; MP3s + manifest in preview/es/audio/, built by tools/audio_build_es.py, one Spanish narrator es-MX-JorgeNeural).
+# SPANISH_P3_LIVE = False: staging only (preview/es/index.html); a --live build is unchanged (es/index.html keeps the audio hidden, zero diff).
+# Set True on a live release, after copying preview/es/audio/ to es/audio/ (the live build hashes es/audio/manifest.json for AU_VER).
+# The reader's Bible chapter audio (English BSB) stays hidden on /es/. TTS_NO_SPANISH_P3=1: staging without it.
+SPANISH_P3_LIVE = False
+SPANISH_P3 = SPANISH_P2 and (SPANISH_P3_LIVE or not LIVE) and not os.environ.get('TTS_NO_SPANISH_P3')
 if SPANISH:
     import spanish
     s_es = spanish.build_es(s, LIVE, p2=SPANISH_P2)
+    if SPANISH_P3:
+        import spanish_p3; s_es = spanish_p3.apply(s_es, LIVE)
     s = spanish.english_additions(s, LIVE)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
