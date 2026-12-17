@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-17
 
+### 11:54 AM CST: LIVE RELEASE (1/2) Engagement & Achievements Wave 1 live on / and /es/ (John t503u)
+- tools/build_preview.py: ENGAGEMENT_LIVE = True, so the live build includes Wave 1 on / and /es/.
+- index.html and es/index.html: rebuilt with Wave 1. New 6-tab bar with 4. Progress & Badges (4. Progreso y logros) and How to Use (Cómo usarlo) as the first sub-tab of Tab 5; the Resume & Highlights bar at the top of Tab 1 with a 24px gap; the community celebration strip with real milestones from the first one and the sharing nudge; streaks, the 12-week heatmap, 14 badges with share cards, and opt-in community sharing synced through public.user_progress. preview/index.html and preview/es/index.html are unchanged. Scripture JSON and audio files are unchanged.
+
 ### 11:34 AM CST: STAGING (2/2) Engagement Wave 1: rebuilt /preview/ and /preview/es/ with the Resume card spacing fix
 - preview/index.html and preview/es/index.html: rebuilt with the 24px gap below the Resume & Highlights card. Live index.html and es/index.html are unchanged (ENGAGEMENT_LIVE = False).
 - Local tests: smoke_engagement_w1 458/458, with the measured gap 24px in all 8 runs; seo_geo 77/77 on local /preview/.
