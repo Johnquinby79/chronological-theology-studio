@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 9:37 PM CST: LIVE RELEASE (3/6) Spanish SEO + GEO: English pages and live /es/ (John t474u)
+- index.html and preview/index.html: added <meta property="og:locale:alternate" content="es_LA" />. Nothing else on the English pages changed.
+- es/index.html: Spanish JSON-LD (Spanish stops and canons, /es/ url and @id, dateModified 2026-12-16), Credits now credit the Spanish narration by Jorge (es-MX) and Paloma (es-US), and say the chapter audio is English-only for now with Spanish chapter audio coming soon; the <noscript> summary now covers key facts, study tools, the five canon options and all nine stops in Spanish (about 43,800 characters, was about 1,460); header labels in Spanish (Saltar al contenido principal, Inicio: Era 1 · Génesis 1–11, Reportar un posible error); og:image and twitter:image point to og-image-es.png with Spanish alt text; og:locale:alternate en_US. The reader chapter audio stays hidden (SPANISH_P4_LIVE = False).
+
 ### 9:37 PM CST: LIVE RELEASE (2/6) Spanish SEO + GEO: sitemap and llms files (John t474u)
 - sitemap.xml: /creator/ and /es/creator/ now list the hreflang alternates (en, es, x-default), and /creator/ lastmod is 2026-12-16.
 - llms.txt and llms-full.txt: new "Spanish edition" section covering https://theologytimeline.com/es/, the public-domain Santa Biblia libre Latinoamericano (BLL) reader for the 66 canonical and 14 deuterocanonical books, NTV and DHH Bible Gateway links, Spanish narration by Jorge and Paloma, the Spanish canon settings, the free-to-use non-denominational scope, and https://theologytimeline.com/es/creator/.
