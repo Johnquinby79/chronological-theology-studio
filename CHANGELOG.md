@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 9:37 PM CST: LIVE RELEASE (5/6) Spanish SEO + GEO: staging creator pages (John t474u)
+- preview/creator/index.html and preview/es/creator/index.html: bidirectional hreflang links for the staging creator pages (en, es, x-default, pointing at /preview/creator/ and /preview/es/creator/).
+- preview/llms.txt and preview/llms-full.txt: the same Spanish edition section as the live files.
+- Local tests: seo_geo 79/79 on local live / and 77/77 on local /preview/; Spanish SEO checks 27/28 on local live and 23/24 on local staging (the one reported failure in each is a check-script mistake: it counted "Report a possible error" inside JavaScript templates, which the page translates at runtime; the header link itself reads "Reportar un posible error"); Spanish Phase 3 smoke on live /es/ 183/183 and staging 183/183; Spanish Phase 4 smoke 112/112; creator_share 67/67 on live and staging. English scripture and all audio files unchanged.
+
 ### 9:37 PM CST: LIVE RELEASE (4/6) Spanish SEO + GEO: staging /preview/es/ and creator pages (John t474u)
 - preview/es/index.html: the same Spanish SEO + GEO changes as live /es/; its Credits name the BLL chapter audio from AudioBiblia.org (with the Internet Archive backup), which is on staging only.
 - creator/index.html and es/creator/index.html: bidirectional hreflang links (en https://theologytimeline.com/creator/, es https://theologytimeline.com/es/creator/, x-default https://theologytimeline.com/creator/).
