@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-17
 
+### 11:34 AM CST: STAGING (2/2) Engagement Wave 1: rebuilt /preview/ and /preview/es/ with the Resume card spacing fix
+- preview/index.html and preview/es/index.html: rebuilt with the 24px gap below the Resume & Highlights card. Live index.html and es/index.html are unchanged (ENGAGEMENT_LIVE = False).
+- Local tests: smoke_engagement_w1 458/458, with the measured gap 24px in all 8 runs; seo_geo 77/77 on local /preview/.
+
 ### 11:34 AM CST: STAGING (1/2) Engagement Wave 1: gap below the Resume & Highlights card on Tab 1
 - tools/engagement/engagement.css: the Resume & Highlights bar gets margin-bottom 1.5rem (24px), the same gap as between the Timeline card and the celebration strip below it (Tab 1 space-y-6). Before, the Timeline card set margin-top 0 on itself, so the Resume card touched it with no gap. John noticed this on his phone [t502u].
 - tools/smoke_engagement_w1.py: checks that the gap between the bottom of the Resume card and the top of the Timeline card is at least 10px (EN and ES, desktop and phone, light and dark).
