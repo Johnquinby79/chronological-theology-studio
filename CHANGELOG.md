@@ -5,6 +5,15 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-17
 
+### 12:41 PM CST: STAGING (1/3) Engagement Wave 2: Weekly Rhythm ring, Era Passport, Completion Certificate and the Tab 4 bottom button fix (John t504u-t506u)
+- tools/engagement/engagement_w2.js (new): placed inside the Wave 1 closure by tools/engagement_w2.py, so it shares the engagement data and save/refresh. Adds to 4. Progress & Badges (EN and ES):
+  - Weekly Rhythm: a 3 / 5 / 7 days a week selector (5 by default) and an SVG ring with "X / goal days this week", counted Monday to Sunday from the same study days as the 12-week heatmap, a status line and the week's day dots. The goal is saved in tts-engagement-v1 (weeklyGoal, weeklyGoal_t), which already syncs in public.user_progress (no schema change); sync keeps the newer choice.
+  - Era Passport: 9 stamps (Eras 1-5, the 400-Year Bridge, Eras 6-8, labels from the page data) with their own inline SVG emblems, Not started / In progress (n/N) / Stamped (gold seal and the date it was finished; "Completed" for eras finished before Wave 2). A stamp click opens that era on 1. Timeline & Reading Plan.
+  - Completion Certificate: "n of 50 reading blocks complete" with a bar and a name field (defaults to the community display name, saved and synced). Before 100% only Preview Sample Certificate (dialog marked Sample Preview, watermarked); at 100% Print Certificate (prints only the certificate, landscape) and Download PNG (1650x1275 canvas, no watermark).
+  - Bottom button of Tab 4: it never worked because the page binds .guide-jump-btn clicks once at load (document.querySelectorAll in the main script) and the Wave 1 button is created later, so it had no click handler. It now has its own delegated handler and names the lesson the reader is on ("Back to Era 3: 2 Samuel 19-24 →" / "Volver a la Era 3: ..."; "Continue ..." if the label would be too long; "Start Era 1 →" / "Comenzar la Era 1 →" for a new visitor; the old label once everything is done). A click opens Tab 1 at that era and scrolls smoothly to the lesson. Same muted dark style.
+- tools/engagement/engagement_w2.css (new): styles for the ring, selector, stamps, certificate card, dialog and print view (light and dark).
+- tools/engagement_w2.py (new): adds the Wave 2 script and styles to the finished English and Spanish pages after Wave 1.
+
 ### 11:54 AM CST: LIVE RELEASE (2/2) Engagement & Achievements Wave 1: smoke test for the live pages (John t503u)
 - tools/smoke_engagement_w1.py: new --prod option tests / and /es/ instead of /preview/ and /preview/es/ (with --live, the deployed production pages). The static checks now expect the engagement module on the live pages once ENGAGEMENT_LIVE = True, and check that scripture JSON and audio files are untouched.
 - Local tests: smoke_engagement_w1 --prod on local / and /es/ 458/458; staging /preview/ and /preview/es/ 458/458; seo_geo on local live / 79/79.
