@@ -12,11 +12,14 @@
 # unchanged and a fresh live build still equals them (local runs).
 #   python3 tools/smoke_engagement_w2.py [--live] [--base=<url>] [--shots]
 #   --live: run against https://theologytimeline.com (the deployed staging pages /preview/ and /preview/es/).
+#   --prod: test / and /es/ instead (local root by default; with --live, the deployed production pages).
 import asyncio, json, os, re, sys, subprocess, tempfile, threading, http.server, functools, datetime
 from playwright.async_api import async_playwright
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 ARGS = sys.argv[1:]
 LIVE = '--live' in ARGS
+PROD = '--prod' in ARGS  # --prod: test the live pages / and /es/ instead of /preview/ and /preview/es/
+PRE = '/' if PROD else '/preview/'
 SHOTS = '--shots' in ARGS
 BASE = next((a.split('=', 1)[1] for a in ARGS if a.startswith('--base=')), 'https://theologytimeline.com' if LIVE else None)
 SHOT_DIR = '/workspace/screenshots-keep/engagement-w2'
@@ -55,20 +58,25 @@ def static_checks():
     w2_live = re.search(r'^ENGAGEMENT_W2_LIVE = True\b', bp, re.M) is not None
     check('ENGAGEMENT_W2_LIVE flag present in tools/build_preview.py', w2_live or re.search(r'^ENGAGEMENT_W2_LIVE = False\b', bp, re.M) is not None, 'live' if w2_live else 'staging only')
     if LIVE: return
-    for f in ('preview/index.html', 'preview/es/index.html'):
-        s = open(os.path.join(REPO, f), encoding='utf-8').read()
-        check('staging ' + f + ' carries Wave 2 (styles + script)', 'id="ttsEngagementW2Css"' in s and 'ttsEngagementW2' in s and s.count('ttsEngagementJs') == 1)
+    if not PROD:
+        for f in ('preview/index.html', 'preview/es/index.html'):
+            s = open(os.path.join(REPO, f), encoding='utf-8').read()
+            check('staging ' + f + ' carries Wave 2 (styles + script)', 'id="ttsEngagementW2Css"' in s and 'ttsEngagementW2' in s and s.count('ttsEngagementJs') == 1)
     if not w2_live:
         d = subprocess.run(['git', 'diff', '--stat', 'HEAD', '--', 'index.html', 'es/index.html'], cwd=REPO, capture_output=True, text=True).stdout.strip()
         check('live index.html and es/index.html unchanged (git diff empty)', d == '', d)
         for f in ('index.html', 'es/index.html'):
             s = open(os.path.join(REPO, f), encoding='utf-8').read()
             check('live ' + f + ' has no Wave 2 module', 'ttsEngagementW2' not in s and 'engPassport' not in s)
-        with tempfile.TemporaryDirectory() as t:
-            r = subprocess.run([sys.executable, os.path.join(HERE, 'build_preview.py'), '--live', '--out=' + t + '/index.html'], cwd=REPO, capture_output=True, text=True)
-            a = os.path.join(t, 'index.html')  # build_preview.py writes only the English page with --out=
-            same = os.path.exists(a) and open(a, 'rb').read() == open(os.path.join(REPO, 'index.html'), 'rb').read()
-            check('a fresh live build of index.html is byte-identical to the committed live page', same, r.stderr[-200:])
+    else:  # live release: the live pages carry Wave 2
+        for f in ('index.html', 'es/index.html'):
+            s = open(os.path.join(REPO, f), encoding='utf-8').read()
+            check('live ' + f + ' carries Wave 2 (styles + script)', 'id="ttsEngagementW2Css"' in s and 'ttsEngagementW2' in s and s.count('ttsEngagementJs') == 1)
+    with tempfile.TemporaryDirectory() as t:
+        r = subprocess.run([sys.executable, os.path.join(HERE, 'build_preview.py'), '--live', '--out=' + t + '/index.html'], cwd=REPO, capture_output=True, text=True)
+        a = os.path.join(t, 'index.html')  # build_preview.py writes only the English page with --out=
+        same = os.path.exists(a) and open(a, 'rb').read() == open(os.path.join(REPO, 'index.html'), 'rb').read()
+        check('a fresh live build of index.html is byte-identical to the committed live page' if w2_live else 'a fresh live build of index.html is byte-identical to the committed live page (no Wave 2)', same, r.stderr[-200:])
     d = subprocess.run(['git', 'status', '--short', '--', 'scripture', 'es/scripture', 'preview/scripture', 'preview/es/scripture', 'audio', 'es/audio', 'preview/audio', 'preview/es/audio'], cwd=REPO, capture_output=True, text=True).stdout.strip()
     check('scripture JSON and audio files untouched', d == '', d)
 
@@ -88,7 +96,7 @@ async def hide_toast(page):
 
 async def run(pw, base, lang, mobile, dark):
     grp = lang + '-' + ('mobile' if mobile else 'desktop') + '-' + ('dark' if dark else 'light')
-    url = base.rstrip('/') + ('/preview/es/' if lang == 'es' else '/preview/')
+    url = base.rstrip('/') + ((PRE + 'es/') if lang == 'es' else PRE)
     X = L[lang]
     br = await pw.chromium.launch()
     kw = dict(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True, device_scale_factor=2) if mobile else dict(viewport={'width': 1280, 'height': 800})
