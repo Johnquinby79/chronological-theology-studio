@@ -4268,7 +4268,7 @@ html.dark .es-p2 strong, [data-theme="dark"] .es-p2 strong { color: #fbbf24; }
     // Cache-busting (2026-12-11, John [pt182u]): AU_VER is the first 8 hex chars of the SHA-256 of this build's audio/manifest.json,
     // baked in by tools/build_preview.py, so a changed manifest (and the MP3s it describes) is fetched under a new ?v= URL.
     // Only same-site studio files are versioned; external URLs (human BSB audio on openbible.com) are left unchanged.
-    const AU_VER = 'd9043a11';
+    const AU_VER = '4d9df74d';
     const auUrl = (p) => (AU_VER && !/^https?:/i.test(p) ? `${p}?v=${AU_VER}` : p);
     function auPrefs() { try { const p = JSON.parse(localStorage.getItem(AU_KEY) || '{}'); return { voice: p.voice === 'emma' ? 'emma' : 'brian', speed: AU_SPEEDS.includes(p.speed) ? p.speed : 1, narrator: BSB_NARRATORS.some((n) => n.id === p.narrator) ? p.narrator : BSB_NARRATORS[0].id }; } catch (e) { return { voice: 'brian', speed: 1, narrator: BSB_NARRATORS[0].id }; } }
     function auSave(patch) { const p = Object.assign(auPrefs(), patch); try { localStorage.setItem(AU_KEY, JSON.stringify(p)); } catch (e) {} return p; }

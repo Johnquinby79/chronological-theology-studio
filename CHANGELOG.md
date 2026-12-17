@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 6:59 PM CST: STAGING (15/15) Spanish Phase 3: rebuilt /preview/es/ with the slower narration
+- preview/es/index.html rebuilt: the audio cache-buster (AU_VER) now matches the updated Spanish manifest, so returning visitors get the slower MP3s. Nothing else on the page changed.
+- Local checks: all 36 MP3s decode with zero errors (largest 14.8 MB); Jorge 2.95 h (+8.9%), Paloma 2.80 h (+9.0%). Spanish Phase 3 smoke 183/183 ALL PASS. Live pages, English scripture and English audio unchanged.
+
 ### 6:59 PM CST: STAGING (14/15) Spanish Phase 3: updated Spanish narration manifest
 - preview/es/audio/manifest.json: new segment times for the slower Jorge and Paloma narration.
 
