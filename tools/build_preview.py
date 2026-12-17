@@ -975,3 +975,8 @@ if SPANISH_P2 and WRITE_ES and CREATOR_SHARE:  # the Spanish contact card, made 
     _cen = open(os.path.join(_cdir, 'index.html'), encoding='utf-8').read()
     print('wrote', creator_es.write(_cen, open(os.path.join(_cdir, 'manifest.webmanifest'), encoding='utf-8').read(), LIVE))
     open(os.path.join(_cdir, 'index.html'), 'w', encoding='utf-8').write(creator_es.english_switcher(_cen))
+# ---- Spanish SEO + GEO (2026-12-16, John approved [t474u] "You can fix the SEO and GEO issues and push it without my review"):
+# Spanish JSON-LD, Credits, expanded Spanish <noscript>, Spanish header labels, og-image-es.png and og:locale:alternate, creator hreflang,
+# and the Spanish edition section in llms.txt / llms-full.txt (tools/seo_geo_es.py). Runs last so every build keeps them.
+import seo_geo_es
+seo_geo_es.apply_build(os.path.dirname(OUT), LIVE, WRITE_ES)

@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 9:37 PM CST: LIVE RELEASE (1/6) Spanish SEO + GEO: build source and Spanish preview image (John t474u)
+- **LIVE RELEASE.** John approved in chat ([t474u]: "You can fix the SEO and GEO issues and push it without my review").
+- tools/seo_geo_es.py (new): runs at the end of every build and adds the Spanish SEO + GEO fixes: Spanish JSON-LD on /es/ (Spanish era names, descriptions and dates, stops list and canon names and descriptions; url and @id under https://theologytimeline.com/es/; dateModified 2026-12-16), updated Spanish Credits (study narration by Jorge, es-MX, and Paloma, es-US; chapter audio English-only for now on live /es/, BLL audio from AudioBiblia.org on /preview/es/), an expanded Spanish <noscript> summary, Spanish header labels, og-image-es.png with Spanish alt text, og:locale:alternate on both languages, creator page hreflang (en, es, x-default), and a Spanish edition section in llms.txt and llms-full.txt.
+- tools/build_preview.py: calls tools/seo_geo_es.py at the end of the build. SPANISH_P4_LIVE stays False, so the Phase 4 chapter audio stays on /preview/es/ only.
+- og-image-es.png (new): 1200x630 Spanish link-preview image in the same style as og-image.png (grey background, orange book, site name) with "Estudio bíblico cronológico gratuito", "De la Creación al Apocalipsis" and theologytimeline.com/es.
+
 ### 8:56 PM CST: STAGING (4/4) Spanish Phase 4: smoke tests
 - tools/i18n/es/p4/smoke_es_p4.py: checks /preview/es/ at 412 px and 1280 px, light and dark: the IA fallback map against the real IA metadata and all 1,189 AudioBiblia.org and IA files (200/206 audio); playback and seek of Genesis 1, Psalm 23 and John 1 from AudioBiblia.org at 1×; speed button, chapter pills and auto-advance; AudioBiblia.org blocked (Playwright route abort) falls back to the exact IA file; both sources failing shows the Spanish error once; Sabiduría, 1 Macabeos, 1 Enoc and 2 Enoc show the note without a player; no openbible.com or English /audio/ requests; live /es/ still hides the reader chapter audio.
 - tools/i18n/es/p3/smoke_es_p3.py: on staging /preview/es/ the reader check now expects the Phase 4 BLL chapter audio (Listen pill visible, no openbible.com); live /es/ (--live) still expects it hidden. It still forbids openbible.com and English /audio/ requests.
