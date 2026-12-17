@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-17
 
+### 12:41 PM CST: STAGING (2/3) Engagement Wave 2: build step and smoke test
+- tools/build_preview.py: ENGAGEMENT_W2_LIVE = False, so Wave 2 is on /preview/ and /preview/es/ only; a --live build is unchanged (TTS_NO_ENGAGEMENT_W2=1: staging without it).
+- tools/smoke_engagement_w2.py (new): EN and ES, desktop 1280x800 and phone 390x844, light and dark: Tab 4 order, the bottom button (labels for a new visitor, a lesson in progress and all done; muted style; the click opens the era with the lesson in view), Weekly Rhythm (3 / 5 / 7, ring count Monday to today, status line, saved and kept after a reload, sync merge), Era Passport (9 stamps in order, states, click to era), Completion Certificate (progress, locked Sample Preview, saved name, Print and Download PNG at 100%, print view), contrast, no overflow, no dashes, no console errors, live pages untouched and a fresh live build identical.
+- tools/seo_geo_test.py: compares staging with a staging build without Wave 2 while ENGAGEMENT_W2_LIVE = False.
+- Local tests: smoke_engagement_w2 370/370; smoke_engagement_w1 458/458; seo_geo 77/77 on local /preview/.
+
 ### 12:41 PM CST: STAGING (1/3) Engagement Wave 2: Weekly Rhythm ring, Era Passport, Completion Certificate and the Tab 4 bottom button fix (John t504u-t506u)
 - tools/engagement/engagement_w2.js (new): placed inside the Wave 1 closure by tools/engagement_w2.py, so it shares the engagement data and save/refresh. Adds to 4. Progress & Badges (EN and ES):
   - Weekly Rhythm: a 3 / 5 / 7 days a week selector (5 by default) and an SVG ring with "X / goal days this week", counted Monday to Sunday from the same study days as the 12-week heatmap, a status line and the week's day dots. The goal is saved in tts-engagement-v1 (weeklyGoal, weeklyGoal_t), which already syncs in public.user_progress (no schema change); sync keeps the newer choice.
