@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 7:57 PM CST: LIVE RELEASE (14/14) Spanish Phase 3: Spanish narration manifest and theologytimeline.com/es/
+- es/audio/manifest.json: segment times for Jorge (es-MX-JorgeNeural) and Paloma (es-US-PalomaNeural), copied from preview/es/audio/.
+- es/index.html: Spanish narration on the Listen buttons (Start Here, era lessons, reading-block guides, Key Word Studies, Red Threads, Tradition Perspectives, References & Tools, About the creator) with the Jorge / Paloma switcher and Spanish player labels; the English BSB chapter audio stays hidden in the reader. Six Era 1 Key Word Study cards now show their Spanish word, and "Tohu and bohu" reads "Tohu y bohu".
+- Local tests: Spanish Phase 3 smoke on live /es/ 183/183 and staging 183/183; Spanish Phase 2 smoke 122/122; canon ALL PASS; funnel 353/353; seo_geo 77/77; site_search 38/38; ui 0 errors; creator_share 67/67. index.html, creator/, es/creator/, scripture and English audio unchanged.
+
 ### 7:57 PM CST: LIVE RELEASE (13/14) Spanish Phase 3: Spanish narration MP3s (12 of 12)
 - es/audio/: words-2-paloma.mp3, words-3-paloma.mp3, words-4-paloma.mp3 (39.1 MB), copied from preview/es/audio/.
 
