@@ -5,6 +5,9 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-17
 
+### 12:41 PM CST: STAGING (3/3) Engagement Wave 2: rebuilt /preview/ and /preview/es/
+- preview/index.html and preview/es/index.html: rebuilt with Wave 2. Live index.html and es/index.html, scripture JSON and audio files are unchanged (ENGAGEMENT_W2_LIVE = False).
+
 ### 12:41 PM CST: STAGING (2/3) Engagement Wave 2: build step and smoke test
 - tools/build_preview.py: ENGAGEMENT_W2_LIVE = False, so Wave 2 is on /preview/ and /preview/es/ only; a --live build is unchanged (TTS_NO_ENGAGEMENT_W2=1: staging without it).
 - tools/smoke_engagement_w2.py (new): EN and ES, desktop 1280x800 and phone 390x844, light and dark: Tab 4 order, the bottom button (labels for a new visitor, a lesson in progress and all done; muted style; the click opens the era with the lesson in view), Weekly Rhythm (3 / 5 / 7, ring count Monday to today, status line, saved and kept after a reload, sync merge), Era Passport (9 stamps in order, states, click to era), Completion Certificate (progress, locked Sample Preview, saved name, Print and Download PNG at 100%, print view), contrast, no overflow, no dashes, no console errors, live pages untouched and a fresh live build identical.
