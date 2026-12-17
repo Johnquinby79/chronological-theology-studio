@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 8:56 PM CST: STAGING (3/4) Spanish Phase 4: rebuilt /preview/es/ with the BLL chapter audio
+- preview/es/index.html rebuilt: the Scripture reader offers the BLL chapter audio for the 66 canonical books (Listen pill "Escuchar", player with play, seek and speed, next-chapter auto-advance, chapter-pill switching), with the AudioBiblia.org / Internet Archive fallback and the Spanish note for the deuterocanon and 1–2 Enoch.
+- Live pages (index.html, es/index.html, creator/, es/creator/), preview/index.html, scripture and all audio files unchanged.
+
 ### 8:56 PM CST: STAGING (2/4) Spanish Phase 4: BLL chapter audio module and build flag
 - tools/spanish_p4.py: adds BLL Bible chapter audio to the Spanish Scripture reader on staging. AudioBiblia.org (https://audiobiblia.org/spabll_ab/, public domain) is the primary source; if its file fails (error, or no data within 15 s) that chapter switches once to its Internet Archive copy and keeps playing from the same position. If both fail, a short Spanish message is shown and nothing retries in a loop.
 - The Phase 3 early return in audioReaderShow() and the CSS hiding the reader's Listen pill and player are undone on the staging Spanish page only. Spanish labels (Escuchar capítulo, Ocultar el reproductor, Reproducir / Pausar el audio del capítulo), one voice (no narrator menu), default 1×, and the attribution line "Audio: Santa Biblia libre Latinoamericana (BLL) · AudioBiblia.org / eBible.org · Dominio público".
