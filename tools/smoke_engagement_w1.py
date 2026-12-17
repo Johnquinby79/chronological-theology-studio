@@ -219,6 +219,72 @@ async def run(pw, base, lang, mobile, dark):
     c('no console errors and no page errors', not errs2, errs2[:4])
     await br.close()
 
+# ---- strip composition (2026-12-17 refinement): mocked RPC answers for 0, 1, 2 and 3+ real milestones
+MOCK_MS = [
+    {'display_name': 'TestReader', 'milestone_type': 'streak', 'milestone_key': 'streak', 'milestone_value': 14, 'created_at': '2026-12-17T12:00:00Z'},
+    {'display_name': 'SarahM', 'milestone_type': 'block', 'milestone_key': 'e1-1', 'milestone_value': None, 'created_at': '2026-12-17T11:00:00Z'},
+    {'display_name': 'AnaP', 'milestone_type': 'badge', 'milestone_key': 'first-chapter', 'milestone_value': None, 'created_at': '2026-12-17T10:00:00Z'},
+]
+NAMES = ['TestReader', 'SarahM', 'AnaP']
+ENC = {'en': 'Every chapter counts', 'es': 'Cada capítulo cuenta'}
+INV = {'en': 'Share your progress to help show our community growing in the Word.', 'es': 'Comparte tu progreso para mostrar cómo crece nuestra comunidad en la Palabra.'}
+INVB = {'en': 'Turn on sharing', 'es': 'Activar compartir'}
+
+async def strip_matrix(pw, base, lang):
+    for mobile in (False, True):
+        grp = ('es' if lang == 'es' else 'en') + '-' + ('mobile' if mobile else 'desktop') + '-strip'
+        br = await pw.chromium.launch()
+        kw = dict(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True) if mobile else dict(viewport={'width': 1280, 'height': 800})
+        ctx = await br.new_context(**kw)
+        state = {'n': 0}
+        async def h_ms(route):
+            await route.fulfill(status=200, content_type='application/json', body=json.dumps(MOCK_MS[:state['n']]))
+        async def h_pulse(route):
+            await route.fulfill(status=200, content_type='application/json', body=json.dumps({'weekly_milestones': 2, 'active_readers': 4}))
+        await ctx.route('**/rpc/get_public_community_milestones*', h_ms)
+        await ctx.route('**/rpc/get_weekly_community_pulse*', h_pulse)
+        errs = []
+        page = await ctx.new_page()
+        page.on('pageerror', lambda e: errs.append(str(e)))
+        page.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
+        url = base.rstrip('/') + ('/preview/es/' if lang == 'es' else '/preview/')
+        c = lambda n, ok, x='': check(n, ok, x, grp)
+        async def load(n):
+            state['n'] = n
+            if n == 0: await page.goto(url, wait_until='load')
+            await page.evaluate("() => { try { sessionStorage.removeItem('tts-community-cache-v1'); } catch (e) {} }")
+            await page.goto(url + '?m=%d' % n, wait_until='load')
+            await page.wait_for_function("() => window.ttsEng && document.getElementById('engStripN') && !document.getElementById('engStrip').hidden", timeout=15000)
+            await page.wait_for_timeout(900)
+            return await page.evaluate("() => { const s = document.getElementById('engStrip'); const b = s.querySelector('[data-eng-invite]'); return { items: window.ttsEng.items().map(i => i.t), btns: window.ttsEng.items().filter(i => i.btn).map(i => i.btn), all: s.textContent }; }")
+        def names_in(d): return [n for n in NAMES if any(n in t for t in d['items'])]
+        for n in (0, 1, 2, 3):
+            d = await load(n)
+            c('%d real milestone(s): exactly %d shown in the rotation' % (n, n), len(names_in(d)) == n, d['items'])
+            has_enc = any(ENC[lang] in t for t in d['items'])
+            c('%d real milestone(s): encouragement line %s' % (n, 'kept' if n < 3 else 'dropped'), has_enc == (n < 3), d['items'])
+            c('%d real milestone(s): weekly pulse shown' % n, any('4' in t and ('🙏' in t) for t in d['items']), d['items'])
+            c('%d real milestone(s), not opted in: sharing nudge present' % n, any(INV[lang] in t for t in d['items']) and INVB[lang] in d['btns'], d)
+            c('%d real milestone(s): no em or en dashes in the strip' % n, not DASH.search(d['all']))
+        # nudge button goes to the community sharing card in Tab 4
+        await page.evaluate("() => { const s = document.getElementById('engStrip'); for (let i = 0; i < 8 && !s.querySelector('[data-eng-invite]'); i++) document.getElementById('engStripNext').click(); }")
+        await page.evaluate("() => document.querySelector('#engStrip [data-eng-invite]').click()"); await page.wait_for_timeout(500)
+        c('nudge button opens 4. Progress & Badges at the community sharing card', await page.evaluate("() => !document.getElementById('view-progress').classList.contains('hidden') && !!document.getElementById('engCommunity')"))
+        # opt in: the nudge disappears; opt out: it comes back
+        await page.check('#engCommOpt'); await page.fill('#engCommName', 'SarahM'); await page.click('#engCommSave'); await page.wait_for_timeout(300)
+        d = await page.evaluate("() => window.ttsEng.items().map(i => i.t)")
+        c('after opting in: nudge removed from the strip, 3 real milestones kept', not any(INV[lang] in t for t in d) and all(any(n in t for t in d) for n in NAMES), d)
+        await page.click('#tab-timeline'); await page.wait_for_timeout(300)
+        await page.reload(wait_until='load'); await page.wait_for_timeout(1500)
+        d = await page.evaluate("() => window.ttsEng.items().map(i => i.t)")
+        c('opted in stays: nudge absent after a reload', not any(INV[lang] in t for t in d), d)
+        await page.click('#tab-progress'); await page.wait_for_timeout(300)
+        await page.uncheck('#engCommOpt'); await page.click('#engCommSave'); await page.wait_for_timeout(300)
+        d = await page.evaluate("() => window.ttsEng.items().map(i => i.t)")
+        c('after opting out: nudge comes back', any(INV[lang] in t for t in d), d)
+        c('no console or page errors', not errs, errs[:3])
+        await br.close()
+
 async def main():
     static_checks()
     base = BASE; srv = None
@@ -231,6 +297,9 @@ async def main():
                 for dark in (False, True):
                     try: await run(pw, base, lang, mobile, dark)
                     except Exception as e: check('run completed', False, repr(e)[:300], ('es' if lang == 'es' else 'en') + '-' + ('mobile' if mobile else 'desktop') + '-' + ('dark' if dark else 'light'))
+        for lang in ('en', 'es'):
+            try: await strip_matrix(pw, base, lang)
+            except Exception as e: check('strip matrix completed', False, repr(e)[:300], lang + '-strip')
     if srv: srv.shutdown()
     print('\nSUMMARY (' + ('live ' + base if BASE else 'local') + ')')
     for g, (p, f) in per.items(): print('  %-22s %3d passed, %d failed' % (g, p, f))

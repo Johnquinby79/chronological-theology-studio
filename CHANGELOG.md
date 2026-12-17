@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-17
 
+### 11:18 AM CST: STAGING (1/2) Engagement Wave 1: celebration strip shows real milestones from the first one and keeps the sharing nudge
+- tools/engagement/engagement.js: the celebration strip now shows real shared milestones as soon as there is 1 (was 3). With 0 to 2 real milestones the encouragement line stays in the rotation with any real milestones and the weekly pulse; with 3 or more, only the real milestones and the weekly pulse. The sharing nudge stays in the rotation at every size until the viewer turns on community sharing, and the strip rebuilds when the viewer opts in or out in Tab 4 or when sync updates the choice. New nudge copy, EN: "Share your progress to help show our community growing in the Word." with "Turn on sharing"; ES: "Comparte tu progreso para mostrar cómo crece nuestra comunidad en la Palabra." with "Activar compartir". The Tab 4 community sharing description now says sharing encourages others and helps show the growth of spreading the Word (EN and ES).
+- tools/smoke_engagement_w1.py: new strip checks with mocked milestone answers for 0, 1, 2 and 3 real milestones (EN and ES, desktop and phone): real milestones shown, encouragement kept or dropped, pulse shown, nudge present when not opted in, nudge button opens the Tab 4 sharing card, nudge removed after opting in (also after reload) and back after opting out.
+
 ### 10:36 AM CST: STAGING (3/3) Engagement Wave 1: rebuilt /preview/ and /preview/es/
 - preview/index.html and preview/es/index.html: rebuilt with Engagement & Achievements Wave 1. Live index.html and es/index.html, scripture JSON and audio files are unchanged.
 - tools/seo_geo_test.py: knows ENGAGEMENT_LIVE and the new Tab 4 (progress) when it walks the tabs.
