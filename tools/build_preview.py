@@ -943,7 +943,7 @@ SPANISH_P2 = SPANISH and (SPANISH_P2_LIVE or not LIVE) and not os.environ.get('T
 # SPANISH_P3_LIVE = False: staging only (preview/es/index.html); a --live build is unchanged (es/index.html keeps the audio hidden, zero diff).
 # Set True on a live release, after copying preview/es/audio/ to es/audio/ (the live build hashes es/audio/manifest.json for AU_VER).
 # The reader's Bible chapter audio (English BSB) stays hidden on /es/. TTS_NO_SPANISH_P3=1: staging without it.
-SPANISH_P3_LIVE = False
+SPANISH_P3_LIVE = True  # live release 2026-12-16, John approved [t462u] ("Go ahead and push it")
 SPANISH_P3 = SPANISH_P2 and (SPANISH_P3_LIVE or not LIVE) and not os.environ.get('TTS_NO_SPANISH_P3')
 if SPANISH:
     import spanish

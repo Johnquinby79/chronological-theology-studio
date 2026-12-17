@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 7:57 PM CST: LIVE RELEASE (1/14) Spanish Phase 3: build flag and smoke test for the live Spanish page
+- **LIVE RELEASE.** John approved in chat ([t462u]: "Go ahead and push it").
+- tools/build_preview.py: SPANISH_P3_LIVE = True, so the live build writes the Spanish Phase 3 narration (Listen buttons, Jorge / Paloma switcher, Spanish labels) and the 7 Era 1 Spanish text fixes to es/index.html.
+- tools/i18n/es/p3/smoke_es_p3.py: --live runs the same checks on the live Spanish page (/es/ and es/audio/). Local: live /es/ 183/183, staging /preview/es/ 183/183.
+
 ### 6:59 PM CST: STAGING (15/15) Spanish Phase 3: rebuilt /preview/es/ with the slower narration
 - preview/es/index.html rebuilt: the audio cache-buster (AU_VER) now matches the updated Spanish manifest, so returning visitors get the slower MP3s. Nothing else on the page changed.
 - Local checks: all 36 MP3s decode with zero errors (largest 14.8 MB); Jorge 2.95 h (+8.9%), Paloma 2.80 h (+9.0%). Spanish Phase 3 smoke 183/183 ALL PASS. Live pages, English scripture and English audio unchanged.

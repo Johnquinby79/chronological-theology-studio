@@ -6,7 +6,9 @@
 # References & Tools and About the creator; clicking each one plays its Spanish MP3 (readyState >= 2, duration > 0, currentTime moving);
 # the Jorge / Paloma switcher (light runs start with Jorge, dark runs with Paloma; every run switches voice mid-clip);
 # no English narration (preview/audio/, audio/) and no English Bible chapter audio (openbible.com) is requested; the reader's chapter audio stays hidden; no English labels on audio controls; clean header; no console / page errors; no sideways scroll at 412 px.
-# Live check (optional second URL, e.g. https://theologytimeline.com/es/): the live Spanish page keeps the audio hidden until SPANISH_P3_LIVE.
+#   python3 tools/i18n/es/p3/smoke_es_p3.py [<base URL, default: local server>] [--shots] [--live]
+# --live (live release 2026-12-16, John approved [t462u]): the same checks on the live Spanish page, <base>/es/ and es/audio/ (local repo root by default).
+# Without --live the optional second URL (e.g. https://theologytimeline.com/es/) is checked for the audio being hidden (before the live release).
 #   python3 tools/i18n/es/p3/smoke_es_p3.py [<base URL, default: local server>] [--shots]
 import asyncio, json, os, re, sys, threading, http.server, functools, urllib.request
 from playwright.async_api import async_playwright
@@ -20,9 +22,11 @@ def check(name, cond, extra=''):
 def get(url, rng=None, method='GET'):
     rq = urllib.request.Request(url, method=method, headers={'User-Agent': 'Mozilla/5.0 smoke_es_p3', **({'Range': rng} if rng else {})})
     with urllib.request.urlopen(rq, timeout=60) as r: return r.status, r.headers.get('Content-Type', ''), (r.read(4096 if rng else None) if method == 'GET' else b'')
+LIVE_MODE = '--live' in sys.argv
+PRE = 'es/' if LIVE_MODE else 'preview/es/'
 SECTIONS = {'welcome': 1, 'reference': 1, 'words': 109, 'threads': 5, 'lenses': 9, 'creator': 1}
 def static_checks(base):
-    st, ct, body = get(base + '/preview/es/audio/manifest.json'); man = json.loads(body)
+    st, ct, body = get(base + '/' + PRE + 'audio/manifest.json'); man = json.loads(body)
     check('manifest HTTP 200', st == 200, st)
     check('manifest: Jorge (brian) and Paloma (emma)', man['voices']['brian']['voice'] == 'es-MX-JorgeNeural' and man['voices']['emma']['voice'] == 'es-US-PalomaNeural', man['voices'])
     files = {}
@@ -35,7 +39,7 @@ def static_checks(base):
             check(f'{vk} section {sec}: {n} segments', len(x['segments']) == n and all(f.endswith(f'-{vk}.mp3') for f in x['files']), len(x['segments']))
             for f, m in x['files'].items(): files[f] = m['bytes']
     for f in sorted(files):
-        s1, c1, _ = get(base + '/preview/es/' + f, method='HEAD'); s2, c2, d2 = get(base + '/preview/es/' + f, 'bytes=1000-1999')
+        s1, c1, _ = get(base + '/' + PRE + '' + f, method='HEAD'); s2, c2, d2 = get(base + '/' + PRE + '' + f, 'bytes=1000-1999')
         check(f'{f}: 200 audio/mpeg, 206 range', s1 == 200 and c1.split(';')[0] in ('audio/mpeg', 'audio/mp3') and s2 == 206 and len(d2) == 1000, (s1, c1, s2))
     tot = sum(files.values()); check('Spanish audio footprint', tot > 0, f'{len(files)} MP3s, {tot / 1e6:.1f} MB')
     return man
@@ -46,7 +50,7 @@ async def played(pg, file_end, tag, name):
     for _ in range(40):
         await pg.wait_for_timeout(250)
         st = await pg.evaluate("AU.el ? [AU.el.src, AU.el.readyState, AU.el.duration, AU.el.currentTime, AU.el.paused] : null")
-        if st and st[0].split('?')[0].endswith('/preview/es/' + file_end) and st[1] >= 2 and st[2] > 0 and not st[4]: ok = True; break
+        if st and st[0].split('?')[0].endswith('/' + PRE + file_end) and st[1] >= 2 and st[2] > 0 and not st[4]: ok = True; break
     # the first clip on a fresh page takes ~1.5 s to start moving in headless Chrome (same on the English page): allow up to 5 s
     t1 = await pg.evaluate("AU.el ? AU.el.currentTime : 0"); t2 = t1
     for _ in range(25):
@@ -64,7 +68,7 @@ async def run(p, base, width, scheme, shots):
     pg.on('response', lambda r: bad.append((r.status, r.url)) if '/audio/' in r.url and r.status >= 400 else None)
     v0 = 'emma' if scheme == 'dark' else 'brian'
     await pg.add_init_script("try{localStorage.setItem('tts-audio-v1', JSON.stringify({voice: '" + v0 + "', speed: 1}));localStorage.setItem('cts-canon-v1','all');localStorage.setItem('tts_sync_prompt_state', JSON.stringify({visits: 3, dismissals: 2, lastPromptVisit: 3, used: false}))}catch(e){}")
-    await pg.goto(base + '/preview/es/index.html'); await pg.wait_for_timeout(1200)
+    await pg.goto(base + '/' + PRE + 'index.html'); await pg.wait_for_timeout(1200)
     hdr = await pg.evaluate("(() => { const h = document.querySelector('header'); return h ? h.innerText + ' ' + h.querySelectorAll('.tts-lang-sw, [data-lang-set], #syncBtn, [data-scr-open], .dark-toggle, .tts-au-listen').length : ''; })()")
     check(f'{tag} header clean', hdr.strip().endswith(' 0'), hdr[:100])
     # Start Here welcome
@@ -150,7 +154,7 @@ async def run(p, base, width, scheme, shots):
     check(f'{tag} no English on audio controls', not left, left[:5])
     eng = [u for u in reqs if re.search(r'/preview/audio/|theologytimeline\.com/audio/|localhost:\d+/audio/|openbible\.com', u)]
     check(f'{tag} no English narration or BSB audio requested', not eng, eng[:3])
-    check(f'{tag} only Spanish MP3s requested', all('/preview/es/audio/' in u for u in reqs if u.split('?')[0].endswith('.mp3')), [u for u in reqs if u.endswith('.mp3')][:3])
+    check(f'{tag} only Spanish MP3s requested', all('/' + PRE + 'audio/' in u for u in reqs if u.split('?')[0].endswith('.mp3')), [u for u in reqs if u.endswith('.mp3')][:3])
     check(f'{tag} no audio HTTP errors', not bad, bad[:3])
     check(f'{tag} no console / page errors', not errs, errs[:3])
     if width < 600: check(f'{tag} no sideways scroll', await pg.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), await pg.evaluate("[document.documentElement.scrollWidth, window.innerWidth]"))
@@ -193,7 +197,7 @@ async def main():
     async with async_playwright() as p:
         for width, scheme in ((412, 'light'), (412, 'dark'), (1280, 'light'), (1280, 'dark')):
             await run(p, base, width, scheme, '--shots' in sys.argv)
-        if len(args) > 1: await live_hidden(p, args[1])
+        if len(args) > 1 and not LIVE_MODE: await live_hidden(p, args[1])
     print(('ALL PASS' if ok_all else 'SOME FAILED'), n_pass, 'passed,', n_fail, 'failed')
     sys.exit(0 if ok_all else 1)
 asyncio.run(main())
