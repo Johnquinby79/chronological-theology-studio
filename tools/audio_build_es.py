@@ -4,7 +4,7 @@
 # (preview/es/index.html: ERAS, WORDS_BY_ERA, THREADS, SEMINAR_MODULES, the Start Here welcome, the References & Tools intro and the
 # About the creator card), so what is heard matches what readers see on /es/. Two narrators John picked ([pt459u], [pt460u]: the clean first
 # version, no EQ and no pitch shift): Jorge (edge-tts es-MX-JorgeNeural) in the "brian" slot and Paloma (es-US-PalomaNeural) in the "emma" slot,
-# both at rate -5%, mastered only with loudnorm (I=-16, TP=-1.5, LRA=12), mono, 24 kHz, 64 kbps CBR MP3, 0.35 s gaps.
+# both at rate -13% (0.95 x 0.92: 8% slower than the first samples, so the player starts at the 1x pace; John t461u), mastered only with loudnorm (I=-16, TP=-1.5, LRA=12), mono, 24 kHz, 64 kbps CBR MP3, 0.35 s gaps.
 #   era-<n>-<voice>.mp3  era lesson + every reading-block guide of each era (manifest "brian" = jorge, "emma" = paloma)
 #   welcome-, reference-, words[-<n>]-, threads-, lenses-, creator-<voice>.mp3   (manifest "sections")
 # Output: preview/es/audio/ (loaded by the Spanish page as audio/manifest.json, relative to /preview/es/ or, after a live release, /es/).
@@ -23,8 +23,8 @@ for a in sys.argv[1:]:
     if a.startswith('--edge-tts='): EDGE = a[11:]
 GAP = 0.35; SR = 24000; MAX_BYTES = 15_000_000
 AF = 'loudnorm=I=-16:TP=-1.5:LRA=12'
-VOICES = {'brian': {'key': 'jorge', 'name': 'Jorge', 'voice': 'es-MX-JorgeNeural', 'rate': '-5%', 'pitch': '+0Hz', 'af': AF},
-          'emma':  {'key': 'paloma', 'name': 'Paloma', 'voice': 'es-US-PalomaNeural', 'rate': '-5%', 'pitch': '+0Hz', 'af': AF}}
+VOICES = {'brian': {'key': 'jorge', 'name': 'Jorge', 'voice': 'es-MX-JorgeNeural', 'rate': '-13%', 'pitch': '+0Hz', 'af': AF},
+          'emma':  {'key': 'paloma', 'name': 'Paloma', 'voice': 'es-US-PalomaNeural', 'rate': '-13%', 'pitch': '+0Hz', 'af': AF}}
 EXTRACT = r"""const fs=require('fs');const s=fs.readFileSync(process.argv[1],'utf8');
 function grab(name){const i=s.indexOf(name);if(i<0)throw new Error(name);let j=i+name.length-1,d=0,k=j,q=null;
 for(;k<s.length;k++){const c=s[k];if(q){if(c==='\\'){k++;continue}if(c===q)q=null;continue}if(c==='"'||c==="'"||c==='\x60'){q=c;continue}

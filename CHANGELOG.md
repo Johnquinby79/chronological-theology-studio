@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 6:59 PM CST: STAGING (1/15) Spanish Phase 3: Spanish narration 8% slower (rate -13%)
+- **STAGING.** John asked in chat ([t461u]): "slow the spanish audio down by 8% to start out equal to 1x speed on the player". Live /es/ is unchanged (SPANISH_P3_LIVE = False).
+- tools/audio_build_es.py: Jorge (es-MX-JorgeNeural) and Paloma (es-US-PalomaNeural) now speak at rate -13% (0.95 x 0.92), baked into the MP3s so the player's 1x starts at that pace. Everything else is the clean first version: no pitch shift, no EQ, loudnorm only, 24 kHz mono, 64 kbps CBR MP3, 0.35 s gaps. The cached -5% segments were set aside so every segment was regenerated.
+
 ### 6:35 PM CST: STAGING (16/16) Spanish Phase 3: rebuilt /preview/es/ with Spanish narration
 - preview/es/index.html rebuilt with Spanish Phase 3: Listen buttons with Jorge / Paloma narration, Era 1 word-card fixes. preview/index.html and the live pages (index.html, es/index.html, creator/index.html, es/creator/index.html) are unchanged.
 - Local tests: Spanish Phase 3 smoke 183/183 ALL PASS; canon ALL PASS; funnel 353/353; seo_geo 77/77; site_search 38/38; ui 0 errors; creator_share 67/67. English scripture/*.json and English audio unchanged.
