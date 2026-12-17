@@ -358,6 +358,22 @@ Avoid assuming only one end-times chart exists: non-denominational scholarship r
 - Revelation 4–16: Throne room, seals, trumpets, dragon & beast. [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Revelation%204-16&version=NLT)
 - Revelation 17–22: Fall of Babylon, victory of the Lamb & New Creation. [Read on Bible Gateway (NLT)](https://www.biblegateway.com/passage/?search=Revelation%2017-22&version=NLT)
 
+## Spanish edition (edición en español)
+
+- [Theology Timeline Studio en español](https://theologytimeline.com/es/): the full study in Spanish, with the same nine chronological stops from Creation to Revelation (de la Creación al Apocalipsis), the timeline and reading plan, Red Threads (Hilos rojos), the Seminar Tutor (Tutor de seminario), Key Word Studies (Estudios de palabras clave), Tradition Perspectives and References & Tools (Referencias y herramientas). Free to use and non-denominational, like the English edition.
+- Scripture reader: the in-site reader on the Spanish page uses the public-domain Santa Biblia libre Latinoamericano (BLL) for the 66 canonical books and the 14 deuterocanonical books. Bible Gateway links on the Spanish page open the NTV for the canonical books and the DHH for deuterocanonical books.
+- Spanish narration: Listen buttons read the Start Here welcome, the era lessons, the reading-block guides, the Key Word Studies, the Red Threads, the Tradition Perspectives, References & Tools and About the creator in Spanish, with a choice of two computer-generated voices, Jorge (es-MX) and Paloma (es-US).
+- Canon settings: the same five options, in Spanish: Protestante (66 libros), Católico, Ortodoxo oriental, Ortodoxo etíope and Mostrar todo. Deuterocanonical and extra-canonical readings are tagged in Spanish too.
+- [Página del creador en español](https://theologytimeline.com/es/creator/): the creator card of John N. Quinby in Spanish.
+- Language versions: the English and Spanish pages link to each other (hreflang en / es), and a footer switcher changes language.
+## Edición en español: datos clave
+
+- De uso gratuito, sin necesidad de cuenta. El progreso de lectura se guarda en el navegador del visitante.
+- No denominacional: describe cómo leen cada era las distintas tradiciones cristianas, sin clasificar a ninguna.
+- Nueve eras en orden de la historia, de Génesis al Apocalipsis, incluido el puente intertestamentario de 400 años.
+- Lectura en la página en la Santa Biblia libre Latinoamericano (BLL, dominio público); enlaces a la NTV y, para los libros deuterocanónicos, a la DHH en Bible Gateway.
+- Las lecturas deuterocanónicas y extracanónicas (por ejemplo, 1 Macabeos, Sabiduría, 1–3 Enoc) siempre van señaladas.
+
 ## Sources and checks
 
 - Accuracy standard: https://github.com/Johnquinby79/chronological-theology-studio/blob/main/docs/ACCURACY_STANDARD.md

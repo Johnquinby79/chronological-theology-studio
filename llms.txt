@@ -40,6 +40,15 @@ A single-page interactive study: a beginner’s primer, a chronological reading 
 - [7. Early Church & Epistles (~30 – 95 CE (plus 3 Enoch ~5th–6th c. CE))](https://theologytimeline.com/): Empowered at Pentecost, a small Jewish Messianic movement expands across the Mediterranean into a multi-ethnic church, working out theology in real time through occasional letters (Epistles).
 - [8. The End (Revelation) (~95 CE)](https://theologytimeline.com/): John’s apocalyptic letter to seven churches in Asia Minor unveils the spiritual reality behind Roman imperial power and brings every biblical thread full circle—returning to the Tree of Life in a renewed cosmos.
 
+## Spanish edition (edición en español)
+
+- [Theology Timeline Studio en español](https://theologytimeline.com/es/): the full study in Spanish, with the same nine chronological stops from Creation to Revelation (de la Creación al Apocalipsis), the timeline and reading plan, Red Threads (Hilos rojos), the Seminar Tutor (Tutor de seminario), Key Word Studies (Estudios de palabras clave), Tradition Perspectives and References & Tools (Referencias y herramientas). Free to use and non-denominational, like the English edition.
+- Scripture reader: the in-site reader on the Spanish page uses the public-domain Santa Biblia libre Latinoamericano (BLL) for the 66 canonical books and the 14 deuterocanonical books. Bible Gateway links on the Spanish page open the NTV for the canonical books and the DHH for deuterocanonical books.
+- Spanish narration: Listen buttons read the Start Here welcome, the era lessons, the reading-block guides, the Key Word Studies, the Red Threads, the Tradition Perspectives, References & Tools and About the creator in Spanish, with a choice of two computer-generated voices, Jorge (es-MX) and Paloma (es-US).
+- Canon settings: the same five options, in Spanish: Protestante (66 libros), Católico, Ortodoxo oriental, Ortodoxo etíope and Mostrar todo. Deuterocanonical and extra-canonical readings are tagged in Spanish too.
+- [Página del creador en español](https://theologytimeline.com/es/creator/): the creator card of John N. Quinby in Spanish.
+- Language versions: the English and Spanish pages link to each other (hreflang en / es), and a footer switcher changes language.
+
 ## Optional
 
 - [Full plain-text reference](https://theologytimeline.com/llms-full.txt): every stop with its backdrop, theological turning points and reading list

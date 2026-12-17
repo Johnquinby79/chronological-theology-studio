@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 9:37 PM CST: LIVE RELEASE (2/6) Spanish SEO + GEO: sitemap and llms files (John t474u)
+- sitemap.xml: /creator/ and /es/creator/ now list the hreflang alternates (en, es, x-default), and /creator/ lastmod is 2026-12-16.
+- llms.txt and llms-full.txt: new "Spanish edition" section covering https://theologytimeline.com/es/, the public-domain Santa Biblia libre Latinoamericano (BLL) reader for the 66 canonical and 14 deuterocanonical books, NTV and DHH Bible Gateway links, Spanish narration by Jorge and Paloma, the Spanish canon settings, the free-to-use non-denominational scope, and https://theologytimeline.com/es/creator/.
+
 ### 9:37 PM CST: LIVE RELEASE (1/6) Spanish SEO + GEO: build source and Spanish preview image (John t474u)
 - **LIVE RELEASE.** John approved in chat ([t474u]: "You can fix the SEO and GEO issues and push it without my review").
 - tools/seo_geo_es.py (new): runs at the end of every build and adds the Spanish SEO + GEO fixes: Spanish JSON-LD on /es/ (Spanish era names, descriptions and dates, stops list and canon names and descriptions; url and @id under https://theologytimeline.com/es/; dateModified 2026-12-16), updated Spanish Credits (study narration by Jorge, es-MX, and Paloma, es-US; chapter audio English-only for now on live /es/, BLL audio from AudioBiblia.org on /preview/es/), an expanded Spanish <noscript> summary, Spanish header labels, og-image-es.png with Spanish alt text, og:locale:alternate on both languages, creator page hreflang (en, es, x-default), and a Spanish edition section in llms.txt and llms-full.txt.

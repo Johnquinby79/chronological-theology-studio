@@ -16,10 +16,16 @@
   </url>
   <url>
     <loc>https://theologytimeline.com/creator/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theologytimeline.com/creator/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://theologytimeline.com/es/creator/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theologytimeline.com/creator/" />
   </url>
   <url>
     <loc>https://theologytimeline.com/es/creator/</loc>
     <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theologytimeline.com/creator/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://theologytimeline.com/es/creator/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theologytimeline.com/creator/" />
   </url>
 </urlset>
