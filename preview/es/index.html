@@ -24845,7 +24845,7 @@ html.eng-lock, html.eng-lock body { overflow: hidden; }
       shareNote: 'The card is made right in your browser. If the download does not start, choose Open image, then save it from there (on a phone, press and hold the image).',
       cardKick: 'MILESTONE UNLOCKED', cardSub: 'Studying the Bible in chronological order', cardDate: function (d) { return 'Unlocked ' + d; },
       cT: 'Community celebrations',
-      cD: 'Share your milestones in the celebration strip on 1. Timeline & Reading Plan: streaks, finished readings and badges. It stays off unless you turn it on.',
+      cD: 'Share your milestones in the celebration strip on 1. Timeline & Reading Plan to encourage others and help show the growth of spreading the Word. It stays off unless you turn it on.',
       cOpt: 'Share my milestones with the community', cName: 'Display name (2 to 24 letters, numbers, spaces, _ . -)', cPrev: 'Preview', cSave: 'Save',
       cSaved: 'Saved.', cOff: 'Community sharing is off.', cRemoved: ' Milestones you shared were removed.',
       eLen: 'Please choose a display name of 2 to 24 characters.', eChars: 'Use only letters, numbers, spaces, and _ . - in your display name.', eBad: 'Please choose a different display name.',
@@ -24886,7 +24886,7 @@ html.eng-lock, html.eng-lock body { overflow: hidden; }
         return '';
       },
       encourage: '🙏 Every chapter counts. Read at your own pace and celebrate each step through Scripture.',
-      invite: '🥳 Celebrate your own milestones here with community sharing in 4. Progress & Badges.', inviteBtn: 'Turn it on',
+      invite: '🥳 Share your progress to help show our community growing in the Word.', inviteBtn: 'Turn on sharing',
       badgeNames: {
         'first-chapter': ['First Chapter', 'Marked your first chapter or reading block done.'],
         'book-complete': ['Book Complete', 'Finished every reading block of a book.'],
@@ -24924,7 +24924,7 @@ html.eng-lock, html.eng-lock body { overflow: hidden; }
       shareNote: 'La tarjeta se crea en tu navegador. Si la descarga no empieza, elige Abrir imagen y guárdala desde ahí (en el teléfono, mantén presionada la imagen).',
       cardKick: 'LOGRO DESBLOQUEADO', cardSub: 'Estudiando la Biblia en orden cronológico', cardDate: function (d) { return 'Desbloqueada el ' + d; },
       cT: 'Celebraciones de la comunidad',
-      cD: 'Comparte tus logros en la franja de celebraciones de 1. Línea de tiempo y plan de lectura: rachas, lecturas terminadas e insignias. Está desactivado a menos que lo actives.',
+      cD: 'Comparte tus logros en la franja de celebraciones de 1. Línea de tiempo y plan de lectura para animar a otros y mostrar cómo crece la difusión de la Palabra. Permanece desactivado a menos que lo actives.',
       cOpt: 'Compartir mis logros con la comunidad', cName: 'Nombre visible (de 2 a 24 letras, números, espacios, _ . -)', cPrev: 'Vista previa', cSave: 'Guardar',
       cSaved: 'Guardado.', cOff: 'Compartir con la comunidad está desactivado.', cRemoved: ' Se eliminaron los logros que compartiste.',
       eLen: 'Elige un nombre visible de 2 a 24 caracteres.', eChars: 'Usa solo letras sin acentos, números, espacios y _ . - en tu nombre visible.', eBad: 'Elige otro nombre visible, por favor.',
@@ -24963,7 +24963,7 @@ html.eng-lock, html.eng-lock body { overflow: hidden; }
         return '';
       },
       encourage: '🙏 Cada capítulo cuenta. Lee a tu ritmo y celebra cada paso por la Escritura.',
-      invite: '🥳 Celebra aquí tus propios logros con la opción de compartir con la comunidad en 4. Progreso y logros.', inviteBtn: 'Activar',
+      invite: '🥳 Comparte tu progreso para mostrar cómo crece nuestra comunidad en la Palabra.', inviteBtn: 'Activar compartir',
       badgeNames: {
         'first-chapter': ['Primer capítulo', 'Marcaste como leído tu primer capítulo o bloque de lectura.'],
         'book-complete': ['Libro completo', 'Terminaste todos los bloques de lectura de un libro.'],
@@ -25080,7 +25080,7 @@ html.eng-lock, html.eng-lock body { overflow: hidden; }
     return sortKeys(o);
   }
   window.ttsEngMerge = merge;
-  window.ttsEngRefresh = function () { E = load(); lastSaved = JSON.stringify(sortKeys(E)); refresh(true); };
+  window.ttsEngRefresh = function () { E = load(); lastSaved = JSON.stringify(sortKeys(E)); refresh(true); rebuildStrip(); };
 
   // ---------------------------------------------------------------- streaks
   function isActive(r) { return !!r && ((r.b || 0) > 0 || (r.c || 0) > 0 || (r.q || 0) > 0 || (r.a || 0) >= 120); }
@@ -25407,6 +25407,7 @@ html.eng-lock, html.eng-lock body { overflow: hidden; }
       if (wasOn && ctx && ctx.sb && ctx.user) ctx.sb.from('community_milestones').delete().eq('user_id', ctx.user.id).then(function (r) { if (!r.error) { msg.textContent = T.cOff + T.cRemoved; try { sessionStorage.removeItem(CACHE_KEY); } catch (e) { /* ignore */ } } }).catch(function () { /* offline */ });
     } else msg.textContent = T.cSaved;
     commAcct();
+    rebuildStrip();
   }
 
   // ---------------------------------------------------------------- share card (<canvas>, 1200x630 or 1080x1080)
@@ -25499,16 +25500,20 @@ html.eng-lock, html.eng-lock body { overflow: hidden; }
     if (m.milestone_type === 'audio_book') { var bk = blockById(m.milestone_key); return bk ? T.mAudio(n, noDash(bk.ref)) : ''; }
     return '';
   }
+  var commData = null;  // last fetched community data, so the strip can be rebuilt when the viewer opts in or out
   function buildItems(data) {
     var real = (data.items || []).map(msText).filter(Boolean), out = [];
     var pulse = data.pulse ? T.pulse(+data.pulse.weekly_milestones || 0, +data.pulse.active_readers || 0) : '';
-    if (real.length >= 3) { out = real.map(function (t) { return { t: t }; }); if (pulse) out.push({ t: pulse }); }
-    else {
-      if (pulse) out.push({ t: pulse });
-      out.push({ t: T.encourage });
-      out.push({ t: T.invite, btn: T.inviteBtn });
-    }
+    out = real.map(function (t) { return { t: t }; });  // 1 or more real milestones show right away
+    if (pulse) out.push({ t: pulse });
+    if (real.length < 3) out.push({ t: T.encourage });  // keeps the strip warm until 3 real milestones exist
+    if (!E.community_opt_in) out.push({ t: T.invite, btn: T.inviteBtn });  // sharing nudge stays until this viewer opts in
+    if (!out.length) out.push({ t: T.encourage });
     return out;
+  }
+  function rebuildStrip() {
+    if (!stripReady || !document.getElementById('engStripMsg')) return;
+    items = buildItems(commData || {}); if (idx >= items.length) idx = 0; show(idx); restart();
   }
   function loadCommunity() {
     var c = null; try { c = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null'); } catch (e) { c = null; }
@@ -25533,7 +25538,7 @@ html.eng-lock, html.eng-lock body { overflow: hidden; }
       if (e.target.closest('[data-eng-invite]')) { go4('engCommunity'); }
     });
     items = [{ t: T.encourage }]; show(0);
-    loadCommunity().then(function (d) { items = buildItems(d); stripReady = true; show(0); restart(); }).catch(function () { items = buildItems({}); show(0); restart(); });
+    loadCommunity().then(function (d) { commData = d; items = buildItems(d); stripReady = true; show(0); restart(); }).catch(function () { items = buildItems({}); show(0); restart(); });
   }
   function show(i) {
     var m = document.getElementById('engStripMsg'), n = document.getElementById('engStripN'); if (!m || !items.length) return;
