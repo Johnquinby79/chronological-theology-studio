@@ -93,6 +93,8 @@ async def run(pw, base, lang, mobile, dark):
     c('sub-tab switching still works (Scripture Search)', await page.evaluate("() => !document.getElementById('scriptureSearchCard').hidden && document.getElementById('howToUseCard').hidden"))
     # Tab 1: Resume bar
     await page.click('#tab-timeline'); await page.wait_for_timeout(500)
+    gapv = await page.evaluate("() => { const a = document.getElementById('engResume').getBoundingClientRect(), b = document.getElementById('fnTop').getBoundingClientRect(); return Math.round((b.top - a.bottom) * 10) / 10; }")
+    c('gap between the Resume card and the Timeline card below it is at least 10px', gapv >= 10, gapv)
     c('Resume & Highlights bar is the first block of Tab 1', await page.evaluate("() => { const v = document.getElementById('view-timeline'); return v.firstElementChild && v.firstElementChild.id === 'engResume'; }"))
     cta = page.locator('#engResCta')
     ctxt = (await cta.inner_text()).replace('\u00a0', ' ').replace(' →', '').strip()
