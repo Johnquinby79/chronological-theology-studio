@@ -958,6 +958,17 @@ if SPANISH:
     if SPANISH_P3 and SPANISH_P4:
         import spanish_p4; s_es = spanish_p4.apply(s_es, LIVE)
     s = spanish.english_additions(s, LIVE)
+# ---- Engagement & Achievements, Wave 1 (2026-12-17, John [t487u]-[t493u] "This is awesome, lets do it"): streaks with a 1-day grace window, 12-week heatmap,
+# 14 badges with share cards, the Tab 1 Resume & Highlights bar, the opt-in community celebration strip (Supabase, zero PII) and the new Tab 4
+# "4. Progress & Badges" (How to Use moves into Tab 5). tools/engagement.py + tools/engagement/ (engagement.js, engagement.css, community_milestones.sql).
+# Applied to the finished English and Spanish pages. ENGAGEMENT_LIVE = False: staging only; a --live build is unchanged (index.html and es/index.html have zero diff).
+# TTS_NO_ENGAGEMENT=1: staging without it.
+ENGAGEMENT_LIVE = False
+if (ENGAGEMENT_LIVE or not LIVE) and not os.environ.get('TTS_NO_ENGAGEMENT'):
+    import engagement
+    s = engagement.apply(s, 'en')
+    if SPANISH:
+        s_es = engagement.apply(s_es, 'es')
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))

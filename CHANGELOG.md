@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-17
 
+### 10:36 AM CST: STAGING (2/3) Engagement Wave 1: build step and smoke test
+- tools/engagement.py: applied to the finished English and Spanish staging pages. Tab 4 becomes 4. Progress & Badges (4. Progreso y logros); How to Use (Cómo usarlo) moves into Tab 5 as its first sub-tab; #how-to-use, #guide, #como-usarlo and a saved old Tab 4 open Tab 5 > How to Use; site search still finds the How to Use sections. tts-engagement-v1 joins the synced payload (eng), merged across devices (union of study days, max longest streak, earliest badge dates, newest community choice).
+- tools/build_preview.py: ENGAGEMENT_LIVE = False (staging only; a --live build is byte-identical to index.html). TTS_NO_ENGAGEMENT=1 builds staging without it.
+- tools/smoke_engagement_w1.py: Playwright smoke test of /preview/ and /preview/es/, desktop 1280x800 and phone 390x844, light and dark; --live runs it against https://theologytimeline.com.
+
 ### 10:36 AM CST: STAGING (1/3) Engagement Wave 1: Supabase community milestones SQL and the engagement module
 - tools/engagement/community_milestones.sql: applied to Supabase project ymfiguujvopxzylttafd as migration community_milestones_wave1. public.community_milestones (RLS on; authenticated users insert, read and delete only their own rows; no anon access to the table, so user_id is never exposed), display-name checks (2 to 24 safe characters), a guard trigger (profanity check, at most 1 share per milestone per UTC day and 5 per user per UTC day), and two zero-PII SECURITY DEFINER RPCs granted to anon and authenticated: get_public_community_milestones(p_limit, max 30) and get_weekly_community_pulse().
 - tools/engagement/engagement.js and engagement.css: streaks with a 1-day grace window, 12-week heatmap, 14 SVG badges with toasts and canvas share cards (1200x630 and 1080x1080, Download PNG), the Tab 1 Resume & Highlights bar, the opt-in community celebration strip (10-minute sessionStorage cache, 8-second rotation, pause, next, n/N, Hide, centered controls on phones, hidden while the reader or a dialog is open) with the Quiet Community Pulse fallback, and the opt-in community sharing card. English and Spanish copy, automatic dark theme.
