@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 8:56 PM CST: STAGING (1/4) Spanish Phase 4: Internet Archive fallback map for the BLL chapter audio
+- tools/i18n/es/p4/build_map.py: reads the real Internet Archive item metadata (https://archive.org/metadata/01-genesis-audio-completo, public domain) and matches every chapter of the 66 canonical books by its Spanish book name and chapter number, so no file name is guessed (accents, the duplicate prefixes 05_ Éxodo / Deuteronomio and 34_ Nehemías / Nahúm, and the odd names 62_1Juan01.m4a and 64_3_Juan_01.m4a).
+- tools/i18n/es/p4/bll_audio_map.json: the exact IA file name of each chapter; 66 books / 1,189 chapters mapped one-to-one to the 1,189 IA audio files.
+
 ### 7:57 PM CST: LIVE RELEASE (14/14) Spanish Phase 3: Spanish narration manifest and theologytimeline.com/es/
 - es/audio/manifest.json: segment times for Jorge (es-MX-JorgeNeural) and Paloma (es-US-PalomaNeural), copied from preview/es/audio/.
 - es/index.html: Spanish narration on the Listen buttons (Start Here, era lessons, reading-block guides, Key Word Studies, Red Threads, Tradition Perspectives, References & Tools, About the creator) with the Jorge / Paloma switcher and Spanish player labels; the English BSB chapter audio stays hidden in the reader. Six Era 1 Key Word Study cards now show their Spanish word, and "Tohu and bohu" reads "Tohu y bohu".
