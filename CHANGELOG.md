@@ -5,6 +5,9 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 7:57 PM CST: LIVE RELEASE (8/14) Spanish Phase 3: Spanish narration MP3s (7 of 12)
+- es/audio/: creator-paloma.mp3, era-1-paloma.mp3, era-2-paloma.mp3 (2.9 MB), copied from preview/es/audio/.
+
 ### 7:57 PM CST: LIVE RELEASE (7/14) Spanish Phase 3: Spanish narration MP3s (6 of 12)
 - es/audio/: words-2-jorge.mp3, words-3-jorge.mp3, words-4-jorge.mp3 (42.3 MB), copied from preview/es/audio/.
 
