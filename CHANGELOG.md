@@ -5,6 +5,9 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-16
 
+### 10:01 PM CST: LIVE RELEASE (3/4) Spanish Phase 4 live: staging llms files (John t477u)
+- preview/llms.txt and preview/llms-full.txt: the same Spanish edition section as the live files, describing the live Spanish BLL chapter audio for all 66 canonical books.
+
 ### 10:01 PM CST: LIVE RELEASE (2/4) Spanish Phase 4 live: es/index.html and live llms files (John t477u)
 - es/index.html: rebuilt with Phase 4. The in-site Spanish reader now plays BLL chapter audio for all 66 canonical books from AudioBiblia.org, with the Internet Archive copy as automatic fallback; deuterocanonical books and 1-2 Enoch show the Spanish unavailability note. The Credits chapter audio line now names the BLL audio from AudioBiblia.org (copia de respaldo en Internet Archive). Spanish JSON-LD (inLanguage es, /es/ ids), canonical and hreflang unchanged.
 - llms.txt and llms-full.txt: Spanish edition section now describes the live Spanish BLL chapter audio.
