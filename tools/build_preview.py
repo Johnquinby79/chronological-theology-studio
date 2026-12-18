@@ -1003,12 +1003,22 @@ if (SCREEN_WAKE_LOCK_LIVE or not LIVE) and not os.environ.get('TTS_NO_SCREEN_WAK
 # ---- Start Here sync and badges section (2026-12-18, John [pt540u] "Yes, draft this up"): a short section on the Start Here tab, right above
 # "Ready to start?", explaining optional email sync and previewing the Progress & Badges tab, with buttons that open the Sync dialog and Tab 4. tools/start_sync_badges.py.
 # START_SYNC_BADGES_LIVE = False: staging only (/preview/ and /preview/es/); a --live build is unchanged. TTS_NO_START_SYNC_BADGES=1: staging without it.
-START_SYNC_BADGES_LIVE = False
+START_SYNC_BADGES_LIVE = True  # live release 2026-12-18, John "Looks great, push when the Analytics is set up." [t544u]
 if (START_SYNC_BADGES_LIVE or not LIVE) and not os.environ.get('TTS_NO_START_SYNC_BADGES'):
     import start_sync_badges
     s = start_sync_badges.apply(s, 'en')
     if SPANISH:
         s_es = start_sync_badges.apply(s_es, 'es')
+# ---- Google Analytics 4 (2026-12-18, John [t543u] "lets go with the Google recommendation and start that build"): the GA4 tag (G-57PV7EMGG4)
+# with lightweight custom events (tab, canon, reader chapter, chapter audio, Sync dialog, Study Guide AI question count) and a Privacy notice
+# that mentions Google Analytics. The tag does not load on /preview*, localhost or 127.0.0.1 unless the URL has ?ga_debug=1. tools/ga4_analytics.py.
+# GA4_ANALYTICS_LIVE = False: staging only (/preview/ and /preview/es/); a --live build is unchanged. TTS_NO_GA4_ANALYTICS=1: staging without it.
+GA4_ANALYTICS_LIVE = True  # live release 2026-12-18, John [t543u] and [t544u]
+if (GA4_ANALYTICS_LIVE or not LIVE) and not os.environ.get('TTS_NO_GA4_ANALYTICS'):
+    import ga4_analytics
+    s = ga4_analytics.apply(s, 'en')
+    if SPANISH:
+        s_es = ga4_analytics.apply(s_es, 'es')
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))
