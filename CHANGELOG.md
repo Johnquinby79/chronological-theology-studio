@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-18
 
+### 9:56 AM CST: LIVE RELEASE (1/2) Audio chapter auto-complete, live on / and /es/ (John [pt547u] "Go ahead and push it, looks good")
+- tools/build_preview.py: AUDIO_AUTOCOMPLETE_LIVE = True, so when chapter audio finishes, the finished chapter is checked off on the live pages too. LOCKSCREEN_AUDIO_LIVE stays False, so lock-screen audio stays on staging only.
+- index.html and es/index.html: rebuilt with the audio auto-complete fix. When chapter audio finishes, the finished chapter is checked off the same way swipe left or "Complete & Next" checks it, and the audio moves on to the next chapter as before. Neither live page carries the lock-screen audio module (ttsLockAudioJs). Scripture JSON and audio files are unchanged.
+- preview/index.html and preview/es/index.html: rebuilt with the same settings; no change.
+
 ### 9:34 AM CST: STAGING (2/2) Audio chapter auto-complete: rebuilt /preview/ and /preview/es/, plus test
 - preview/index.html and preview/es/index.html: rebuilt so that when chapter audio finishes, the finished chapter is checked off and the audio moves on to the next chapter as before. Live index.html and es/index.html, scripture JSON and audio files are unchanged.
 - tools/audio_autocomplete_test.py (new): English and Spanish staging at phone size, reading block 2 Samuel 19-24; 1 Chronicles 21-29 + Psalms, with real playback seeked to the last second so each chapter ends by itself. The finished chapter's chip is checked, the count goes up by one, the reader moves on; pausing, seeking and clicking another chapter chip check nothing off; an already checked chapter stays checked and is not counted twice; the last chapter of a passage (2 Samuel 24) and the last chapter of the reading (Psalm 145) are checked off; in Ruth 1-4, finishing the last chapter's audio checks it off and the reading becomes Done; no console or page errors; live pages do not carry the fix. --deployed tests the deployed staging pages.

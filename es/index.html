@@ -23944,6 +23944,20 @@ html.eng-lock, html.eng-lock body { overflow: hidden; }
         if (ccSettle() === 'done') msg += ' · Reading complete 🎉';
         ccRefresh(); ccToast(msg, 'ok');
       }
+      // Audio auto-complete (staging; tools/audio_autocomplete.py): check off chapter ch of the passage on screen, exactly as cswFwd does, without moving.
+      window.ttsAudioChapterDone = function (ch) {
+        try {
+          if (!on() || reader.loading || !reader.cs || !reader.prog || !reader.prog.chDone) return false;
+          const i = reader.idx, p = reader.passages[i]; if (!p) return false;
+          ch = +ch; if (!chsShown().includes(ch) || !p.chs.includes(ch)) return false;
+          if (ccIs(i, ch)) return true;  // already checked: nothing to change (no double count, no unchecking)
+          ccSet(i, ch, true);
+          let msg = '✓ ' + lbl(p, ch) + ' completed';
+          if (ccSettle() === 'done') msg += ' · Reading complete 🎉';
+          ccRefresh(); ccToast(msg, 'ok');
+          return true;
+        } catch (e) { return false; }
+      };
       function cswBack() {
         if (!on() || reader.loading || reader.cs.active == null) return;
         const i = reader.idx, p = reader.passages[i], c = reader.cs.active, chs = chsShown(), k = chs.indexOf(c);
@@ -26356,6 +26370,29 @@ html.eng-lock, html.eng-lock body { overflow: hidden; }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+</script>
+<script id="ttsAudioAutoCompleteJs">
+  // ---- Audio auto-complete (staging; tools/audio_autocomplete.py, added by tools/build_preview.py behind AUDIO_AUTOCOMPLETE_LIVE = False).
+  // John reported on 2026-12-18 that when chapter audio finishes and moves on to the next chapter, the finished chapter is not checked off,
+  // while swiping left or tapping "Complete & Next" does check it off. When the reader chapter audio reaches its natural end, the chapter that
+  // finished is checked off through the chapter swipe completion steps (chip check mark, "n of m checked" count and bar, block Done when every
+  // chapter is checked, streaks and badges, saved progress and Sync), then the audio moves on to the next chapter as before. The last chapter of
+  // a passage or of the whole reading is checked off too. Pause, seeking, errors and manual chapter changes never check anything off.
+  (function () {
+    'use strict';
+    if (typeof BSB === 'undefined') return;
+    const A = { done: 0, log: [] };
+    const note = (s) => { A.log.push(Math.round(performance.now()) + ' ' + s); if (A.log.length > 40) A.log.shift(); };
+    document.addEventListener('ended', (e) => {
+      try {
+        if (!BSB.el || e.target !== BSB.el || !BSB.slug || BSB.ch == null) return;
+        if (!reader || !reader.el) return;
+        const ch = BSB.ch;
+        if (typeof window.ttsAudioChapterDone === 'function' && window.ttsAudioChapterDone(ch)) { A.done++; note('checked ' + ch); } else note('not checked ' + ch);
+      } catch (err) { /* never disturb playback */ }
+    }, true);
+    window.ttsAudioAutoComplete = { state: () => ({ done: A.done, log: A.log.slice() }) };
+  })();
 </script>
 </body>
 </html>
