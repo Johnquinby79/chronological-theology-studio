@@ -980,6 +980,16 @@ if (ENGAGEMENT_W2_LIVE or not LIVE) and (ENGAGEMENT_LIVE or not LIVE) and not os
     s = engagement_w2.apply(s, 'en')
     if SPANISH:
         s_es = engagement_w2.apply(s_es, 'es')
+# ---- Lock-screen and background audio (2026-12-17, John [t515u] "Is there a way to keep the audio play after the screen goes to sleep?" / [t516u] "Yes and can you do the same for Apple phones?"):
+# Media Session lock-screen / notification controls (book and chapter or lesson title; play, pause, seek, previous / next chapter), the Safari 'playback'
+# audio session, recovery when the browser pauses the audio while the page is hidden, and next-chapter preload and retry. tools/lockscreen_audio.py.
+# LOCKSCREEN_AUDIO_LIVE = False: staging only (/preview/ and /preview/es/); a --live build is unchanged. TTS_NO_LOCKSCREEN_AUDIO=1: staging without it.
+LOCKSCREEN_AUDIO_LIVE = False
+if (LOCKSCREEN_AUDIO_LIVE or not LIVE) and not os.environ.get('TTS_NO_LOCKSCREEN_AUDIO'):
+    import lockscreen_audio
+    s = lockscreen_audio.apply(s, 'en')
+    if SPANISH:
+        s_es = lockscreen_audio.apply(s_es, 'es')
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))

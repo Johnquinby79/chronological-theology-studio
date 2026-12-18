@@ -5,6 +5,17 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-17
 
+### 12:18 AM CST: STAGING (1/2) Lock-screen and background audio: build step (John approved 2026-12-17)
+- John asked on 2026-12-17 whether scripture audio can keep playing after the phone screen goes to sleep ([t515u]), and approved adding it for Android and Apple phones ([t516u] "Yes and can you do the same for Apple phones?").
+- tools/lockscreen_audio.py (new): adds a script to the end of the finished English and Spanish pages.
+  - Media Session: while the reader chapter audio (English BSB from openbible.com, Spanish BLL from AudioBiblia.org or the Internet Archive fallback) or the Brian / Emma / John narration plays, the lock screen or media notification shows the book and chapter or the lesson title, with the site icon as artwork. Its play, pause, stop, seek back / forward (15 s), seek-to and, for chapter audio, next / previous chapter controls drive the site's own players.
+  - Safari audio session: sets navigator.audioSession.type = 'playback' where supported (Safari 16.4 and later).
+  - If the browser pauses the audio by itself while the page is hidden (screen off), and the listener did not pause it, playback resumes; a watchdog retries every 4 s while audio should be playing. Pauses from the page buttons, lock-screen controls, the end of a clip, loading another chapter, switching voice or closing the player are respected.
+  - Next chapter: the following chapter is preloaded while the current one plays; if the browser refuses to start the next chapter while the screen is off, it starts when the page can run again.
+- tools/build_preview.py: LOCKSCREEN_AUDIO_LIVE = False, so the module is on /preview/ and /preview/es/ only; a --live build is unchanged (TTS_NO_LOCKSCREEN_AUDIO=1: staging without it).
+- tools/seo_geo_test.py: compares staging with a staging build without the lock-screen audio module while LOCKSCREEN_AUDIO_LIVE = False.
+- **Live (https://theologytimeline.com/):** untouched.
+
 ### 1:13 PM CST: LIVE RELEASE (2/2) Engagement & Achievements Wave 2: smoke test for the live pages (John t507u)
 - tools/smoke_engagement_w2.py: new --prod option tests / and /es/ instead of /preview/ and /preview/es/ (with --live, the deployed production pages). The static checks now expect Wave 2 on the live pages once ENGAGEMENT_W2_LIVE = True, and check that a fresh live build equals the committed live page.
 - Local tests: smoke_engagement_w2 --prod on local / and /es/ 367/367; staging /preview/ and /preview/es/ 369/369; smoke_engagement_w1 --prod 458/458; seo_geo on local live / 79/79.
