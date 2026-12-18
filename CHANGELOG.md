@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-18
 
+### 10:20 AM CST: LIVE RELEASE (1/2) Google Signals privacy notice, live on / and /es/ (John [t554u] "Yes to all")
+- tools/ga4_analytics.py: the Credits & Privacy notice now says the site uses Google Analytics (including Google Signals) to understand overall readership and aggregated demographics, in English and Spanish. It still says the site sets no cookies of its own and runs no advertising scripts.
+- index.html and es/index.html: rebuilt with the updated Privacy notice. Neither live page carries the lock-screen audio module (ttsLockAudioJs); LOCKSCREEN_AUDIO_LIVE stays False.
+
 ### 10:05 AM CST: LIVE RELEASE (2/2) Audio chapter auto-complete: test for staging and live
 - CHANGELOG.md: the time of the LIVE RELEASE (1/2) entry is corrected to 10:04 AM CST.
 - tools/audio_autocomplete_test.py: now runs the behavior checks on live / and /es/ as well as /preview/ and /preview/es/, expects the module on all four pages, and checks that live index.html and es/index.html still do not carry the lock-screen audio module. The old check that the live pages were unchanged is replaced by a check that scripture JSON and audio files are unchanged.

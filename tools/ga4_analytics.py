@@ -138,8 +138,8 @@ PRIVACY_OLD = {
   'es': '<p class="cp-small">Última actualización: 14 de diciembre de 2026. Este estudio es de uso gratuito. El sitio no instala cookies propias ni usa scripts de analítica o publicidad. Tu progreso de lectura y tus ajustes se quedan en tu navegador, a menos que actives la sincronización.</p>',
 }
 PRIVACY_NEW = {
-  'en': '<p class="cp-small">Last updated December 18, 2026. This study is free to use. The site uses Google Analytics, which sets analytics cookies, to understand overall readership. The site sets no cookies of its own and runs no advertising scripts. Your reading progress and settings stay in your browser unless you turn on sync.</p>',
-  'es': '<p class="cp-small">Última actualización: 18 de diciembre de 2026. Este estudio es de uso gratuito. El sitio usa Google Analytics, que instala cookies de analítica, para conocer de forma general cuántas personas lo visitan. El sitio no instala cookies propias ni usa scripts de publicidad. Tu progreso de lectura y tus ajustes se quedan en tu navegador, a menos que actives la sincronización.</p>',
+  'en': '<p class="cp-small">Last updated December 18, 2026. This study is free to use. The site uses Google Analytics (including Google Signals), which sets analytics cookies, to understand overall readership and aggregated demographics. The site sets no cookies of its own and runs no advertising scripts. Your reading progress and settings stay in your browser unless you turn on sync.</p>',
+  'es': '<p class="cp-small">Última actualización: 18 de diciembre de 2026. Este estudio es de uso gratuito. El sitio usa Google Analytics (incluido Google Signals), que instala cookies de analítica, para conocer de forma general cuántas personas lo visitan y datos demográficos agregados. El sitio no instala cookies propias ni usa scripts de publicidad. Tu progreso de lectura y tus ajustes se quedan en tu navegador, a menos que actives la sincronización.</p>',
 }
 
 def apply(s, lang='en'):
