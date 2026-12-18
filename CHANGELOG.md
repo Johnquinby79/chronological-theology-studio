@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-18
 
+### 1:17 AM CST: STAGING (2/2) Keep the screen awake while audio plays: rebuilt /preview/ and /preview/es/, plus test
+- preview/index.html and preview/es/index.html: rebuilt with the screen wake lock module. Live index.html and es/index.html, scripture JSON and audio files are unchanged.
+- tools/screen_wake_lock_test.py (new): phone size, English and Spanish staging, with a stub of navigator.wakeLock: no request before audio plays; screen lock requested and held while the reader chapter audio plays, with no repeated requests; released on the page pause button and on lock-screen pause, requested again on play; released by the browser while the page is hidden and requested again when the page is visible if audio is still playing, not if paused; kept across an automatic move to the next chapter, released when the last chapter ends and when the reader closes; era lesson narration and block guide mini player request and release the lock, including when the mini player closes; a browser without the API and a rejected request leave playback working with no errors. Static: staging pages carry the module, live pages do not, a fresh live build equals the live page.
+- Local tests: screen_wake_lock_test 60/60; lockscreen_audio_test 44/44; audio_test 221/221; seo_geo 77/77 on local /preview/.
+- **Live (https://theologytimeline.com/):** untouched.
+
 ### 1:14 AM CST: STAGING (1/2) Keep the screen awake while audio plays: build step (John [pt530u])
 - John said on 2026-12-18 that after the Android screen goes to sleep the scripture audio keeps advancing with no sound, and suggested stopping the screen from sleeping ([pt530u]).
 - tools/screen_wake_lock.py (new): adds a script to the end of the finished English and Spanish pages.
