@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-18
 
+### 8:32 AM CST: STAGING (2/2) Start Here sync and badges section: rebuilt /preview/ and /preview/es/, plus test
+- preview/index.html and preview/es/index.html: rebuilt with the new Start Here section above "Ready to start?" / "¿Listo para empezar?". Live index.html and es/index.html, scripture JSON and audio files are unchanged.
+- tools/start_sync_badges_test.py (new): English and Spanish staging, desktop 1280 and phone 390, light and dark. The section is visible and sits above Ready to start; no horizontal overflow; the sync button opens the Sync dialog; the progress button opens Tab 4; no console or page errors; no em or en dashes or banned phrases in the section; live pages do not carry it. --live tests the deployed staging pages; --shots=DIR saves screenshots.
+- Local tests: start_sync_badges_test 66/66; seo_geo 77/77 on local /preview/; smoke_engagement_w2 369/369; a --live build equals the live index.html.
+
 ### 8:31 AM CST: STAGING (1/2) Start Here sync and badges section: build step (John [pt540u] "Yes, draft this up")
 - tools/start_sync_badges.py (new): adds a short section to the Start Here tab, right above "Ready to start?", in English and Spanish. "Why sync your progress?" says progress already saves automatically in the browser with no account, explains that adding an email is an optional backup that lets readers pick up on a phone, tablet, or computer with a one-tap email link and no password, and notes that the email is used only to sign in and sync unless the reader chooses occasional updates. A "Set up Sync progress" button opens the existing Sync dialog. "Track your journey: progress, streaks & badges" previews reading streaks, the 9 Era Passport stamps, the 14 study badges with shareable cards, the 12-week study heatmap, and the Completion Certificate, with an "Open Progress & Badges" button that opens Tab 4.
 - tools/build_preview.py: START_SYNC_BADGES_LIVE = False, so the section is on /preview/ and /preview/es/ only; a --live build is unchanged (TTS_NO_START_SYNC_BADGES=1: staging without it).
