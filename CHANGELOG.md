@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-18
 
+### 2:01 AM CST: LIVE RELEASE (2/2) Keep the screen awake while audio plays: test for the live pages
+- tools/screen_wake_lock_test.py: new --prod option tests / and /es/ instead of /preview/ and /preview/es/ (with --live, the deployed production pages). On the live pages, which have no lock-screen module, the page pause and play buttons stand in for the lock-screen pause and play. The static checks now expect the screen wake lock module on the live pages once SCREEN_WAKE_LOCK_LIVE = True, and check that the live pages do not carry the lock-screen audio module (ttsLockAudioJs) and that scripture JSON and audio files are unchanged.
+- Local tests: screen_wake_lock_test on local /preview/ and /preview/es/ 62/62; --prod on local / and /es/ 62/62; lockscreen_audio_test 44/44; audio_test 223/223; seo_geo 77/77 on local /preview/ and 79/79 on local /.
+
 ### 1:54 AM CST: LIVE RELEASE (1/2) Keep the screen awake while audio plays, live on / and /es/ (John "Looks good for both, push the code change" [pt537u])
 - tools/build_preview.py: SCREEN_WAKE_LOCK_LIVE = True, so the live build includes the screen wake lock module on / and /es/.
 - index.html and es/index.html: rebuilt with the screen wake lock module (the same script as on staging). While the reader chapter audio or the Brian / Emma / John narration is playing, the page asks the phone to keep the screen on; the request is released on pause, end or close. preview/index.html and preview/es/index.html are unchanged.

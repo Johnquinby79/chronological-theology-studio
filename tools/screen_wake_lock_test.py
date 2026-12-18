@@ -7,7 +7,7 @@
 # a browser without navigator.wakeLock and a rejected request leave playback working with no page errors. Static: staging pages carry the module, live pages do not,
 # a fresh live build equals the live page.
 #   python3 tools/screen_wake_lock_test.py [--live]      local repo, or --live for the deployed https://theologytimeline.com/preview/
-import asyncio, functools, http.server, threading, sys, os, io, subprocess, tempfile
+import asyncio, functools, http.server, threading, sys, os, io, re, subprocess, tempfile
 from playwright.async_api import async_playwright
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
@@ -22,6 +22,8 @@ class Q(http.server.SimpleHTTPRequestHandler):
         return io.BytesIO(data)
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIVE = '--live' in sys.argv[1:]
+PROD = '--prod' in sys.argv[1:]  # --prod: test the live pages / and /es/ instead of /preview/ and /preview/es/ (live release 2026-12-18)
+PRE = '/' if PROD else '/preview/'
 if LIVE:
     base = 'https://theologytimeline.com'
 else:
@@ -65,7 +67,7 @@ async def open_reader(pg):
     if await lb.count() and await lb.first.is_visible(): await lb.first.click(); await pg.wait_for_timeout(300)
 
 async def run_lang(b, lang):
-    path = '/preview/es/' if lang == 'es' else '/preview/'
+    path = PRE + 'es/' if lang == 'es' else PRE
     ctx = await b.new_context(viewport={'width':390,'height':844}); await ctx.add_init_script(STUB)
     pg = await ctx.new_page()
     errs=[]; pg.on('console', lambda m: errs.append(m.text) if m.type=='error' else None); pg.on('pageerror', lambda e: errs.append(str(e)))
@@ -87,15 +89,19 @@ async def run_lang(b, lang):
     s = await wl(pg); rec(lang+' page hidden: lock released by the browser', s['held'] == 0, s)
     await pg.evaluate("__hide(false)"); await pg.wait_for_timeout(800)
     s = await wl(pg); rec(lang+' page visible again, audio still playing: lock requested again', await bp(pg) and s['held'] == 1, s)
-    # lock-screen pause
-    await pg.evaluate("__h.pause && __h.pause()"); await pg.wait_for_timeout(1500)
-    s = await wl(pg); rec(lang+' lock-screen pause: lock released', not await bp(pg) and s['held'] == 0, s)
+    # lock-screen pause (the live pages have no lock-screen module, so the page pause button is used there)
+    if PROD: await pg.click('.rdr-audio [data-bsb-act="play"]')
+    else: await pg.evaluate("__h.pause && __h.pause()")
+    await pg.wait_for_timeout(1500)
+    s = await wl(pg); rec(lang+(' page pause button again' if PROD else ' lock-screen pause')+': lock released', not await bp(pg) and s['held'] == 0, s)
     # hidden and paused, then visible: no request
     n2 = s['n']
     await pg.evaluate("__hide(true)"); await pg.wait_for_timeout(300); await pg.evaluate("__hide(false)"); await pg.wait_for_timeout(800)
     s = await wl(pg); rec(lang+' page visible again while paused: no request', s['n'] == n2 and s['held'] == 0, s)
-    await pg.evaluate("__h.play && __h.play()"); await pg.wait_for_timeout(2000)
-    s = await wl(pg); rec(lang+' lock-screen play: lock requested again', await bp(pg) and s['held'] == 1, s)
+    if PROD: await pg.click('.rdr-audio [data-bsb-act="play"]')
+    else: await pg.evaluate("__h.play && __h.play()")
+    await pg.wait_for_timeout(2000)
+    s = await wl(pg); rec(lang+(' page play button again' if PROD else ' lock-screen play')+': lock requested again', await bp(pg) and s['held'] == 1, s)
     # automatic next chapter keeps the lock
     await pg.evaluate("BSB.el.currentTime = BSB.el.duration - 1.5"); await pg.wait_for_timeout(5000)
     ch = await pg.evaluate("BSB.ch"); s = await wl(pg)
@@ -114,7 +120,7 @@ async def run_lang(b, lang):
     await ctx.close()
 
 async def run_narr(b, lang):
-    path = '/preview/es/' if lang == 'es' else '/preview/'
+    path = PRE + 'es/' if lang == 'es' else PRE
     ctx = await b.new_context(viewport={'width':390,'height':844}); await ctx.add_init_script(STUB)
     pg = await ctx.new_page()
     errs=[]; pg.on('console', lambda m: errs.append(m.text) if m.type=='error' else None); pg.on('pageerror', lambda e: errs.append(str(e)))
@@ -137,7 +143,7 @@ async def run_narr(b, lang):
     await ctx.close()
 
 async def run_unsupported(b, lang, mode):
-    path = '/preview/es/' if lang == 'es' else '/preview/'
+    path = PRE + 'es/' if lang == 'es' else PRE
     ctx = await b.new_context(viewport={'width':390,'height':844})
     await ctx.add_init_script(STUB)
     if mode == 'unsupported': await ctx.add_init_script(UNSUPPORTED)
@@ -170,11 +176,19 @@ def static():
     for f in ('preview/index.html', 'preview/es/index.html'):
         s = open(os.path.join(REPO, f), encoding='utf-8').read()
         rec('staging ' + f + ' carries the screen wake lock module', s.count('id="ttsWakeLockJs"') == 1 and "wakeLock.request('screen')" in s)
+    wl_live = re.search(r'^SCREEN_WAKE_LOCK_LIVE = True\b', open(os.path.join(REPO, 'tools', 'build_preview.py'), encoding='utf-8').read(), re.M) is not None
     for f in ('index.html', 'es/index.html'):
         s = open(os.path.join(REPO, f), encoding='utf-8').read()
-        rec('live ' + f + ' does not carry the screen wake lock module', 'ttsWakeLockJs' not in s and 'wakeLock' not in s)
-    d = subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', 'index.html', 'es/index.html', 'es', 'scripture', 'audio', 'preview/scripture', 'preview/audio'], cwd=REPO).returncode
-    rec('live pages, scripture JSON and audio files unchanged (git diff empty)', d == 0)
+        if wl_live:  # live release 2026-12-18: the live pages carry the screen wake lock module
+            rec('live ' + f + ' carries the screen wake lock module', s.count('id="ttsWakeLockJs"') == 1 and "wakeLock.request('screen')" in s)
+        else:
+            rec('live ' + f + ' does not carry the screen wake lock module', 'ttsWakeLockJs' not in s and 'wakeLock' not in s)
+        rec('live ' + f + ' does not carry the lock-screen audio module', 'ttsLockAudioJs' not in s)
+    if not wl_live:
+        d = subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', 'index.html', 'es/index.html', 'es', 'scripture', 'audio', 'preview/scripture', 'preview/audio'], cwd=REPO).returncode
+        rec('live pages, scripture JSON and audio files unchanged (git diff empty)', d == 0)
+    d = subprocess.run(['git', 'status', '--short', '--', 'es/scripture', 'scripture', 'audio', 'es/audio', 'preview/scripture', 'preview/es/scripture', 'preview/audio', 'preview/es/audio'], cwd=REPO, capture_output=True, text=True).stdout.strip()
+    rec('scripture JSON and audio files unchanged', d == '', d)
     if not LIVE:
         with tempfile.TemporaryDirectory() as td:
             subprocess.run([sys.executable, os.path.join(REPO, 'tools', 'build_preview.py'), '--live', '--out=' + td + '/index.html'], cwd=REPO, capture_output=True)
