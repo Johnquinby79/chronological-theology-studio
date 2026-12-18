@@ -1000,6 +1000,15 @@ if (SCREEN_WAKE_LOCK_LIVE or not LIVE) and not os.environ.get('TTS_NO_SCREEN_WAK
     s = screen_wake_lock.apply(s, 'en')
     if SPANISH:
         s_es = screen_wake_lock.apply(s_es, 'es')
+# ---- Start Here sync and badges section (2026-12-18, John [pt540u] "Yes, draft this up"): a short section on the Start Here tab, right above
+# "Ready to start?", explaining optional email sync and previewing the Progress & Badges tab, with buttons that open the Sync dialog and Tab 4. tools/start_sync_badges.py.
+# START_SYNC_BADGES_LIVE = False: staging only (/preview/ and /preview/es/); a --live build is unchanged. TTS_NO_START_SYNC_BADGES=1: staging without it.
+START_SYNC_BADGES_LIVE = False
+if (START_SYNC_BADGES_LIVE or not LIVE) and not os.environ.get('TTS_NO_START_SYNC_BADGES'):
+    import start_sync_badges
+    s = start_sync_badges.apply(s, 'en')
+    if SPANISH:
+        s_es = start_sync_badges.apply(s_es, 'es')
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))

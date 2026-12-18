@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-18
 
+### 8:31 AM CST: STAGING (1/2) Start Here sync and badges section: build step (John [pt540u] "Yes, draft this up")
+- tools/start_sync_badges.py (new): adds a short section to the Start Here tab, right above "Ready to start?", in English and Spanish. "Why sync your progress?" says progress already saves automatically in the browser with no account, explains that adding an email is an optional backup that lets readers pick up on a phone, tablet, or computer with a one-tap email link and no password, and notes that the email is used only to sign in and sync unless the reader chooses occasional updates. A "Set up Sync progress" button opens the existing Sync dialog. "Track your journey: progress, streaks & badges" previews reading streaks, the 9 Era Passport stamps, the 14 study badges with shareable cards, the 12-week study heatmap, and the Completion Certificate, with an "Open Progress & Badges" button that opens Tab 4.
+- tools/build_preview.py: START_SYNC_BADGES_LIVE = False, so the section is on /preview/ and /preview/es/ only; a --live build is unchanged (TTS_NO_START_SYNC_BADGES=1: staging without it).
+- tools/seo_geo_test.py: compares staging with a staging build without the Start Here sync and badges section while START_SYNC_BADGES_LIVE = False.
+- **Live (https://theologytimeline.com/):** untouched.
+
 ### 2:01 AM CST: LIVE RELEASE (2/2) Keep the screen awake while audio plays: test for the live pages
 - tools/screen_wake_lock_test.py: new --prod option tests / and /es/ instead of /preview/ and /preview/es/ (with --live, the deployed production pages). On the live pages, which have no lock-screen module, the page pause and play buttons stand in for the lock-screen pause and play. The static checks now expect the screen wake lock module on the live pages once SCREEN_WAKE_LOCK_LIVE = True, and check that the live pages do not carry the lock-screen audio module (ttsLockAudioJs) and that scripture JSON and audio files are unchanged.
 - Local tests: screen_wake_lock_test on local /preview/ and /preview/es/ 62/62; --prod on local / and /es/ 62/62; lockscreen_audio_test 44/44; audio_test 223/223; seo_geo 77/77 on local /preview/ and 79/79 on local /.
