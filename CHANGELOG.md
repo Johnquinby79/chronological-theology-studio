@@ -3,6 +3,19 @@
 All changes to the Theology Timeline Studio repository (formerly Chronological Theology Studio; the repository keeps its name, `chronological-theology-studio`), newest first. Times are America/Chicago (CST, UTC−6). Commit links point to this repository.
 The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-10 it was https://johnquinby79.github.io/chronological-theology-studio/); the entries below dated before the 10:05 PM CST go-live on 2026-12-09 describe work that was staged at [`/preview/`](https://johnquinby79.github.io/chronological-theology-studio/preview/) first. The pre-go-live page is kept as `archive/v2-index.html`.
 
+## 2026-12-18
+
+### 1:14 AM CST: STAGING (1/2) Keep the screen awake while audio plays: build step (John [pt530u])
+- John said on 2026-12-18 that after the Android screen goes to sleep the scripture audio keeps advancing with no sound, and suggested stopping the screen from sleeping ([pt530u]).
+- tools/screen_wake_lock.py (new): adds a script to the end of the finished English and Spanish pages.
+  - While the reader chapter audio or the Brian / Emma / John narration is actually playing, the page requests navigator.wakeLock.request('screen'), so the phone's automatic screen timeout does not turn the screen off. Works where the Screen Wake Lock API is supported (Android Chrome, iOS Safari 16.4 and later).
+  - The lock is released when playback pauses, ends, or the player is closed, and requested again when the page becomes visible if audio is still playing, because browsers release screen wake locks when the page is hidden.
+  - If the API is missing or the request is rejected, nothing happens and playback is unaffected.
+  - A website wake lock cannot stop the listener from locking the screen with the power button.
+- tools/build_preview.py: SCREEN_WAKE_LOCK_LIVE = False, so the module is on /preview/ and /preview/es/ only; a --live build is unchanged (TTS_NO_SCREEN_WAKE_LOCK=1: staging without it).
+- tools/seo_geo_test.py: compares staging with a staging build without the screen wake lock module while SCREEN_WAKE_LOCK_LIVE = False.
+- **Live (https://theologytimeline.com/):** untouched.
+
 ## 2026-12-17
 
 ### 12:18 AM CST: STAGING (2/2) Lock-screen and background audio: rebuilt /preview/ and /preview/es/, plus test

@@ -990,6 +990,16 @@ if (LOCKSCREEN_AUDIO_LIVE or not LIVE) and not os.environ.get('TTS_NO_LOCKSCREEN
     s = lockscreen_audio.apply(s, 'en')
     if SPANISH:
         s_es = lockscreen_audio.apply(s_es, 'es')
+# ---- Keep the screen awake while audio plays (2026-12-18, John [pt530u] "The other option is to stop the screen from sleeping if thats an option."):
+# a Screen Wake Lock is requested while the reader chapter audio or the narration is playing, released on pause / end / close, and requested again
+# when the page becomes visible if audio is still playing. tools/screen_wake_lock.py.
+# SCREEN_WAKE_LOCK_LIVE = False: staging only (/preview/ and /preview/es/); a --live build is unchanged. TTS_NO_SCREEN_WAKE_LOCK=1: staging without it.
+SCREEN_WAKE_LOCK_LIVE = False
+if (SCREEN_WAKE_LOCK_LIVE or not LIVE) and not os.environ.get('TTS_NO_SCREEN_WAKE_LOCK'):
+    import screen_wake_lock
+    s = screen_wake_lock.apply(s, 'en')
+    if SPANISH:
+        s_es = screen_wake_lock.apply(s_es, 'es')
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))
