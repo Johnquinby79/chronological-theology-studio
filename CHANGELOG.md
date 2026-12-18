@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-18
 
+### 10:21 AM CST: LIVE RELEASE (2/2) Google Signals privacy notice: rebuilt /preview/ and /preview/es/, plus test
+- preview/index.html and preview/es/index.html: rebuilt with the same updated Privacy notice.
+- tools/ga4_analytics_test.py: expects the Google Signals wording in the Privacy notice on staging and live, in English and Spanish.
+- Local tests: ga4_analytics_test 70/70; seo_geo 77/77 on local /preview/ and 79/79 on local /.
+
 ### 10:20 AM CST: LIVE RELEASE (1/2) Google Signals privacy notice, live on / and /es/ (John [t554u] "Yes to all")
 - tools/ga4_analytics.py: the Credits & Privacy notice now says the site uses Google Analytics (including Google Signals) to understand overall readership and aggregated demographics, in English and Spanish. It still says the site sets no cookies of its own and runs no advertising scripts.
 - index.html and es/index.html: rebuilt with the updated Privacy notice. Neither live page carries the lock-screen audio module (ttsLockAudioJs); LOCKSCREEN_AUDIO_LIVE stays False.
