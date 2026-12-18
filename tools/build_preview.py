@@ -1019,6 +1019,16 @@ if (GA4_ANALYTICS_LIVE or not LIVE) and not os.environ.get('TTS_NO_GA4_ANALYTICS
     s = ga4_analytics.apply(s, 'en')
     if SPANISH:
         s_es = ga4_analytics.apply(s_es, 'es')
+# ---- Audio auto-complete (2026-12-18, John [t545u] "When listening to the audio and a chapter is complete, it automatically progresses to the next chapter but the one that was just completed does not get checked off"):
+# when the reader chapter audio reaches its natural end, the finished chapter is checked off the same way swipe left or "Complete & Next" checks it,
+# then the audio moves on as before. tools/audio_autocomplete.py.
+# AUDIO_AUTOCOMPLETE_LIVE = False: staging only (/preview/ and /preview/es/); a --live build is unchanged. TTS_NO_AUDIO_AUTOCOMPLETE=1: staging without it.
+AUDIO_AUTOCOMPLETE_LIVE = False
+if (AUDIO_AUTOCOMPLETE_LIVE or not LIVE) and not os.environ.get('TTS_NO_AUDIO_AUTOCOMPLETE'):
+    import audio_autocomplete
+    s = audio_autocomplete.apply(s, 'en')
+    if SPANISH:
+        s_es = audio_autocomplete.apply(s_es, 'es')
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))
