@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-18
 
+### 9:03 AM CST: LIVE RELEASE (4/4) Start Here sync and badges section and Google Analytics 4: tests for staging and live
+- tools/ga4_analytics_test.py (new): checks /preview/, /preview/es/, / and /es/. The Measurement ID is in staging and live HTML; lock-screen audio stays off the live pages; staging (and local pages on 127.0.0.1) send no requests to googletagmanager.com or google-analytics.com by default, while ?ga_debug=1 loads gtag with debug_mode; deployed live / and /es/ load gtag.js and forward the custom events; tab, canon, Sync, reader chapter, chapter audio and Study Guide AI events are recorded with the right language; the Privacy notice wording is updated in English and Spanish, with no em or en dashes or banned phrases; no console or page errors. --deployed tests the deployed pages; Google requests are blocked by the test so it sends no hits.
+- tools/start_sync_badges_test.py: expects the Start Here section on live / and /es/ once START_SYNC_BADGES_LIVE = True, and checks the live pages carry GA4 and not lock-screen audio; it now tests / and /es/ as well as /preview/ and /preview/es/.
+- Local tests: ga4_analytics_test 70/70; start_sync_badges_test 134/134; seo_geo 77/77 on local /preview/ and 79/79 on local /; smoke_engagement_w2 369/369; lockscreen_audio_test 44/44.
+
 ### 9:01 AM CST: LIVE RELEASE (3/4) Google Analytics 4 on staging: rebuilt /preview/ and /preview/es/
 - preview/index.html and preview/es/index.html: rebuilt with the GA4 tag and custom events and the updated Privacy notice. The staging guard keeps GA4 from loading on /preview/ and /preview/es/ unless ?ga_debug=1 is in the URL. The Start Here sync and badges section and lock-screen audio were already on staging.
 
