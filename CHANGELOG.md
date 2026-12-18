@@ -5,6 +5,9 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-18
 
+### 9:01 AM CST: LIVE RELEASE (3/4) Google Analytics 4 on staging: rebuilt /preview/ and /preview/es/
+- preview/index.html and preview/es/index.html: rebuilt with the GA4 tag and custom events and the updated Privacy notice. The staging guard keeps GA4 from loading on /preview/ and /preview/es/ unless ?ga_debug=1 is in the URL. The Start Here sync and badges section and lock-screen audio were already on staging.
+
 ### 9:01 AM CST: LIVE RELEASE (2/4) Start Here sync and badges section and Google Analytics 4: rebuilt live / and /es/
 - index.html and es/index.html: rebuilt with the Start Here "Save your progress and track your journey" section above "Ready to start?" / "¿Listo para empezar?", the GA4 tag (G-57PV7EMGG4) with its custom events, and the updated Privacy notice. The lock-screen audio module (ttsLockAudioJs) is not on either live page. Scripture JSON and audio files are unchanged.
 
