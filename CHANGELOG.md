@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-17
 
+### 12:18 AM CST: STAGING (2/2) Lock-screen and background audio: rebuilt /preview/ and /preview/es/, plus test
+- preview/index.html and preview/es/index.html: rebuilt with the lock-screen and background audio module. Live index.html and es/index.html, scripture JSON and audio files are unchanged.
+- tools/lockscreen_audio_test.py (new): phone size, English and Spanish staging: Media Session handlers and metadata, lock-screen pause / play / seek / next / previous chapter, resume after a browser pause while the page is hidden, next chapter after a chapter ends while hidden, preload, page pause / speed / narrator still working, reader close, Brian / Emma narration and the mini player, no console errors, live pages unchanged.
+- Local tests: lockscreen_audio_test 44/44; audio_test 221/221; smoke_engagement_w2 369/369; smoke_engagement_w1 458/458; seo_geo 77/77.
+- **Live (https://theologytimeline.com/):** untouched.
+
 ### 12:18 AM CST: STAGING (1/2) Lock-screen and background audio: build step (John approved 2026-12-17)
 - John asked on 2026-12-17 whether scripture audio can keep playing after the phone screen goes to sleep ([t515u]), and approved adding it for Android and Apple phones ([t516u] "Yes and can you do the same for Apple phones?").
 - tools/lockscreen_audio.py (new): adds a script to the end of the finished English and Spanish pages.
