@@ -6,8 +6,9 @@
 # moves on to the next chapter; the last chapter of a passage (2 Samuel 24) is checked off; pause, seeking and clicking another chapter chip
 # check nothing off; a chapter that is already checked stays checked and is not counted twice; finishing the last chapter of the reading
 # (Psalm 145) checks it off and the reading becomes Done; no console or page errors.
-# Static: staging pages carry the module, live index.html and es/index.html do not, a fresh live build equals the live page.
-#   python3 tools/audio_autocomplete_test.py [--deployed]      local repo, or --deployed for https://theologytimeline.com/preview/
+# Static (live release 2026-12-18, John [pt547u]): staging and live pages carry the module; live pages still do not carry lock-screen audio.
+# Behavior runs on /preview/, /preview/es/, / and /es/; the Ruth 1-4 Done check runs on live /.
+#   python3 tools/audio_autocomplete_test.py [--deployed]      local repo, or --deployed for the deployed https://theologytimeline.com pages
 import asyncio, json, functools, http.server, threading, sys, os, io, subprocess, tempfile
 from playwright.async_api import async_playwright
 
@@ -68,13 +69,14 @@ async def goto_ch(pg, c):
 async def show_passage(pg, i):
     await pg.click('.rdr-book[data-rdr-p="%d"]' % i); await pg.wait_for_timeout(2000)
 
-async def run_lang(b, lang):
-    path = '/preview/es/' if lang == 'es' else '/preview/'
+async def run_lang(b, lang, staging=True):
+    path = ('/preview/' if staging else '/') + ('es/' if lang == 'es' else '')
+    lang = lang + (' staging' if staging else ' live')
     ctx = await b.new_context(viewport={'width': 390, 'height': 844})
     pg = await ctx.new_page()
     errs = []; pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None); pg.on('pageerror', lambda e: errs.append(str(e)))
     await pg.goto(base + path); await pg.wait_for_timeout(1000)
-    rec(lang + ' staging page carries the audio auto-complete module', await pg.evaluate("!!document.getElementById('ttsAudioAutoCompleteJs') && typeof window.ttsAudioChapterDone === 'function'"))
+    rec(lang + ' page carries the audio auto-complete module', await pg.evaluate("!!document.getElementById('ttsAudioAutoCompleteJs') && typeof window.ttsAudioChapterDone === 'function'"))
     await open_block(pg, 'e3-8')
     s = await st(pg)
     rec(lang + ' reader opens 2 Samuel 19-24 at chapter 19, nothing checked', s['active'] == 19 and count(s) == 0, (s['active'], s['prog']))
@@ -155,7 +157,7 @@ async def run_block_done(b):
     ctx = await b.new_context(viewport={'width': 390, 'height': 844})
     pg = await ctx.new_page()
     errs = []; pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None); pg.on('pageerror', lambda e: errs.append(str(e)))
-    await pg.goto(base + '/preview/'); await pg.wait_for_timeout(1000)
+    await pg.goto(base + '/'); await pg.wait_for_timeout(1000)
     bid = 'e2-8'  # Ruth 1-4
     rec('short multi-chapter block found for the Done check', bool(bid), bid)
     if bid:
@@ -174,19 +176,19 @@ async def run_block_done(b):
     await ctx.close()
 
 def static():
-    for f in ('preview/index.html', 'preview/es/index.html'):
+    for f in ('preview/index.html', 'preview/es/index.html', 'index.html', 'es/index.html'):
         s = open(os.path.join(REPO, f), encoding='utf-8').read()
-        rec('staging ' + f + ' carries the audio auto-complete module', s.count('id="ttsAudioAutoCompleteJs"') == 1 and s.count('window.ttsAudioChapterDone = function') == 1)
+        rec(f + ' carries the audio auto-complete module', s.count('id="ttsAudioAutoCompleteJs"') == 1 and s.count('window.ttsAudioChapterDone = function') == 1)
     for f in ('index.html', 'es/index.html'):
         s = open(os.path.join(REPO, f), encoding='utf-8').read()
-        rec('live ' + f + ' does not carry the audio auto-complete module yet', 'ttsAudioAutoComplete' not in s)
-    d = subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', 'index.html', 'es/index.html', 'scripture', 'audio', 'preview/scripture', 'preview/audio'], cwd=REPO).returncode
-    rec('live pages, scripture JSON and audio files unchanged (git diff empty)', d == 0)
+        rec('live ' + f + ' does not carry the lock-screen audio module (ttsLockAudioJs, staging only)', 'ttsLockAudioJs' not in s)
+    d = subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', 'scripture', 'audio', 'preview/scripture', 'preview/audio'], cwd=REPO).returncode
+    rec('scripture JSON and audio files unchanged (git diff empty)', d == 0)
 
 async def main():
     async with async_playwright() as pw:
         b = await pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
-        await run_lang(b, 'en'); await run_lang(b, 'es'); await run_block_done(b)
+        await run_lang(b, 'en'); await run_lang(b, 'es'); await run_lang(b, 'en', False); await run_lang(b, 'es', False); await run_block_done(b)
         await b.close()
     static()
     print('TOTAL', sum(R), '/', len(R))

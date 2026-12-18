@@ -5,7 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-18
 
-### 9:56 AM CST: LIVE RELEASE (1/2) Audio chapter auto-complete, live on / and /es/ (John [pt547u] "Go ahead and push it, looks good")
+### 10:05 AM CST: LIVE RELEASE (2/2) Audio chapter auto-complete: test for staging and live
+- CHANGELOG.md: the time of the LIVE RELEASE (1/2) entry is corrected to 10:04 AM CST.
+- tools/audio_autocomplete_test.py: now runs the behavior checks on live / and /es/ as well as /preview/ and /preview/es/, expects the module on all four pages, and checks that live index.html and es/index.html still do not carry the lock-screen audio module. The old check that the live pages were unchanged is replaced by a check that scripture JSON and audio files are unchanged.
+- Local tests: audio_autocomplete_test 83/83; lockscreen_audio_test 44/44; ga4_analytics_test 70/70; start_sync_badges_test 134/134; seo_geo 77/77 on local /preview/ and 79/79 on local /; smoke_engagement_w2 369/369.
+
+### 10:04 AM CST: LIVE RELEASE (1/2) Audio chapter auto-complete, live on / and /es/ (John [pt547u] "Go ahead and push it, looks good")
 - tools/build_preview.py: AUDIO_AUTOCOMPLETE_LIVE = True, so when chapter audio finishes, the finished chapter is checked off on the live pages too. LOCKSCREEN_AUDIO_LIVE stays False, so lock-screen audio stays on staging only.
 - index.html and es/index.html: rebuilt with the audio auto-complete fix. When chapter audio finishes, the finished chapter is checked off the same way swipe left or "Complete & Next" checks it, and the audio moves on to the next chapter as before. Neither live page carries the lock-screen audio module (ttsLockAudioJs). Scripture JSON and audio files are unchanged.
 - preview/index.html and preview/es/index.html: rebuilt with the same settings; no change.
