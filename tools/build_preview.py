@@ -994,7 +994,7 @@ if (LOCKSCREEN_AUDIO_LIVE or not LIVE) and not os.environ.get('TTS_NO_LOCKSCREEN
 # a Screen Wake Lock is requested while the reader chapter audio or the narration is playing, released on pause / end / close, and requested again
 # when the page becomes visible if audio is still playing. tools/screen_wake_lock.py.
 # SCREEN_WAKE_LOCK_LIVE = False: staging only (/preview/ and /preview/es/); a --live build is unchanged. TTS_NO_SCREEN_WAKE_LOCK=1: staging without it.
-SCREEN_WAKE_LOCK_LIVE = False
+SCREEN_WAKE_LOCK_LIVE = True  # live release 2026-12-18, John "push the code change" [pt537u]
 if (SCREEN_WAKE_LOCK_LIVE or not LIVE) and not os.environ.get('TTS_NO_SCREEN_WAKE_LOCK'):
     import screen_wake_lock
     s = screen_wake_lock.apply(s, 'en')

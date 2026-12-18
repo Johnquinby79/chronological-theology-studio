@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-18
 
+### 1:54 AM CST: LIVE RELEASE (1/2) Keep the screen awake while audio plays, live on / and /es/ (John "Looks good for both, push the code change" [pt537u])
+- tools/build_preview.py: SCREEN_WAKE_LOCK_LIVE = True, so the live build includes the screen wake lock module on / and /es/.
+- index.html and es/index.html: rebuilt with the screen wake lock module (the same script as on staging). While the reader chapter audio or the Brian / Emma / John narration is playing, the page asks the phone to keep the screen on; the request is released on pause, end or close. preview/index.html and preview/es/index.html are unchanged.
+- The lock-screen and background audio module stays staging only (LOCKSCREEN_AUDIO_LIVE = False): live index.html and es/index.html do not contain ttsLockAudioJs. The screen wake lock does not depend on it; it listens to the site's own audio elements.
+- Scripture JSON and audio files are unchanged.
+
 ### 1:17 AM CST: STAGING (2/2) Keep the screen awake while audio plays: rebuilt /preview/ and /preview/es/, plus test
 - preview/index.html and preview/es/index.html: rebuilt with the screen wake lock module. Live index.html and es/index.html, scripture JSON and audio files are unchanged.
 - tools/screen_wake_lock_test.py (new): phone size, English and Spanish staging, with a stub of navigator.wakeLock: no request before audio plays; screen lock requested and held while the reader chapter audio plays, with no repeated requests; released on the page pause button and on lock-screen pause, requested again on play; released by the browser while the page is hidden and requested again when the page is visible if audio is still playing, not if paused; kept across an automatic move to the next chapter, released when the last chapter ends and when the reader closes; era lesson narration and block guide mini player request and release the lock, including when the mini player closes; a browser without the API and a rejected request leave playback working with no errors. Static: staging pages carry the module, live pages do not, a fresh live build equals the live page.
