@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-19
 
+### 1:33 AM CST: STAGING Compact Tab 4 header on /preview/ and /preview/es/ (John [pt588u] "Yes")
+- tools/build_preview.py: added TAB4_COMPACT_LIVE = False (staging only; live index.html and es/index.html untouched). TAB4_ADAPTIVE_LIVE and SYNC_NUDGES_LIVE stay True and LOCKSCREEN_AUDIO_LIVE stays False.
+- tools/sync_nudges.py: on Tab 4 the intro card becomes a compact header with the title and one short subtitle line ("Streaks, badges, and your study rhythm" / "Rachas, insignias y tu ritmo de estudio") and tighter padding. The streak stats, nudge and study-day note move into their own card (#snStatsCard) right after the header, below the Community celebrations card while that card is at the top. While #engCommunity is in the top position, its padding and inner spacing are tighter on phones, and the gap above Tab 4 content is removed on phones.
+- At 390x844, scroll Y = 0, on staging: #engCommunity starts at 417px in English and 501px in Spanish (it was about 1069px in English before). The staging-only banner adds 84px at the top, and the Spanish tab bar wraps onto five rows. The Save button ends at 731px in English and 815px in Spanish, so it is on the first screen in both languages.
+- tools/sync_nudges_test.py: added checks at 390x844, scroll Y = 0, in English and Spanish: slim header present, stats moved to their own card, #engCommunity in the top position, top below 420px in English and below 520px in Spanish, and the Save button within 844px. 70/70 passed.
+
 ### 01:06 AM CST: LIVE RELEASE Adaptive Tab 4 Community card, live on / and /es/ (John [pt585u] "Push it")
 - tools/build_preview.py: TAB4_ADAPTIVE_LIVE = True. SYNC_NUDGES_LIVE stays True and LOCKSCREEN_AUDIO_LIVE stays False.
 - index.html and es/index.html: rebuilt with the adaptive Tab 4 Community card staged on 2026-12-19 at 12:58 AM CST (top of Tab 4 until signed in and opted in with a display name, then directly below Badges).

@@ -208,6 +208,24 @@ async def run_browser(port):
                 await pg.wait_for_timeout(200)
                 o3 = await pg.evaluate(order_js)
                 ok(o3[1] == 'engCommunity', f'{lang} adaptive: turning sharing off moves the card back to the top: {o3}')
+
+            # Compact Tab 4 header (staging only): 390x844 at scroll Y = 0, unenrolled, Community card starts high and its Save CTA is on screen
+            if await pg.evaluate("() => !!document.getElementById('ttsTab4CompactJs')"):
+                ctx2 = await b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
+                pg2 = await ctx2.new_page()
+                await pg2.goto(url, wait_until='domcontentloaded'); await pg2.wait_for_timeout(1200)
+                await pg2.click('#tab-progress'); await pg2.wait_for_timeout(1300)
+                await pg2.evaluate("() => window.scrollTo(0, 0)"); await pg2.wait_for_timeout(200)
+                m = await pg2.evaluate("""() => { const c = document.getElementById('engCommunity'), sv = document.getElementById('engCommSave');
+                    const cb = c.getBoundingClientRect(), sb = sv.getBoundingClientRect(); const intro = document.querySelector('#engProgress > .eng-card');
+                    return { y: window.scrollY, top: Math.round(cb.top), bottom: Math.round(cb.bottom), saveTop: Math.round(sb.top), saveBottom: Math.round(sb.bottom),
+                             topPos: c.classList.contains('sn-comm-top'), slim: intro.classList.contains('sn-slim'), stats: !!document.getElementById('snStatsCard') }; }""")
+                print(f'{lang} compact Tab 4 at 390x844 scroll Y={m["y"]}: #engCommunity top {m["top"]}px, bottom {m["bottom"]}px, Save {m["saveTop"]}-{m["saveBottom"]}px')
+                ok(m['y'] == 0 and m['slim'] and m['stats'] and m['topPos'], f'{lang} compact: slim intro, stats card moved out, Community card in top position: {m}')
+                limit = 420 if lang == 'en' else 520
+                ok(m['top'] < limit, f'{lang} compact: #engCommunity starts well above the fold at scroll Y=0 (top {m["top"]}px < {limit}px): {m}')
+                ok(m['saveTop'] > 0 and m['saveBottom'] <= 844, f'{lang} compact: Community Save CTA visible within 844px: {m}')
+                await ctx2.close()
                 await pg.evaluate("() => localStorage.removeItem('sb-ymfiguujvopxzylttafd-auth-token')")
             await ctx.close()
         await b.close()

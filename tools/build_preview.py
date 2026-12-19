@@ -1044,9 +1044,13 @@ if (SYNC_NUDGES_LIVE or not LIVE) and not os.environ.get('TTS_NO_SYNC_NUDGES'):
     # then directly below Badges; John [pt584u] "Lets do it") is staging only (/preview/ and /preview/es/); a --live build is unchanged.
     TAB4_ADAPTIVE_LIVE = True  # live release 2026-12-19, John "Push it" [pt585u]
     _adaptive = TAB4_ADAPTIVE_LIVE or not LIVE
-    s = sync_nudges.apply(s, 'en', adaptive_tab4=_adaptive)
+    # TAB4_COMPACT_LIVE = False: the compact Tab 4 header (title plus one subtitle line, streak stats in their own card, tighter
+    # Community celebrations card; John [pt588u] "Yes") is staging only (/preview/ and /preview/es/); a --live build is unchanged.
+    TAB4_COMPACT_LIVE = False
+    _compact = TAB4_COMPACT_LIVE or not LIVE
+    s = sync_nudges.apply(s, 'en', adaptive_tab4=_adaptive, compact_tab4=_compact)
     if SPANISH:
-        s_es = sync_nudges.apply(s_es, 'es', adaptive_tab4=_adaptive)
+        s_es = sync_nudges.apply(s_es, 'es', adaptive_tab4=_adaptive, compact_tab4=_compact)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))
