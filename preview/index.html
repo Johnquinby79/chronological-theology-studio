@@ -2293,6 +2293,34 @@ html.eng-lock, html.eng-lock body { overflow: hidden; }
   }
   html.tts-dark #engCommunity.sn-comm-top { border-color: #8a742e; box-shadow: none; }
 </style>
+<style id="ttsTab4CompactCss">
+  #engProgress > .eng-card.sn-slim { padding: 0.35rem 1rem; }
+  #engProgress > .eng-card.sn-slim .eng-kicker, #engProgress > .eng-card.sn-slim .eng-intro { display: none; }
+  #engProgress > .eng-card.sn-slim .eng-h2 { margin: 0; font-size: 1.25rem; line-height: 1.25; }
+  .sn-slim-sub { margin: 0.1rem 0 0; font-size: 0.84rem; line-height: 1.3; color: #57534e; }
+  #snStatsCard .eng-stats { margin-top: 0; }
+  #engCommunity.sn-comm-top { padding: 0.7rem 1rem; }
+  #engCommunity.sn-comm-top .eng-h3 { margin-top: 0; }
+  #engCommunity.sn-comm-top .eng-sub { margin: 0.2rem 0 0.4rem; }
+  #engCommunity.sn-comm-top .eng-priv { margin-bottom: 0; }
+  @media (max-width: 639px) {
+    #view-progress { gap: 0.6rem; }
+    #engProgress { gap: 0.6rem; }
+    #engProgress > .eng-card.sn-slim + #engCommunity.sn-comm-top { margin-top: -0.45rem; }
+    #mainContent:has(> #view-progress:not(.hidden)) { padding-top: 0; }
+    #engProgress > .eng-card.sn-slim { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.5rem; }
+    #engProgress > .eng-card.sn-slim .sn-slim-sub::before { content: "\00b7\00a0"; }
+    #engCommunity.sn-comm-top .eng-check { margin-top: 0.3rem; }
+    #engCommunity.sn-comm-top .eng-label { margin-top: 0.35rem; }
+    #engCommunity.sn-comm-top .eng-prev-l { margin-top: 0.35rem; }
+    #engCommunity.sn-comm-top .eng-row { margin-top: 0.45rem; }
+    #engCommunity.sn-comm-top .eng-sub { font-size: 0.8rem; line-height: 1.35; }
+    #engCommunity.sn-comm-top .eng-label { font-size: 0.72rem; }
+    #engCommunity.sn-comm-top .eng-input { padding-top: 0.4rem; padding-bottom: 0.4rem; }
+    #engCommunity.sn-comm-top .eng-prev { padding-top: 0.35rem; padding-bottom: 0.35rem; }
+  }
+  html.tts-dark .sn-slim-sub { color: #c8c3bc; }
+</style>
 </head>
 <body class="min-h-screen antialiased selection:bg-amber-100 selection:text-amber-900">
   <a href="#mainContent" class="a11y-skip">Skip to main content</a>
@@ -26951,6 +26979,37 @@ html.eng-lock, html.eng-lock body { overflow: hidden; }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   window.ttsTab4Adaptive = { place: place, enrolled: enrolled };
+})();
+</script>
+<script id="ttsTab4CompactJs">
+// Compact Tab 4 header (2026-12-19, staging only until TAB4_COMPACT_LIVE = True).
+// The Tab 4 intro card becomes a compact title plus one short subtitle line. Its streak stats, nudge and study-day note move into
+// their own card (#snStatsCard) placed right after it, so the Community celebrations card can sit high on a phone screen.
+(function ttsTab4Compact() {
+  'use strict';
+  var LANG = (document.documentElement.getAttribute('lang') || 'en').slice(0, 2) === 'es' ? 'es' : 'en';
+  var SUB = LANG === 'es' ? 'Rachas, insignias y tu ritmo de estudio' : 'Streaks, badges, and your study rhythm';
+  function compact() {
+    var root = document.getElementById('engProgress'); if (!root) return;
+    var intro = root.firstElementChild; if (!intro || !intro.classList.contains('eng-card') || intro.id) return;
+    var stats = document.getElementById('engStats'); if (!stats) return;
+    if (!document.getElementById('snStatsCard')) {
+      var card = document.createElement('div'); card.className = 'eng-card'; card.id = 'snStatsCard';
+      var nudge = document.getElementById('engNudge'), def = intro.querySelector('.eng-def');
+      intro.insertAdjacentElement('afterend', card);
+      card.appendChild(stats);
+      if (nudge) card.appendChild(nudge);
+      if (def) card.appendChild(def);
+    }
+    if (!intro.classList.contains('sn-slim')) {
+      intro.classList.add('sn-slim');
+      var h2 = intro.querySelector('.eng-h2');
+      if (h2 && !intro.querySelector('.sn-slim-sub')) { var p = document.createElement('p'); p.className = 'sn-slim-sub'; p.textContent = SUB; h2.insertAdjacentElement('afterend', p); }
+    }
+  }
+  function start() { compact(); setInterval(compact, 1000); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  window.ttsTab4Compact = { compact: compact };
 })();
 </script>
 </body>
