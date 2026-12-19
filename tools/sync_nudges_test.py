@@ -25,7 +25,7 @@ def start_server():
 def check_static():
     for path in ('index.html', 'es/index.html'):
         s = open(os.path.join(REPO, path), encoding='utf-8').read()
-        ok('ttsSyncNudgesJs' not in s, f'live {path} must not contain sync_nudges')
+        ok('ttsSyncNudgesJs' in s, f'live {path} contains sync_nudges (SYNC_NUDGES_LIVE = True, live release 2026-12-19)')
     for lang, path in (('en', 'preview/index.html'), ('es', 'preview/es/index.html')):
         s = open(os.path.join(REPO, path), encoding='utf-8').read()
         ok('ttsSyncNudgesJs' in s, f'{lang} staging contains sync_nudges')
