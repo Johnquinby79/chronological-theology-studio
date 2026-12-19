@@ -1046,7 +1046,7 @@ if (SYNC_NUDGES_LIVE or not LIVE) and not os.environ.get('TTS_NO_SYNC_NUDGES'):
     _adaptive = TAB4_ADAPTIVE_LIVE or not LIVE
     # TAB4_COMPACT_LIVE = False: the compact Tab 4 header (title plus one subtitle line, streak stats in their own card, tighter
     # Community celebrations card; John [pt588u] "Yes") is staging only (/preview/ and /preview/es/); a --live build is unchanged.
-    TAB4_COMPACT_LIVE = False
+    TAB4_COMPACT_LIVE = True  # live release 2026-12-19, John "Push it" [pt589u]
     _compact = TAB4_COMPACT_LIVE or not LIVE
     s = sync_nudges.apply(s, 'en', adaptive_tab4=_adaptive, compact_tab4=_compact)
     if SPANISH:

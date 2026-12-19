@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-19
 
+### 1:37 AM CST: LIVE RELEASE Compact Tab 4 header, live on / and /es/ (John [pt589u] "Push it")
+- tools/build_preview.py: TAB4_COMPACT_LIVE = True. TAB4_ADAPTIVE_LIVE and SYNC_NUDGES_LIVE stay True and LOCKSCREEN_AUDIO_LIVE stays False.
+- index.html and es/index.html: rebuilt with the compact Tab 4 header staged on 2026-12-19 at 1:33 AM CST (title plus one short subtitle line, streak stats in their own card, tighter Community celebrations card while it sits at the top of Tab 4).
+- tools/sync_nudges_test.py: no change needed. Local: 70/70 passed.
+
 ### 1:33 AM CST: STAGING Compact Tab 4 header on /preview/ and /preview/es/ (John [pt588u] "Yes")
 - tools/build_preview.py: added TAB4_COMPACT_LIVE = False (staging only; live index.html and es/index.html untouched). TAB4_ADAPTIVE_LIVE and SYNC_NUDGES_LIVE stay True and LOCKSCREEN_AUDIO_LIVE stays False.
 - tools/sync_nudges.py: on Tab 4 the intro card becomes a compact header with the title and one short subtitle line ("Streaks, badges, and your study rhythm" / "Rachas, insignias y tu ritmo de estudio") and tighter padding. The streak stats, nudge and study-day note move into their own card (#snStatsCard) right after the header, below the Community celebrations card while that card is at the top. While #engCommunity is in the top position, its padding and inner spacing are tighter on phones, and the gap above Tab 4 content is removed on phones.
