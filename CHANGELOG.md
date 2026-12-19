@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-18
 
+### 9:06 PM CST: LIVE RELEASE GA4 Sync and achievement events, live on / and /es/ (John [t563u], [t565u])
+- tools/build_preview.py: GA4_ENGAGEMENT_EVENTS_LIVE = True. LOCKSCREEN_AUDIO_LIVE stays False.
+- index.html and es/index.html: rebuilt with tts_sync_complete, tts_community_opt_in, tts_badge_earned and tts_badge_share, and with tts_lang read from the page language so future languages report their own code. Neither live page carries the lock-screen audio module.
+- GA4 property 570920675: tts_badge registered as an event-scoped custom dimension (TTS badge).
+- Local tests: ga4_analytics_test 151/151; seo_geo 77/77 on local /preview/ and 79/79 on local /.
+
 ### 8:56 PM CST: STAGING (2/2) GA4 Sync and achievement events: rebuilt /preview/ and /preview/es/, plus test
 - preview/index.html and preview/es/index.html: rebuilt with the four new events and the dynamic tts_lang.
 - tools/ga4_analytics_test.py: checks the four new events on /preview/ and /preview/es/ (right action, once only, no re-fire on reload, no email, display name or sign-in token in the event log, staging-safe guard and ?ga_debug=1), checks that live / and /es/ do not carry them yet, and checks that LOCKSCREEN_AUDIO_LIVE stays False.

@@ -1018,7 +1018,7 @@ if (GA4_ANALYTICS_LIVE or not LIVE) and not os.environ.get('TTS_NO_GA4_ANALYTICS
     import ga4_analytics
     # GA4_ENGAGEMENT_EVENTS_LIVE = False: the Sync and achievement events (tts_sync_complete, tts_community_opt_in, tts_badge_earned, tts_badge_share;
     # John [t562u]) are staging only (/preview/ and /preview/es/); a --live build is unchanged.
-    GA4_ENGAGEMENT_EVENTS_LIVE = False
+    GA4_ENGAGEMENT_EVENTS_LIVE = True  # live release 2026-12-18, John [t563u]/[t565u]
     _eng = GA4_ENGAGEMENT_EVENTS_LIVE or not LIVE
     s = ga4_analytics.apply(s, 'en', engagement=_eng)
     if SPANISH:
