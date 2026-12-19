@@ -2284,6 +2284,15 @@ html.eng-lock, html.eng-lock body { overflow: hidden; }
   html.tts-dark .sn-postsync-msg.err { color: #fca5a5; }
   html.tts-dark .sn-postsync-msg.ok { color: #86efac; }
 </style>
+<style id="ttsTab4AdaptiveCss">
+  #engCommunity.sn-comm-top { border-color: #fcd34d; box-shadow: 0 0 0 1px #fde68a inset; }
+  @media (max-width: 639px) {
+    #engCommunity.sn-comm-top { padding: 0.9rem 0.95rem; }
+    #engCommunity.sn-comm-top .eng-sub { font-size: 0.82rem; margin-bottom: 0.45rem; }
+    #engCommunity.sn-comm-top .eng-prev-l, #engCommunity.sn-comm-top .eng-prev { font-size: 0.8rem; }
+  }
+  html.tts-dark #engCommunity.sn-comm-top { border-color: #8a742e; box-shadow: none; }
+</style>
 </head>
 <body class="min-h-screen antialiased selection:bg-amber-100 selection:text-amber-900">
   <a href="#mainContent" class="a11y-skip">Skip to main content</a>
@@ -26895,6 +26904,53 @@ html.eng-lock, html.eng-lock body { overflow: hidden; }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   window.ttsSyncNudges = { render: renderAll, canShow: canShow, dismiss: markDismiss };
+})();
+</script>
+<script id="ttsTab4AdaptiveJs">
+// Tab 4 adaptive Community card (2026-12-19, staging only until TAB4_ADAPTIVE_LIVE = True).
+// Not signed in, or signed in without community opt-in and a valid display name: #engCommunity moves to the top of Tab 4,
+// right after the Tab 4 intro card. Signed in and opted in with a valid display name: it sits directly below Badges.
+(function ttsTab4Adaptive() {
+  'use strict';
+  var SB_STORE = 'sb-ymfiguujvopxzylttafd-auth-token';
+  function signedIn() {
+    if (window.CTS_SYNC_SIGNED_IN === true) return true;
+    try { return !!localStorage.getItem(SB_STORE); } catch (e) { return false; }
+  }
+  function enrolled() {
+    var e = window.ttsEng && typeof window.ttsEng.data === 'function' ? window.ttsEng.data() : {};
+    var n = String(e.community_display_name || '').trim();
+    return signedIn() && e.community_opt_in === true && n.length >= 2 && n.length <= 24;
+  }
+  function place() {
+    var root = document.getElementById('engProgress'), comm = document.getElementById('engCommunity');
+    if (!root || !comm || comm.parentNode !== root) return;
+    var first = root.firstElementChild;
+    if (!first || first === comm) return;
+    if (enrolled()) {
+      var badges = document.getElementById('engBadges'), bc = badges && badges.closest('.eng-card');
+      if (bc && bc.parentNode === root && bc.nextElementSibling !== comm) root.insertBefore(comm, bc.nextElementSibling);
+      comm.classList.remove('sn-comm-top');
+    } else {
+      if (first.nextElementSibling !== comm) root.insertBefore(comm, first.nextElementSibling);
+      comm.classList.add('sn-comm-top');
+    }
+  }
+  function soon() { setTimeout(place, 60); }
+  function start() {
+    place();
+    document.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target : null; if (!t) return;
+      if (t.closest('#engCommSave, #snPostSyncJoin, #ctsSyncSignOut, #tab-progress, [data-goto-tab="progress"], #engViewAll, [data-eng-invite], [data-sn-go-comm]')) soon();
+    }, true);
+    document.addEventListener('submit', function (e) { if (e.target && (e.target.id === 'ctsCodeForm' || e.target.id === 'snPostSyncForm')) setTimeout(place, 800); }, true);
+    var prev = window.ttsEngOnAuth;
+    window.ttsEngOnAuth = function () { if (typeof prev === 'function') prev.apply(this, arguments); soon(); };
+    window.addEventListener('storage', soon);
+    setInterval(place, 1000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  window.ttsTab4Adaptive = { place: place, enrolled: enrolled };
 })();
 </script>
 </body>
