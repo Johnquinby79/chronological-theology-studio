@@ -1040,9 +1040,13 @@ if (AUDIO_AUTOCOMPLETE_LIVE or not LIVE) and not os.environ.get('TTS_NO_AUDIO_AU
 SYNC_NUDGES_LIVE = True  # live release 2026-12-19, John "Ok, push it" [pt582u]
 if (SYNC_NUDGES_LIVE or not LIVE) and not os.environ.get('TTS_NO_SYNC_NUDGES'):
     import sync_nudges
-    s = sync_nudges.apply(s, 'en')
+    # TAB4_ADAPTIVE_LIVE = False: the adaptive Tab 4 Community card (top of Tab 4 until signed in and opted in with a display name,
+    # then directly below Badges; John [pt584u] "Lets do it") is staging only (/preview/ and /preview/es/); a --live build is unchanged.
+    TAB4_ADAPTIVE_LIVE = False
+    _adaptive = TAB4_ADAPTIVE_LIVE or not LIVE
+    s = sync_nudges.apply(s, 'en', adaptive_tab4=_adaptive)
     if SPANISH:
-        s_es = sync_nudges.apply(s_es, 'es')
+        s_es = sync_nudges.apply(s_es, 'es', adaptive_tab4=_adaptive)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))

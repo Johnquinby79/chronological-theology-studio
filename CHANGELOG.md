@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-19
 
+### 12:58 AM CST: STAGING Adaptive Tab 4 Community card on /preview/ and /preview/es/ (John [pt584u] "Lets do it")
+- tools/build_preview.py: added TAB4_ADAPTIVE_LIVE = False (staging only; live index.html and es/index.html untouched). SYNC_NUDGES_LIVE stays True and LOCKSCREEN_AUDIO_LIVE stays False.
+- tools/sync_nudges.py: when the visitor is not signed into Sync, or is signed in without community opt-in and a valid display name, the Community celebrations card moves to the top of Tab 4, right after the Tab 4 intro card, with slightly tighter spacing on phones. Once signed in and opted in with a valid display name, it returns to directly below Badges, above the Completion Certificate. The placement is rechecked on load, on opening Tab 4, on sign-in and sign-out, and after saving Community settings or joining from the post-Sync step.
+- Directional copy: checked Tab 4 and Start Here in English and Spanish; no copy refers to the Community card by position, so nothing needed changing. The "above" hint inside the Community card refers to its own display-name field and moves with the card.
+- tools/sync_nudges_test.py: 64/64 passed on local /preview/ and /preview/es/ at 390px, covering both placements.
+
 ### 12:37 AM CST: LIVE RELEASE Sync & Community accolades nudges, live on / and /es/ (John [pt582u] "Ok, push it")
 - tools/build_preview.py: SYNC_NUDGES_LIVE = True. LOCKSCREEN_AUDIO_LIVE stays False.
 - index.html and es/index.html: rebuilt with the Sync and Community accolades nudges staged on 2026-12-19 at 12:24 AM CST (automatic Sync prompt visibility fix, Start Here layout and copy, Community entry points, accented display names, post-Sync display-name step, gentle in-moment nudges).

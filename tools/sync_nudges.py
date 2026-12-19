@@ -312,13 +312,16 @@ COMM_NOTE_EN = '            <p class="sn-comm-note">Want your milestones celebra
 COMM_NOTE_ES = '            <p class="sn-comm-note">¿Quieres que tus logros se celebren con otros lectores? Sincroniza tu progreso y elige un nombre visible en <strong>4. Progreso y logros</strong>. <button type="button" class="sn-inline-link" data-sn-go-comm>Ver Celebraciones de la comunidad</button></p>\n'
 
 
+ADAPTIVE_CSS = '<style id="ttsTab4AdaptiveCss">\n  #engCommunity.sn-comm-top { border-color: #fcd34d; box-shadow: 0 0 0 1px #fde68a inset; }\n  @media (max-width: 639px) {\n    #engCommunity.sn-comm-top { padding: 0.9rem 0.95rem; }\n    #engCommunity.sn-comm-top .eng-sub { font-size: 0.82rem; margin-bottom: 0.45rem; }\n    #engCommunity.sn-comm-top .eng-prev-l, #engCommunity.sn-comm-top .eng-prev { font-size: 0.8rem; }\n  }\n  html.tts-dark #engCommunity.sn-comm-top { border-color: #8a742e; box-shadow: none; }\n</style>\n'
+ADAPTIVE_JS = '<script id="ttsTab4AdaptiveJs">\n// Tab 4 adaptive Community card (2026-12-19, staging only until TAB4_ADAPTIVE_LIVE = True).\n// Not signed in, or signed in without community opt-in and a valid display name: #engCommunity moves to the top of Tab 4,\n// right after the Tab 4 intro card. Signed in and opted in with a valid display name: it sits directly below Badges.\n(function ttsTab4Adaptive() {\n  \'use strict\';\n  var SB_STORE = \'sb-ymfiguujvopxzylttafd-auth-token\';\n  function signedIn() {\n    if (window.CTS_SYNC_SIGNED_IN === true) return true;\n    try { return !!localStorage.getItem(SB_STORE); } catch (e) { return false; }\n  }\n  function enrolled() {\n    var e = window.ttsEng && typeof window.ttsEng.data === \'function\' ? window.ttsEng.data() : {};\n    var n = String(e.community_display_name || \'\').trim();\n    return signedIn() && e.community_opt_in === true && n.length >= 2 && n.length <= 24;\n  }\n  function place() {\n    var root = document.getElementById(\'engProgress\'), comm = document.getElementById(\'engCommunity\');\n    if (!root || !comm || comm.parentNode !== root) return;\n    var first = root.firstElementChild;\n    if (!first || first === comm) return;\n    if (enrolled()) {\n      var badges = document.getElementById(\'engBadges\'), bc = badges && badges.closest(\'.eng-card\');\n      if (bc && bc.parentNode === root && bc.nextElementSibling !== comm) root.insertBefore(comm, bc.nextElementSibling);\n      comm.classList.remove(\'sn-comm-top\');\n    } else {\n      if (first.nextElementSibling !== comm) root.insertBefore(comm, first.nextElementSibling);\n      comm.classList.add(\'sn-comm-top\');\n    }\n  }\n  function soon() { setTimeout(place, 60); }\n  function start() {\n    place();\n    document.addEventListener(\'click\', function (e) {\n      var t = e.target && e.target.closest ? e.target : null; if (!t) return;\n      if (t.closest(\'#engCommSave, #snPostSyncJoin, #ctsSyncSignOut, #tab-progress, [data-goto-tab="progress"], #engViewAll, [data-eng-invite], [data-sn-go-comm]\')) soon();\n    }, true);\n    document.addEventListener(\'submit\', function (e) { if (e.target && (e.target.id === \'ctsCodeForm\' || e.target.id === \'snPostSyncForm\')) setTimeout(place, 800); }, true);\n    var prev = window.ttsEngOnAuth;\n    window.ttsEngOnAuth = function () { if (typeof prev === \'function\') prev.apply(this, arguments); soon(); };\n    window.addEventListener(\'storage\', soon);\n    setInterval(place, 1000);\n  }\n  if (document.readyState === \'loading\') document.addEventListener(\'DOMContentLoaded\', start); else start();\n  window.ttsTab4Adaptive = { place: place, enrolled: enrolled };\n})();\n</script>\n'
+
 def _rep(s, old, new, label, count=1):
     n = s.count(old)
     assert n == count, f'{label}: expected {count}, found {n}'
     return s.replace(old, new, count)
 
 
-def apply(s, lang='en'):
+def apply(s, lang='en', adaptive_tab4=False):
     assert 'id="ttsSyncNudgesJs"' not in s, 'sync_nudges already applied'
 
     # ---- Expose window.ttsSyncOpen so dynamic [data-cts-sync] buttons open Sync without double-firing GA4 tts_sync_open
@@ -463,4 +466,7 @@ def apply(s, lang='en'):
     # ---- Inject CSS and JS
     s = _rep(s, '</head>', CSS + '</head>', 'inject CSS')
     s = _rep(s, '</body>', JS + '</body>', 'inject JS')
+    if adaptive_tab4:
+        s = _rep(s, '</head>', ADAPTIVE_CSS + '</head>', 'adaptive CSS')
+        s = _rep(s, '</body>', ADAPTIVE_JS + '</body>', 'adaptive JS')
     return s

@@ -83,7 +83,11 @@ async def run_browser(port):
                 return { idxBadges, idxComm, idxCert, active: document.getElementById('tab-progress').getAttribute('aria-selected') };
             }""")
             ok(tab4['active'] == 'true', f'{lang} A4 jumped to Tab 4')
-            ok(tab4['idxBadges'] >= 0 and tab4['idxComm'] == tab4['idxBadges'] + 1 and tab4['idxCert'] == tab4['idxComm'] + 1, f'{lang} B3 Tab 4 order: {tab4}')
+            adaptive = await pg.evaluate("() => !!document.getElementById('ttsTab4AdaptiveJs')")
+            if adaptive:
+                ok(tab4['idxComm'] == 1 and tab4['idxBadges'] < tab4['idxCert'], f'{lang} adaptive: unenrolled Community card is first after the Tab 4 intro: {tab4}')
+            else:
+                ok(tab4['idxBadges'] >= 0 and tab4['idxComm'] == tab4['idxBadges'] + 1 and tab4['idxCert'] == tab4['idxComm'] + 1, f'{lang} B3 Tab 4 order: {tab4}')
 
             # B4: Accented Latin letters accepted + accented profanity blocked
             b4 = await pg.evaluate("""() => {
@@ -185,6 +189,26 @@ async def run_browser(port):
             ok(p2['visible'] and p2['optIn'] and p2['name'] == 'María', f'{lang} P2 post-Sync Join works: {p2}')
             ok(any(t[0] == 'tts_community_opt_in' for t in p2['tracked']), f'{lang} P2 GA4 tts_community_opt_in fired: {p2["tracked"]}')
             ok(len(errs) == 0, f'{lang} zero page errors: {errs}')
+
+            # Tab 4 adaptive Community card (staging only): unenrolled -> top of Tab 4; enrolled -> below Badges, above Certificate
+            if await pg.evaluate("() => !!document.getElementById('ttsTab4AdaptiveJs')"):
+                order_js = "() => { const cards=[...document.querySelectorAll('#engProgress > .eng-card')]; return cards.map(c=>c.id||(c.querySelector('#engBadges')?'badges':(c===cards[0]?'intro':'x'))); }"
+                await pg.evaluate("""() => { const e = JSON.parse(localStorage.getItem('tts-engagement-v1') || '{}'); e.community_opt_in = false; e.community_display_name = ''; localStorage.setItem('tts-engagement-v1', JSON.stringify(e)); }""")
+                await pg.reload(wait_until='domcontentloaded'); await pg.wait_for_timeout(1500)
+                await pg.click('#tab-progress'); await pg.wait_for_timeout(1300)
+                o1 = await pg.evaluate(order_js)
+                ok(o1[0] == 'intro' and o1[1] == 'engCommunity', f'{lang} adaptive: unenrolled Community card at top of Tab 4: {o1}')
+                await pg.evaluate("() => { localStorage.setItem('sb-ymfiguujvopxzylttafd-auth-token', '{}'); window.CTS_SYNC_SIGNED_IN = true; }")
+                await pg.check('#engCommOpt'); await pg.fill('#engCommName', 'Jos\u00e9 Mar\u00eda'); await pg.click('#engCommSave')
+                await pg.wait_for_timeout(300)
+                o2 = await pg.evaluate(order_js)
+                ib, ic, ik = o2.index('badges'), o2.index('engCommunity'), o2.index('engCert')
+                ok(ic == ib + 1 and ik == ic + 1, f'{lang} adaptive: enrolled Community card below Badges and above Certificate: {o2}')
+                await pg.uncheck('#engCommOpt'); await pg.click('#engCommSave')
+                await pg.wait_for_timeout(200)
+                o3 = await pg.evaluate(order_js)
+                ok(o3[1] == 'engCommunity', f'{lang} adaptive: turning sharing off moves the card back to the top: {o3}')
+                await pg.evaluate("() => localStorage.removeItem('sb-ymfiguujvopxzylttafd-auth-token')")
             await ctx.close()
         await b.close()
 
