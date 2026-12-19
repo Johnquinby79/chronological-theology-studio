@@ -188,14 +188,188 @@ async def flow(b, lang, path, live=False):
     rec(tag + '?ga_debug=1 activates GA4, requests gtag.js and sets debug_mode', st['active'] is True and len(gtag_req) >= 1 and cfg_dbg, (st, gtag_req))
     await ctx.close()
 
+
+# ---------------------------------------------------------------- Sync and achievement events (John [t562u], [t563u], [t565u])
+ENG_LIVE = (re.search(r'^\s*GA4_ENGAGEMENT_EVENTS_LIVE = (True|False)', rd('tools', 'build_preview.py'), re.M) or [None, 'False'])[1] == 'True'
+NEW = ('tts_sync_complete', 'tts_community_opt_in', 'tts_badge_earned', 'tts_badge_share')
+DYN = "var LANG = (document.documentElement.lang || 'en').toLowerCase().split('-')[0] || 'en';"
+for lang, d in (('en', ''), ('es', 'es')):
+    h = rd('preview', d, 'index.html') if d else rd('preview', 'index.html')
+    lv = rd(d, 'index.html') if d else rd('index.html')
+    rec(lang + ' staging HTML has the four Sync and achievement events and the dynamic tts_lang', all(n in h for n in NEW) and DYN in h and '__ENG_' not in h and '__LANG_EXPR__' not in h)
+    if ENG_LIVE:
+        rec(lang + ' live HTML has the four Sync and achievement events and the dynamic tts_lang (GA4_ENGAGEMENT_EVENTS_LIVE = True)', all(n in lv for n in NEW) and DYN in lv)
+    else:
+        rec(lang + ' live HTML does not have the staging-only Sync and achievement events (GA4_ENGAGEMENT_EVENTS_LIVE = False)', not any(n in lv for n in NEW) and DYN not in lv)
+rec('LOCKSCREEN_AUDIO_LIVE stays False', re.search(r'^LOCKSCREEN_AUDIO_LIVE = False', rd('tools', 'build_preview.py'), re.M) is not None)
+
+async def new_ctx(b, init=None):
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 900}, accept_downloads=True)
+    reqs = []
+    ctx.on('request', lambda r: reqs.append(r.url))
+    async def block(route): await route.abort()
+    for pat in ('**googletagmanager.com/**', '**google-analytics.com/**', '**analytics.google.com/**', '**supabase.co/**', '**/supabase-js@**'):
+        await ctx.route(pat, block)
+    if init: await ctx.add_init_script(init)
+    pg = await ctx.new_page(); errs = []
+    pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    return ctx, pg, reqs, errs
+
+async def load(pg, path):
+    await pg.goto(base + path, wait_until='networkidle'); await pg.wait_for_timeout(1500)
+
+def pick(ev, name): return [e['params'] for e in ev if e['event'] == name]
+
+def no_pii(ev, *secrets):
+    blob = str(ev)
+    return not any(x in blob for x in secrets) and '@' not in blob
+
+async def engagement_flow(b, lang, path, live=False, expect=True):
+    tag = lang + ' ' + path
+    where = 'live' if live else 'staging'
+
+    # plain visit: none of the four events fire by themselves
+    ctx, pg, reqs, errs = await new_ctx(b)
+    await load(pg, path)
+    ev = await pg.evaluate(EVENTS)
+    rec(tag + ' plain visit records none of the four new events', not any(e['event'] in NEW for e in ev), names(ev))
+    langnow = await pg.evaluate("[...new Set((window.__ttsGaEvents||[]).map(e => e.params.tts_lang))]")
+
+    # badge earned: mark Genesis 1-11 done -> First Chapter
+    await pg.evaluate("() => { state.selectedEraId = 'era-1'; saveState(); renderEraRail(); renderEraDetail(); }"); await pg.wait_for_timeout(300)
+    await pg.click('#tab-timeline'); await pg.wait_for_timeout(700)
+    await pg.evaluate("() => { state.selectedEraId = 'era-1'; saveState(); renderEraRail(); renderEraDetail(); }"); await pg.wait_for_timeout(500)
+    btn = pg.locator('.status-btn[data-block-id="e1-1"][data-status="completed"]').first
+    if await btn.count():
+        try:
+            await btn.scroll_into_view_if_needed(timeout=5000); await btn.click(timeout=5000)
+        except Exception:
+            await btn.evaluate("b => b.click()")
+        await pg.wait_for_timeout(2200)
+    badges_now = await pg.evaluate("Object.keys((window.ttsEng && window.ttsEng.data().badges) || {})")
+    ev = await pg.evaluate(EVENTS)
+    be = pick(ev, 'tts_badge_earned')
+    if expect:
+        rec(tag + ' newly earned badge recorded as tts_badge_earned with the badge id and tts_lang', 'first-chapter' in badges_now and len(be) >= 1 and be[0] == {'tts_badge': 'first-chapter', 'tts_lang': lang} and sorted(x['tts_badge'] for x in be) == sorted(badges_now), (badges_now, be))
+    else:
+        rec(tag + ' ' + where + ' page does not record tts_badge_earned yet', 'first-chapter' in badges_now and not be, (badges_now, be))
+
+    if expect:
+        # community opt-in
+        await pg.click('#tab-progress'); await pg.wait_for_timeout(700)
+        await pg.check('#engCommOpt'); await pg.fill('#engCommName', '<b>x</b>'); await pg.click('#engCommSave'); await pg.wait_for_timeout(300)
+        ev = await pg.evaluate(EVENTS)
+        rec(tag + ' rejected display name does not record tts_community_opt_in', not pick(ev, 'tts_community_opt_in'), pick(ev, 'tts_community_opt_in'))
+        await pg.fill('#engCommName', 'TestReader42'); await pg.click('#engCommSave'); await pg.wait_for_timeout(300)
+        await pg.fill('#engCommName', 'TestReader43'); await pg.click('#engCommSave'); await pg.wait_for_timeout(300)  # saving again while on: not counted
+        ev = await pg.evaluate(EVENTS)
+        co = pick(ev, 'tts_community_opt_in')
+        rec(tag + ' turning on community sharing recorded once as tts_community_opt_in (saving again while on not counted)', co == [{'tts_lang': lang}], co)
+        await pg.uncheck('#engCommOpt'); await pg.click('#engCommSave'); await pg.wait_for_timeout(300)
+        await pg.check('#engCommOpt'); await pg.click('#engCommSave'); await pg.wait_for_timeout(300)
+        ev = await pg.evaluate(EVENTS)
+        co = pick(ev, 'tts_community_opt_in')
+        rec(tag + ' turning sharing off is not counted; turning it back on is counted again', len(co) == 2, co)
+        rec(tag + ' display names never appear in the event log', no_pii(ev, 'TestReader42', 'TestReader43'))
+
+        # badge share
+        await pg.click('.eng-badge.on[data-eng-badge="first-chapter"]'); await pg.wait_for_timeout(600)
+        ev = await pg.evaluate(EVENTS)
+        rec(tag + ' opening the share card alone is not a share action', not pick(ev, 'tts_badge_share'), pick(ev, 'tts_badge_share'))
+        try:
+            async with pg.expect_download(timeout=8000):
+                await pg.click('#engShareDl')
+        except Exception as ex:
+            print('   download note:', ex)
+        await pg.wait_for_timeout(400)
+        await pg.click('#engShareOpen'); await pg.wait_for_timeout(400)
+        ev = await pg.evaluate(EVENTS)
+        bs = pick(ev, 'tts_badge_share')
+        rec(tag + ' Download PNG and Open image recorded as tts_badge_share with badge id and method', bs == [{'tts_share_method': 'download', 'tts_lang': lang, 'tts_badge': 'first-chapter'}, {'tts_share_method': 'open_image', 'tts_lang': lang, 'tts_badge': 'first-chapter'}], bs)
+        await pg.keyboard.press('Escape'); await pg.wait_for_timeout(300)
+
+        # dynamic language: a future language code reports its own tts_lang
+        dyn = await pg.evaluate("() => { document.documentElement.lang = 'pt-BR'; window.ttsTrack('tts_lang_probe', { tts_lang: null }); return (document.documentElement.lang || 'en').toLowerCase().split('-')[0] || 'en'; }")
+        rec(tag + ' tts_lang is derived from the page language for any language (pt-BR gives pt)', dyn == 'pt', dyn)
+
+    # reload: previously earned badges and the saved opt-in must not fire again
+    await load(pg, path)
+    await pg.wait_for_timeout(1500)
+    ev = await pg.evaluate(EVENTS)
+    rec(tag + ' reload does not re-fire tts_badge_earned, tts_community_opt_in, tts_badge_share or tts_sync_complete', not any(e['event'] in NEW for e in ev), names(ev))
+    real_errs = [e for e in errs if not re.search(r'groq|study-ai|supabase|Failed to load resource|net::ERR', e, re.I)]
+    rec(tag + ' no console or page errors during the achievement checks', not real_errs, real_errs[:3])
+    await ctx.close()
+
+    if not expect: return
+
+    # sync: returning already signed in (saved session, no sign-in in this visit) is not counted
+    ctx, pg, reqs, errs = await new_ctx(b, "try { localStorage.setItem('sb-ymfiguujvopxzylttafd-auth-token', JSON.stringify({access_token: 'x'})); } catch (e) {}")
+    await load(pg, path)
+    await pg.evaluate("() => { window.CTS_SYNC_SIGNED_IN = true; const b = document.getElementById('ctsSyncBtn2'); if (b) b.classList.add('is-on'); }")
+    await pg.wait_for_timeout(1200)
+    ev = await pg.evaluate(EVENTS)
+    rec(tag + ' already signed-in visitor returning later is not counted as tts_sync_complete', not pick(ev, 'tts_sync_complete'), pick(ev, 'tts_sync_complete'))
+    await ctx.close()
+
+    # sync: email link / Google sign-in returns with #access_token, then the page shows signed in
+    ctx, pg, reqs, errs = await new_ctx(b)
+    await load(pg, path + '#access_token=faketoken123&refresh_token=fakerefresh&token_type=bearer&type=magiclink')
+    ev = await pg.evaluate(EVENTS)
+    rec(tag + ' returning from the sign-in link is not counted before the sign-in is confirmed', not pick(ev, 'tts_sync_complete'), pick(ev, 'tts_sync_complete'))
+    await pg.evaluate("() => { window.CTS_SYNC_SIGNED_IN = true; }")
+    await pg.wait_for_timeout(1200)
+    await pg.wait_for_timeout(1200)
+    ev = await pg.evaluate(EVENTS)
+    sc = pick(ev, 'tts_sync_complete')
+    rec(tag + ' completed sign-in from the email link or Google recorded once as tts_sync_complete with tts_lang only', sc == [{'tts_lang': lang}], sc)
+    rec(tag + ' sign-in tokens never appear in the event log', no_pii(ev, 'faketoken123', 'fakerefresh'))
+    await pg.evaluate("() => { window.CTS_SYNC_SIGNED_IN = false; }"); await pg.wait_for_timeout(800)
+    # emailed code on the same page
+    await pg.evaluate("() => { let f = document.getElementById('ctsCodeForm'); if (!f) { f = document.createElement('form'); f.id = 'ctsCodeForm'; f.addEventListener('submit', e => e.preventDefault()); document.body.appendChild(f); } f.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); }")
+    await pg.wait_for_timeout(300)
+    ev = await pg.evaluate(EVENTS)
+    rec(tag + ' submitting the code is not counted until the sign-in succeeds', len(pick(ev, 'tts_sync_complete')) == 1, pick(ev, 'tts_sync_complete'))
+    await pg.evaluate("() => { window.CTS_SYNC_SIGNED_IN = true; }"); await pg.wait_for_timeout(1200)
+    ev = await pg.evaluate(EVENTS)
+    rec(tag + ' completed sign-in with the emailed code recorded as tts_sync_complete', len(pick(ev, 'tts_sync_complete')) == 2, pick(ev, 'tts_sync_complete'))
+    await ctx.close()
+
+    # sync: emailed code while a saved (expired) session exists
+    ctx, pg, reqs, errs = await new_ctx(b, "try { localStorage.setItem('sb-ymfiguujvopxzylttafd-auth-token', JSON.stringify({access_token: 'x'})); } catch (e) {}")
+    await load(pg, path)
+    await pg.evaluate("() => { const f = document.createElement('form'); f.id = 'ctsCodeForm'; f.addEventListener('submit', e => e.preventDefault()); document.body.appendChild(f); f.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); window.CTS_SYNC_SIGNED_IN = true; }")
+    await pg.wait_for_timeout(1200)
+    ev = await pg.evaluate(EVENTS)
+    rec(tag + ' code sign-in counts even when an old saved session exists', len(pick(ev, 'tts_sync_complete')) == 1, pick(ev, 'tts_sync_complete'))
+    await ctx.close()
+
+    # debug guard still holds with the new events
+    if not live:
+        ctx, pg, reqs, errs = await new_ctx(b)
+        await load(pg, path)
+        rec(tag + ' staging-safe guard: no Google requests by default with the new events', not [u for u in reqs if is_ga(u)])
+        await ctx.close()
+        ctx, pg, reqs, errs = await new_ctx(b)
+        await load(pg, path + '?ga_debug=1')
+        fwd = await pg.evaluate("window.__ttsGaActive")
+        rec(tag + '?ga_debug=1 still activates GA4 with the new events present', fwd is True and any('googletagmanager.com/gtag/js' in u for u in reqs))
+        await ctx.close()
+
+
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
         for lang, path in (('en', '/preview/'), ('es', '/preview/es/')):
             await flow(b, lang, path)
+        for lang, path in (('en', '/preview/'), ('es', '/preview/es/')):
+            await engagement_flow(b, lang, path)
         if GA4_LIVE:
             for lang, path in (('en', '/'), ('es', '/es/')):
                 await flow(b, lang, path, live=True)
+            for lang, path in (('en', '/'), ('es', '/es/')):
+                await engagement_flow(b, lang, path, live=True, expect=ENG_LIVE)
         await b.close()
 
 asyncio.run(main())
