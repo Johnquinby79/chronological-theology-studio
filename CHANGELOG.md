@@ -3,6 +3,16 @@
 All changes to the Theology Timeline Studio repository (formerly Chronological Theology Studio; the repository keeps its name, `chronological-theology-studio`), newest first. Times are America/Chicago (CST, UTC−6). Commit links point to this repository.
 The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-10 it was https://johnquinby79.github.io/chronological-theology-studio/); the entries below dated before the 10:05 PM CST go-live on 2026-12-09 describe work that was staged at [`/preview/`](https://johnquinby79.github.io/chronological-theology-studio/preview/) first. The pre-go-live page is kept as `archive/v2-index.html`.
 
+## 2026-12-19
+
+### 12:24 AM CST: STAGING Sync & Community accolades nudges on /preview/ and /preview/es/ (John [pt579u])
+- tools/build_preview.py: added SYNC_NUDGES_LIVE = False (staging only; live index.html and es/index.html untouched; LOCKSCREEN_AUDIO_LIVE stays False).
+- tools/sync_nudges.py:
+  - Priority 1: fixed otherDialogOpen() visibility check (B1) so the hidden #ccQrDialog no longer blocks the automatic Sync prompt; Start Here welcoming hero Sync link ("Save your progress across devices" / "Guarda tu progreso en todos tus dispositivos"), moved #ssbSection above #fnDrawers, retitled Sync card, added Community celebrations link to #engCommunity, returning-visitor quiet dismissible line, and updated Step 5 of How to use ("above on this tab" / "arriba en esta pestaña") for directional consistency (A1-A6); strip invite CTA "Add your name" / "Agrega tu nombre" (B2), moved #engCommunity directly below Badges above Completion Certificate on Tab 4 (B3), and allowed accented Latin letters in display names with diacritic-normalized profanity check (B4).
+  - Priority 2: added optional post-Sync display-name step inside #ctsSyncIn (Join/Skip) wired to community_opt_in + GA4 tts_community_opt_in.
+  - Priority 3: added gentle in-moment nudges (badge toast Sync link, Tab 1 inline rhythm/return card with 44px buttons, 2nd badge/Audio Listener celebration prompt, signed-in Community prompt with "above" directional copy) with 7-day cooldown after 1 dismissal and permanent stop after 2 dismissals.
+- tools/sync_nudges_test.py: 58/58 passed on local /preview/ and /preview/es/ at 390px mobile.
+
 ## 2026-12-18
 
 ### 9:06 PM CST: LIVE RELEASE GA4 Sync and achievement events, live on / and /es/ (John [t563u], [t565u])

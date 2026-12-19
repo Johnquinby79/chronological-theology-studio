@@ -1033,6 +1033,16 @@ if (AUDIO_AUTOCOMPLETE_LIVE or not LIVE) and not os.environ.get('TTS_NO_AUDIO_AU
     s = audio_autocomplete.apply(s, 'en')
     if SPANISH:
         s_es = audio_autocomplete.apply(s_es, 'es')
+# ---- Sync & Community accolades nudges (2026-12-19, John [pt579u] "Yes, do all of these, but ensure that all content around the positioning of these changes matches the updates"):
+# B1 otherDialogOpen() visibility fix, A1-A6 Start Here layout & directional copy, B2-B4 Community entry points & accented display names,
+# post-Sync optional display-name step inside #ctsSyncIn (with GA4 tts_community_opt_in), and gentle in-moment nudges with 7-day cooldown. tools/sync_nudges.py.
+# SYNC_NUDGES_LIVE = False: staging only (/preview/ and /preview/es/); a --live build is unchanged. TTS_NO_SYNC_NUDGES=1: staging without it.
+SYNC_NUDGES_LIVE = False
+if (SYNC_NUDGES_LIVE or not LIVE) and not os.environ.get('TTS_NO_SYNC_NUDGES'):
+    import sync_nudges
+    s = sync_nudges.apply(s, 'en')
+    if SPANISH:
+        s_es = sync_nudges.apply(s_es, 'es')
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))
