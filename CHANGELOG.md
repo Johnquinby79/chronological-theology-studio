@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-19
 
+### 01:06 AM CST: LIVE RELEASE Adaptive Tab 4 Community card, live on / and /es/ (John [pt585u] "Push it")
+- tools/build_preview.py: TAB4_ADAPTIVE_LIVE = True. SYNC_NUDGES_LIVE stays True and LOCKSCREEN_AUDIO_LIVE stays False.
+- index.html and es/index.html: rebuilt with the adaptive Tab 4 Community card staged on 2026-12-19 at 12:58 AM CST (top of Tab 4 until signed in and opted in with a display name, then directly below Badges).
+- tools/sync_nudges_test.py: no change needed; it does not require the adaptive code to be absent from live. Local: 64/64 passed.
+
 ### 12:58 AM CST: STAGING Adaptive Tab 4 Community card on /preview/ and /preview/es/ (John [pt584u] "Lets do it")
 - tools/build_preview.py: added TAB4_ADAPTIVE_LIVE = False (staging only; live index.html and es/index.html untouched). SYNC_NUDGES_LIVE stays True and LOCKSCREEN_AUDIO_LIVE stays False.
 - tools/sync_nudges.py: when the visitor is not signed into Sync, or is signed in without community opt-in and a valid display name, the Community celebrations card moves to the top of Tab 4, right after the Tab 4 intro card, with slightly tighter spacing on phones. Once signed in and opted in with a valid display name, it returns to directly below Badges, above the Completion Certificate. The placement is rechecked on load, on opening Tab 4, on sign-in and sign-out, and after saving Community settings or joining from the post-Sync step.

@@ -1042,7 +1042,7 @@ if (SYNC_NUDGES_LIVE or not LIVE) and not os.environ.get('TTS_NO_SYNC_NUDGES'):
     import sync_nudges
     # TAB4_ADAPTIVE_LIVE = False: the adaptive Tab 4 Community card (top of Tab 4 until signed in and opted in with a display name,
     # then directly below Badges; John [pt584u] "Lets do it") is staging only (/preview/ and /preview/es/); a --live build is unchanged.
-    TAB4_ADAPTIVE_LIVE = False
+    TAB4_ADAPTIVE_LIVE = True  # live release 2026-12-19, John "Push it" [pt585u]
     _adaptive = TAB4_ADAPTIVE_LIVE or not LIVE
     s = sync_nudges.apply(s, 'en', adaptive_tab4=_adaptive)
     if SPANISH:
