@@ -1016,9 +1016,13 @@ if (START_SYNC_BADGES_LIVE or not LIVE) and not os.environ.get('TTS_NO_START_SYN
 GA4_ANALYTICS_LIVE = True  # live release 2026-12-18, John [t543u] and [t544u]
 if (GA4_ANALYTICS_LIVE or not LIVE) and not os.environ.get('TTS_NO_GA4_ANALYTICS'):
     import ga4_analytics
-    s = ga4_analytics.apply(s, 'en')
+    # GA4_ENGAGEMENT_EVENTS_LIVE = False: the Sync and achievement events (tts_sync_complete, tts_community_opt_in, tts_badge_earned, tts_badge_share;
+    # John [t562u]) are staging only (/preview/ and /preview/es/); a --live build is unchanged.
+    GA4_ENGAGEMENT_EVENTS_LIVE = False
+    _eng = GA4_ENGAGEMENT_EVENTS_LIVE or not LIVE
+    s = ga4_analytics.apply(s, 'en', engagement=_eng)
     if SPANISH:
-        s_es = ga4_analytics.apply(s_es, 'es')
+        s_es = ga4_analytics.apply(s_es, 'es', engagement=_eng)
 # ---- Audio auto-complete (2026-12-18, John [t545u] "When listening to the audio and a chapter is complete, it automatically progresses to the next chapter but the one that was just completed does not get checked off"):
 # when the reader chapter audio reaches its natural end, the finished chapter is checked off the same way swipe left or "Complete & Next" checks it,
 # then the audio moves on as before. tools/audio_autocomplete.py.

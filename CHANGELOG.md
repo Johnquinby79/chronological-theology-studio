@@ -5,6 +5,15 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-18
 
+### 8:56 PM CST: STAGING (1/2) GA4 Sync and achievement events on staging (John [t562u] "Yes")
+- tools/ga4_analytics.py: four new privacy-safe GA4 events, recorded in window.__ttsGaEvents and sent to GA4 only when GA4 is active. tts_sync_complete fires once when a Sync sign-in finishes: the visitor returns from the email link or Google sign-in with the sign-in token in the URL, or submits the emailed 6-digit code, and the page then shows signed in. A visitor who was already signed in on an earlier visit is not counted. tts_community_opt_in fires when Save on the Community celebrations card turns sharing on. tts_badge_earned fires once per badge id that this browser has not counted before; badges already earned when the page loads are not counted. tts_badge_share fires on Download PNG or Open image in the badge share card, with the badge id and the method. The events carry tts_lang and, for badges, the badge id only: no email, display name, user id, token or code. tts_lang now comes from the page language, so future languages (pt, fr, zh, id, de, ko) report their own code.
+- tools/build_preview.py: new GA4_ENGAGEMENT_EVENTS_LIVE = False, so the new events and the dynamic tts_lang are on /preview/ and /preview/es/ only; a --live build stays byte-identical to index.html. LOCKSCREEN_AUDIO_LIVE stays False.
+
+### 8:56 PM CST: STAGING (2/2) GA4 Sync and achievement events: rebuilt /preview/ and /preview/es/, plus test
+- preview/index.html and preview/es/index.html: rebuilt with the four new events and the dynamic tts_lang.
+- tools/ga4_analytics_test.py: checks the four new events on /preview/ and /preview/es/ (right action, once only, no re-fire on reload, no email, display name or sign-in token in the event log, staging-safe guard and ?ga_debug=1), checks that live / and /es/ do not carry them yet, and checks that LOCKSCREEN_AUDIO_LIVE stays False.
+- Local tests: ga4_analytics_test 123/123. seo_geo 76/77 on local /preview/ and 78/79 on local /: the one failing check on each is "live and staging pages differ only by the title prefix, noindex tag and staging banner", which is expected while these events are staging only; it passes again once they are live.
+
 ### 10:21 AM CST: LIVE RELEASE (2/2) Google Signals privacy notice: rebuilt /preview/ and /preview/es/, plus test
 - preview/index.html and preview/es/index.html: rebuilt with the same updated Privacy notice.
 - tools/ga4_analytics_test.py: expects the Google Signals wording in the Privacy notice on staging and live, in English and Spanish.
