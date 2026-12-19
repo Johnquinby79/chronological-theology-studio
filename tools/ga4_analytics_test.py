@@ -216,6 +216,20 @@ async def new_ctx(b, init=None):
     pg.on('pageerror', lambda e: errs.append(str(e)))
     return ctx, pg, reqs, errs
 
+async def dismiss_sync_prompt(pg):
+    # 2026-12-19: the automatic Sync prompt (now working again) can open after Tab 1 interaction; close it if it shows.
+    try:
+        ov = pg.locator('.cts-sync-overlay')
+        if await ov.count() and not await ov.first.is_hidden():
+            nn = pg.locator('#ctsSyncNotNow')
+            if await nn.count() and await nn.first.is_visible():
+                await nn.first.click(timeout=3000)
+            else:
+                await pg.keyboard.press('Escape')
+            await pg.wait_for_timeout(300)
+    except Exception:
+        pass
+
 async def load(pg, path):
     await pg.goto(base + path, wait_until='networkidle'); await pg.wait_for_timeout(1500)
 
@@ -240,6 +254,7 @@ async def engagement_flow(b, lang, path, live=False, expect=True):
     await pg.evaluate("() => { state.selectedEraId = 'era-1'; saveState(); renderEraRail(); renderEraDetail(); }"); await pg.wait_for_timeout(300)
     await pg.click('#tab-timeline'); await pg.wait_for_timeout(700)
     await pg.evaluate("() => { state.selectedEraId = 'era-1'; saveState(); renderEraRail(); renderEraDetail(); }"); await pg.wait_for_timeout(500)
+    await dismiss_sync_prompt(pg)
     btn = pg.locator('.status-btn[data-block-id="e1-1"][data-status="completed"]').first
     if await btn.count():
         try:
@@ -257,6 +272,7 @@ async def engagement_flow(b, lang, path, live=False, expect=True):
 
     if expect:
         # community opt-in
+        await dismiss_sync_prompt(pg)
         await pg.click('#tab-progress'); await pg.wait_for_timeout(700)
         await pg.check('#engCommOpt'); await pg.fill('#engCommName', '<b>x</b>'); await pg.click('#engCommSave'); await pg.wait_for_timeout(300)
         ev = await pg.evaluate(EVENTS)

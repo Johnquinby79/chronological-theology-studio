@@ -1037,7 +1037,7 @@ if (AUDIO_AUTOCOMPLETE_LIVE or not LIVE) and not os.environ.get('TTS_NO_AUDIO_AU
 # B1 otherDialogOpen() visibility fix, A1-A6 Start Here layout & directional copy, B2-B4 Community entry points & accented display names,
 # post-Sync optional display-name step inside #ctsSyncIn (with GA4 tts_community_opt_in), and gentle in-moment nudges with 7-day cooldown. tools/sync_nudges.py.
 # SYNC_NUDGES_LIVE = False: staging only (/preview/ and /preview/es/); a --live build is unchanged. TTS_NO_SYNC_NUDGES=1: staging without it.
-SYNC_NUDGES_LIVE = False
+SYNC_NUDGES_LIVE = True  # live release 2026-12-19, John "Ok, push it" [pt582u]
 if (SYNC_NUDGES_LIVE or not LIVE) and not os.environ.get('TTS_NO_SYNC_NUDGES'):
     import sync_nudges
     s = sync_nudges.apply(s, 'en')

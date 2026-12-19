@@ -24,12 +24,12 @@ for lang in ('en', 'es'):
     rec(lang + ' staging has the section', bool(sec))
     rec(lang + ' section has no em or en dash', '\u2014' not in sec and '\u2013' not in sec)
     rec(lang + ' section avoids banned phrases', not re.search(r'no ads|free forever|sin anuncios|gratis para siempre', sec, re.I))
-    rec(lang + ' section sits right above Ready to start', bool(m) and re.match(r'\s*<div class="tts-cta-bottom[^"]*" id="startBottomCta"', h[m.end():]) is not None)
+    rec(lang + ' section sits right above the three collapsed drawers (moved by sync nudges, 2026-12-19)', bool(m) and re.match(r'\s*<div class="fn-drawers" id="fnDrawers"', h[m.end():]) is not None)
     lv = open(os.path.join(REPO, lang == 'es' and 'es' or '', 'index.html'), encoding='utf-8').read()
     if SSB_LIVE:
         rec(lang + ' live page has the section (START_SYNC_BADGES_LIVE = True)', 'id="ssbSection"' in lv and 'ssbCss' in lv)
         m2 = re.search(r'<section class="ssb .*?</section>', lv, re.S)
-        rec(lang + ' live section sits right above Ready to start', bool(m2) and re.match(r'\s*<div class="tts-cta-bottom[^"]*" id="startBottomCta"', lv[m2.end():]) is not None)
+        rec(lang + ' live section sits right above the three collapsed drawers (moved by sync nudges, 2026-12-19)', bool(m2) and re.match(r'\s*<div class="fn-drawers" id="fnDrawers"', lv[m2.end():]) is not None)
     else:
         rec(lang + ' live page has no section', 'ssbSection' not in lv and 'ssbCss' not in lv)
     rec(lang + ' live page does not carry the lock-screen audio module (ttsLockAudioJs)', 'ttsLockAudioJs' not in lv)

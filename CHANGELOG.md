@@ -5,6 +5,13 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-19
 
+### 12:37 AM CST: LIVE RELEASE Sync & Community accolades nudges, live on / and /es/ (John [pt582u] "Ok, push it")
+- tools/build_preview.py: SYNC_NUDGES_LIVE = True. LOCKSCREEN_AUDIO_LIVE stays False.
+- index.html and es/index.html: rebuilt with the Sync and Community accolades nudges staged on 2026-12-19 at 12:24 AM CST (automatic Sync prompt visibility fix, Start Here layout and copy, Community entry points, accented display names, post-Sync display-name step, gentle in-moment nudges).
+- Tests updated: start_sync_badges_test expects the Start Here section above the three drawers; ga4_analytics_test closes the automatic Sync prompt if it opens; sync_nudges_test expects the nudges on live.
+- Supabase: cm_display_name_chars on public.community_milestones now allows accented Latin letters.
+- Local tests: sync_nudges_test 58/58; start_sync_badges_test 134/134; ga4_analytics_test 151/151.
+
 ### 12:24 AM CST: STAGING Sync & Community accolades nudges on /preview/ and /preview/es/ (John [pt579u])
 - tools/build_preview.py: added SYNC_NUDGES_LIVE = False (staging only; live index.html and es/index.html untouched; LOCKSCREEN_AUDIO_LIVE stays False).
 - tools/sync_nudges.py:
