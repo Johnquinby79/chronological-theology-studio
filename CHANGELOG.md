@@ -3,6 +3,12 @@
 All changes to the Theology Timeline Studio repository (formerly Chronological Theology Studio; the repository keeps its name, `chronological-theology-studio`), newest first. Times are America/Chicago (CST, UTC−6). Commit links point to this repository.
 The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-10 it was https://johnquinby79.github.io/chronological-theology-studio/); the entries below dated before the 10:05 PM CST go-live on 2026-12-09 describe work that was staged at [`/preview/`](https://johnquinby79.github.io/chronological-theology-studio/preview/) first. The pre-go-live page is kept as `archive/v2-index.html`.
 
+## 2026-12-20
+
+### 3:42 PM CST: STAGING Removed the "Optional · No account needed to start" line above the Save Your Progress card on /preview/ and /preview/es/ (John [pt616u])
+- tools/start_sync_badges.py: removed the small uppercase line "Optional · No account needed to start" / "Opcional · No necesitas una cuenta para empezar" above the heading "Save your progress and track your journey" / "Guarda tu progreso y sigue tu recorrido" in the Start Here card, and dropped the heading's mt-1 top margin so no gap is left. tools/build_preview.py is unchanged, and LOCKSCREEN_AUDIO_LIVE stays False.
+- preview/index.html and preview/es/index.html: rebuilt. Local: start_sync_badges_test 134/134 passed, sync_nudges_test 70/70 passed.
+
 ## 2026-12-19
 
 ### 1:37 AM CST: LIVE RELEASE Compact Tab 4 header, live on / and /es/ (John [pt589u] "Push it")

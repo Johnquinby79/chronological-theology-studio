@@ -4,7 +4,6 @@
 
 T = {
   'en': {
-    'kick': 'Optional · No account needed to start',
     'h': 'Save your progress and track your journey',
     'syncH': 'Why sync your progress?',
     'syncP1': 'Your reading progress already saves automatically in this browser, with no account needed.',
@@ -22,7 +21,6 @@ T = {
     'trackBtn': 'Open Progress &amp; Badges',
   },
   'es': {
-    'kick': 'Opcional · No necesitas una cuenta para empezar',
     'h': 'Guarda tu progreso y sigue tu recorrido',
     'syncH': '¿Por qué sincronizar tu progreso?',
     'syncP1': 'Tu progreso de lectura ya se guarda automáticamente en este navegador, sin necesidad de crear una cuenta.',
@@ -81,8 +79,7 @@ def section(lang):
     items = '\n'.join('            <li>%s</li>' % i for i in t['items'])
     return ('      <section class="ssb rounded-2xl border border-stone-200 bg-white p-6 shadow-sm" id="ssbSection" aria-labelledby="ssbH">\n'
             '        <div class="ssb-head">\n'
-            '          <p class="text-xs font-semibold uppercase tracking-wider text-amber-700">%s</p>\n'
-            '          <h3 class="font-serif-display mt-1 text-xl font-semibold text-stone-900" id="ssbH">%s</h3>\n'
+            '          <h3 class="font-serif-display text-xl font-semibold text-stone-900" id="ssbH">%s</h3>\n'
             '        </div>\n'
             '        <div class="ssb-grid">\n'
             '          <div class="ssb-card" id="ssbSyncCard">\n'
@@ -98,7 +95,7 @@ def section(lang):
             '            <div class="ssb-actions"><button type="button" id="ssbProgressBtn" class="guide-jump-btn tts-cta-btn ssb-btn ssb-btn-track" data-goto-tab="progress">%s <span aria-hidden="true">&rarr;</span></button></div>\n'
             '          </div>\n'
             '        </div>\n'
-            '      </section>\n\n') % (t['kick'], t['h'], SYNC_ICON, t['syncH'], t['syncP1'], t['syncP2'], SYNC_ICON, t['syncBtn'], t['trackH'], t['trackP'], items, t['trackBtn'])
+            '      </section>\n\n') % (t['h'], SYNC_ICON, t['syncH'], t['syncP1'], t['syncP2'], SYNC_ICON, t['syncBtn'], t['trackH'], t['trackP'], items, t['trackBtn'])
 
 def apply(s, lang="en"):
     assert 'id="ssbSection"' not in s, 'start sync badges section already applied'
