@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-20
 
+### 3:42 PM CST: LIVE RELEASE Removed the "Optional · No account needed to start" line above the Save Your Progress card, live on / and /es/ (John [pt616u])
+- index.html and es/index.html: rebuilt with the change staged earlier today. The line "Optional · No account needed to start" / "Opcional · No necesitas una cuenta para empezar" no longer appears above "Save your progress and track your journey" / "Guarda tu progreso y sigue tu recorrido". LOCKSCREEN_AUDIO_LIVE stays False.
+- Local: live_test on / 44/44 passed; /es/ 32/44, the same as before this change (the failures check Spanish Report form links and the local noindex tag).
+
 ### 3:42 PM CST: STAGING Removed the "Optional · No account needed to start" line above the Save Your Progress card on /preview/ and /preview/es/ (John [pt616u])
 - tools/start_sync_badges.py: removed the small uppercase line "Optional · No account needed to start" / "Opcional · No necesitas una cuenta para empezar" above the heading "Save your progress and track your journey" / "Guarda tu progreso y sigue tu recorrido" in the Start Here card, and dropped the heading's mt-1 top margin so no gap is left. tools/build_preview.py is unchanged, and LOCKSCREEN_AUDIO_LIVE stays False.
 - preview/index.html and preview/es/index.html: rebuilt. Local: start_sync_badges_test 134/134 passed, sync_nudges_test 70/70 passed.
