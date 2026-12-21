@@ -2336,6 +2336,21 @@ html.eng-lock, html.eng-lock body { overflow: hidden; }
   }
   html.tts-dark .sn-slim-sub { color: #c8c3bc; }
 </style>
+<style id="ttsStripRestoreCss">
+.eng-strip.eng-strip-collapsed { padding: 0.3rem 0.6rem 0.3rem 0.85rem; background: #fafaf9; border-color: #e7e5e4; }
+.eng-strip-hidden-msg { font-size: 0.8rem; color: #78716c; }
+.eng-sshow { border-color: #d6d3d1; color: #B45309; }
+.eng-sshow:hover, .eng-sshow:focus-visible { border-color: #B45309; background: #fffbeb; }
+@media (max-width: 640px) {
+  .eng-strip.eng-strip-collapsed { flex-direction: row; align-items: center; justify-content: space-between; padding: 0.3rem 0.6rem 0.3rem 0.8rem; }
+  .eng-strip.eng-strip-collapsed .eng-strip-msg { text-align: left; }
+  .eng-strip.eng-strip-collapsed .eng-strip-ctl { width: auto; justify-content: flex-end; }
+}
+html.dark .eng-strip.eng-strip-collapsed { background: #1e1c1a !important; border-color: #44403c !important; }
+html.dark .eng-strip-hidden-msg { color: #a8a29e !important; }
+html.dark .eng-sshow { background: #292524 !important; border-color: #57534e !important; color: #fbbf24 !important; }
+html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #fbbf24 !important; background: #302a24 !important; }
+</style>
 </head>
 <body class="min-h-screen antialiased selection:bg-amber-100 selection:text-amber-900">
   <a href="#mainContent" class="a11y-skip">Saltar al contenido principal</a>
@@ -25764,23 +25779,52 @@ html.eng-lock, html.eng-lock body { overflow: hidden; }
       .then(function (r) { var d = { t: Date.now(), lang: LANG, items: Array.isArray(r[0]) ? r[0] : [], pulse: r[1] && typeof r[1] === 'object' ? r[1] : null }; try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(d)); } catch (e) { /* ignore */ } return d; });
   }
   function stripHidden() { try { return sessionStorage.getItem(HIDE_KEY) === '1'; } catch (e) { return false; } }
-  function initStrip() {
-    var el = document.getElementById('engStrip'); if (!el) return;
-    if (stripHidden()) { el.hidden = true; return; }
+  function renderStripCollapsed(el) {
+    clearInterval(rotTimer);
+    var hiddenLabel = LANG === 'es' ? 'Celebraciones de la comunidad ocultas' : LANG === 'pt' ? 'Destaques da comunidade ocultos' : 'Community highlights hidden';
+    var showLabel = LANG === 'es' ? 'Mostrar' : LANG === 'pt' ? 'Mostrar' : 'Show';
+    el.classList.add('eng-strip-collapsed');
+    el.innerHTML = '<p class="eng-strip-msg eng-strip-hidden-msg">' + esc(hiddenLabel) + '</p><div class="eng-strip-ctl">' +
+      '<button type="button" class="eng-shide eng-sshow" id="engStripShow">' + esc(showLabel) + '</button></div>';
+    el.hidden = false;
+  }
+  function renderStripOpen(el) {
+    el.classList.remove('eng-strip-collapsed');
     el.innerHTML = '<p class="eng-strip-msg" id="engStripMsg" aria-live="off"></p><div class="eng-strip-ctl">' +
       '<button type="button" class="eng-sbtn" id="engStripPause" aria-label="' + esc(T.pause) + '" aria-pressed="false"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>' +
       '<button type="button" class="eng-sbtn" id="engStripNext" aria-label="' + esc(T.next) + '"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3l6 5-6 5z" fill="currentColor"/></svg></button>' +
       '<span class="eng-strip-n" id="engStripN" aria-hidden="true">1/1</span>' +
       '<button type="button" class="eng-shide" id="engStripHide">' + esc(T.hide) + '</button></div>';
     el.hidden = false;
-    el.addEventListener('click', function (e) {
-      if (e.target.closest('#engStripPause')) { paused = !paused; setPause(); return; }
-      if (e.target.closest('#engStripNext')) { show(idx + 1); restart(); return; }
-      if (e.target.closest('#engStripHide')) { try { sessionStorage.setItem(HIDE_KEY, '1'); } catch (x) { /* ignore */ } el.hidden = true; clearInterval(rotTimer); return; }
-      if (e.target.closest('[data-eng-invite]')) { go4('engCommunity'); }
-    });
+    if (stripReady && items.length) { show(idx); restart(); return; }
     items = [{ t: T.encourage }]; show(0);
-    loadCommunity().then(function (d) { commData = d; items = buildItems(d); stripReady = true; show(0); restart(); }).catch(function () { items = buildItems({}); show(0); restart(); });
+    loadCommunity().then(function (d) { commData = d; items = buildItems(d); stripReady = true; if (!stripHidden()) { show(0); restart(); } }).catch(function () { items = buildItems({}); stripReady = true; if (!stripHidden()) { show(0); restart(); } });
+  }
+  function initStrip() {
+    var el = document.getElementById('engStrip'); if (!el) return;
+    if (!el.dataset.engStripBound) {
+      el.dataset.engStripBound = '1';
+      el.addEventListener('click', function (e) {
+        if (e.target.closest('#engStripPause')) { paused = !paused; setPause(); return; }
+        if (e.target.closest('#engStripNext')) { show(idx + 1); restart(); return; }
+        if (e.target.closest('#engStripHide')) {
+          try { sessionStorage.setItem(HIDE_KEY, '1'); } catch (x) { /* ignore */ }
+          renderStripCollapsed(el);
+          var sb = document.getElementById('engStripShow'); if (sb) sb.focus();
+          return;
+        }
+        if (e.target.closest('#engStripShow')) {
+          try { sessionStorage.removeItem(HIDE_KEY); } catch (x) { /* ignore */ }
+          paused = false;
+          renderStripOpen(el);
+          var hb = document.getElementById('engStripHide'); if (hb) hb.focus();
+          return;
+        }
+        if (e.target.closest('[data-eng-invite]')) { go4('engCommunity'); }
+      });
+    }
+    if (stripHidden()) { renderStripCollapsed(el); return; }
+    renderStripOpen(el);
   }
   function show(i) {
     var m = document.getElementById('engStripMsg'), n = document.getElementById('engStripN'); if (!m || !items.length) return;

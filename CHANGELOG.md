@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-21
 
+### 1:50 PM CST: LIVE RELEASE Community ticker Hide and Show restore control, live on / and /es/ (John approved on voice call)
+- tools/build_preview.py: set STRIP_RESTORE_LIVE = True. LOCKSCREEN_AUDIO_LIVE stays False, PORTUGUESE_LIVE stays False, and the GA4 tts_book_click event stays staging only.
+- index.html and es/index.html: rebuilt live with the fix staged at 11:40 AM CST. Clicking Hide on the Tab 1 community ticker now collapses it into a slim bar ("Community highlights hidden" / "Celebraciones de la comunidad ocultas") with a Show / Mostrar button instead of removing it with no way back without closing the tab.
+- The live rebuild would also have carried the staged tts_book_click code from tools/ga4_analytics.py, so that block was removed from the rebuilt live pages; tools/ga4_analytics.py and the staging pages are unchanged.
+- Local: Hide, reload and Show checks passed on / and /es/ at desktop and mobile widths with no page errors; live_test on / 44/44 passed; /es/ 32/44, the same as before this change.
+
 ### 1:39 PM CST: STAGING GA4 click tracking for the Sound Money, Living Water Amazon link on /preview/, /preview/es/ and /preview/pt/ (TB-106)
 - tools/ga4_analytics.py: added a delegated click listener (capture phase, plus auxclick for middle clicks) that records the custom event tts_book_click with tts_lang when a reader activates the "Sound Money, Living Water" Amazon link (.cn-book a, tools/creator_book.py) on the Meet the creator card. It works on every language edition, counts keyboard activation (Enter), and does not block the link, which opens Amazon in a new tab. No tts_book parameter is sent, because there is only one book link and tts_lang already shows the edition.
 - tools/ga4_analytics_test.py: added checks on /preview/, /preview/es/ and /preview/pt/ that loading the page or clicking the book sentence beside the link does not record tts_book_click, that clicking the link or pressing Enter on it records tts_book_click once per activation with the right tts_lang (en, es, pt), that the link still opens in a new tab while the study page stays open, and that staging sends nothing to Google. All 175 checks passed.

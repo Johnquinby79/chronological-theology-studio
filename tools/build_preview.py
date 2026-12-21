@@ -1083,7 +1083,7 @@ if (SYNC_NUDGES_LIVE or not LIVE) and not os.environ.get('TTS_NO_SYNC_NUDGES'):
 # ---- Community ticker Hide / Show restore control (2026-12-21): staging only until STRIP_RESTORE_LIVE = True.
 # Replaces hard-hiding #engStrip with a slim collapsed bar containing a Show button so readers can restore the ticker
 # without closing the tab. A --live build is completely unchanged until approved.
-STRIP_RESTORE_LIVE = False
+STRIP_RESTORE_LIVE = True  # live release 2026-12-21, John approved on voice call
 if (STRIP_RESTORE_LIVE or not LIVE) and not os.environ.get('TTS_NO_STRIP_RESTORE'):
     import strip_restore
     s = strip_restore.apply(s, 'en')
