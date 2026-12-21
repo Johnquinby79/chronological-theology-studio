@@ -1,0 +1,3821 @@
+{
+ "version": 1,
+ "lang": "pt-BR",
+ "gap": 0.35,
+ "bitrate": "64k",
+ "voices": {
+  "brian": {
+   "name": "Antônio",
+   "voice": "pt-BR-AntonioNeural",
+   "rate": "-13%",
+   "pitch": "+0Hz"
+  },
+  "emma": {
+   "name": "Francisca",
+   "voice": "pt-BR-FranciscaNeural",
+   "rate": "-13%",
+   "pitch": "+0Hz"
+  }
+ },
+ "note": "Brazilian Portuguese narration: \"brian\" slot is Antônio (pt-BR-AntonioNeural), \"emma\" slot is Francisca (pt-BR-FranciscaNeural).",
+ "sections": {
+  "welcome": {
+   "brian": {
+    "files": {
+     "audio/welcome-antonio.mp3": {
+      "duration": 75.12,
+      "bytes": 601152
+     }
+    },
+    "segments": {
+     "start": {
+      "file": "audio/welcome-antonio.mp3",
+      "title": "Bem‑vindo ao Theology Timeline Studio",
+      "start": 0.0,
+      "end": 75.072,
+      "duration": 75.072
+     }
+    }
+   },
+   "emma": {
+    "files": {
+     "audio/welcome-francisca.mp3": {
+      "duration": 71.04,
+      "bytes": 568512
+     }
+    },
+    "segments": {
+     "start": {
+      "file": "audio/welcome-francisca.mp3",
+      "title": "Bem‑vindo ao Theology Timeline Studio",
+      "start": 0.0,
+      "end": 70.992,
+      "duration": 70.992
+     }
+    }
+   }
+  },
+  "reference": {
+   "brian": {
+    "files": {
+     "audio/reference-antonio.mp3": {
+      "duration": 28.08,
+      "bytes": 224832
+     }
+    },
+    "segments": {
+     "overview": {
+      "file": "audio/reference-antonio.mp3",
+      "title": "Resumo de Referências e ferramentas",
+      "start": 0.0,
+      "end": 28.032,
+      "duration": 28.032
+     }
+    }
+   },
+   "emma": {
+    "files": {
+     "audio/reference-francisca.mp3": {
+      "duration": 25.848,
+      "bytes": 206976
+     }
+    },
+    "segments": {
+     "overview": {
+      "file": "audio/reference-francisca.mp3",
+      "title": "Resumo de Referências e ferramentas",
+      "start": 0.0,
+      "end": 25.8,
+      "duration": 25.8
+     }
+    }
+   }
+  },
+  "words": {
+   "brian": {
+    "files": {
+     "audio/words-1-antonio.mp3": {
+      "duration": 1829.208,
+      "bytes": 14633856
+     },
+     "audio/words-2-antonio.mp3": {
+      "duration": 1824.72,
+      "bytes": 14597952
+     },
+     "audio/words-3-antonio.mp3": {
+      "duration": 1851.168,
+      "bytes": 14809536
+     },
+     "audio/words-4-antonio.mp3": {
+      "duration": 1478.304,
+      "bytes": 11826624
+     },
+     "audio/words-5-antonio.mp3": {
+      "duration": 1849.992,
+      "bytes": 14800128
+     },
+     "audio/words-6-antonio.mp3": {
+      "duration": 1872.816,
+      "bytes": 14982720
+     },
+     "audio/words-7-antonio.mp3": {
+      "duration": 191.784,
+      "bytes": 1534464
+     }
+    },
+    "segments": {
+     "era-1/w01": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Tselem",
+      "start": 0.0,
+      "end": 62.576,
+      "duration": 62.576
+     },
+     "era-1/w02": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Berit",
+      "start": 62.926,
+      "end": 136.82,
+      "duration": 73.894
+     },
+     "era-1/w03": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Tohu and bohu",
+      "start": 137.17,
+      "end": 209.106,
+      "duration": 71.936
+     },
+     "era-1/w04": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Ruach",
+      "start": 209.456,
+      "end": 279.52,
+      "duration": 70.064
+     },
+     "era-1/w05": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Raqia",
+      "start": 279.87,
+      "end": 329.328,
+      "duration": 49.458
+     },
+     "era-1/w06": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Shabat",
+      "start": 329.678,
+      "end": 391.582,
+      "duration": 61.904
+     },
+     "era-1/w07": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Qadash",
+      "start": 391.932,
+      "end": 441.98,
+      "duration": 50.048
+     },
+     "era-1/w08": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Toledot",
+      "start": 442.33,
+      "end": 508.852,
+      "duration": 66.522
+     },
+     "era-1/w09": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Adam and adamah",
+      "start": 509.202,
+      "end": 578.968,
+      "duration": 69.766
+     },
+     "era-1/w10": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Abad and shamar",
+      "start": 579.318,
+      "end": 646.78,
+      "duration": 67.462
+     },
+     "era-1/w11": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Arum",
+      "start": 647.13,
+      "end": 712.178,
+      "duration": 65.048
+     },
+     "era-1/w12": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Teshuqah",
+      "start": 712.528,
+      "end": 782.064,
+      "duration": 69.536
+     },
+     "era-1/w13": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Qanah",
+      "start": 782.414,
+      "end": 861.838,
+      "duration": 79.424
+     },
+     "era-1/w14": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Nephilim",
+      "start": 862.188,
+      "end": 927.25,
+      "duration": 65.062
+     },
+     "era-1/w15": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Chen",
+      "start": 927.6,
+      "end": 984.608,
+      "duration": 57.008
+     },
+     "era-1/w16": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Tamim",
+      "start": 984.958,
+      "end": 1056.668,
+      "duration": 71.71
+     },
+     "era-1/w17": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Tevah",
+      "start": 1057.018,
+      "end": 1106.044,
+      "duration": 49.026
+     },
+     "era-1/w18": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Kapar",
+      "start": 1106.394,
+      "end": 1176.64,
+      "duration": 70.246
+     },
+     "era-1/w19": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Nichoach",
+      "start": 1176.99,
+      "end": 1242.926,
+      "duration": 65.936
+     },
+     "era-1/w20": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Qeshet",
+      "start": 1243.276,
+      "end": 1309.058,
+      "duration": 65.782
+     },
+     "era-1/w21": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Satan",
+      "start": 1309.408,
+      "end": 1369.848,
+      "duration": 60.44
+     },
+     "era-1/w22": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Goel",
+      "start": 1370.198,
+      "end": 1450.404,
+      "duration": 80.206
+     },
+     "era-1/w23": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Chesed",
+      "start": 1450.754,
+      "end": 1519.21,
+      "duration": 68.456
+     },
+     "era-1/w24": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Sullam",
+      "start": 1519.56,
+      "end": 1563.8,
+      "duration": 44.24
+     },
+     "era-1/w25": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Yisrael",
+      "start": 1564.15,
+      "end": 1612.048,
+      "duration": 47.898
+     },
+     "era-1/w26": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Sheol",
+      "start": 1612.398,
+      "end": 1686.782,
+      "duration": 74.384
+     },
+     "era-2/w01": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Torah",
+      "start": 1687.132,
+      "end": 1751.436,
+      "duration": 64.304
+     },
+     "era-2/w02": {
+      "file": "audio/words-1-antonio.mp3",
+      "title": "Palabra-chave: Goel",
+      "start": 1751.786,
+      "end": 1829.16,
+      "duration": 77.374
+     },
+     "era-2/w03": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Kavod",
+      "start": 0.0,
+      "end": 73.222,
+      "duration": 73.222
+     },
+     "era-2/w04": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Mishkan",
+      "start": 73.572,
+      "end": 139.316,
+      "duration": 65.744
+     },
+     "era-2/w05": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Pesach",
+      "start": 139.666,
+      "end": 212.634,
+      "duration": 72.968
+     },
+     "era-2/w06": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Man (manna)",
+      "start": 212.984,
+      "end": 270.184,
+      "duration": 57.2
+     },
+     "era-2/w07": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Yovel",
+      "start": 270.534,
+      "end": 341.126,
+      "duration": 70.592
+     },
+     "era-2/w08": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Ger",
+      "start": 341.476,
+      "end": 407.196,
+      "duration": 65.72
+     },
+     "era-2/w09": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Nazir",
+      "start": 407.546,
+      "end": 470.554,
+      "duration": 63.008
+     },
+     "era-2/w10": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Nachash",
+      "start": 470.904,
+      "end": 529.88,
+      "duration": 58.976
+     },
+     "era-2/w11": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Shema",
+      "start": 530.23,
+      "end": 586.254,
+      "duration": 56.024
+     },
+     "era-2/w12": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Tiqvah",
+      "start": 586.604,
+      "end": 652.132,
+      "duration": 65.528
+     },
+     "era-2/w13": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Shaphat",
+      "start": 652.482,
+      "end": 714.842,
+      "duration": 62.36
+     },
+     "era-2/w14": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Yashar",
+      "start": 715.192,
+      "end": 798.134,
+      "duration": 82.942
+     },
+     "era-2/w15": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Nokri",
+      "start": 798.484,
+      "end": 873.502,
+      "duration": 75.018
+     },
+     "era-3/w01": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Mashiach",
+      "start": 873.852,
+      "end": 966.802,
+      "duration": 92.95
+     },
+     "era-3/w02": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Hevel",
+      "start": 967.152,
+      "end": 1036.246,
+      "duration": 69.094
+     },
+     "era-3/w03": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Ichabod",
+      "start": 1036.596,
+      "end": 1100.948,
+      "duration": 64.352
+     },
+     "era-3/w04": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Ebenezer",
+      "start": 1101.298,
+      "end": 1145.394,
+      "duration": 44.096
+     },
+     "era-3/w05": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Nabal",
+      "start": 1145.744,
+      "end": 1201.082,
+      "duration": 55.338
+     },
+     "era-3/w06": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Roʿeh (“shepherd”)",
+      "start": 1201.432,
+      "end": 1266.758,
+      "duration": 65.326
+     },
+     "era-3/w07": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Aron (“ark”)",
+      "start": 1267.108,
+      "end": 1311.972,
+      "duration": 44.864
+     },
+     "era-3/w08": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Selah",
+      "start": 1312.322,
+      "end": 1369.224,
+      "duration": 56.902
+     },
+     "era-3/w09": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Bara (“create”)",
+      "start": 1369.574,
+      "end": 1422.022,
+      "duration": 52.448
+     },
+     "era-3/w10": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Absalom",
+      "start": 1422.372,
+      "end": 1480.316,
+      "duration": 57.944
+     },
+     "era-3/w11": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Shelomoh (Solomon)",
+      "start": 1480.666,
+      "end": 1542.618,
+      "duration": 61.952
+     },
+     "era-3/w12": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Dod (“beloved”) and David",
+      "start": 1542.968,
+      "end": 1600.048,
+      "duration": 57.08
+     },
+     "era-3/w13": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Chokmah (“wisdom”)",
+      "start": 1600.398,
+      "end": 1655.078,
+      "duration": 54.68
+     },
+     "era-3/w14": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Mashal (“proverb”)",
+      "start": 1655.428,
+      "end": 1721.052,
+      "duration": 65.624
+     },
+     "era-4/w01": {
+      "file": "audio/words-2-antonio.mp3",
+      "title": "Palabra-chave: Mishpat & Tsedaqah",
+      "start": 1721.402,
+      "end": 1824.672,
+      "duration": 103.27
+     },
+     "era-4/w02": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Chesed",
+      "start": 0.0,
+      "end": 61.122,
+      "duration": 61.122
+     },
+     "era-4/w03": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Navi (“prophet”)",
+      "start": 61.472,
+      "end": 116.618,
+      "duration": 55.146
+     },
+     "era-4/w04": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Immanuel",
+      "start": 116.968,
+      "end": 163.45,
+      "duration": 46.482
+     },
+     "era-4/w05": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Shear-jashub",
+      "start": 163.8,
+      "end": 205.444,
+      "duration": 41.644
+     },
+     "era-4/w06": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Lo-ruhamah and Lo-ammi",
+      "start": 205.794,
+      "end": 272.714,
+      "duration": 66.92
+     },
+     "era-4/w07": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Nacham (“relent”)",
+      "start": 273.064,
+      "end": 322.714,
+      "duration": 49.65
+     },
+     "era-4/w08": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Nehushtan",
+      "start": 323.064,
+      "end": 380.394,
+      "duration": 57.33
+     },
+     "era-4/w09": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Hephzibah and Beulah",
+      "start": 380.744,
+      "end": 429.564,
+      "duration": 48.82
+     },
+     "era-4/w10": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Ebed (“servant”)",
+      "start": 429.914,
+      "end": 478.916,
+      "duration": 49.002
+     },
+     "era-4/w11": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Shuv (“return”)",
+      "start": 479.266,
+      "end": 535.204,
+      "duration": 55.938
+     },
+     "era-4/w12": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Shaqed (“almond”)",
+      "start": 535.554,
+      "end": 590.508,
+      "duration": 54.954
+     },
+     "era-4/w13": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Qayits and Qets",
+      "start": 590.858,
+      "end": 636.726,
+      "duration": 45.868
+     },
+     "era-5/w01": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Bar Enash (Aramaic)",
+      "start": 637.076,
+      "end": 708.676,
+      "duration": 71.6
+     },
+     "era-5/w02": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Raz and Gelah (“mystery,” “reveal”)",
+      "start": 709.026,
+      "end": 758.484,
+      "duration": 49.458
+     },
+     "era-5/w03": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Mene, Tekel, Peres",
+      "start": 758.834,
+      "end": 827.314,
+      "duration": 68.48
+     },
+     "era-5/w04": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Eikhah (“how”)",
+      "start": 827.664,
+      "end": 881.288,
+      "duration": 53.624
+     },
+     "era-5/w05": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Hadassah and Esther",
+      "start": 881.638,
+      "end": 928.432,
+      "duration": 46.794
+     },
+     "era-5/w06": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Pur (“lot”)",
+      "start": 928.782,
+      "end": 994.684,
+      "duration": 65.902
+     },
+     "era-5/w07": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Tsemach (“Branch”)",
+      "start": 995.034,
+      "end": 1062.952,
+      "duration": 67.918
+     },
+     "era-5/w08": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Malachi (“my messenger”)",
+      "start": 1063.302,
+      "end": 1126.142,
+      "duration": 62.84
+     },
+     "era-5/w09": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Hallelu-Yah",
+      "start": 1126.492,
+      "end": 1189.668,
+      "duration": 63.176
+     },
+     "era-5/w10": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Chashmal (“amber”)",
+      "start": 1190.018,
+      "end": 1249.066,
+      "duration": 59.048
+     },
+     "era-bridge/w01": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Synagōgē (“synagogue,” “gathering”)",
+      "start": 1249.416,
+      "end": 1323.646,
+      "duration": 74.23
+     },
+     "era-bridge/w02": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Enkainia (“Dedication”)",
+      "start": 1323.996,
+      "end": 1440.196,
+      "duration": 116.2,
+      "skip": [
+       {
+        "start": 1398.552,
+        "end": 1421.054,
+        "bk": "1mac"
+       }
+      ]
+     },
+     "era-6/w01": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Euangelion (“good news,” “gospel”)",
+      "start": 1440.546,
+      "end": 1507.672,
+      "duration": 67.126
+     },
+     "era-6/w02": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Metanoeō (“repent”)",
+      "start": 1508.022,
+      "end": 1572.638,
+      "duration": 64.616
+     },
+     "era-6/w03": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Basileia tōn ouranōn (“kingdom of heaven”)",
+      "start": 1572.988,
+      "end": 1659.65,
+      "duration": 86.662
+     },
+     "era-6/w04": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Logos (“Word”)",
+      "start": 1660.0,
+      "end": 1721.352,
+      "duration": 61.352
+     },
+     "era-6/w05": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Amēn (“truly”)",
+      "start": 1721.702,
+      "end": 1789.342,
+      "duration": 67.64
+     },
+     "era-6/w06": {
+      "file": "audio/words-3-antonio.mp3",
+      "title": "Palabra-chave: Makarios (“blessed”)",
+      "start": 1789.692,
+      "end": 1851.116,
+      "duration": 61.424
+     },
+     "era-6/w07": {
+      "file": "audio/words-4-antonio.mp3",
+      "title": "Palabra-chave: Parabolē (“parable”)",
+      "start": 0.0,
+      "end": 79.198,
+      "duration": 79.198
+     },
+     "era-6/w08": {
+      "file": "audio/words-4-antonio.mp3",
+      "title": "Palabra-chave: Talitha koum and Ephphatha (Aramaic in Mark)",
+      "start": 79.548,
+      "end": 140.876,
+      "duration": 61.328
+     },
+     "era-6/w09": {
+      "file": "audio/words-4-antonio.mp3",
+      "title": "Palabra-chave: Mamōnas (“money,” “mammon”)",
+      "start": 141.226,
+      "end": 207.21,
+      "duration": 65.984
+     },
+     "era-6/w10": {
+      "file": "audio/words-4-antonio.mp3",
+      "title": "Palabra-chave: Hōsanna",
+      "start": 207.56,
+      "end": 280.888,
+      "duration": 73.328
+     },
+     "era-6/w11": {
+      "file": "audio/words-4-antonio.mp3",
+      "title": "Palabra-chave: Abba (“Father”)",
+      "start": 281.238,
+      "end": 326.112,
+      "duration": 44.874
+     },
+     "era-6/w12": {
+      "file": "audio/words-4-antonio.mp3",
+      "title": "Palabra-chave: Eloi, Eloi, lema sabachthani",
+      "start": 326.462,
+      "end": 390.684,
+      "duration": 64.222
+     },
+     "era-6/w13": {
+      "file": "audio/words-4-antonio.mp3",
+      "title": "Palabra-chave: Rabbouni (“Teacher”)",
+      "start": 391.034,
+      "end": 456.538,
+      "duration": 65.504
+     },
+     "era-7/w01": {
+      "file": "audio/words-4-antonio.mp3",
+      "title": "Palabra-chave: Koinōnia (“fellowship,” “partnership”)",
+      "start": 456.888,
+      "end": 520.184,
+      "duration": 63.296
+     },
+     "era-7/w02": {
+      "file": "audio/words-4-antonio.mp3",
+      "title": "Palabra-chave: Christianos (“Christian”)",
+      "start": 520.534,
+      "end": 571.024,
+      "duration": 50.49
+     },
+     "era-7/w03": {
+      "file": "audio/words-4-antonio.mp3",
+      "title": "Palabra-chave: Parousia (“coming,” “presence”)",
+      "start": 571.374,
+      "end": 632.822,
+      "duration": 61.448
+     },
+     "era-7/w04": {
+      "file": "audio/words-4-antonio.mp3",
+      "title": "Palabra-chave: Ekklēsia (“assembly,” “church”)",
+      "start": 633.172,
+      "end": 710.34,
+      "duration": 77.168
+     },
+     "era-7/w05": {
+      "file": "audio/words-4-antonio.mp3",
+      "title": "Palabra-chave: Pistis (“faith,” “faithfulness”)",
+      "start": 710.69,
+      "end": 784.978,
+      "duration": 74.288
+     },
+     "era-7/w06": {
+      "file": "audio/words-4-antonio.mp3",
+      "title": "Palabra-chave: Charis and Charisma (“grace,” “gift”)",
+      "start": 785.328,
+      "end": 839.48,
+      "duration": 54.152
+     },
+     "era-7/w07": {
+      "file": "audio/words-4-antonio.mp3",
+      "title": "Palabra-chave: Diakonos (“servant,” “deacon”)",
+      "start": 839.83,
+      "end": 914.564,
+      "duration": 74.734
+     },
+     "era-7/w08": {
+      "file": "audio/words-4-antonio.mp3",
+      "title": "Palabra-chave: Marana tha (Aramaic)",
+      "start": 914.914,
+      "end": 984.882,
+      "duration": 69.968
+     },
+     "era-7/w09": {
+      "file": "audio/words-4-antonio.mp3",
+      "title": "Palabra-chave: Apostolos (“apostle,” “messenger”)",
+      "start": 985.232,
+      "end": 1061.766,
+      "duration": 76.534
+     },
+     "era-7/w10": {
+      "file": "audio/words-4-antonio.mp3",
+      "title": "Palabra-chave: Hagioi (“saints,” “holy ones”)",
+      "start": 1062.116,
+      "end": 1129.866,
+      "duration": 67.75
+     },
+     "era-7/w11": {
+      "file": "audio/words-4-antonio.mp3",
+      "title": "Palabra-chave: Presbyteros (“elder”)",
+      "start": 1130.216,
+      "end": 1176.808,
+      "duration": 46.592
+     },
+     "era-8/w01": {
+      "file": "audio/words-4-antonio.mp3",
+      "title": "Palabra-chave: Apokalypsis (“revelation”)",
+      "start": 1177.158,
+      "end": 1236.134,
+      "duration": 58.976
+     },
+     "era-8/w02": {
+      "file": "audio/words-4-antonio.mp3",
+      "title": "Palabra-chave: Martys (“witness”)",
+      "start": 1236.484,
+      "end": 1311.41,
+      "duration": 74.926
+     },
+     "era-8/w03": {
+      "file": "audio/words-4-antonio.mp3",
+      "title": "Palabra-chave: Alpha and Omega",
+      "start": 1311.76,
+      "end": 1362.298,
+      "duration": 50.538
+     },
+     "era-8/w04": {
+      "file": "audio/words-4-antonio.mp3",
+      "title": "Palabra-chave: Hallēlouia (“Hallelujah”)",
+      "start": 1362.648,
+      "end": 1429.28,
+      "duration": 66.632
+     },
+     "era-8/w05": {
+      "file": "audio/words-4-antonio.mp3",
+      "title": "Palabra-chave: Kainos (“new”)",
+      "start": 1429.63,
+      "end": 1478.252,
+      "duration": 48.622
+     },
+     "era-1/x01": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Barak (“bless”)",
+      "start": 0.0,
+      "end": 72.19,
+      "duration": 72.19
+     },
+     "era-1/x02": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Ahav (“love”)",
+      "start": 72.54,
+      "end": 134.266,
+      "duration": 61.726
+     },
+     "era-1/x03": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Yare (“fear,” “be afraid”)",
+      "start": 134.616,
+      "end": 197.624,
+      "duration": 63.008
+     },
+     "era-1/x04": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Tsaddiq (“righteous”)",
+      "start": 197.974,
+      "end": 252.822,
+      "duration": 54.848
+     },
+     "era-1/x05": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Tov (“good”)",
+      "start": 253.172,
+      "end": 304.204,
+      "duration": 51.032
+     },
+     "era-1/x06": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Emet (“faithfulness,” “truth”)",
+      "start": 304.554,
+      "end": 361.586,
+      "duration": 57.032
+     },
+     "era-1/x07": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Avon (“iniquity,” “punishment”)",
+      "start": 361.936,
+      "end": 418.152,
+      "duration": 56.216
+     },
+     "era-1/x08": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Shava (“swear”)",
+      "start": 418.502,
+      "end": 472.918,
+      "duration": 54.416
+     },
+     "era-1/x09": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Shem (“name”)",
+      "start": 473.268,
+      "end": 529.22,
+      "duration": 55.952
+     },
+     "era-2/x01": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Qodesh (“holy,” “holiness”)",
+      "start": 529.57,
+      "end": 575.97,
+      "duration": 46.4
+     },
+     "era-2/x02": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Qadosh (“holy”)",
+      "start": 576.32,
+      "end": 635.944,
+      "duration": 59.624
+     },
+     "era-2/x03": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Mitsvah (“commandment”)",
+      "start": 636.294,
+      "end": 698.246,
+      "duration": 61.952
+     },
+     "era-2/x04": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Kohen (“priest”)",
+      "start": 698.596,
+      "end": 737.038,
+      "duration": 38.442
+     },
+     "era-2/x05": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Dam (“blood”)",
+      "start": 737.388,
+      "end": 779.382,
+      "duration": 41.994
+     },
+     "era-2/x06": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Emunah (“faithfulness,” “faith”)",
+      "start": 779.732,
+      "end": 850.722,
+      "duration": 70.99
+     },
+     "era-2/x07": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Moed (“appointed time,” “feast”)",
+      "start": 851.072,
+      "end": 915.808,
+      "duration": 64.736
+     },
+     "era-3/x01": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Yirah (“fear,” “reverence”)",
+      "start": 916.158,
+      "end": 980.006,
+      "duration": 63.848
+     },
+     "era-3/x02": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Binah (“understanding”)",
+      "start": 980.356,
+      "end": 1041.084,
+      "duration": 60.728
+     },
+     "era-3/x03": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Musar (“instruction,” “discipline”)",
+      "start": 1041.434,
+      "end": 1105.69,
+      "duration": 64.256
+     },
+     "era-3/x04": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Daat (“knowledge”)",
+      "start": 1106.04,
+      "end": 1143.042,
+      "duration": 37.002
+     },
+     "era-3/x05": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Ashrei (“blessed,” “happy”)",
+      "start": 1143.392,
+      "end": 1206.952,
+      "duration": 63.56
+     },
+     "era-3/x06": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Tehillah (“praise”)",
+      "start": 1207.302,
+      "end": 1266.326,
+      "duration": 59.024
+     },
+     "era-3/x07": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Or (“light”)",
+      "start": 1266.676,
+      "end": 1307.95,
+      "duration": 41.274
+     },
+     "era-3/x08": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Tefillah (“prayer”)",
+      "start": 1308.3,
+      "end": 1350.63,
+      "duration": 42.33
+     },
+     "era-4/x01": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Davar (“word”)",
+      "start": 1350.98,
+      "end": 1400.102,
+      "duration": 49.122
+     },
+     "era-4/x02": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: She’ar (“remnant”)",
+      "start": 1400.452,
+      "end": 1477.61,
+      "duration": 77.158
+     },
+     "era-4/x03": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Tsedeq (“righteousness”)",
+      "start": 1477.96,
+      "end": 1550.328,
+      "duration": 72.368
+     },
+     "era-4/x04": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Chazon (“vision”)",
+      "start": 1550.678,
+      "end": 1616.95,
+      "duration": 66.272
+     },
+     "era-4/x05": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Ratson (“favor”)",
+      "start": 1617.3,
+      "end": 1682.156,
+      "duration": 64.856
+     },
+     "era-4/x06": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Yom YHWH (“Day of the LORD”)",
+      "start": 1682.506,
+      "end": 1741.732,
+      "duration": 59.226
+     },
+     "era-5/x01": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Golah (“exile,” “exiles”)",
+      "start": 1742.082,
+      "end": 1805.306,
+      "duration": 63.224
+     },
+     "era-5/x02": {
+      "file": "audio/words-5-antonio.mp3",
+      "title": "Palabra-chave: Amen (“amen,” “so be it”)",
+      "start": 1805.656,
+      "end": 1849.93,
+      "duration": 44.274
+     },
+     "era-5/x03": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Lev (“heart”)",
+      "start": 0.0,
+      "end": 46.362,
+      "duration": 46.362
+     },
+     "era-5/x04": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Qol (“voice,” “sound”)",
+      "start": 46.712,
+      "end": 103.048,
+      "duration": 56.336
+     },
+     "era-5/x05": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Shaddai (“Almighty”)",
+      "start": 103.398,
+      "end": 156.038,
+      "duration": 52.64
+     },
+     "era-bridge/x01": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Pharisaios (“Pharisee”)",
+      "start": 156.388,
+      "end": 207.06,
+      "duration": 50.672
+     },
+     "era-bridge/x02": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Saddoukaios (“Sadducee”)",
+      "start": 207.41,
+      "end": 250.916,
+      "duration": 43.506
+     },
+     "era-bridge/x03": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Diaspora (“Dispersion”)",
+      "start": 251.266,
+      "end": 315.114,
+      "duration": 63.848
+     },
+     "era-bridge/x04": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Grammateus (“scribe”)",
+      "start": 315.464,
+      "end": 369.16,
+      "duration": 53.696
+     },
+     "era-6/x01": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Tarassō (“trouble,” “stir up”)",
+      "start": 369.51,
+      "end": 465.368,
+      "duration": 95.858
+     },
+     "era-6/x02": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Sōzō (“save”)",
+      "start": 465.718,
+      "end": 512.056,
+      "duration": 46.338
+     },
+     "era-6/x03": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Hamartia (“sin”)",
+      "start": 512.406,
+      "end": 549.744,
+      "duration": 37.338
+     },
+     "era-6/x04": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Eirēnē (“peace”)",
+      "start": 550.094,
+      "end": 593.624,
+      "duration": 43.53
+     },
+     "era-6/x05": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Alētheia (“truth”)",
+      "start": 593.974,
+      "end": 637.024,
+      "duration": 43.05
+     },
+     "era-6/x06": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Pneuma (“spirit,” “wind”)",
+      "start": 637.374,
+      "end": 710.606,
+      "duration": 73.232
+     },
+     "era-6/x07": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Stauros (“cross”)",
+      "start": 710.956,
+      "end": 760.414,
+      "duration": 49.458
+     },
+     "era-6/x08": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Anastasis (“resurrection”)",
+      "start": 760.764,
+      "end": 827.9,
+      "duration": 67.136
+     },
+     "era-6/x09": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Mathētēs (“disciple”)",
+      "start": 828.25,
+      "end": 899.744,
+      "duration": 71.494
+     },
+     "era-6/x10": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Doxa (“glory”)",
+      "start": 900.094,
+      "end": 946.336,
+      "duration": 46.242
+     },
+     "era-6/x11": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Splanchnizomai (“have compassion”)",
+      "start": 946.686,
+      "end": 991.512,
+      "duration": 44.826
+     },
+     "era-6/x12": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Baptizō (“baptize”)",
+      "start": 991.862,
+      "end": 1047.92,
+      "duration": 56.058
+     },
+     "era-6/x13": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Zōē (“life”)",
+      "start": 1048.27,
+      "end": 1102.302,
+      "duration": 54.032
+     },
+     "era-6/x14": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Phōs (“light”)",
+      "start": 1102.652,
+      "end": 1153.022,
+      "duration": 50.37
+     },
+     "era-7/x01": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Elpis (“hope”)",
+      "start": 1153.372,
+      "end": 1201.558,
+      "duration": 48.186
+     },
+     "era-7/x02": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Mystērion (“mystery”)",
+      "start": 1201.908,
+      "end": 1263.764,
+      "duration": 61.856
+     },
+     "era-7/x03": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Doulos (“servant,” “slave”)",
+      "start": 1264.114,
+      "end": 1331.058,
+      "duration": 66.944
+     },
+     "era-7/x04": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Huiothesia (“adoption”)",
+      "start": 1331.408,
+      "end": 1397.224,
+      "duration": 65.816
+     },
+     "era-7/x05": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Katallagē (“reconciliation”)",
+      "start": 1397.574,
+      "end": 1463.678,
+      "duration": 66.104
+     },
+     "era-7/x06": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Eleutheria (“freedom”)",
+      "start": 1464.028,
+      "end": 1532.22,
+      "duration": 68.192
+     },
+     "era-7/x07": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Hypomonē (“perseverance,” “endurance”)",
+      "start": 1532.57,
+      "end": 1592.05,
+      "duration": 59.48
+     },
+     "era-7/x08": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Sōtēria (“salvation”)",
+      "start": 1592.4,
+      "end": 1636.842,
+      "duration": 44.442
+     },
+     "era-7/x09": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Dikaiosynē (“righteousness”)",
+      "start": 1637.192,
+      "end": 1698.064,
+      "duration": 60.872
+     },
+     "era-7/x10": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Hagiasmos (“holiness,” “sanctification”)",
+      "start": 1698.414,
+      "end": 1764.47,
+      "duration": 66.056
+     },
+     "era-7/x11": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Chara (“joy”)",
+      "start": 1764.82,
+      "end": 1813.054,
+      "duration": 48.234
+     },
+     "era-8/x01": {
+      "file": "audio/words-6-antonio.mp3",
+      "title": "Palabra-chave: Nikaō (“overcome,” “conquer”)",
+      "start": 1813.404,
+      "end": 1872.764,
+      "duration": 59.36
+     },
+     "era-8/x02": {
+      "file": "audio/words-7-antonio.mp3",
+      "title": "Palabra-chave: Arnion (“Lamb”)",
+      "start": 0.0,
+      "end": 36.666,
+      "duration": 36.666
+     },
+     "era-8/x03": {
+      "file": "audio/words-7-antonio.mp3",
+      "title": "Palabra-chave: Thlipsis (“tribulation”)",
+      "start": 37.016,
+      "end": 75.386,
+      "duration": 38.37
+     },
+     "era-8/x04": {
+      "file": "audio/words-7-antonio.mp3",
+      "title": "Palabra-chave: Proskyneō (“worship”)",
+      "start": 75.736,
+      "end": 114.97,
+      "duration": 39.234
+     },
+     "era-8/x05": {
+      "file": "audio/words-7-antonio.mp3",
+      "title": "Palabra-chave: Sphragis (“seal”)",
+      "start": 115.32,
+      "end": 154.314,
+      "duration": 38.994
+     },
+     "era-8/x06": {
+      "file": "audio/words-7-antonio.mp3",
+      "title": "Palabra-chave: Thronos (“throne”)",
+      "start": 154.664,
+      "end": 191.714,
+      "duration": 37.05
+     }
+    }
+   },
+   "emma": {
+    "files": {
+     "audio/words-1-francisca.mp3": {
+      "duration": 1824.0,
+      "bytes": 14592192
+     },
+     "audio/words-2-francisca.mp3": {
+      "duration": 1844.112,
+      "bytes": 14753088
+     },
+     "audio/words-3-francisca.mp3": {
+      "duration": 1824.408,
+      "bytes": 14595456
+     },
+     "audio/words-4-francisca.mp3": {
+      "duration": 942.168,
+      "bytes": 7537536
+     },
+     "audio/words-5-francisca.mp3": {
+      "duration": 1834.728,
+      "bytes": 14678016
+     },
+     "audio/words-6-francisca.mp3": {
+      "duration": 1745.472,
+      "bytes": 13963968
+     }
+    },
+    "segments": {
+     "era-1/w01": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Tselem",
+      "start": 0.0,
+      "end": 58.496,
+      "duration": 58.496
+     },
+     "era-1/w02": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Berit",
+      "start": 58.846,
+      "end": 129.5,
+      "duration": 70.654
+     },
+     "era-1/w03": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Tohu and bohu",
+      "start": 129.85,
+      "end": 196.746,
+      "duration": 66.896
+     },
+     "era-1/w04": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Ruach",
+      "start": 197.096,
+      "end": 262.528,
+      "duration": 65.432
+     },
+     "era-1/w05": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Raqia",
+      "start": 262.878,
+      "end": 307.704,
+      "duration": 44.826
+     },
+     "era-1/w06": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Shabat",
+      "start": 308.054,
+      "end": 364.846,
+      "duration": 56.792
+     },
+     "era-1/w07": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Qadash",
+      "start": 365.196,
+      "end": 411.284,
+      "duration": 46.088
+     },
+     "era-1/w08": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Toledot",
+      "start": 411.634,
+      "end": 468.868,
+      "duration": 57.234
+     },
+     "era-1/w09": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Adam and adamah",
+      "start": 469.218,
+      "end": 534.904,
+      "duration": 65.686
+     },
+     "era-1/w10": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Abad and shamar",
+      "start": 535.254,
+      "end": 597.916,
+      "duration": 62.662
+     },
+     "era-1/w11": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Arum",
+      "start": 598.266,
+      "end": 658.682,
+      "duration": 60.416
+     },
+     "era-1/w12": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Teshuqah",
+      "start": 659.032,
+      "end": 724.2,
+      "duration": 65.168
+     },
+     "era-1/w13": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Qanah",
+      "start": 724.55,
+      "end": 797.11,
+      "duration": 72.56
+     },
+     "era-1/w14": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Nephilim",
+      "start": 797.46,
+      "end": 856.57,
+      "duration": 59.11
+     },
+     "era-1/w15": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Chen",
+      "start": 856.92,
+      "end": 906.944,
+      "duration": 50.024
+     },
+     "era-1/w16": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Tamim",
+      "start": 907.294,
+      "end": 970.484,
+      "duration": 63.19
+     },
+     "era-1/w17": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Tevah",
+      "start": 970.834,
+      "end": 1014.94,
+      "duration": 44.106
+     },
+     "era-1/w18": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Kapar",
+      "start": 1015.29,
+      "end": 1081.0,
+      "duration": 65.71
+     },
+     "era-1/w19": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Nichoach",
+      "start": 1081.35,
+      "end": 1141.214,
+      "duration": 59.864
+     },
+     "era-1/w20": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Qeshet",
+      "start": 1141.564,
+      "end": 1203.338,
+      "duration": 61.774
+     },
+     "era-1/w21": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Satan",
+      "start": 1203.688,
+      "end": 1259.568,
+      "duration": 55.88
+     },
+     "era-1/w22": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Goel",
+      "start": 1259.918,
+      "end": 1337.1,
+      "duration": 77.182
+     },
+     "era-1/w23": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Chesed",
+      "start": 1337.45,
+      "end": 1400.554,
+      "duration": 63.104
+     },
+     "era-1/w24": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Sullam",
+      "start": 1400.904,
+      "end": 1441.904,
+      "duration": 41.0
+     },
+     "era-1/w25": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Yisrael",
+      "start": 1442.254,
+      "end": 1486.432,
+      "duration": 44.178
+     },
+     "era-1/w26": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Sheol",
+      "start": 1486.782,
+      "end": 1557.23,
+      "duration": 70.448
+     },
+     "era-2/w01": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Torah",
+      "start": 1557.58,
+      "end": 1618.812,
+      "duration": 61.232
+     },
+     "era-2/w02": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Goel",
+      "start": 1619.162,
+      "end": 1691.424,
+      "duration": 72.262
+     },
+     "era-2/w03": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Kavod",
+      "start": 1691.774,
+      "end": 1760.292,
+      "duration": 68.518
+     },
+     "era-2/w04": {
+      "file": "audio/words-1-francisca.mp3",
+      "title": "Palabra-chave: Mishkan",
+      "start": 1760.642,
+      "end": 1823.938,
+      "duration": 63.296
+     },
+     "era-2/w05": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Pesach",
+      "start": 0.0,
+      "end": 66.416,
+      "duration": 66.416
+     },
+     "era-2/w06": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Man (manna)",
+      "start": 66.766,
+      "end": 119.142,
+      "duration": 52.376
+     },
+     "era-2/w07": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Yovel",
+      "start": 119.492,
+      "end": 186.82,
+      "duration": 67.328
+     },
+     "era-2/w08": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Ger",
+      "start": 187.17,
+      "end": 250.682,
+      "duration": 63.512
+     },
+     "era-2/w09": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Nazir",
+      "start": 251.032,
+      "end": 307.704,
+      "duration": 56.672
+     },
+     "era-2/w10": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Nachash",
+      "start": 308.054,
+      "end": 361.846,
+      "duration": 53.792
+     },
+     "era-2/w11": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Shema",
+      "start": 362.196,
+      "end": 414.188,
+      "duration": 51.992
+     },
+     "era-2/w12": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Tiqvah",
+      "start": 414.538,
+      "end": 474.042,
+      "duration": 59.504
+     },
+     "era-2/w13": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Shaphat",
+      "start": 474.392,
+      "end": 531.664,
+      "duration": 57.272
+     },
+     "era-2/w14": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Yashar",
+      "start": 532.014,
+      "end": 610.084,
+      "duration": 78.07
+     },
+     "era-2/w15": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Nokri",
+      "start": 610.434,
+      "end": 676.452,
+      "duration": 66.018
+     },
+     "era-3/w01": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Mashiach",
+      "start": 676.802,
+      "end": 761.232,
+      "duration": 84.43
+     },
+     "era-3/w02": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Hevel",
+      "start": 761.582,
+      "end": 825.66,
+      "duration": 64.078
+     },
+     "era-3/w03": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Ichabod",
+      "start": 826.01,
+      "end": 884.098,
+      "duration": 58.088
+     },
+     "era-3/w04": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Ebenezer",
+      "start": 884.448,
+      "end": 925.64,
+      "duration": 41.192
+     },
+     "era-3/w05": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Nabal",
+      "start": 925.99,
+      "end": 976.312,
+      "duration": 50.322
+     },
+     "era-3/w06": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Roʿeh (“shepherd”)",
+      "start": 976.662,
+      "end": 1035.412,
+      "duration": 58.75
+     },
+     "era-3/w07": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Aron (“ark”)",
+      "start": 1035.762,
+      "end": 1077.794,
+      "duration": 42.032
+     },
+     "era-3/w08": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Selah",
+      "start": 1078.144,
+      "end": 1129.598,
+      "duration": 51.454
+     },
+     "era-3/w09": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Bara (“create”)",
+      "start": 1129.948,
+      "end": 1177.332,
+      "duration": 47.384
+     },
+     "era-3/w10": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Absalom",
+      "start": 1177.682,
+      "end": 1229.89,
+      "duration": 52.208
+     },
+     "era-3/w11": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Shelomoh (Solomon)",
+      "start": 1230.24,
+      "end": 1287.608,
+      "duration": 57.368
+     },
+     "era-3/w12": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Dod (“beloved”) and David",
+      "start": 1287.958,
+      "end": 1338.918,
+      "duration": 50.96
+     },
+     "era-3/w13": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Chokmah (“wisdom”)",
+      "start": 1339.268,
+      "end": 1390.444,
+      "duration": 51.176
+     },
+     "era-3/w14": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Mashal (“proverb”)",
+      "start": 1390.794,
+      "end": 1450.586,
+      "duration": 59.792
+     },
+     "era-4/w01": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Mishpat & Tsedaqah",
+      "start": 1450.936,
+      "end": 1545.014,
+      "duration": 94.078
+     },
+     "era-4/w02": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Chesed",
+      "start": 1545.364,
+      "end": 1601.95,
+      "duration": 56.586
+     },
+     "era-4/w03": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Navi (“prophet”)",
+      "start": 1602.3,
+      "end": 1653.822,
+      "duration": 51.522
+     },
+     "era-4/w04": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Immanuel",
+      "start": 1654.172,
+      "end": 1697.534,
+      "duration": 43.362
+     },
+     "era-4/w05": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Shear-jashub",
+      "start": 1697.884,
+      "end": 1736.288,
+      "duration": 38.404
+     },
+     "era-4/w06": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Lo-ruhamah and Lo-ammi",
+      "start": 1736.638,
+      "end": 1797.894,
+      "duration": 61.256
+     },
+     "era-4/w07": {
+      "file": "audio/words-2-francisca.mp3",
+      "title": "Palabra-chave: Nacham (“relent”)",
+      "start": 1798.244,
+      "end": 1844.054,
+      "duration": 45.81
+     },
+     "era-4/w08": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Nehushtan",
+      "start": 0.0,
+      "end": 55.026,
+      "duration": 55.026
+     },
+     "era-4/w09": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Hephzibah and Beulah",
+      "start": 55.376,
+      "end": 100.836,
+      "duration": 45.46
+     },
+     "era-4/w10": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Ebed (“servant”)",
+      "start": 101.186,
+      "end": 146.156,
+      "duration": 44.97
+     },
+     "era-4/w11": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Shuv (“return”)",
+      "start": 146.506,
+      "end": 198.316,
+      "duration": 51.81
+     },
+     "era-4/w12": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Shaqed (“almond”)",
+      "start": 198.666,
+      "end": 251.916,
+      "duration": 53.25
+     },
+     "era-4/w13": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Qayits and Qets",
+      "start": 252.266,
+      "end": 294.39,
+      "duration": 42.124
+     },
+     "era-5/w01": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Bar Enash (Aramaic)",
+      "start": 294.74,
+      "end": 361.588,
+      "duration": 66.848
+     },
+     "era-5/w02": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Raz and Gelah (“mystery,” “reveal”)",
+      "start": 361.938,
+      "end": 407.868,
+      "duration": 45.93
+     },
+     "era-5/w03": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Mene, Tekel, Peres",
+      "start": 408.218,
+      "end": 469.546,
+      "duration": 61.328
+     },
+     "era-5/w04": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Eikhah (“how”)",
+      "start": 469.896,
+      "end": 517.952,
+      "duration": 48.056
+     },
+     "era-5/w05": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Hadassah and Esther",
+      "start": 518.302,
+      "end": 559.456,
+      "duration": 41.154
+     },
+     "era-5/w06": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Pur (“lot”)",
+      "start": 559.806,
+      "end": 620.068,
+      "duration": 60.262
+     },
+     "era-5/w07": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Tsemach (“Branch”)",
+      "start": 620.418,
+      "end": 681.88,
+      "duration": 61.462
+     },
+     "era-5/w08": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Malachi (“my messenger”)",
+      "start": 682.23,
+      "end": 739.598,
+      "duration": 57.368
+     },
+     "era-5/w09": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Hallelu-Yah",
+      "start": 739.948,
+      "end": 796.836,
+      "duration": 56.888
+     },
+     "era-5/w10": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Chashmal (“amber”)",
+      "start": 797.186,
+      "end": 851.338,
+      "duration": 54.152
+     },
+     "era-bridge/w01": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Synagōgē (“synagogue,” “gathering”)",
+      "start": 851.688,
+      "end": 920.542,
+      "duration": 68.854
+     },
+     "era-bridge/w02": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Enkainia (“Dedication”)",
+      "start": 920.892,
+      "end": 1031.62,
+      "duration": 110.728,
+      "skip": [
+       {
+        "start": 990.96,
+        "end": 1012.862,
+        "bk": "1mac"
+       }
+      ]
+     },
+     "era-6/w01": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Euangelion (“good news,” “gospel”)",
+      "start": 1031.97,
+      "end": 1092.976,
+      "duration": 61.006
+     },
+     "era-6/w02": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Metanoeō (“repent”)",
+      "start": 1093.326,
+      "end": 1152.926,
+      "duration": 59.6
+     },
+     "era-6/w03": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Basileia tōn ouranōn (“kingdom of heaven”)",
+      "start": 1153.276,
+      "end": 1231.802,
+      "duration": 78.526
+     },
+     "era-6/w04": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Logos (“Word”)",
+      "start": 1232.152,
+      "end": 1286.904,
+      "duration": 54.752
+     },
+     "era-6/w05": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Amēn (“truly”)",
+      "start": 1287.254,
+      "end": 1348.078,
+      "duration": 60.824
+     },
+     "era-6/w06": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Makarios (“blessed”)",
+      "start": 1348.428,
+      "end": 1404.5,
+      "duration": 56.072
+     },
+     "era-6/w07": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Parabolē (“parable”)",
+      "start": 1404.85,
+      "end": 1477.592,
+      "duration": 72.742
+     },
+     "era-6/w08": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Talitha koum and Ephphatha (Aramaic in Mark)",
+      "start": 1477.942,
+      "end": 1534.062,
+      "duration": 56.12
+     },
+     "era-6/w09": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Mamōnas (“money,” “mammon”)",
+      "start": 1534.412,
+      "end": 1593.988,
+      "duration": 59.576
+     },
+     "era-6/w10": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Hōsanna",
+      "start": 1594.338,
+      "end": 1660.946,
+      "duration": 66.608
+     },
+     "era-6/w11": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Abba (“Father”)",
+      "start": 1661.296,
+      "end": 1704.01,
+      "duration": 42.714
+     },
+     "era-6/w12": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Eloi, Eloi, lema sabachthani",
+      "start": 1704.36,
+      "end": 1763.11,
+      "duration": 58.75
+     },
+     "era-6/w13": {
+      "file": "audio/words-3-francisca.mp3",
+      "title": "Palabra-chave: Rabbouni (“Teacher”)",
+      "start": 1763.46,
+      "end": 1824.356,
+      "duration": 60.896
+     },
+     "era-7/w01": {
+      "file": "audio/words-4-francisca.mp3",
+      "title": "Palabra-chave: Koinōnia (“fellowship,” “partnership”)",
+      "start": 0.0,
+      "end": 57.2,
+      "duration": 57.2
+     },
+     "era-7/w02": {
+      "file": "audio/words-4-francisca.mp3",
+      "title": "Palabra-chave: Christianos (“Christian”)",
+      "start": 57.55,
+      "end": 104.008,
+      "duration": 46.458
+     },
+     "era-7/w03": {
+      "file": "audio/words-4-francisca.mp3",
+      "title": "Palabra-chave: Parousia (“coming,” “presence”)",
+      "start": 104.358,
+      "end": 161.918,
+      "duration": 57.56
+     },
+     "era-7/w04": {
+      "file": "audio/words-4-francisca.mp3",
+      "title": "Palabra-chave: Ekklēsia (“assembly,” “church”)",
+      "start": 162.268,
+      "end": 235.284,
+      "duration": 73.016
+     },
+     "era-7/w05": {
+      "file": "audio/words-4-francisca.mp3",
+      "title": "Palabra-chave: Pistis (“faith,” “faithfulness”)",
+      "start": 235.634,
+      "end": 303.034,
+      "duration": 67.4
+     },
+     "era-7/w06": {
+      "file": "audio/words-4-francisca.mp3",
+      "title": "Palabra-chave: Charis and Charisma (“grace,” “gift”)",
+      "start": 303.384,
+      "end": 350.648,
+      "duration": 47.264
+     },
+     "era-7/w07": {
+      "file": "audio/words-4-francisca.mp3",
+      "title": "Palabra-chave: Diakonos (“servant,” “deacon”)",
+      "start": 350.998,
+      "end": 420.788,
+      "duration": 69.79
+     },
+     "era-7/w08": {
+      "file": "audio/words-4-francisca.mp3",
+      "title": "Palabra-chave: Marana tha (Aramaic)",
+      "start": 421.138,
+      "end": 482.49,
+      "duration": 61.352
+     },
+     "era-7/w09": {
+      "file": "audio/words-4-francisca.mp3",
+      "title": "Palabra-chave: Apostolos (“apostle,” “messenger”)",
+      "start": 482.84,
+      "end": 554.262,
+      "duration": 71.422
+     },
+     "era-7/w10": {
+      "file": "audio/words-4-francisca.mp3",
+      "title": "Palabra-chave: Hagioi (“saints,” “holy ones”)",
+      "start": 554.612,
+      "end": 617.922,
+      "duration": 63.31
+     },
+     "era-7/w11": {
+      "file": "audio/words-4-francisca.mp3",
+      "title": "Palabra-chave: Presbyteros (“elder”)",
+      "start": 618.272,
+      "end": 661.024,
+      "duration": 42.752
+     },
+     "era-8/w01": {
+      "file": "audio/words-4-francisca.mp3",
+      "title": "Palabra-chave: Apokalypsis (“revelation”)",
+      "start": 661.374,
+      "end": 719.03,
+      "duration": 57.656
+     },
+     "era-8/w02": {
+      "file": "audio/words-4-francisca.mp3",
+      "title": "Palabra-chave: Martys (“witness”)",
+      "start": 719.38,
+      "end": 787.85,
+      "duration": 68.47
+     },
+     "era-8/w03": {
+      "file": "audio/words-4-francisca.mp3",
+      "title": "Palabra-chave: Alpha and Omega",
+      "start": 788.2,
+      "end": 833.89,
+      "duration": 45.69
+     },
+     "era-8/w04": {
+      "file": "audio/words-4-francisca.mp3",
+      "title": "Palabra-chave: Hallēlouia (“Hallelujah”)",
+      "start": 834.24,
+      "end": 896.096,
+      "duration": 61.856
+     },
+     "era-8/w05": {
+      "file": "audio/words-4-francisca.mp3",
+      "title": "Palabra-chave: Kainos (“new”)",
+      "start": 896.446,
+      "end": 942.116,
+      "duration": 45.67
+     },
+     "era-1/x01": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Barak (“bless”)",
+      "start": 0.0,
+      "end": 66.478,
+      "duration": 66.478
+     },
+     "era-1/x02": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Ahav (“love”)",
+      "start": 66.828,
+      "end": 124.642,
+      "duration": 57.814
+     },
+     "era-1/x03": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Yare (“fear,” “be afraid”)",
+      "start": 124.992,
+      "end": 179.72,
+      "duration": 54.728
+     },
+     "era-1/x04": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Tsaddiq (“righteous”)",
+      "start": 180.07,
+      "end": 230.31,
+      "duration": 50.24
+     },
+     "era-1/x05": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Tov (“good”)",
+      "start": 230.66,
+      "end": 275.812,
+      "duration": 45.152
+     },
+     "era-1/x06": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Emet (“faithfulness,” “truth”)",
+      "start": 276.162,
+      "end": 329.33,
+      "duration": 53.168
+     },
+     "era-1/x07": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Avon (“iniquity,” “punishment”)",
+      "start": 329.68,
+      "end": 380.712,
+      "duration": 51.032
+     },
+     "era-1/x08": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Shava (“swear”)",
+      "start": 381.062,
+      "end": 430.15,
+      "duration": 49.088
+     },
+     "era-1/x09": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Shem (“name”)",
+      "start": 430.5,
+      "end": 482.132,
+      "duration": 51.632
+     },
+     "era-2/x01": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Qodesh (“holy,” “holiness”)",
+      "start": 482.482,
+      "end": 525.282,
+      "duration": 42.8
+     },
+     "era-2/x02": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Qadosh (“holy”)",
+      "start": 525.632,
+      "end": 577.624,
+      "duration": 51.992
+     },
+     "era-2/x03": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Mitsvah (“commandment”)",
+      "start": 577.974,
+      "end": 635.582,
+      "duration": 57.608
+     },
+     "era-2/x04": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Kohen (“priest”)",
+      "start": 635.932,
+      "end": 670.726,
+      "duration": 34.794
+     },
+     "era-2/x05": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Dam (“blood”)",
+      "start": 671.076,
+      "end": 709.806,
+      "duration": 38.73
+     },
+     "era-2/x06": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Emunah (“faithfulness,” “faith”)",
+      "start": 710.156,
+      "end": 775.17,
+      "duration": 65.014
+     },
+     "era-2/x07": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Moed (“appointed time,” “feast”)",
+      "start": 775.52,
+      "end": 836.608,
+      "duration": 61.088
+     },
+     "era-3/x01": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Yirah (“fear,” “reverence”)",
+      "start": 836.958,
+      "end": 895.502,
+      "duration": 58.544
+     },
+     "era-3/x02": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Binah (“understanding”)",
+      "start": 895.852,
+      "end": 950.244,
+      "duration": 54.392
+     },
+     "era-3/x03": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Musar (“instruction,” “discipline”)",
+      "start": 950.594,
+      "end": 1009.258,
+      "duration": 58.664
+     },
+     "era-3/x04": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Daat (“knowledge”)",
+      "start": 1009.608,
+      "end": 1042.05,
+      "duration": 32.442
+     },
+     "era-3/x05": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Ashrei (“blessed,” “happy”)",
+      "start": 1042.4,
+      "end": 1100.872,
+      "duration": 58.472
+     },
+     "era-3/x06": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Tehillah (“praise”)",
+      "start": 1101.222,
+      "end": 1156.622,
+      "duration": 55.4
+     },
+     "era-3/x07": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Or (“light”)",
+      "start": 1156.972,
+      "end": 1193.086,
+      "duration": 36.114
+     },
+     "era-3/x08": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Tefillah (“prayer”)",
+      "start": 1193.436,
+      "end": 1231.158,
+      "duration": 37.722
+     },
+     "era-4/x01": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Davar (“word”)",
+      "start": 1231.508,
+      "end": 1276.43,
+      "duration": 44.922
+     },
+     "era-4/x02": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: She’ar (“remnant”)",
+      "start": 1276.78,
+      "end": 1350.218,
+      "duration": 73.438
+     },
+     "era-4/x03": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Tsedeq (“righteousness”)",
+      "start": 1350.568,
+      "end": 1416.264,
+      "duration": 65.696
+     },
+     "era-4/x04": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Chazon (“vision”)",
+      "start": 1416.614,
+      "end": 1477.894,
+      "duration": 61.28
+     },
+     "era-4/x05": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Ratson (“favor”)",
+      "start": 1478.244,
+      "end": 1539.26,
+      "duration": 61.016
+     },
+     "era-4/x06": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Yom YHWH (“Day of the LORD”)",
+      "start": 1539.61,
+      "end": 1592.572,
+      "duration": 52.962
+     },
+     "era-5/x01": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Golah (“exile,” “exiles”)",
+      "start": 1592.922,
+      "end": 1652.09,
+      "duration": 59.168
+     },
+     "era-5/x02": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Amen (“amen,” “so be it”)",
+      "start": 1652.44,
+      "end": 1691.818,
+      "duration": 39.378
+     },
+     "era-5/x03": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Lev (“heart”)",
+      "start": 1692.168,
+      "end": 1734.954,
+      "duration": 42.786
+     },
+     "era-5/x04": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Qol (“voice,” “sound”)",
+      "start": 1735.304,
+      "end": 1786.096,
+      "duration": 50.792
+     },
+     "era-5/x05": {
+      "file": "audio/words-5-francisca.mp3",
+      "title": "Palabra-chave: Shaddai (“Almighty”)",
+      "start": 1786.446,
+      "end": 1834.67,
+      "duration": 48.224
+     },
+     "era-bridge/x01": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Pharisaios (“Pharisee”)",
+      "start": 0.0,
+      "end": 46.232,
+      "duration": 46.232
+     },
+     "era-bridge/x02": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Saddoukaios (“Sadducee”)",
+      "start": 46.582,
+      "end": 87.4,
+      "duration": 40.818
+     },
+     "era-bridge/x03": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Diaspora (“Dispersion”)",
+      "start": 87.75,
+      "end": 148.838,
+      "duration": 61.088
+     },
+     "era-bridge/x04": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Grammateus (“scribe”)",
+      "start": 149.188,
+      "end": 199.524,
+      "duration": 50.336
+     },
+     "era-6/x01": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Tarassō (“trouble,” “stir up”)",
+      "start": 199.874,
+      "end": 288.436,
+      "duration": 88.562
+     },
+     "era-6/x02": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Sōzō (“save”)",
+      "start": 288.786,
+      "end": 330.804,
+      "duration": 42.018
+     },
+     "era-6/x03": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Hamartia (“sin”)",
+      "start": 331.154,
+      "end": 363.884,
+      "duration": 32.73
+     },
+     "era-6/x04": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Eirēnē (“peace”)",
+      "start": 364.234,
+      "end": 404.356,
+      "duration": 40.122
+     },
+     "era-6/x05": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Alētheia (“truth”)",
+      "start": 404.706,
+      "end": 442.764,
+      "duration": 38.058
+     },
+     "era-6/x06": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Pneuma (“spirit,” “wind”)",
+      "start": 443.114,
+      "end": 509.626,
+      "duration": 66.512
+     },
+     "era-6/x07": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Stauros (“cross”)",
+      "start": 509.976,
+      "end": 554.874,
+      "duration": 44.898
+     },
+     "era-6/x08": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Anastasis (“resurrection”)",
+      "start": 555.224,
+      "end": 614.56,
+      "duration": 59.336
+     },
+     "era-6/x09": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Mathētēs (“disciple”)",
+      "start": 614.91,
+      "end": 679.828,
+      "duration": 64.918
+     },
+     "era-6/x10": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Doxa (“glory”)",
+      "start": 680.178,
+      "end": 721.764,
+      "duration": 41.586
+     },
+     "era-6/x11": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Splanchnizomai (“have compassion”)",
+      "start": 722.114,
+      "end": 761.036,
+      "duration": 38.922
+     },
+     "era-6/x12": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Baptizō (“baptize”)",
+      "start": 761.386,
+      "end": 812.74,
+      "duration": 51.354
+     },
+     "era-6/x13": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Zōē (“life”)",
+      "start": 813.09,
+      "end": 861.962,
+      "duration": 48.872
+     },
+     "era-6/x14": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Phōs (“light”)",
+      "start": 862.312,
+      "end": 906.898,
+      "duration": 44.586
+     },
+     "era-7/x01": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Elpis (“hope”)",
+      "start": 907.248,
+      "end": 951.522,
+      "duration": 44.274
+     },
+     "era-7/x02": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Mystērion (“mystery”)",
+      "start": 951.872,
+      "end": 1009.384,
+      "duration": 57.512
+     },
+     "era-7/x03": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Doulos (“servant,” “slave”)",
+      "start": 1009.734,
+      "end": 1071.278,
+      "duration": 61.544
+     },
+     "era-7/x04": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Huiothesia (“adoption”)",
+      "start": 1071.628,
+      "end": 1131.444,
+      "duration": 59.816
+     },
+     "era-7/x05": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Katallagē (“reconciliation”)",
+      "start": 1131.794,
+      "end": 1191.538,
+      "duration": 59.744
+     },
+     "era-7/x06": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Eleutheria (“freedom”)",
+      "start": 1191.888,
+      "end": 1256.408,
+      "duration": 64.52
+     },
+     "era-7/x07": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Hypomonē (“perseverance,” “endurance”)",
+      "start": 1256.758,
+      "end": 1312.446,
+      "duration": 55.688
+     },
+     "era-7/x08": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Sōtēria (“salvation”)",
+      "start": 1312.796,
+      "end": 1353.422,
+      "duration": 40.626
+     },
+     "era-7/x09": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Dikaiosynē (“righteousness”)",
+      "start": 1353.772,
+      "end": 1409.34,
+      "duration": 55.568
+     },
+     "era-7/x10": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Hagiasmos (“holiness,” “sanctification”)",
+      "start": 1409.69,
+      "end": 1471.402,
+      "duration": 61.712
+     },
+     "era-7/x11": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Chara (“joy”)",
+      "start": 1471.752,
+      "end": 1514.682,
+      "duration": 42.93
+     },
+     "era-8/x01": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Nikaō (“overcome,” “conquer”)",
+      "start": 1515.032,
+      "end": 1571.584,
+      "duration": 56.552
+     },
+     "era-8/x02": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Arnion (“Lamb”)",
+      "start": 1571.934,
+      "end": 1604.52,
+      "duration": 32.586
+     },
+     "era-8/x03": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Thlipsis (“tribulation”)",
+      "start": 1604.87,
+      "end": 1640.672,
+      "duration": 35.802
+     },
+     "era-8/x04": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Proskyneō (“worship”)",
+      "start": 1641.022,
+      "end": 1676.632,
+      "duration": 35.61
+     },
+     "era-8/x05": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Sphragis (“seal”)",
+      "start": 1676.982,
+      "end": 1711.584,
+      "duration": 34.602
+     },
+     "era-8/x06": {
+      "file": "audio/words-6-francisca.mp3",
+      "title": "Palabra-chave: Thronos (“throne”)",
+      "start": 1711.934,
+      "end": 1745.408,
+      "duration": 33.474
+     }
+    }
+   }
+  },
+  "threads": {
+   "brian": {
+    "files": {
+     "audio/threads-antonio.mp3": {
+      "duration": 861.648,
+      "bytes": 6893376
+     }
+    },
+    "segments": {
+     "covenants": {
+      "file": "audio/threads-antonio.mp3",
+      "title": "Fio Vermelho: Alianças",
+      "start": 0.0,
+      "end": 182.694,
+      "duration": 182.694
+     },
+     "sacred-space": {
+      "file": "audio/threads-antonio.mp3",
+      "title": "Fio Vermelho: Espaço Sagrado (Templo)",
+      "start": 183.044,
+      "end": 343.02,
+      "duration": 159.976
+     },
+     "kingdom": {
+      "file": "audio/threads-antonio.mp3",
+      "title": "Fio Vermelho: Reino & Realeza Messiânica",
+      "start": 343.37,
+      "end": 530.384,
+      "duration": 187.014,
+      "skip": [
+       {
+        "start": 447.552,
+        "end": 464.39,
+        "bk": "1en"
+       }
+      ]
+     },
+     "exile": {
+      "file": "audio/threads-antonio.mp3",
+      "title": "Fio Vermelho: Exílio & Retorno",
+      "start": 530.734,
+      "end": 689.174,
+      "duration": 158.44
+     },
+     "apocalyptic": {
+      "file": "audio/threads-antonio.mp3",
+      "title": "Fio Vermelho: Enoque, Apocalíptico & Conflito Cósmico",
+      "start": 689.524,
+      "end": 861.596,
+      "duration": 172.072,
+      "skip": [
+       {
+        "start": 743.336,
+        "end": 766.486,
+        "bk": "1en"
+       },
+       {
+        "start": 800.018,
+        "end": 820.12,
+        "bk": "3en"
+       }
+      ]
+     }
+    }
+   },
+   "emma": {
+    "files": {
+     "audio/threads-francisca.mp3": {
+      "duration": 788.328,
+      "bytes": 6306816
+     }
+    },
+    "segments": {
+     "covenants": {
+      "file": "audio/threads-francisca.mp3",
+      "title": "Fio Vermelho: Alianças",
+      "start": 0.0,
+      "end": 168.174,
+      "duration": 168.174
+     },
+     "sacred-space": {
+      "file": "audio/threads-francisca.mp3",
+      "title": "Fio Vermelho: Espaço Sagrado (Templo)",
+      "start": 168.524,
+      "end": 314.604,
+      "duration": 146.08
+     },
+     "kingdom": {
+      "file": "audio/threads-francisca.mp3",
+      "title": "Fio Vermelho: Reino & Realeza Messiânica",
+      "start": 314.954,
+      "end": 486.8,
+      "duration": 171.846,
+      "skip": [
+       {
+        "start": 409.248,
+        "end": 423.566,
+        "bk": "1en"
+       }
+      ]
+     },
+     "exile": {
+      "file": "audio/threads-francisca.mp3",
+      "title": "Fio Vermelho: Exílio & Retorno",
+      "start": 487.15,
+      "end": 631.718,
+      "duration": 144.568
+     },
+     "apocalyptic": {
+      "file": "audio/threads-francisca.mp3",
+      "title": "Fio Vermelho: Enoque, Apocalíptico & Conflito Cósmico",
+      "start": 632.068,
+      "end": 788.276,
+      "duration": 156.208,
+      "skip": [
+       {
+        "start": 680.84,
+        "end": 701.23,
+        "bk": "1en"
+       },
+       {
+        "start": 731.618,
+        "end": 749.464,
+        "bk": "3en"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "lenses": {
+   "brian": {
+    "files": {
+     "audio/lenses-antonio.mp3": {
+      "duration": 716.736,
+      "bytes": 5734080
+     }
+    },
+    "segments": {
+     "era-1": {
+      "file": "audio/lenses-antonio.mp3",
+      "title": "Tradições: Era 1",
+      "start": 0.0,
+      "end": 106.63,
+      "duration": 106.63
+     },
+     "era-2": {
+      "file": "audio/lenses-antonio.mp3",
+      "title": "Tradições: Era 2",
+      "start": 106.98,
+      "end": 186.884,
+      "duration": 79.904
+     },
+     "era-3": {
+      "file": "audio/lenses-antonio.mp3",
+      "title": "Tradições: Era 3",
+      "start": 187.234,
+      "end": 269.874,
+      "duration": 82.64
+     },
+     "era-4": {
+      "file": "audio/lenses-antonio.mp3",
+      "title": "Tradições: Era 4",
+      "start": 270.224,
+      "end": 341.426,
+      "duration": 71.202
+     },
+     "era-5": {
+      "file": "audio/lenses-antonio.mp3",
+      "title": "Tradições: Era 5",
+      "start": 341.776,
+      "end": 408.85,
+      "duration": 67.074
+     },
+     "era-bridge": {
+      "file": "audio/lenses-antonio.mp3",
+      "title": "Tradições: 400-Yr Bridge",
+      "start": 409.2,
+      "end": 484.53,
+      "duration": 75.33
+     },
+     "era-6": {
+      "file": "audio/lenses-antonio.mp3",
+      "title": "Tradições: Era 6",
+      "start": 484.88,
+      "end": 565.552,
+      "duration": 80.672
+     },
+     "era-7": {
+      "file": "audio/lenses-antonio.mp3",
+      "title": "Tradições: Era 7",
+      "start": 565.902,
+      "end": 634.536,
+      "duration": 68.634
+     },
+     "era-8": {
+      "file": "audio/lenses-antonio.mp3",
+      "title": "Tradições: Era 8",
+      "start": 634.886,
+      "end": 716.686,
+      "duration": 81.8
+     }
+    }
+   },
+   "emma": {
+    "files": {
+     "audio/lenses-francisca.mp3": {
+      "duration": 668.112,
+      "bytes": 5345088
+     }
+    },
+    "segments": {
+     "era-1": {
+      "file": "audio/lenses-francisca.mp3",
+      "title": "Tradições: Era 1",
+      "start": 0.0,
+      "end": 100.51,
+      "duration": 100.51
+     },
+     "era-2": {
+      "file": "audio/lenses-francisca.mp3",
+      "title": "Tradições: Era 2",
+      "start": 100.86,
+      "end": 174.692,
+      "duration": 73.832
+     },
+     "era-3": {
+      "file": "audio/lenses-francisca.mp3",
+      "title": "Tradições: Era 3",
+      "start": 175.042,
+      "end": 252.522,
+      "duration": 77.48
+     },
+     "era-4": {
+      "file": "audio/lenses-francisca.mp3",
+      "title": "Tradições: Era 4",
+      "start": 252.872,
+      "end": 318.914,
+      "duration": 66.042
+     },
+     "era-5": {
+      "file": "audio/lenses-francisca.mp3",
+      "title": "Tradições: Era 5",
+      "start": 319.264,
+      "end": 381.706,
+      "duration": 62.442
+     },
+     "era-bridge": {
+      "file": "audio/lenses-francisca.mp3",
+      "title": "Tradições: 400-Yr Bridge",
+      "start": 382.056,
+      "end": 452.61,
+      "duration": 70.554
+     },
+     "era-6": {
+      "file": "audio/lenses-francisca.mp3",
+      "title": "Tradições: Era 6",
+      "start": 452.96,
+      "end": 526.312,
+      "duration": 73.352
+     },
+     "era-7": {
+      "file": "audio/lenses-francisca.mp3",
+      "title": "Tradições: Era 7",
+      "start": 526.662,
+      "end": 590.688,
+      "duration": 64.026
+     },
+     "era-8": {
+      "file": "audio/lenses-francisca.mp3",
+      "title": "Tradições: Era 8",
+      "start": 591.038,
+      "end": 668.062,
+      "duration": 77.024
+     }
+    }
+   }
+  },
+  "creator": {
+   "brian": {
+    "files": {
+     "audio/creator-antonio.mp3": {
+      "duration": 43.248,
+      "bytes": 346176
+     }
+    },
+    "segments": {
+     "about": {
+      "file": "audio/creator-antonio.mp3",
+      "title": "Sobre o criador",
+      "start": 0.0,
+      "end": 43.2,
+      "duration": 43.2
+     }
+    }
+   },
+   "emma": {
+    "files": {
+     "audio/creator-francisca.mp3": {
+      "duration": 38.688,
+      "bytes": 309696
+     }
+    },
+    "segments": {
+     "about": {
+      "file": "audio/creator-francisca.mp3",
+      "title": "Sobre o criador",
+      "start": 0.0,
+      "end": 38.64,
+      "duration": 38.64
+     }
+    }
+   }
+  }
+ },
+ "brian": {
+  "1": {
+   "file": "audio/era-1-antonio.mp3",
+   "id": "era-1",
+   "title": "1. Inícios & Patriarcas",
+   "blocks": {
+    "e1-1": {
+     "start": 99.206,
+     "end": 107.126,
+     "duration": 7.92
+    },
+    "e1-2": {
+     "start": 107.476,
+     "end": 121.972,
+     "duration": 14.496
+    },
+    "e1-3": {
+     "start": 122.322,
+     "end": 143.73,
+     "duration": 21.408
+    },
+    "e1-4": {
+     "start": 144.08,
+     "end": 156.416,
+     "duration": 12.336
+    },
+    "e1-5": {
+     "start": 156.766,
+     "end": 164.014,
+     "duration": 7.248
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 98.856,
+    "duration": 98.856
+   },
+   "duration": 164.064,
+   "bytes": 1312704
+  },
+  "2": {
+   "file": "audio/era-2-antonio.mp3",
+   "id": "era-2",
+   "title": "2. Êxodo & Terra Prometida",
+   "blocks": {
+    "e2-1": {
+     "start": 98.054,
+     "end": 105.974,
+     "duration": 7.92
+    },
+    "e2-2": {
+     "start": 106.324,
+     "end": 114.364,
+     "duration": 8.04
+    },
+    "e2-3": {
+     "start": 114.714,
+     "end": 125.49,
+     "duration": 10.776
+    },
+    "e2-4": {
+     "start": 125.84,
+     "end": 133.472,
+     "duration": 7.632
+    },
+    "e2-5": {
+     "start": 133.822,
+     "end": 145.486,
+     "duration": 11.664
+    },
+    "e2-6": {
+     "start": 145.836,
+     "end": 152.628,
+     "duration": 6.792
+    },
+    "e2-7": {
+     "start": 152.978,
+     "end": 160.922,
+     "duration": 7.944
+    },
+    "e2-8": {
+     "start": 161.272,
+     "end": 168.664,
+     "duration": 7.392
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 97.704,
+    "duration": 97.704
+   },
+   "duration": 168.72,
+   "bytes": 1349952
+  },
+  "3": {
+   "file": "audio/era-3-antonio.mp3",
+   "id": "era-3",
+   "title": "3. Reino Unido",
+   "blocks": {
+    "e3-1": {
+     "start": 96.782,
+     "end": 110.726,
+     "duration": 13.944
+    },
+    "e3-2": {
+     "start": 111.076,
+     "end": 122.548,
+     "duration": 11.472
+    },
+    "e3-3": {
+     "start": 122.898,
+     "end": 141.786,
+     "duration": 18.888
+    },
+    "e3-4": {
+     "start": 142.136,
+     "end": 152.72,
+     "duration": 10.584
+    },
+    "e3-5": {
+     "start": 153.07,
+     "end": 164.782,
+     "duration": 11.712
+    },
+    "e3-6": {
+     "start": 165.132,
+     "end": 174.66,
+     "duration": 9.528
+    },
+    "e3-7": {
+     "start": 175.01,
+     "end": 182.402,
+     "duration": 7.392
+    },
+    "e3-8": {
+     "start": 182.752,
+     "end": 199.168,
+     "duration": 16.416
+    },
+    "e3-9": {
+     "start": 199.518,
+     "end": 211.11,
+     "duration": 11.592
+    },
+    "e3-10": {
+     "start": 211.46,
+     "end": 222.668,
+     "duration": 11.208
+    },
+    "e3-11": {
+     "start": 223.018,
+     "end": 231.682,
+     "duration": 8.664
+    },
+    "e3-12": {
+     "start": 232.032,
+     "end": 246.432,
+     "duration": 14.4
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 96.432,
+    "duration": 96.432
+   },
+   "duration": 246.48,
+   "bytes": 1972032
+  },
+  "4": {
+   "file": "audio/era-4-antonio.mp3",
+   "id": "era-4",
+   "title": "4. Reino Dividido & os Profetas",
+   "blocks": {
+    "e4-1": {
+     "start": 100.574,
+     "end": 118.598,
+     "duration": 18.024
+    },
+    "e4-2": {
+     "start": 118.948,
+     "end": 133.204,
+     "duration": 14.256
+    },
+    "e4-3": {
+     "start": 133.554,
+     "end": 155.634,
+     "duration": 22.08
+    },
+    "e4-4": {
+     "start": 155.984,
+     "end": 178.088,
+     "duration": 22.104
+    },
+    "e4-5": {
+     "start": 178.438,
+     "end": 200.59,
+     "duration": 22.152
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 100.224,
+    "duration": 100.224
+   },
+   "duration": 200.64,
+   "bytes": 1605312
+  },
+  "5": {
+   "file": "audio/era-5-antonio.mp3",
+   "id": "era-5",
+   "title": "5. Exílio & Retorno",
+   "blocks": {
+    "e5-1": {
+     "start": 89.534,
+     "end": 103.694,
+     "duration": 14.16
+    },
+    "e5-2": {
+     "start": 104.044,
+     "end": 114.604,
+     "duration": 10.56
+    },
+    "e5-3": {
+     "start": 114.954,
+     "end": 123.258,
+     "duration": 8.304
+    },
+    "e5-4": {
+     "start": 123.608,
+     "end": 151.64,
+     "duration": 28.032
+    },
+    "e5-5": {
+     "start": 151.99,
+     "end": 168.382,
+     "duration": 16.392
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 89.184,
+    "duration": 89.184
+   },
+   "duration": 168.432,
+   "bytes": 1347648
+  },
+  "6": {
+   "file": "audio/era-6-antonio.mp3",
+   "id": "era-bridge",
+   "title": "A Ponte Intertestamentária de 400 Anos (Período do Segundo Templo)",
+   "blocks": {
+    "eb-1": {
+     "start": 145.598,
+     "end": 162.974,
+     "duration": 17.376
+    },
+    "eb-2": {
+     "start": 163.324,
+     "end": 181.084,
+     "duration": 17.76
+    },
+    "eb-3a": {
+     "start": 181.434,
+     "end": 197.634,
+     "duration": 16.2
+    },
+    "eb-3": {
+     "start": 197.984,
+     "end": 211.28,
+     "duration": 13.296
+    },
+    "eb-4": {
+     "start": 211.63,
+     "end": 227.59,
+     "duration": 15.96
+    },
+    "eb-5": {
+     "start": 227.94,
+     "end": 243.084,
+     "duration": 15.144
+    },
+    "eb-6": {
+     "start": 243.434,
+     "end": 257.69,
+     "duration": 14.256
+    },
+    "eb-7": {
+     "start": 258.04,
+     "end": 275.968,
+     "duration": 17.928
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 145.248,
+    "duration": 145.248
+   },
+   "duration": 276.024,
+   "bytes": 2208384
+  },
+  "7": {
+   "file": "audio/era-7-antonio.mp3",
+   "id": "era-6",
+   "title": "6. Vida de Jesus (Os Evangelhos)",
+   "blocks": {
+    "e6-1": {
+     "start": 91.862,
+     "end": 106.934,
+     "duration": 15.072
+    },
+    "e6-2": {
+     "start": 107.284,
+     "end": 120.844,
+     "duration": 13.56
+    },
+    "e6-3": {
+     "start": 121.194,
+     "end": 137.682,
+     "duration": 16.488
+    },
+    "e6-4": {
+     "start": 138.032,
+     "end": 151.016,
+     "duration": 12.984
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 91.512,
+    "duration": 91.512
+   },
+   "duration": 151.08,
+   "bytes": 1208832
+  },
+  "8": {
+   "file": "audio/era-8-antonio.mp3",
+   "id": "era-7",
+   "title": "7. Igreja Primitiva & Epístolas",
+   "blocks": {
+    "e7-1": {
+     "start": 95.174,
+     "end": 109.55,
+     "duration": 14.376
+    },
+    "e7-2": {
+     "start": 109.9,
+     "end": 125.5,
+     "duration": 15.6
+    },
+    "e7-2b": {
+     "start": 125.85,
+     "end": 144.282,
+     "duration": 18.432
+    },
+    "e7-3": {
+     "start": 144.632,
+     "end": 162.632,
+     "duration": 18.0
+    },
+    "e7-4": {
+     "start": 162.982,
+     "end": 180.862,
+     "duration": 17.88
+    },
+    "e7-4b": {
+     "start": 181.212,
+     "end": 196.812,
+     "duration": 15.6
+    },
+    "e7-5": {
+     "start": 197.162,
+     "end": 213.41,
+     "duration": 16.248
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 94.824,
+    "duration": 94.824
+   },
+   "duration": 213.48,
+   "bytes": 1708032
+  },
+  "9": {
+   "file": "audio/era-9-antonio.mp3",
+   "id": "era-8",
+   "title": "8. O Fim (Apocalipse)",
+   "blocks": {
+    "e8-1": {
+     "start": 90.758,
+     "end": 98.414,
+     "duration": 7.656
+    },
+    "e8-2": {
+     "start": 98.764,
+     "end": 107.524,
+     "duration": 8.76
+    },
+    "e8-3": {
+     "start": 107.874,
+     "end": 116.298,
+     "duration": 8.424
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 90.408,
+    "duration": 90.408
+   },
+   "duration": 116.352,
+   "bytes": 931008
+  }
+ },
+ "emma": {
+  "1": {
+   "file": "audio/era-1-francisca.mp3",
+   "id": "era-1",
+   "title": "1. Inícios & Patriarcas",
+   "blocks": {
+    "e1-1": {
+     "start": 92.102,
+     "end": 98.654,
+     "duration": 6.552
+    },
+    "e1-2": {
+     "start": 99.004,
+     "end": 111.34,
+     "duration": 12.336
+    },
+    "e1-3": {
+     "start": 111.69,
+     "end": 131.778,
+     "duration": 20.088
+    },
+    "e1-4": {
+     "start": 132.128,
+     "end": 144.224,
+     "duration": 12.096
+    },
+    "e1-5": {
+     "start": 144.574,
+     "end": 150.934,
+     "duration": 6.36
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 91.752,
+    "duration": 91.752
+   },
+   "duration": 150.984,
+   "bytes": 1208064
+  },
+  "2": {
+   "file": "audio/era-2-francisca.mp3",
+   "id": "era-2",
+   "title": "2. Êxodo & Terra Prometida",
+   "blocks": {
+    "e2-1": {
+     "start": 93.254,
+     "end": 99.782,
+     "duration": 6.528
+    },
+    "e2-2": {
+     "start": 100.132,
+     "end": 107.404,
+     "duration": 7.272
+    },
+    "e2-3": {
+     "start": 107.754,
+     "end": 117.882,
+     "duration": 10.128
+    },
+    "e2-4": {
+     "start": 118.232,
+     "end": 125.048,
+     "duration": 6.816
+    },
+    "e2-5": {
+     "start": 125.398,
+     "end": 136.534,
+     "duration": 11.136
+    },
+    "e2-6": {
+     "start": 136.884,
+     "end": 143.124,
+     "duration": 6.24
+    },
+    "e2-7": {
+     "start": 143.474,
+     "end": 150.386,
+     "duration": 6.912
+    },
+    "e2-8": {
+     "start": 150.736,
+     "end": 156.784,
+     "duration": 6.048
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 92.904,
+    "duration": 92.904
+   },
+   "duration": 156.84,
+   "bytes": 1254912
+  },
+  "3": {
+   "file": "audio/era-3-francisca.mp3",
+   "id": "era-3",
+   "title": "3. Reino Unido",
+   "blocks": {
+    "e3-1": {
+     "start": 89.87,
+     "end": 102.83,
+     "duration": 12.96
+    },
+    "e3-2": {
+     "start": 103.18,
+     "end": 113.62,
+     "duration": 10.44
+    },
+    "e3-3": {
+     "start": 113.97,
+     "end": 131.514,
+     "duration": 17.544
+    },
+    "e3-4": {
+     "start": 131.864,
+     "end": 141.08,
+     "duration": 9.216
+    },
+    "e3-5": {
+     "start": 141.43,
+     "end": 152.11,
+     "duration": 10.68
+    },
+    "e3-6": {
+     "start": 152.46,
+     "end": 160.98,
+     "duration": 8.52
+    },
+    "e3-7": {
+     "start": 161.33,
+     "end": 168.074,
+     "duration": 6.744
+    },
+    "e3-8": {
+     "start": 168.424,
+     "end": 184.336,
+     "duration": 15.912
+    },
+    "e3-9": {
+     "start": 184.686,
+     "end": 195.318,
+     "duration": 10.632
+    },
+    "e3-10": {
+     "start": 195.668,
+     "end": 206.132,
+     "duration": 10.464
+    },
+    "e3-11": {
+     "start": 206.482,
+     "end": 214.09,
+     "duration": 7.608
+    },
+    "e3-12": {
+     "start": 214.44,
+     "end": 227.928,
+     "duration": 13.488
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 89.52,
+    "duration": 89.52
+   },
+   "duration": 227.976,
+   "bytes": 1824000
+  },
+  "4": {
+   "file": "audio/era-4-francisca.mp3",
+   "id": "era-4",
+   "title": "4. Reino Dividido & os Profetas",
+   "blocks": {
+    "e4-1": {
+     "start": 94.286,
+     "end": 111.71,
+     "duration": 17.424
+    },
+    "e4-2": {
+     "start": 112.06,
+     "end": 124.732,
+     "duration": 12.672
+    },
+    "e4-3": {
+     "start": 125.082,
+     "end": 146.634,
+     "duration": 21.552
+    },
+    "e4-4": {
+     "start": 146.984,
+     "end": 168.704,
+     "duration": 21.72
+    },
+    "e4-5": {
+     "start": 169.054,
+     "end": 190.63,
+     "duration": 21.576
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 93.936,
+    "duration": 93.936
+   },
+   "duration": 190.68,
+   "bytes": 1525632
+  },
+  "5": {
+   "file": "audio/era-5-francisca.mp3",
+   "id": "era-5",
+   "title": "5. Exílio & Retorno",
+   "blocks": {
+    "e5-1": {
+     "start": 83.798,
+     "end": 96.854,
+     "duration": 13.056
+    },
+    "e5-2": {
+     "start": 97.204,
+     "end": 106.804,
+     "duration": 9.6
+    },
+    "e5-3": {
+     "start": 107.154,
+     "end": 114.714,
+     "duration": 7.56
+    },
+    "e5-4": {
+     "start": 115.064,
+     "end": 140.336,
+     "duration": 25.272
+    },
+    "e5-5": {
+     "start": 140.686,
+     "end": 155.566,
+     "duration": 14.88
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 83.448,
+    "duration": 83.448
+   },
+   "duration": 155.616,
+   "bytes": 1245120
+  },
+  "6": {
+   "file": "audio/era-6-francisca.mp3",
+   "id": "era-bridge",
+   "title": "A Ponte Intertestamentária de 400 Anos (Período do Segundo Templo)",
+   "blocks": {
+    "eb-1": {
+     "start": 137.15,
+     "end": 152.51,
+     "duration": 15.36
+    },
+    "eb-2": {
+     "start": 152.86,
+     "end": 169.252,
+     "duration": 16.392
+    },
+    "eb-3a": {
+     "start": 169.602,
+     "end": 184.194,
+     "duration": 14.592
+    },
+    "eb-3": {
+     "start": 184.544,
+     "end": 196.088,
+     "duration": 11.544
+    },
+    "eb-4": {
+     "start": 196.438,
+     "end": 210.118,
+     "duration": 13.68
+    },
+    "eb-5": {
+     "start": 210.468,
+     "end": 224.892,
+     "duration": 14.424
+    },
+    "eb-6": {
+     "start": 225.242,
+     "end": 237.842,
+     "duration": 12.6
+    },
+    "eb-7": {
+     "start": 238.192,
+     "end": 255.52,
+     "duration": 17.328
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 136.8,
+    "duration": 136.8
+   },
+   "duration": 255.576,
+   "bytes": 2044800
+  },
+  "7": {
+   "file": "audio/era-7-francisca.mp3",
+   "id": "era-6",
+   "title": "6. Vida de Jesus (Os Evangelhos)",
+   "blocks": {
+    "e6-1": {
+     "start": 83.798,
+     "end": 96.854,
+     "duration": 13.056
+    },
+    "e6-2": {
+     "start": 97.204,
+     "end": 108.748,
+     "duration": 11.544
+    },
+    "e6-3": {
+     "start": 109.098,
+     "end": 123.042,
+     "duration": 13.944
+    },
+    "e6-4": {
+     "start": 123.392,
+     "end": 135.992,
+     "duration": 12.6
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 83.448,
+    "duration": 83.448
+   },
+   "duration": 136.056,
+   "bytes": 1088640
+  },
+  "8": {
+   "file": "audio/era-8-francisca.mp3",
+   "id": "era-7",
+   "title": "7. Igreja Primitiva & Epístolas",
+   "blocks": {
+    "e7-1": {
+     "start": 86.006,
+     "end": 98.222,
+     "duration": 12.216
+    },
+    "e7-2": {
+     "start": 98.572,
+     "end": 113.716,
+     "duration": 15.144
+    },
+    "e7-2b": {
+     "start": 114.066,
+     "end": 129.234,
+     "duration": 15.168
+    },
+    "e7-3": {
+     "start": 129.584,
+     "end": 145.712,
+     "duration": 16.128
+    },
+    "e7-4": {
+     "start": 146.062,
+     "end": 162.79,
+     "duration": 16.728
+    },
+    "e7-4b": {
+     "start": 163.14,
+     "end": 177.276,
+     "duration": 14.136
+    },
+    "e7-5": {
+     "start": 177.626,
+     "end": 193.058,
+     "duration": 15.432
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 85.656,
+    "duration": 85.656
+   },
+   "duration": 193.128,
+   "bytes": 1545216
+  },
+  "9": {
+   "file": "audio/era-9-francisca.mp3",
+   "id": "era-8",
+   "title": "8. O Fim (Apocalipse)",
+   "blocks": {
+    "e8-1": {
+     "start": 83.198,
+     "end": 90.206,
+     "duration": 7.008
+    },
+    "e8-2": {
+     "start": 90.556,
+     "end": 97.78,
+     "duration": 7.224
+    },
+    "e8-3": {
+     "start": 98.13,
+     "end": 105.906,
+     "duration": 7.776
+    }
+   },
+   "era": {
+    "start": 0.0,
+    "end": 82.848,
+    "duration": 82.848
+   },
+   "duration": 105.96,
+   "bytes": 847872
+  }
+ }
+}
