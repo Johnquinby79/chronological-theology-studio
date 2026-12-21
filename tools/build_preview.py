@@ -1051,6 +1051,15 @@ if (SYNC_NUDGES_LIVE or not LIVE) and not os.environ.get('TTS_NO_SYNC_NUDGES'):
     s = sync_nudges.apply(s, 'en', adaptive_tab4=_adaptive, compact_tab4=_compact)
     if SPANISH:
         s_es = sync_nudges.apply(s_es, 'es', adaptive_tab4=_adaptive, compact_tab4=_compact)
+# ---- Community ticker Hide / Show restore control (2026-12-21): staging only until STRIP_RESTORE_LIVE = True.
+# Replaces hard-hiding #engStrip with a slim collapsed bar containing a Show button so readers can restore the ticker
+# without closing the tab. A --live build is completely unchanged until approved.
+STRIP_RESTORE_LIVE = False
+if (STRIP_RESTORE_LIVE or not LIVE) and not os.environ.get('TTS_NO_STRIP_RESTORE'):
+    import strip_restore
+    s = strip_restore.apply(s, 'en')
+    if SPANISH:
+        s_es = strip_restore.apply(s_es, 'es')
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))
