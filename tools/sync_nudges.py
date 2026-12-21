@@ -318,6 +318,20 @@ ADAPTIVE_JS = '<script id="ttsTab4AdaptiveJs">\n// Tab 4 adaptive Community card
 COMPACT_CSS = '<style id="ttsTab4CompactCss">\n  #engProgress > .eng-card.sn-slim { padding: 0.35rem 1rem; }\n  #engProgress > .eng-card.sn-slim .eng-kicker, #engProgress > .eng-card.sn-slim .eng-intro { display: none; }\n  #engProgress > .eng-card.sn-slim .eng-h2 { margin: 0; font-size: 1.25rem; line-height: 1.25; }\n  .sn-slim-sub { margin: 0.1rem 0 0; font-size: 0.84rem; line-height: 1.3; color: #57534e; }\n  #snStatsCard .eng-stats { margin-top: 0; }\n  #engCommunity.sn-comm-top { padding: 0.7rem 1rem; }\n  #engCommunity.sn-comm-top .eng-h3 { margin-top: 0; }\n  #engCommunity.sn-comm-top .eng-sub { margin: 0.2rem 0 0.4rem; }\n  #engCommunity.sn-comm-top .eng-priv { margin-bottom: 0; }\n  @media (max-width: 639px) {\n    #view-progress { gap: 0.6rem; }\n    #engProgress { gap: 0.6rem; }\n    #engProgress > .eng-card.sn-slim + #engCommunity.sn-comm-top { margin-top: -0.45rem; }\n    #mainContent:has(> #view-progress:not(.hidden)) { padding-top: 0; }\n    #engProgress > .eng-card.sn-slim { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.5rem; }\n    #engProgress > .eng-card.sn-slim .sn-slim-sub::before { content: "\\00b7\\00a0"; }\n    #engCommunity.sn-comm-top .eng-check { margin-top: 0.3rem; }\n    #engCommunity.sn-comm-top .eng-label { margin-top: 0.35rem; }\n    #engCommunity.sn-comm-top .eng-prev-l { margin-top: 0.35rem; }\n    #engCommunity.sn-comm-top .eng-row { margin-top: 0.45rem; }\n    #engCommunity.sn-comm-top .eng-sub { font-size: 0.8rem; line-height: 1.35; }\n    #engCommunity.sn-comm-top .eng-label { font-size: 0.72rem; }\n    #engCommunity.sn-comm-top .eng-input { padding-top: 0.4rem; padding-bottom: 0.4rem; }\n    #engCommunity.sn-comm-top .eng-prev { padding-top: 0.35rem; padding-bottom: 0.35rem; }\n  }\n  html.tts-dark .sn-slim-sub { color: #c8c3bc; }\n</style>\n'
 COMPACT_JS = '<script id="ttsTab4CompactJs">\n// Compact Tab 4 header (2026-12-19, staging only until TAB4_COMPACT_LIVE = True).\n// The Tab 4 intro card becomes a compact title plus one short subtitle line. Its streak stats, nudge and study-day note move into\n// their own card (#snStatsCard) placed right after it, so the Community celebrations card can sit high on a phone screen.\n(function ttsTab4Compact() {\n  \'use strict\';\n  var LANG = (document.documentElement.getAttribute(\'lang\') || \'en\').slice(0, 2) === \'es\' ? \'es\' : \'en\';\n  var SUB = LANG === \'es\' ? \'Rachas, insignias y tu ritmo de estudio\' : \'Streaks, badges, and your study rhythm\';\n  function compact() {\n    var root = document.getElementById(\'engProgress\'); if (!root) return;\n    var intro = root.firstElementChild; if (!intro || !intro.classList.contains(\'eng-card\') || intro.id) return;\n    var stats = document.getElementById(\'engStats\'); if (!stats) return;\n    if (!document.getElementById(\'snStatsCard\')) {\n      var card = document.createElement(\'div\'); card.className = \'eng-card\'; card.id = \'snStatsCard\';\n      var nudge = document.getElementById(\'engNudge\'), def = intro.querySelector(\'.eng-def\');\n      intro.insertAdjacentElement(\'afterend\', card);\n      card.appendChild(stats);\n      if (nudge) card.appendChild(nudge);\n      if (def) card.appendChild(def);\n    }\n    if (!intro.classList.contains(\'sn-slim\')) {\n      intro.classList.add(\'sn-slim\');\n      var h2 = intro.querySelector(\'.eng-h2\');\n      if (h2 && !intro.querySelector(\'.sn-slim-sub\')) { var p = document.createElement(\'p\'); p.className = \'sn-slim-sub\'; p.textContent = SUB; h2.insertAdjacentElement(\'afterend\', p); }\n    }\n  }\n  function start() { compact(); setInterval(compact, 1000); }\n  if (document.readyState === \'loading\') document.addEventListener(\'DOMContentLoaded\', start); else start();\n  window.ttsTab4Compact = { compact: compact };\n})();\n</script>\n'
 
+
+SSB_CARD_PT = (
+    '          <div class="ssb-card" id="ssbSyncCard">\n'
+    '            <h4><span class="ssb-ic" aria-hidden="true">&#128260;</span>Salve seu progresso em todos os dispositivos</h4>\n'
+    '            <p>Suas leituras já são salvas neste navegador. Adicione seu e-mail para proteger seu progresso e continuar no celular, tablet ou computador.</p>\n'
+    '            <p>Login com um toque por e-mail ou Google, sem senhas. Seu e-mail é usado apenas para sincronização, a menos que você escolha receber novidades ocasionais.</p>\n'
+    '            <div class="ssb-actions"><button type="button" id="ssbSyncBtn" class="ssb-btn ssb-btn-sync" data-cts-sync aria-haspopup="dialog">Sincronizar progresso</button></div>\n'
+    '          </div>'
+)
+COMM_NOTE_PT = (
+    '            <p class="sn-comm-note"><strong>Celebrações da comunidade (opcional):</strong> compartilhe marcos como sequências e eras concluídas na Linha do Tempo com seu nome de exibição. '
+    '<button type="button" class="sn-inline-link" data-sn-comm-go>Adicionar seu nome</button></p>\n'
+)
+
 def _rep(s, old, new, label, count=1):
     n = s.count(old)
     assert n == count, f'{label}: expected {count}, found {n}'
@@ -351,6 +365,13 @@ def apply(s, lang='en', adaptive_tab4=False, compact_tab4=False):
             "b.appendChild(document.createTextNode(on ? 'Progreso sincronizado' : 'Guarda tu progreso en todos tus dispositivos'));",
             'A1 hero link ES'
         )
+    elif lang == 'pt':
+        s = _rep(
+            s,
+            "b.appendChild(document.createTextNode(on ? 'Progress synced' : 'Returning reader? Sync your progress'));",
+            "b.appendChild(document.createTextNode(on ? 'Progresso sincronizado' : 'Salve seu progresso em todos os dispositivos'));",
+            'A1 hero link PT'
+        )
     else:
         s = _rep(
             s,
@@ -371,11 +392,11 @@ def apply(s, lang='en', adaptive_tab4=False, compact_tab4=False):
     # ---- A3: Retitle & tighten #ssbSyncCard
     m_card = re.search(r'          <div class="ssb-card" id="ssbSyncCard">[\s\S]*?</div>\n          </div>', s)
     assert m_card, 'A3 #ssbSyncCard not found'
-    s = s[:m_card.start()] + (SSB_CARD_ES if lang == 'es' else SSB_CARD_EN) + s[m_card.end():]
+    s = s[:m_card.start()] + (SSB_CARD_ES if lang == 'es' else SSB_CARD_PT if lang == 'pt' else SSB_CARD_EN) + s[m_card.end():]
 
     # ---- A4: Add Community celebrations line + link on #ssbTrackCard
     track_btn = '            <div class="ssb-actions"><button type="button" id="ssbProgressBtn"'
-    s = _rep(s, track_btn, (COMM_NOTE_ES if lang == 'es' else COMM_NOTE_EN) + track_btn, 'A4 comm note')
+    s = _rep(s, track_btn, (COMM_NOTE_ES if lang == 'es' else COMM_NOTE_PT if lang == 'pt' else COMM_NOTE_EN) + track_btn, 'A4 comm note')
 
     # ---- A6: Update Step 5 of "How to use this studio" to match A1 & new layout above
     if lang == 'es':
@@ -384,6 +405,12 @@ def apply(s, lang='en', adaptive_tab4=False, compact_tab4=False):
             '<li>Tu progreso se guarda en este navegador. Usa <strong>Sincronizar progreso</strong> en el cuadro de progreso de la pestaña 1 para conservarlo en todos tus dispositivos, o exporta una copia de seguridad.</li>',
             '<li>Tu progreso se guarda en este navegador. Usa <strong>Guarda tu progreso en todos tus dispositivos</strong> arriba en esta pestaña, o <strong>Sincronizar progreso</strong> en la pestaña 1, para mantener tus lecturas e insignias sincronizadas en todos tus dispositivos, o exporta una copia de seguridad.</li>',
             'A6 howto step5 ES'
+        )
+    elif lang == 'pt':
+        s, _n6 = re.subn(
+            r'<li>[^<]*(?:progresso|navegador)[^<]*<strong>[^<]*</strong>[^<]*</li>',
+            '<li>Seu progresso fica salvo neste navegador. Use <strong>Salve seu progresso em todos os dispositivos</strong> acima nesta aba, ou <strong>Sincronizar progresso</strong> na aba 1, para manter suas leituras e conquistas sincronizadas em todos os dispositivos, ou exporte um backup.</li>',
+            s, count=1
         )
     else:
         s = _rep(
@@ -475,4 +502,7 @@ def apply(s, lang='en', adaptive_tab4=False, compact_tab4=False):
     if compact_tab4:
         s = _rep(s, '</head>', COMPACT_CSS + '</head>', 'compact CSS')
         s = _rep(s, '</body>', COMPACT_JS + '</body>', 'compact JS')
+    if lang == 'pt':
+        import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i18n', 'pt'))
+        import pt_engagement; s = pt_engagement.patch_sn(s)
     return s
