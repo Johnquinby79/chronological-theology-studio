@@ -5,6 +5,13 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-21
 
+### 2:44 PM CST: STAGING Removed the retired lock-screen audio module from /preview/, /preview/es/ and /preview/pt/ (John [pt641u] "Yes, remove that from staging. We wont pursue that any longer.")
+- tools/build_preview.py: removed the lock-screen audio hook and the LOCKSCREEN_AUDIO_LIVE flag. The screen wake lock (tools/screen_wake_lock.py, SCREEN_WAKE_LOCK_LIVE = True) is unchanged.
+- Deleted tools/lockscreen_audio.py and its dedicated test tools/lockscreen_audio_test.py.
+- tools/ga4_analytics_test.py, tools/i18n/pt/smoke_pt.py and tools/seo_geo_test.py: checks that expected the lock-screen flag or module on staging now check that the retired hook is gone. tools/seo_geo_test.py uses PORTUGUESE_LIVE = False in place of the removed flag so its staging comparison path is unchanged. tools/screen_wake_lock_test.py uses the page pause and play buttons on staging instead of the retired lock-screen media controls.
+- preview/index.html, preview/es/index.html and preview/pt/index.html: rebuilt staging without the lock-screen audio script (ttsLockAudioJs). The screen wake lock script is byte-identical to before. Live index.html and es/index.html are unchanged.
+- Local: screen_wake_lock_test 62/62; ga4_analytics_test 175/175; Portuguese smoke test 0 failures; the three staging pages and live / and /es/ load with no page errors at desktop and phone sizes.
+
 ### 2:29 PM CST: STAGING Vocabulary expansion, 70 new Key Word Studies and 60 new Glossary terms on /preview/, /preview/es/ and /preview/pt/ (TB-105)
 - tools/vocab_expand.py, tools/vocab_expand_words.py, tools/vocab_expand_glossary.py and tools/vocab_expand/forms_extra_*.json: added 70 Key Word Studies (109 to 179) across every era and the 400-year bridge, including Tarassō (Strong G5015, “trouble,” “stir up”; John 14:1, John 11:33, Matthew 2:3), which a search for “Tarasso” could not find before, plus Barak, Ahav, Qodesh, Emunah, Tefillah, Sōzō, Splanchnizomai, Huiothesia, Katallagē, Nikaō and others. Added 60 Glossary terms (20 to 80), such as Allegory, Baptism, Eucharist, Justification, Trinity and Typology. Content stays descriptive and notes where traditions differ.
 - tools/build_preview.py: added VOCAB_EXPAND_LIVE = False, so the expansion applies only to staging. It runs on the English page before the Spanish and Brazilian Portuguese pages are built from it, so /preview/, /preview/es/ and /preview/pt/ all get the new entries. Live / and /es/ are unchanged. LOCKSCREEN_AUDIO_LIVE stays False.
