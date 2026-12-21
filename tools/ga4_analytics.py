@@ -7,6 +7,7 @@
 # Staging-safe guard: on /preview*, localhost or 127.0.0.1 the tag is NOT loaded and nothing is sent to Google, unless the URL has ?ga_debug=1
 # (then gtag loads with debug_mode: true, for checking events in GA4 DebugView). window.ttsTrack(eventName, params) always records the event
 # in window.__ttsGaEvents (last 200) and forwards it to gtag only when GA4 is active.
+# Book link (TB-106, 2026-12-21): tts_book_click with tts_lang when the Sound Money, Living Water Amazon link (.cn-book a) is clicked, on every language edition.
 
 MEASUREMENT_ID = 'G-57PV7EMGG4'
 
@@ -116,6 +117,22 @@ JS = r'''<script id="ttsGa4">
   document.addEventListener('keydown', safe(function (e) {
     if (document.querySelector('.rdr-overlay') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'PageDown' || e.key === 'PageUp')) readerSoon();
   }), true);
+
+  // Book link (TB-106, 2026-12-21): tts_book_click when the "Sound Money, Living Water" Amazon link (.cn-book a, tools/creator_book.py) on the
+  // Meet the creator card is activated, on every language edition. Delegated click listener on the document (capture phase), so it also covers
+  // keyboard activation (Enter) and editions built later. Middle clicks are counted through auxclick. The link opens in a new tab
+  // (target="_blank"), so the page stays open and the event is sent without delaying or blocking the navigation. Only tts_lang is sent.
+  function bookClick(e) {
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    var t = e.target;
+    if (t && t.nodeType === 3) t = t.parentElement;  // text node
+    if (!t || !t.closest) return;
+    var a = t.closest('.cn-book a[href]');
+    if (!a || (a.getAttribute('href') || '').indexOf('0cT299ma') < 0) return;
+    window.ttsTrack('tts_book_click', { tts_lang: LANG });
+  }
+  document.addEventListener('click', safe(bookClick), true);
+  document.addEventListener('auxclick', safe(bookClick), true);
 
   function start() {
     watchTabs();

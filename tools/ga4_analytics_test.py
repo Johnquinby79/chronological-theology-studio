@@ -6,6 +6,8 @@
 # with debug_mode; window.ttsTrack / window.__ttsGaEvents record tab switches, canon changes, Sync dialog opens, reader chapter opens,
 # chapter audio starts and Study Guide AI questions (count only); the updated Privacy notice in English and Spanish, no em/en dashes,
 # no banned phrases; no console or page errors.
+# Book link (TB-106, 2026-12-21): clicking (or pressing Enter on) the Sound Money, Living Water Amazon link on the Meet the creator card
+# records tts_book_click once with tts_lang, on /preview/, /preview/es/ and /preview/pt/, and the link still opens in a new tab.
 #   python3 tools/ga4_analytics_test.py            (local repo, served on 127.0.0.1)
 #   python3 tools/ga4_analytics_test.py --deployed  (https://theologytimeline.com: /preview/, /preview/es/, / and /es/)
 import asyncio, functools, http.server, threading, sys, os, re
@@ -374,6 +376,65 @@ async def engagement_flow(b, lang, path, live=False, expect=True):
         await ctx.close()
 
 
+# ---------------------------------------------------------------- Book link (TB-106, 2026-12-21): tts_book_click
+BOOK = 'https://a.co/d/0cT299ma'
+async def book_flow(b, lang, path):
+    tag = lang + ' ' + path
+    ctx, pg, reqs, errs = await open_page(b, path)
+    # Amazon never opens for real during the test
+    await ctx.route('**a.co/**', lambda route: route.abort())
+    await ctx.route('**amazon.**', lambda route: route.abort())
+    link = pg.locator('#creatorNote .cn-book a[href="' + BOOK + '"]')
+    n = await link.count()
+    tgt = await link.first.get_attribute('target') if n else None
+    rec(tag + ' Meet the creator card has the Sound Money, Living Water Amazon link (opens in a new tab)', n == 1 and tgt == '_blank', (n, tgt))
+    rec(tag + ' loading the page does not record tts_book_click', not pick(await pg.evaluate(EVENTS), 'tts_book_click'))
+    # a click elsewhere on the card is not a book click
+    await pg.click('#tab-glossary'); await pg.wait_for_timeout(700)  # the Meet the creator card sits in the Reference (glossary) view
+    await pg.evaluate("() => document.getElementById('creatorNote').scrollIntoView({block: 'start'})"); await pg.wait_for_timeout(400)
+    # click the book sentence itself, left of the link
+    await pg.evaluate("() => { const p = document.querySelector('#creatorNote .cn-book'); const r = document.createRange(); r.setStart(p.firstChild, 0); r.setEnd(p.firstChild, 5); const b = r.getBoundingClientRect(); window.__bookTextPt = [b.left + b.width / 2, b.top + b.height / 2]; }")
+    pt = await pg.evaluate("window.__bookTextPt")
+    await pg.mouse.click(pt[0], pt[1])
+    await pg.wait_for_timeout(300)
+    rec(tag + ' clicking the book line text (not the link) does not record tts_book_click', not pick(await pg.evaluate(EVENTS), 'tts_book_click'), pick(await pg.evaluate(EVENTS), 'tts_book_click'))
+    pages_before = len(ctx.pages)
+    popup = None
+    try:
+        async with ctx.expect_page(timeout=8000) as pinfo:
+            await link.first.click(timeout=5000)
+        popup = await pinfo.value
+    except Exception as ex:
+        print('   book link popup:', ex)
+    await pg.wait_for_timeout(600)
+    if popup:
+        try: await popup.close()
+        except Exception: pass
+    ev = await pg.evaluate(EVENTS)
+    bc = pick(ev, 'tts_book_click')
+    rec(tag + ' clicking the Sound Money, Living Water link records tts_book_click once with tts_lang=' + lang, bc == [{'tts_lang': lang}], bc)
+    rec(tag + ' the link still opens Amazon in a new tab and the study page stays open', popup is not None and not pg.is_closed() and pg.url.startswith(base + path), (popup.url if popup else None, pg.url, pages_before))
+    # keyboard activation (Enter on the focused link) counts too
+    await link.first.focus()
+    try:
+        async with ctx.expect_page(timeout=8000) as pinfo:
+            await pg.keyboard.press('Enter')
+        popup2 = await pinfo.value
+        await pg.wait_for_timeout(500)
+        try: await popup2.close()
+        except Exception: pass
+    except Exception as ex:
+        print('   book link keyboard popup:', ex)
+    await pg.wait_for_timeout(300)
+    bc = pick(await pg.evaluate(EVENTS), 'tts_book_click')
+    rec(tag + ' pressing Enter on the Sound Money, Living Water link records tts_book_click with tts_lang=' + lang, len(bc) == 2 and all(x == {'tts_lang': lang} for x in bc), bc)
+    ga = [u for u in reqs if is_ga(u)]
+    rec(tag + ' staging-safe guard: clicking the book link sends nothing to Google by default', not ga, ga[:3])
+    real_errs = [e for e in errs if not re.search(r'groq|study-ai|Failed to load resource|net::ERR', e, re.I)]
+    rec(tag + ' no console or page errors while clicking the book link', not real_errs, real_errs[:3])
+    await ctx.close()
+
+
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
@@ -381,6 +442,10 @@ async def main():
             await flow(b, lang, path)
         for lang, path in (('en', '/preview/'), ('es', '/preview/es/')):
             await engagement_flow(b, lang, path)
+        for lang, path in (('en', '/preview/'), ('es', '/preview/es/')):
+            await book_flow(b, lang, path)
+        if os.path.exists(os.path.join(REPO, 'preview', 'pt', 'index.html')):
+            await book_flow(b, 'pt', '/preview/pt/')
         if GA4_LIVE:
             for lang, path in (('en', '/'), ('es', '/es/')):
                 await flow(b, lang, path, live=True)
