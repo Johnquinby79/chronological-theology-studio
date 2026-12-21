@@ -245,7 +245,9 @@ def spanish_page(s):
 def creator_hreflang(s, live):
     en = SITE + ('creator/' if live else 'preview/creator/')
     es = SITE + ('es/creator/' if live else 'preview/es/creator/')
+    pt = SITE + ('pt/creator/' if live else 'preview/pt/creator/')  # pt-BR added 2026-12-21 after the Brazilian Portuguese live release
     links = ('  <link rel="alternate" hreflang="en" href="' + en + '" />\n  <link rel="alternate" hreflang="es" href="' + es + '" />\n'
+             '  <link rel="alternate" hreflang="pt-BR" href="' + pt + '" />\n'
              '  <link rel="alternate" hreflang="x-default" href="' + en + '" />\n')
     s = re.sub(r'  <link rel="alternate" hreflang="[^"]+" href="[^"]+" />\n', '', s)
     return _rep(s, '</head>', links + '</head>')

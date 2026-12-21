@@ -81,8 +81,9 @@ SW_CSS = '\n    .foot .lang-sw { white-space: nowrap; } .foot .lang-sw a { color
 def _rep(s, a, b):
     assert a in s, ('creator_es: not found', a[:100]); return s.replace(a, b)
 def switcher(lang):
-    if lang == 'es': return ' · <span class="lang-sw"><a href="../../creator/" hreflang="en" lang="en">English</a> · <span aria-current="true">Español</span></span>'
-    return ' · <span class="lang-sw"><span aria-current="true">English</span> · <a href="../es/creator/" hreflang="es" lang="es">Español</a></span>'
+    # Português added 2026-12-21 after the Brazilian Portuguese live release (live /pt/creator/).
+    if lang == 'es': return ' · <span class="lang-sw"><a href="../../creator/" hreflang="en" lang="en">English</a> · <span aria-current="true">Español</span> · <a href="../../pt/creator/" hreflang="pt-BR" lang="pt-BR">Português</a></span>'
+    return ' · <span class="lang-sw"><span aria-current="true">English</span> · <a href="../es/creator/" hreflang="es" lang="es">Español</a> · <a href="../pt/creator/" hreflang="pt-BR" lang="pt-BR">Português</a></span>'
 def english_switcher(en_html):
     """Adds the subtle English · Español switcher to the English creator page (staging only until SPANISH_P2_LIVE)."""
     if 'class="lang-sw"' in en_html: return en_html
