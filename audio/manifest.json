@@ -933,6 +933,14 @@
      "audio/words-4-brian.mp3": {
       "duration": 940.68,
       "bytes": 7525632
+     },
+     "audio/words-5-brian.mp3": {
+      "duration": 1868.736,
+      "bytes": 14950080
+     },
+     "audio/words-6-brian.mp3": {
+      "duration": 1791.192,
+      "bytes": 14329728
      }
     },
     "segments": {
@@ -1705,6 +1713,496 @@
       "start": 897.43,
       "end": 940.628,
       "duration": 43.198
+     },
+     "era-1/x01": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Barak (“bless”)",
+      "start": 0.0,
+      "end": 66.238,
+      "duration": 66.238
+     },
+     "era-1/x02": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Ahav (“love”)",
+      "start": 66.588,
+      "end": 124.522,
+      "duration": 57.934
+     },
+     "era-1/x03": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Yare (“fear,” “be afraid”)",
+      "start": 124.872,
+      "end": 188.192,
+      "duration": 63.32
+     },
+     "era-1/x04": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Tsaddiq (“righteous”)",
+      "start": 188.542,
+      "end": 239.478,
+      "duration": 50.936
+     },
+     "era-1/x05": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Tov (“good”)",
+      "start": 239.828,
+      "end": 289.132,
+      "duration": 49.304
+     },
+     "era-1/x06": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Emet (“faithfulness,” “truth”)",
+      "start": 289.482,
+      "end": 344.522,
+      "duration": 55.04
+     },
+     "era-1/x07": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Avon (“iniquity,” “punishment”)",
+      "start": 344.872,
+      "end": 396.744,
+      "duration": 51.872
+     },
+     "era-1/x08": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Shava (“swear”)",
+      "start": 397.094,
+      "end": 449.014,
+      "duration": 51.92
+     },
+     "era-1/x09": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Shem (“name”)",
+      "start": 449.364,
+      "end": 504.692,
+      "duration": 55.328
+     },
+     "era-2/x01": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Qodesh (“holy,” “holiness”)",
+      "start": 505.042,
+      "end": 547.554,
+      "duration": 42.512
+     },
+     "era-2/x02": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Qadosh (“holy”)",
+      "start": 547.904,
+      "end": 602.464,
+      "duration": 54.56
+     },
+     "era-2/x03": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Mitsvah (“commandment”)",
+      "start": 602.814,
+      "end": 657.446,
+      "duration": 54.632
+     },
+     "era-2/x04": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Kohen (“priest”)",
+      "start": 657.796,
+      "end": 690.022,
+      "duration": 32.226
+     },
+     "era-2/x05": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Dam (“blood”)",
+      "start": 690.372,
+      "end": 728.214,
+      "duration": 37.842
+     },
+     "era-2/x06": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Emunah (“faithfulness,” “faith”)",
+      "start": 728.564,
+      "end": 797.322,
+      "duration": 68.758
+     },
+     "era-2/x07": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Moed (“appointed time,” “feast”)",
+      "start": 797.672,
+      "end": 857.08,
+      "duration": 59.408
+     },
+     "era-3/x01": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Yirah (“fear,” “reverence”)",
+      "start": 857.43,
+      "end": 915.806,
+      "duration": 58.376
+     },
+     "era-3/x02": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Binah (“understanding”)",
+      "start": 916.156,
+      "end": 970.908,
+      "duration": 54.752
+     },
+     "era-3/x03": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Musar (“instruction,” “discipline”)",
+      "start": 971.258,
+      "end": 1035.73,
+      "duration": 64.472
+     },
+     "era-3/x04": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Daat (“knowledge”)",
+      "start": 1036.08,
+      "end": 1066.242,
+      "duration": 30.162
+     },
+     "era-3/x05": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Ashrei (“blessed,” “happy”)",
+      "start": 1066.592,
+      "end": 1122.16,
+      "duration": 55.568
+     },
+     "era-3/x06": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Tehillah (“praise”)",
+      "start": 1122.51,
+      "end": 1177.07,
+      "duration": 54.56
+     },
+     "era-3/x07": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Or (“light”)",
+      "start": 1177.42,
+      "end": 1213.774,
+      "duration": 36.354
+     },
+     "era-3/x08": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Tefillah (“prayer”)",
+      "start": 1214.124,
+      "end": 1252.302,
+      "duration": 38.178
+     },
+     "era-4/x01": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Davar (“word”)",
+      "start": 1252.652,
+      "end": 1295.87,
+      "duration": 43.218
+     },
+     "era-4/x02": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: She’ar (“remnant”)",
+      "start": 1296.22,
+      "end": 1370.498,
+      "duration": 74.278
+     },
+     "era-4/x03": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Tsedeq (“righteousness”)",
+      "start": 1370.848,
+      "end": 1440.048,
+      "duration": 69.2
+     },
+     "era-4/x04": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Chazon (“vision”)",
+      "start": 1440.398,
+      "end": 1506.55,
+      "duration": 66.152
+     },
+     "era-4/x05": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Ratson (“favor”)",
+      "start": 1506.9,
+      "end": 1570.94,
+      "duration": 64.04
+     },
+     "era-4/x06": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Yom YHWH (“Day of the LORD”)",
+      "start": 1571.29,
+      "end": 1627.18,
+      "duration": 55.89
+     },
+     "era-5/x01": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Golah (“exile,” “exiles”)",
+      "start": 1627.53,
+      "end": 1686.314,
+      "duration": 58.784
+     },
+     "era-5/x02": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Amen (“amen,” “so be it”)",
+      "start": 1686.664,
+      "end": 1729.426,
+      "duration": 42.762
+     },
+     "era-5/x03": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Lev (“heart”)",
+      "start": 1729.776,
+      "end": 1767.81,
+      "duration": 38.034
+     },
+     "era-5/x04": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Qol (“voice,” “sound”)",
+      "start": 1768.16,
+      "end": 1822.144,
+      "duration": 53.984
+     },
+     "era-5/x05": {
+      "file": "audio/words-5-brian.mp3",
+      "title": "Key word: Shaddai (“Almighty”)",
+      "start": 1822.494,
+      "end": 1868.678,
+      "duration": 46.184
+     },
+     "era-bridge/x01": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Pharisaios (“Pharisee”)",
+      "start": 0.0,
+      "end": 44.504,
+      "duration": 44.504
+     },
+     "era-bridge/x02": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Saddoukaios (“Sadducee”)",
+      "start": 44.854,
+      "end": 84.976,
+      "duration": 40.122
+     },
+     "era-bridge/x03": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Diaspora (“Dispersion”)",
+      "start": 85.326,
+      "end": 143.702,
+      "duration": 58.376
+     },
+     "era-bridge/x04": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Grammateus (“scribe”)",
+      "start": 144.052,
+      "end": 192.66,
+      "duration": 48.608
+     },
+     "era-6/x01": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Tarassō (“trouble,” “stir up”)",
+      "start": 193.01,
+      "end": 279.892,
+      "duration": 86.882
+     },
+     "era-6/x02": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Sōzō (“save”)",
+      "start": 280.242,
+      "end": 322.5,
+      "duration": 42.258
+     },
+     "era-6/x03": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Hamartia (“sin”)",
+      "start": 322.85,
+      "end": 358.244,
+      "duration": 35.394
+     },
+     "era-6/x04": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Eirēnē (“peace”)",
+      "start": 358.594,
+      "end": 402.244,
+      "duration": 43.65
+     },
+     "era-6/x05": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Alētheia (“truth”)",
+      "start": 402.594,
+      "end": 440.7,
+      "duration": 38.106
+     },
+     "era-6/x06": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Pneuma (“spirit,” “wind”)",
+      "start": 441.05,
+      "end": 507.754,
+      "duration": 66.704
+     },
+     "era-6/x07": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Stauros (“cross”)",
+      "start": 508.104,
+      "end": 555.042,
+      "duration": 46.938
+     },
+     "era-6/x08": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Anastasis (“resurrection”)",
+      "start": 555.392,
+      "end": 618.256,
+      "duration": 62.864
+     },
+     "era-6/x09": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Mathētēs (“disciple”)",
+      "start": 618.606,
+      "end": 680.5,
+      "duration": 61.894
+     },
+     "era-6/x10": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Doxa (“glory”)",
+      "start": 680.85,
+      "end": 725.196,
+      "duration": 44.346
+     },
+     "era-6/x11": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Splanchnizomai (“have compassion”)",
+      "start": 725.546,
+      "end": 767.276,
+      "duration": 41.73
+     },
+     "era-6/x12": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Baptizō (“baptize”)",
+      "start": 767.626,
+      "end": 818.236,
+      "duration": 50.61
+     },
+     "era-6/x13": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Zōē (“life”)",
+      "start": 818.586,
+      "end": 869.834,
+      "duration": 51.248
+     },
+     "era-6/x14": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Phōs (“light”)",
+      "start": 870.184,
+      "end": 918.034,
+      "duration": 47.85
+     },
+     "era-7/x01": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Elpis (“hope”)",
+      "start": 918.384,
+      "end": 963.906,
+      "duration": 45.522
+     },
+     "era-7/x02": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Mystērion (“mystery”)",
+      "start": 964.256,
+      "end": 1025.872,
+      "duration": 61.616
+     },
+     "era-7/x03": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Doulos (“servant,” “slave”)",
+      "start": 1026.222,
+      "end": 1092.302,
+      "duration": 66.08
+     },
+     "era-7/x04": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Huiothesia (“adoption”)",
+      "start": 1092.652,
+      "end": 1152.588,
+      "duration": 59.936
+     },
+     "era-7/x05": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Katallagē (“reconciliation”)",
+      "start": 1152.938,
+      "end": 1216.33,
+      "duration": 63.392
+     },
+     "era-7/x06": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Eleutheria (“freedom”)",
+      "start": 1216.68,
+      "end": 1283.552,
+      "duration": 66.872
+     },
+     "era-7/x07": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Hypomonē (“perseverance,” “endurance”)",
+      "start": 1283.902,
+      "end": 1343.646,
+      "duration": 59.744
+     },
+     "era-7/x08": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Sōtēria (“salvation”)",
+      "start": 1343.996,
+      "end": 1387.91,
+      "duration": 43.914
+     },
+     "era-7/x09": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Dikaiosynē (“righteousness”)",
+      "start": 1388.26,
+      "end": 1447.308,
+      "duration": 59.048
+     },
+     "era-7/x10": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Hagiasmos (“holiness,” “sanctification”)",
+      "start": 1447.658,
+      "end": 1509.634,
+      "duration": 61.976
+     },
+     "era-7/x11": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Chara (“joy”)",
+      "start": 1509.984,
+      "end": 1552.41,
+      "duration": 42.426
+     },
+     "era-8/x01": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Nikaō (“overcome,” “conquer”)",
+      "start": 1552.76,
+      "end": 1615.912,
+      "duration": 63.152
+     },
+     "era-8/x02": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Arnion (“Lamb”)",
+      "start": 1616.262,
+      "end": 1650.384,
+      "duration": 34.122
+     },
+     "era-8/x03": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Thlipsis (“tribulation”)",
+      "start": 1650.734,
+      "end": 1686.536,
+      "duration": 35.802
+     },
+     "era-8/x04": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Proskyneō (“worship”)",
+      "start": 1686.886,
+      "end": 1719.904,
+      "duration": 33.018
+     },
+     "era-8/x05": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Sphragis (“seal”)",
+      "start": 1720.254,
+      "end": 1755.744,
+      "duration": 35.49
+     },
+     "era-8/x06": {
+      "file": "audio/words-6-brian.mp3",
+      "title": "Key word: Thronos (“throne”)",
+      "start": 1756.094,
+      "end": 1791.128,
+      "duration": 35.034
      }
     }
    },
@@ -1725,6 +2223,14 @@
      "audio/words-4-emma.mp3": {
       "duration": 344.976,
       "bytes": 2760000
+     },
+     "audio/words-5-emma.mp3": {
+      "duration": 1833.288,
+      "bytes": 14666496
+     },
+     "audio/words-6-emma.mp3": {
+      "duration": 1505.016,
+      "bytes": 12040320
      }
     },
     "segments": {
@@ -2497,6 +3003,496 @@
       "start": 305.234,
       "end": 344.928,
       "duration": 39.694
+     },
+     "era-1/x01": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Barak (“bless”)",
+      "start": 0.0,
+      "end": 61.078,
+      "duration": 61.078
+     },
+     "era-1/x02": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Ahav (“love”)",
+      "start": 61.428,
+      "end": 115.45,
+      "duration": 54.022
+     },
+     "era-1/x03": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Yare (“fear,” “be afraid”)",
+      "start": 115.8,
+      "end": 171.872,
+      "duration": 56.072
+     },
+     "era-1/x04": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Tsaddiq (“righteous”)",
+      "start": 172.222,
+      "end": 219.27,
+      "duration": 47.048
+     },
+     "era-1/x05": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Tov (“good”)",
+      "start": 219.62,
+      "end": 264.988,
+      "duration": 45.368
+     },
+     "era-1/x06": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Emet (“faithfulness,” “truth”)",
+      "start": 265.338,
+      "end": 314.93,
+      "duration": 49.592
+     },
+     "era-1/x07": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Avon (“iniquity,” “punishment”)",
+      "start": 315.28,
+      "end": 363.48,
+      "duration": 48.2
+     },
+     "era-1/x08": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Shava (“swear”)",
+      "start": 363.83,
+      "end": 412.39,
+      "duration": 48.56
+     },
+     "era-1/x09": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Shem (“name”)",
+      "start": 412.74,
+      "end": 463.004,
+      "duration": 50.264
+     },
+     "era-2/x01": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Qodesh (“holy,” “holiness”)",
+      "start": 463.354,
+      "end": 504.234,
+      "duration": 40.88
+     },
+     "era-2/x02": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Qadosh (“holy”)",
+      "start": 504.584,
+      "end": 553.168,
+      "duration": 48.584
+     },
+     "era-2/x03": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Mitsvah (“commandment”)",
+      "start": 553.518,
+      "end": 603.782,
+      "duration": 50.264
+     },
+     "era-2/x04": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Kohen (“priest”)",
+      "start": 604.132,
+      "end": 635.926,
+      "duration": 31.794
+     },
+     "era-2/x05": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Dam (“blood”)",
+      "start": 636.276,
+      "end": 672.942,
+      "duration": 36.666
+     },
+     "era-2/x06": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Emunah (“faithfulness,” “faith”)",
+      "start": 673.292,
+      "end": 735.594,
+      "duration": 62.302
+     },
+     "era-2/x07": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Moed (“appointed time,” “feast”)",
+      "start": 735.944,
+      "end": 788.848,
+      "duration": 52.904
+     },
+     "era-3/x01": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Yirah (“fear,” “reverence”)",
+      "start": 789.198,
+      "end": 840.566,
+      "duration": 51.368
+     },
+     "era-3/x02": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Binah (“understanding”)",
+      "start": 840.916,
+      "end": 890.748,
+      "duration": 49.832
+     },
+     "era-3/x03": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Musar (“instruction,” “discipline”)",
+      "start": 891.098,
+      "end": 947.05,
+      "duration": 55.952
+     },
+     "era-3/x04": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Daat (“knowledge”)",
+      "start": 947.4,
+      "end": 975.354,
+      "duration": 27.954
+     },
+     "era-3/x05": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Ashrei (“blessed,” “happy”)",
+      "start": 975.704,
+      "end": 1027.144,
+      "duration": 51.44
+     },
+     "era-3/x06": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Tehillah (“praise”)",
+      "start": 1027.494,
+      "end": 1074.614,
+      "duration": 47.12
+     },
+     "era-3/x07": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Or (“light”)",
+      "start": 1074.964,
+      "end": 1107.886,
+      "duration": 32.922
+     },
+     "era-3/x08": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Tefillah (“prayer”)",
+      "start": 1108.236,
+      "end": 1142.862,
+      "duration": 34.626
+     },
+     "era-4/x01": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Davar (“word”)",
+      "start": 1143.212,
+      "end": 1182.686,
+      "duration": 39.474
+     },
+     "era-4/x02": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: She’ar (“remnant”)",
+      "start": 1183.036,
+      "end": 1251.506,
+      "duration": 68.47
+     },
+     "era-4/x03": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Tsedeq (“righteousness”)",
+      "start": 1251.856,
+      "end": 1311.84,
+      "duration": 59.984
+     },
+     "era-4/x04": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Chazon (“vision”)",
+      "start": 1312.19,
+      "end": 1371.022,
+      "duration": 58.832
+     },
+     "era-4/x05": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Ratson (“favor”)",
+      "start": 1371.372,
+      "end": 1428.932,
+      "duration": 57.56
+     },
+     "era-4/x06": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Yom YHWH (“Day of the LORD”)",
+      "start": 1429.282,
+      "end": 1479.94,
+      "duration": 50.658
+     },
+     "era-5/x01": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Golah (“exile,” “exiles”)",
+      "start": 1480.29,
+      "end": 1535.45,
+      "duration": 55.16
+     },
+     "era-5/x02": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Amen (“amen,” “so be it”)",
+      "start": 1535.8,
+      "end": 1572.13,
+      "duration": 36.33
+     },
+     "era-5/x03": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Lev (“heart”)",
+      "start": 1572.48,
+      "end": 1608.306,
+      "duration": 35.826
+     },
+     "era-5/x04": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Qol (“voice,” “sound”)",
+      "start": 1608.656,
+      "end": 1655.776,
+      "duration": 47.12
+     },
+     "era-5/x05": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Shaddai (“Almighty”)",
+      "start": 1656.126,
+      "end": 1697.75,
+      "duration": 41.624
+     },
+     "era-bridge/x01": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Pharisaios (“Pharisee”)",
+      "start": 1698.1,
+      "end": 1739.58,
+      "duration": 41.48
+     },
+     "era-bridge/x02": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Saddoukaios (“Sadducee”)",
+      "start": 1739.93,
+      "end": 1778.348,
+      "duration": 38.418
+     },
+     "era-bridge/x03": {
+      "file": "audio/words-5-emma.mp3",
+      "title": "Key word: Diaspora (“Dispersion”)",
+      "start": 1778.698,
+      "end": 1833.234,
+      "duration": 54.536
+     },
+     "era-bridge/x04": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Grammateus (“scribe”)",
+      "start": 0.0,
+      "end": 43.568,
+      "duration": 43.568
+     },
+     "era-6/x01": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Tarassō (“trouble,” “stir up”)",
+      "start": 43.918,
+      "end": 123.432,
+      "duration": 79.514
+     },
+     "era-6/x02": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Sōzō (“save”)",
+      "start": 123.782,
+      "end": 161.864,
+      "duration": 38.082
+     },
+     "era-6/x03": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Hamartia (“sin”)",
+      "start": 162.214,
+      "end": 193.936,
+      "duration": 31.722
+     },
+     "era-6/x04": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Eirēnē (“peace”)",
+      "start": 194.286,
+      "end": 233.928,
+      "duration": 39.642
+     },
+     "era-6/x05": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Alētheia (“truth”)",
+      "start": 234.278,
+      "end": 270.224,
+      "duration": 35.946
+     },
+     "era-6/x06": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Pneuma (“spirit,” “wind”)",
+      "start": 270.574,
+      "end": 331.302,
+      "duration": 60.728
+     },
+     "era-6/x07": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Stauros (“cross”)",
+      "start": 331.652,
+      "end": 374.63,
+      "duration": 42.978
+     },
+     "era-6/x08": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Anastasis (“resurrection”)",
+      "start": 374.98,
+      "end": 432.564,
+      "duration": 57.584
+     },
+     "era-6/x09": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Mathētēs (“disciple”)",
+      "start": 432.914,
+      "end": 490.176,
+      "duration": 57.262
+     },
+     "era-6/x10": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Doxa (“glory”)",
+      "start": 490.526,
+      "end": 530.576,
+      "duration": 40.05
+     },
+     "era-6/x11": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Splanchnizomai (“have compassion”)",
+      "start": 530.926,
+      "end": 569.008,
+      "duration": 38.082
+     },
+     "era-6/x12": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Baptizō (“baptize”)",
+      "start": 569.358,
+      "end": 615.816,
+      "duration": 46.458
+     },
+     "era-6/x13": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Zōē (“life”)",
+      "start": 616.166,
+      "end": 662.71,
+      "duration": 46.544
+     },
+     "era-6/x14": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Phōs (“light”)",
+      "start": 663.06,
+      "end": 706.806,
+      "duration": 43.746
+     },
+     "era-7/x01": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Elpis (“hope”)",
+      "start": 707.156,
+      "end": 748.598,
+      "duration": 41.442
+     },
+     "era-7/x02": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Mystērion (“mystery”)",
+      "start": 748.948,
+      "end": 804.564,
+      "duration": 55.616
+     },
+     "era-7/x03": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Doulos (“servant,” “slave”)",
+      "start": 804.914,
+      "end": 863.05,
+      "duration": 58.136
+     },
+     "era-7/x04": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Huiothesia (“adoption”)",
+      "start": 863.4,
+      "end": 919.208,
+      "duration": 55.808
+     },
+     "era-7/x05": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Katallagē (“reconciliation”)",
+      "start": 919.558,
+      "end": 976.086,
+      "duration": 56.528
+     },
+     "era-7/x06": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Eleutheria (“freedom”)",
+      "start": 976.436,
+      "end": 1037.98,
+      "duration": 61.544
+     },
+     "era-7/x07": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Hypomonē (“perseverance,” “endurance”)",
+      "start": 1038.33,
+      "end": 1090.61,
+      "duration": 52.28
+     },
+     "era-7/x08": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Sōtēria (“salvation”)",
+      "start": 1090.96,
+      "end": 1131.826,
+      "duration": 40.866
+     },
+     "era-7/x09": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Dikaiosynē (“righteousness”)",
+      "start": 1132.176,
+      "end": 1184.432,
+      "duration": 52.256
+     },
+     "era-7/x10": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Hagiasmos (“holiness,” “sanctification”)",
+      "start": 1184.782,
+      "end": 1243.518,
+      "duration": 58.736
+     },
+     "era-7/x11": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Chara (“joy”)",
+      "start": 1243.868,
+      "end": 1280.222,
+      "duration": 36.354
+     },
+     "era-8/x01": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Nikaō (“overcome,” “conquer”)",
+      "start": 1280.572,
+      "end": 1340.22,
+      "duration": 59.648
+     },
+     "era-8/x02": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Arnion (“Lamb”)",
+      "start": 1340.57,
+      "end": 1371.404,
+      "duration": 30.834
+     },
+     "era-8/x03": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Thlipsis (“tribulation”)",
+      "start": 1371.754,
+      "end": 1406.164,
+      "duration": 34.41
+     },
+     "era-8/x04": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Proskyneō (“worship”)",
+      "start": 1406.514,
+      "end": 1439.556,
+      "duration": 33.042
+     },
+     "era-8/x05": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Sphragis (“seal”)",
+      "start": 1439.906,
+      "end": 1473.452,
+      "duration": 33.546
+     },
+     "era-8/x06": {
+      "file": "audio/words-6-emma.mp3",
+      "title": "Key word: Thronos (“throne”)",
+      "start": 1473.802,
+      "end": 1504.948,
+      "duration": 31.146
      }
     }
    }
