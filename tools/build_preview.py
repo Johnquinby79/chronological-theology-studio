@@ -956,6 +956,17 @@ SPANISH_P4 = SPANISH_P3 and (SPANISH_P4_LIVE or not LIVE) and not os.environ.get
 PORTUGUESE_LIVE = False
 PORTUGUESE = (PORTUGUESE_LIVE or not LIVE) and not os.environ.get('TTS_NO_PORTUGUESE')
 WRITE_PT = PORTUGUESE and not any(a.startswith('--out=') for a in sys.argv[1:])
+# ---- Vocabulary expansion (TB-105, 2026-12-21, "Monday Expand Site Vocabulary and Word Studies"): 70 new verified Key Word Studies
+# (tools/vocab_expand_words.py, forms in tools/vocab_expand/) added to the end of each era's pool, and 60 new Glossary terms
+# (tools/vocab_expand_glossary.py), with Spanish translations in the Spanish catalogs. Applied to the English page before the Brazilian
+# Portuguese and Spanish pages are built from it. VOCAB_EXPAND_LIVE = False: staging only (/preview/, /preview/es/ and /preview/pt/);
+# Portuguese translations of the new entries are in tools/i18n/pt/p2/strings.json.
+# a --live build is unchanged. TTS_NO_VOCAB_EXPAND=1: staging without it.
+VOCAB_EXPAND_LIVE = False
+VOCAB_EXPAND = (VOCAB_EXPAND_LIVE or not LIVE) and not os.environ.get('TTS_NO_VOCAB_EXPAND')
+if VOCAB_EXPAND:
+    import vocab_expand
+    s = vocab_expand.apply(s)
 if PORTUGUESE:
     import portuguese
     s_pt = portuguese.build_pt(s, LIVE, p2=True)
