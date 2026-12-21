@@ -74,8 +74,14 @@ async def main():
     # Check LOCKSCREEN_AUDIO_LIVE untouched
     bp = rd('tools', 'build_preview.py')
     rec('the retired lock-screen audio hook is gone from tools/build_preview.py', 'lockscreen_audio' not in bp)
-    rec('PORTUGUESE_LIVE remains False (staging only)', 'PORTUGUESE_LIVE = False' in bp)
-    rec('Live /pt/ does not exist', not os.path.exists(os.path.join(REPO, 'pt')))
+    rec('PORTUGUESE_LIVE = True (live release 2026-12-21)', re.search(r'^PORTUGUESE_LIVE = True\b', bp, re.M) is not None)
+    rec('PORTUGUESE_P4_LIVE = True and VOCAB_EXPAND_LIVE = True (live release 2026-12-21)', re.search(r'^PORTUGUESE_P4_LIVE = True\b', bp, re.M) is not None and re.search(r'^VOCAB_EXPAND_LIVE = True\b', bp, re.M) is not None)
+    rec('Live /pt/ exists (live release 2026-12-21)', os.path.exists(os.path.join(REPO, 'pt', 'index.html')))
+
+    for m in ('audio', os.path.join('es', 'audio'), os.path.join('pt', 'audio')):
+        man = json.load(open(os.path.join(REPO, m, 'manifest.json'), encoding='utf-8'))
+        n = {slot: len(man['sections']['words'][slot]['segments']) for slot in ('brian', 'emma')}
+        rec(f'Live {m}/manifest.json has 179 Key Word Studies for both voices', n == {'brian': 179, 'emma': 179}, n)
 
     # Playwright browser smoke test
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=REPO)
@@ -141,6 +147,27 @@ async def main():
                 ga_st['active'] is True and len(reqs2) >= 1 and any(e[2].get('tts_lang') == 'pt' for e in tab_ev),
                 (ga_st['active'], len(reqs2), tab_ev[:2]))
             rec('No uncaught page errors on /preview/pt/', not errs, errs[:3])
+
+            # Live /pt/ answers HTTP 200 and renders (GA4 requests blocked)
+            ctx3 = await b.new_context(viewport={'width': 1280, 'height': 900})
+            pg3 = await ctx3.new_page(); errs3 = []; ga3 = []
+            async def route3(r):
+                u = r.request.url
+                if 'googletagmanager.com' in u or 'google-analytics.com' in u:
+                    ga3.append(u); await r.abort()
+                elif 'supabase.co' in u and r.request.method != 'GET':
+                    await r.abort()
+                else:
+                    await r.continue_()
+            await pg3.route('**/*', route3)
+            pg3.on('pageerror', lambda e: errs3.append(str(e)))
+            resp = await pg3.goto(f'http://127.0.0.1:{port}/pt/index.html', wait_until='domcontentloaded')
+            await pg3.wait_for_timeout(1200)
+            li = await pg3.evaluate("() => ({ lang: document.documentElement.lang, canon: (document.querySelector('link[rel=canonical]') || {}).href, bodyLen: document.body.innerText.length, noindex: !!document.querySelector('meta[name=robots][content*=noindex]') })")
+            rec('Live /pt/ returns HTTP 200 with lang=pt-BR, canonical /pt/, no noindex',
+                resp is not None and resp.status == 200 and li['lang'] == 'pt-BR' and li['canon'] == 'https://theologytimeline.com/pt/' and not li['noindex'] and li['bodyLen'] > 2500,
+                (resp.status if resp else None, li))
+            rec('No uncaught page errors on live /pt/', not errs3, errs3[:3])
             await b.close()
     finally:
         srv.shutdown()

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Portuguese Phase 4 smoke test: BPM Bible chapter audio in the Scripture reader on /preview/pt/ in Chrome, phone (412) and desktop (1280), light and dark.
-# Checks: PORTUGUESE_P4_LIVE = False, PORTUGUESE_LIVE = False; the retired lock-screen audio hook stays gone; the page map equals tools/i18n/pt/p4/bpm_audio_map.json
+# Checks: PORTUGUESE_P4_LIVE = True, PORTUGUESE_LIVE = True (live release 2026-12-21); the retired lock-screen audio hook stays gone; the page map equals tools/i18n/pt/p4/bpm_audio_map.json
 # (80 books / 1,386 chapters: 66 canonical + 14 deuterocanonical); every primary (PublicDomainAudioBibles.com) and backup (Internet Archive) chapter URL answers;
 # Genesis 1, Psalm 23, Matthew 1, Revelation 22 and 1 Maccabees 1 play and seek from the primary; Portuguese labels, no narrator menu, attribution;
 # speed, chapter pills, next-chapter auto-advance; simulated primary failure falls back once to the Internet Archive copy (also mid-chapter, keeping position);
@@ -31,7 +31,7 @@ q = urllib.parse.quote
 def static_checks(page_html):
     bp = open(os.path.join(REPO, 'tools', 'build_preview.py'), encoding='utf-8').read()
     for flag in ('PORTUGUESE_P4_LIVE', 'PORTUGUESE_LIVE'):
-        check(flag + ' = False in tools/build_preview.py', re.search(r'^' + flag + r' = False\b', bp, re.M) is not None)
+        check(flag + ' = True in tools/build_preview.py (live release 2026-12-21)', re.search(r'^' + flag + r' = True\b', bp, re.M) is not None)
     check('the retired lock-screen audio hook is gone from tools/build_preview.py', 'lockscreen_audio' not in bp)
     m = re.search(r'const PT4_MAP = (\{.*?\});\n', page_html)
     check('staging page carries the BPM chapter audio map', m is not None)
