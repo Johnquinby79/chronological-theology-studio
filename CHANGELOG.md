@@ -5,6 +5,16 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-21
 
+### 12:14 PM CST: STAGING Brazilian Portuguese edition (Week 1 language rollout) on /preview/pt/
+- Added the Brazilian Portuguese staging edition at preview/pt/ (index, creator card, scripture, narration audio) with PORTUGUESE_LIVE = False, so live / and /es/ are unchanged and no live /pt/ exists. Portuguese translation sources are in tools/portuguese.py, tools/portuguese_p2.py, tools/portuguese_p3.py, tools/audio_build_pt.py and tools/i18n/pt/. Shared modules tools/build_preview.py, tools/engagement.py, tools/engagement_w2.py, tools/ga4_analytics.py, tools/start_sync_badges.py and tools/sync_nudges.py gained Portuguese branches that only run for the Portuguese page.
+- Site UI and study content translated to Brazilian Portuguese, including Start Here, the timeline and reading plan, Themes, Seminar Tutor, Progress & Badges, References & Tools, Credits & Privacy with the Google Analytics and Google Signals privacy notice, and the creator contact card. The Study Guide AI question bank is study-ai/qa-bank-pt.json (served from preview/study-ai/).
+- In-site reader: the 66 books use the Biblia Livre (BLIVRE, CC BY 3.0 Brasil) and the 14 deuterocanonical books use the Biblia Portuguesa Mundial (BPM, public domain), tagged as deuterocanonical. Bible Gateway links open NVT for the 66 books and NRSVUE for deuterocanonical books. 1 and 2 Enoch stay in their English public-domain translations with Portuguese notes.
+- Narration audio in two voices, Antonio (pt-BR-AntonioNeural) and Francisca (pt-BR-FranciscaNeural), with the same 18 tracks per voice as Spanish. The English BSB chapter audio stays hidden on the Portuguese page.
+- GA4: the Portuguese pages use html lang pt-BR, so tts_lang reports pt. The staging guard still blocks GA4 on /preview/ unless ?ga_debug=1.
+- tools/strip_restore.py: the staged Community ticker Hide and Show control has Portuguese labels. STRIP_RESTORE_LIVE and LOCKSCREEN_AUDIO_LIVE stay False.
+- preview/index.html and preview/es/index.html: added hreflang links for pt-BR and a Portugues link in the footer language switcher.
+- Local: Portuguese smoke test 27/27 passed.
+
 ### 11:40 AM CST: STAGING Community ticker Hide and Show restore control on /preview/ and /preview/es/
 - tools/strip_restore.py and tools/build_preview.py: added STRIP_RESTORE_LIVE = False (staging only; live index.html and es/index.html untouched). LOCKSCREEN_AUDIO_LIVE stays False.
 - Clicking Hide on the Tab 1 community ticker (#engStrip) now collapses it into a slim bar ("Community highlights hidden" / "Celebraciones de la comunidad ocultas") with a Show / Mostrar button instead of removing it with no way back without closing the tab. Stays collapsed across reloads in the same tab and restores the full rotating ticker immediately when Show is clicked.
