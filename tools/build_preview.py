@@ -972,6 +972,12 @@ if PORTUGUESE:
     s_pt = portuguese.build_pt(s, LIVE, p2=True)
     if os.path.exists(os.path.join(REPO, 'pt' if LIVE else os.path.join('preview', 'pt'), 'audio', 'manifest.json')):
         import portuguese_p3; s_pt = portuguese_p3.apply(s_pt, LIVE)
+# ---- Portuguese Phase 4 (staging, 2026-12-21): Bíblia Portuguesa Mundial (BPM) chapter audio in the Portuguese Scripture reader, streamed from
+# PublicDomainAudioBibles.com with the identical Internet Archive copy as backup (tools/portuguese_p4.py). John approved adding Portuguese scripture
+# audio if licensing permits for free ([t636u]). PORTUGUESE_P4_LIVE = False: staging only (/preview/pt/); PORTUGUESE_LIVE stays False, so no live /pt/ is written.
+PORTUGUESE_P4_LIVE = False
+PORTUGUESE_P4 = PORTUGUESE and (PORTUGUESE_P4_LIVE or not LIVE) and not os.environ.get('TTS_NO_PORTUGUESE_P4')
+# Portuguese Phase 4 is applied further down, on the finished Portuguese page just before it is written.
 if SPANISH:
     import spanish
     s_es = spanish.build_es(s, LIVE, p2=SPANISH_P2)
@@ -1098,6 +1104,8 @@ if WRITE_ES:
     os.makedirs(os.path.dirname(ES_OUT), exist_ok=True)
     open(ES_OUT, 'w', encoding='utf-8').write(s_es)
     print('wrote', ES_OUT, len(s_es))
+if PORTUGUESE_P4:
+    import portuguese_p4; s_pt = portuguese_p4.apply(s_pt, LIVE)  # finished Portuguese page, after every other staging module
 if WRITE_PT:
     PT_OUT = os.path.join(os.path.dirname(OUT), 'pt', 'index.html')
     os.makedirs(os.path.dirname(PT_OUT), exist_ok=True)
