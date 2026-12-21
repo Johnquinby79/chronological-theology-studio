@@ -1,0 +1,2 @@
+/* Portuguese page: base styles (narration is enabled by portuguese_p3.py; English BSB chapter audio stays hidden). */
+[class^="tts-au"], [class*=" tts-au"], .rs-listen-btn, .rs-au, .rdr-audio, audio { display: none !important; }
