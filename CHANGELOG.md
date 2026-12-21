@@ -5,6 +5,14 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-21
 
+### 2:55 PM CST: STAGING Exact unlock times for personal badges, so the Reading Plan resume card shows the newest badge right away, on /preview/, /preview/es/ and /preview/pt/ (John approved option 2 [pt638u])
+- tools/engagement/engagement.js: newly unlocked badges now record an exact ISO timestamp (UTC, for example 2026-12-21T20:12:19.529Z) instead of only the local date. If several badges unlock in the same check, each gets a timestamp 1 ms later than the one before, in badge list order. Badges already saved as YYYY-MM-DD in this browser or in Supabase user_progress stay as they are and keep working.
+- latestBadge(): the badge chip in the Tab 1 Resume and Highlights card (#engResume) now compares unlock moments. A later local day wins; on the same local day a timestamp beats a legacy date-only value; two timestamps compare by time. Before, badges earned on the same day tied and the chip kept showing the alphabetically last one, even after a reload.
+- fmtDate(): formats both legacy YYYY-MM-DD values (parsed as a local date, as before) and ISO timestamps (shown in the reader's local time zone, so an evening unlock is not shown as the next UTC day). Tab 4 badge dates, screen reader labels and share cards use it.
+- Sync merge (window.ttsEngMerge): when both devices have the same badge, the earlier unlock is kept. If one side has a legacy date and the other a timestamp on the same local day, the timestamp is kept so no precision is lost. Comparisons use the local calendar day of each timestamp.
+- preview/index.html, preview/es/index.html and preview/pt/index.html: rebuilt staging. Live index.html and es/index.html are unchanged.
+- Checks: a new badge timestamp check passed 78 of 78 on /preview/, /preview/es/ and /preview/pt/, desktop and mobile. It unlocks Word Seeker and then First Chapter on the same day and confirms the card shows First Chapter right away and after a reload; legacy date-only badges still show valid dates on Tab 4 and lose to a newer day or a same-day timestamp; 10 merge cases pass in both directions; an evening timestamp shows the local date; and no Supabase writes were attempted. The same check on the previous staging build failed 28 checks. smoke_engagement_w1 (182 passed, 15 failed) and smoke_engagement_w2 (360 passed, 9 failed) give the same results as the previous staging build, with the same failures.
+
 ### 2:44 PM CST: STAGING Removed the retired lock-screen audio module from /preview/, /preview/es/ and /preview/pt/ (John [pt641u] "Yes, remove that from staging. We wont pursue that any longer.")
 - tools/build_preview.py: removed the lock-screen audio hook and the LOCKSCREEN_AUDIO_LIVE flag. The screen wake lock (tools/screen_wake_lock.py, SCREEN_WAKE_LOCK_LIVE = True) is unchanged.
 - Deleted tools/lockscreen_audio.py and its dedicated test tools/lockscreen_audio_test.py.
