@@ -44,7 +44,7 @@ def static_checks():
             total += man[v][str(k)]['bytes']
     rec('audio footprint (18 MP3s)', total > 0, f'{total / 1e6:.2f} MB')
     return man
-SECTIONS = {'welcome': 1, 'words': 179 if '/preview/' in URL else 109, 'threads': 5, 'lenses': 9, 'reference': 1}  # staging has 70 added Key Word Studies (TB-105, VOCAB_EXPAND_LIVE = False); live still has 109  # reference: 5. Reference overview (2026-12-12)
+SECTIONS = {'welcome': 1, 'words': 179, 'threads': 5, 'lenses': 9, 'reference': 1}  # 179 Key Word Studies on staging and live (TB-105, VOCAB_EXPAND_LIVE = True since the live release of 2026-12-21)  # reference: 5. Reference overview (2026-12-12)
 def section_checks(man):
     S = man.get('sections', {})
     rec('manifest: 5 narrated sections', sorted(S) == sorted(SECTIONS), list(S))

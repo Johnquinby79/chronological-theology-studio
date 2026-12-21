@@ -24,7 +24,7 @@ def get(url, rng=None, method='GET'):
     with urllib.request.urlopen(rq, timeout=60) as r: return r.status, r.headers.get('Content-Type', ''), (r.read(4096 if rng else None) if method == 'GET' else b'')
 LIVE_MODE = '--live' in sys.argv
 PRE = 'es/' if LIVE_MODE else 'preview/es/'
-SECTIONS = {'welcome': 1, 'reference': 1, 'words': 109 if LIVE_MODE else 179, 'threads': 5, 'lenses': 9, 'creator': 1}  # staging has 70 added Key Word Studies (TB-105); live still has 109
+SECTIONS = {'welcome': 1, 'reference': 1, 'words': 179, 'threads': 5, 'lenses': 9, 'creator': 1}  # 179 Key Word Studies on staging and live (TB-105, VOCAB_EXPAND_LIVE = True since the live release of 2026-12-21)
 def static_checks(base):
     st, ct, body = get(base + '/' + PRE + 'audio/manifest.json'); man = json.loads(body)
     check('manifest HTTP 200', st == 200, st)

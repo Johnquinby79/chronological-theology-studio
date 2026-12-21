@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-21
 
+### 5:37 PM CST: LIVE RELEASE Português link on the English and Spanish creator cards, and older smoke tests updated for the live release (John approved [t653u] "Yes, knock those out")
+- creator/index.html and es/creator/index.html: the footer language switcher now reads English · Español · Português, with Português linking to /pt/creator/, and the head now carries <link rel="alternate" hreflang="pt-BR" href="https://theologytimeline.com/pt/creator/"> beside the existing en, es and x-default links. The staging copies preview/creator/index.html and preview/es/creator/index.html got the same change, pointing at /preview/pt/creator/.
+- tools/i18n/es/creator_es.py (switcher) and tools/seo_geo_es.py (creator hreflang): updated so future builds keep the Português link and the pt-BR hreflang. A rebuild of the live and staging pages changed only these four creator cards.
+- tools/i18n/pt/smoke_pt.py, tools/i18n/pt/p4/smoke_pt_p4.py, tools/audio_test.py and tools/i18n/es/p3/smoke_es_p3.py: assertions now match the live release (PORTUGUESE_LIVE, PORTUGUESE_P4_LIVE and VOCAB_EXPAND_LIVE are True, live /pt/ exists and returns HTTP 200, and 179 Key Word Studies on live /, /es/ and /pt/). Local runs: smoke_pt 33/33, smoke_pt_p4 --no-head 119/119, audio_test 227/227 with the live URL (225/225 on staging), smoke_es_p3 --live 188/188 (188/188 on staging).
+
 ### 4:08 PM CST: LIVE RELEASE Vocabulary expansion, exact personal badge unlock timestamps and the Brazilian Portuguese edition with Bible chapter audio, live on /, /es/ and the new /pt/ (John approved [t646u] "Once everything is in staging, push all of it")
 - tools/build_preview.py: set VOCAB_EXPAND_LIVE = True, PORTUGUESE_LIVE = True and PORTUGUESE_P4_LIVE = True. The retired lock-screen audio module stays removed; the screen wake lock and the GA4 tts_book_click event stay live.
 - Vocabulary expansion (staged 2:29 PM CST): live /, /es/ and /pt/ now have 179 Key Word Studies (70 new, including Tarassō, Strong G5015, found by a search for "Tarasso") and 80 Glossary terms (60 new). The new word narration was copied from staging: audio/words-5 and words-6 (Brian, Emma) with audio/manifest.json, and es/audio/words-5 to words-7 (Jorge) and words-5 to words-6 (Paloma) with es/audio/manifest.json.
