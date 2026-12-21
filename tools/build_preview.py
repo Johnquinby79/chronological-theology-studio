@@ -953,7 +953,7 @@ SPANISH_P4 = SPANISH_P3 and (SPANISH_P4_LIVE or not LIVE) and not os.environ.get
 
 # ---- Brazilian Portuguese (Week 1 language rollout, 2026-12-21): staging only until PORTUGUESE_LIVE = True.
 # Builds preview/pt/index.html and preview/pt/creator/ from the finished English page; a --live build is completely unchanged.
-PORTUGUESE_LIVE = False
+PORTUGUESE_LIVE = True  # live release 2026-12-21
 PORTUGUESE = (PORTUGUESE_LIVE or not LIVE) and not os.environ.get('TTS_NO_PORTUGUESE')
 WRITE_PT = PORTUGUESE and not any(a.startswith('--out=') for a in sys.argv[1:])
 # ---- Vocabulary expansion (TB-105, 2026-12-21, "Monday Expand Site Vocabulary and Word Studies"): 70 new verified Key Word Studies
@@ -962,7 +962,7 @@ WRITE_PT = PORTUGUESE and not any(a.startswith('--out=') for a in sys.argv[1:])
 # Portuguese and Spanish pages are built from it. VOCAB_EXPAND_LIVE = False: staging only (/preview/, /preview/es/ and /preview/pt/);
 # Portuguese translations of the new entries are in tools/i18n/pt/p2/strings.json.
 # a --live build is unchanged. TTS_NO_VOCAB_EXPAND=1: staging without it.
-VOCAB_EXPAND_LIVE = False
+VOCAB_EXPAND_LIVE = True  # live release 2026-12-21
 VOCAB_EXPAND = (VOCAB_EXPAND_LIVE or not LIVE) and not os.environ.get('TTS_NO_VOCAB_EXPAND')
 if VOCAB_EXPAND:
     import vocab_expand
@@ -975,7 +975,7 @@ if PORTUGUESE:
 # ---- Portuguese Phase 4 (staging, 2026-12-21): Bíblia Portuguesa Mundial (BPM) chapter audio in the Portuguese Scripture reader, streamed from
 # PublicDomainAudioBibles.com with the identical Internet Archive copy as backup (tools/portuguese_p4.py). John approved adding Portuguese scripture
 # audio if licensing permits for free ([t636u]). PORTUGUESE_P4_LIVE = False: staging only (/preview/pt/); PORTUGUESE_LIVE stays False, so no live /pt/ is written.
-PORTUGUESE_P4_LIVE = False
+PORTUGUESE_P4_LIVE = True  # live release 2026-12-21
 PORTUGUESE_P4 = PORTUGUESE and (PORTUGUESE_P4_LIVE or not LIVE) and not os.environ.get('TTS_NO_PORTUGUESE_P4')
 # Portuguese Phase 4 is applied further down, on the finished Portuguese page just before it is written.
 if SPANISH:
