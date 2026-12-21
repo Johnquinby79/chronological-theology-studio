@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-21
 
+### 2:28 PM CST: LIVE RELEASE GA4 click tracking for the Sound Money, Living Water Amazon link, live on / and /es/ (John approved [pt642u] "Go live on tracking for sound money living water")
+- index.html and es/index.html: rebuilt live with the tts_book_click event staged at 1:39 PM CST. Clicking, middle-clicking or pressing Enter on the "Sound Money, Living Water" Amazon link on the Meet the creator card now records tts_book_click with tts_lang (en or es) in Google Analytics. The diff against the previous live pages is only that 16-line block in each file.
+- tools/ga4_analytics.py and the staging pages are unchanged. LOCKSCREEN_AUDIO_LIVE, PORTUGUESE_LIVE and the other staging-only work stay off live, and no live /pt/ exists.
+- Local: book link checks on the rebuilt / and /es/ 19/19 passed (Google Analytics requests blocked during the test); ga4_analytics_test 175/175 passed.
+
 ### 1:50 PM CST: LIVE RELEASE Community ticker Hide and Show restore control, live on / and /es/ (John approved on voice call)
 - tools/build_preview.py: set STRIP_RESTORE_LIVE = True. LOCKSCREEN_AUDIO_LIVE stays False, PORTUGUESE_LIVE stays False, and the GA4 tts_book_click event stays staging only.
 - index.html and es/index.html: rebuilt live with the fix staged at 11:40 AM CST. Clicking Hide on the Tab 1 community ticker now collapses it into a slim bar ("Community highlights hidden" / "Celebraciones de la comunidad ocultas") with a Show / Mostrar button instead of removing it with no way back without closing the tab.
