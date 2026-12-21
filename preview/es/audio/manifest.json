@@ -109,6 +109,18 @@
      "audio/words-4-jorge.mp3": {
       "duration": 1610.76,
       "bytes": 12886272
+     },
+     "audio/words-5-jorge.mp3": {
+      "duration": 1855.464,
+      "bytes": 14843904
+     },
+     "audio/words-6-jorge.mp3": {
+      "duration": 1838.088,
+      "bytes": 14704896
+     },
+     "audio/words-7-jorge.mp3": {
+      "duration": 158.352,
+      "bytes": 1267008
      }
     },
     "segments": {
@@ -881,6 +893,496 @@
       "start": 1559.85,
       "end": 1610.704,
       "duration": 50.854
+     },
+     "era-1/x01": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Barak (“bless”)",
+      "start": 0.0,
+      "end": 69.598,
+      "duration": 69.598
+     },
+     "era-1/x02": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Ahav (“love”)",
+      "start": 69.948,
+      "end": 129.034,
+      "duration": 59.086
+     },
+     "era-1/x03": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Yare (“fear,” “be afraid”)",
+      "start": 129.384,
+      "end": 193.664,
+      "duration": 64.28
+     },
+     "era-1/x04": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Tsaddiq (“righteous”)",
+      "start": 194.014,
+      "end": 245.766,
+      "duration": 51.752
+     },
+     "era-1/x05": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Tov (“good”)",
+      "start": 246.116,
+      "end": 296.164,
+      "duration": 50.048
+     },
+     "era-1/x06": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Emet (“faithfulness,” “truth”)",
+      "start": 296.514,
+      "end": 351.818,
+      "duration": 55.304
+     },
+     "era-1/x07": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Avon (“iniquity,” “punishment”)",
+      "start": 352.168,
+      "end": 407.904,
+      "duration": 55.736
+     },
+     "era-1/x08": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Shava (“swear”)",
+      "start": 408.254,
+      "end": 462.958,
+      "duration": 54.704
+     },
+     "era-1/x09": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Shem (“name”)",
+      "start": 463.308,
+      "end": 518.444,
+      "duration": 55.136
+     },
+     "era-2/x01": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Qodesh (“holy,” “holiness”)",
+      "start": 518.794,
+      "end": 568.314,
+      "duration": 49.52
+     },
+     "era-2/x02": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Qadosh (“holy”)",
+      "start": 568.664,
+      "end": 625.528,
+      "duration": 56.864
+     },
+     "era-2/x03": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Mitsvah (“commandment”)",
+      "start": 625.878,
+      "end": 682.598,
+      "duration": 56.72
+     },
+     "era-2/x04": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Kohen (“priest”)",
+      "start": 682.948,
+      "end": 722.662,
+      "duration": 39.714
+     },
+     "era-2/x05": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Dam (“blood”)",
+      "start": 723.012,
+      "end": 767.478,
+      "duration": 44.466
+     },
+     "era-2/x06": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Emunah (“faithfulness,” “faith”)",
+      "start": 767.828,
+      "end": 835.842,
+      "duration": 68.014
+     },
+     "era-2/x07": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Moed (“appointed time,” “feast”)",
+      "start": 836.192,
+      "end": 897.112,
+      "duration": 60.92
+     },
+     "era-3/x01": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Yirah (“fear,” “reverence”)",
+      "start": 897.462,
+      "end": 957.926,
+      "duration": 60.464
+     },
+     "era-3/x02": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Binah (“understanding”)",
+      "start": 958.276,
+      "end": 1017.708,
+      "duration": 59.432
+     },
+     "era-3/x03": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Musar (“instruction,” “discipline”)",
+      "start": 1018.058,
+      "end": 1081.426,
+      "duration": 63.368
+     },
+     "era-3/x04": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Daat (“knowledge”)",
+      "start": 1081.776,
+      "end": 1119.978,
+      "duration": 38.202
+     },
+     "era-3/x05": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Ashrei (“blessed,” “happy”)",
+      "start": 1120.328,
+      "end": 1177.84,
+      "duration": 57.512
+     },
+     "era-3/x06": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Tehillah (“praise”)",
+      "start": 1178.19,
+      "end": 1234.622,
+      "duration": 56.432
+     },
+     "era-3/x07": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Or (“light”)",
+      "start": 1234.972,
+      "end": 1276.534,
+      "duration": 41.562
+     },
+     "era-3/x08": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Tefillah (“prayer”)",
+      "start": 1276.884,
+      "end": 1317.774,
+      "duration": 40.89
+     },
+     "era-4/x01": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Davar (“word”)",
+      "start": 1318.124,
+      "end": 1367.486,
+      "duration": 49.362
+     },
+     "era-4/x02": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: She’ar (“remnant”)",
+      "start": 1367.836,
+      "end": 1442.81,
+      "duration": 74.974
+     },
+     "era-4/x03": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Tsedeq (“righteousness”)",
+      "start": 1443.16,
+      "end": 1513.656,
+      "duration": 70.496
+     },
+     "era-4/x04": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Chazon (“vision”)",
+      "start": 1514.006,
+      "end": 1577.326,
+      "duration": 63.32
+     },
+     "era-4/x05": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Ratson (“favor”)",
+      "start": 1577.676,
+      "end": 1640.516,
+      "duration": 62.84
+     },
+     "era-4/x06": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Yom YHWH (“Day of the LORD”)",
+      "start": 1640.866,
+      "end": 1700.092,
+      "duration": 59.226
+     },
+     "era-5/x01": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Golah (“exile,” “exiles”)",
+      "start": 1700.442,
+      "end": 1760.258,
+      "duration": 59.816
+     },
+     "era-5/x02": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Amen (“amen,” “so be it”)",
+      "start": 1760.608,
+      "end": 1806.97,
+      "duration": 46.362
+     },
+     "era-5/x03": {
+      "file": "audio/words-5-jorge.mp3",
+      "title": "Palabra clave: Lev (“heart”)",
+      "start": 1807.32,
+      "end": 1855.41,
+      "duration": 48.09
+     },
+     "era-5/x04": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Qol (“voice,” “sound”)",
+      "start": 0.0,
+      "end": 52.664,
+      "duration": 52.664
+     },
+     "era-5/x05": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Shaddai (“Almighty”)",
+      "start": 53.014,
+      "end": 101.118,
+      "duration": 48.104
+     },
+     "era-bridge/x01": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Pharisaios (“Pharisee”)",
+      "start": 101.468,
+      "end": 153.652,
+      "duration": 52.184
+     },
+     "era-bridge/x02": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Saddoukaios (“Sadducee”)",
+      "start": 154.002,
+      "end": 201.132,
+      "duration": 47.13
+     },
+     "era-bridge/x03": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Diaspora (“Dispersion”)",
+      "start": 201.482,
+      "end": 261.01,
+      "duration": 59.528
+     },
+     "era-bridge/x04": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Grammateus (“scribe”)",
+      "start": 261.36,
+      "end": 314.096,
+      "duration": 52.736
+     },
+     "era-6/x01": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Tarassō (“trouble,” “stir up”)",
+      "start": 314.446,
+      "end": 403.512,
+      "duration": 89.066
+     },
+     "era-6/x02": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Sōzō (“save”)",
+      "start": 403.862,
+      "end": 449.552,
+      "duration": 45.69
+     },
+     "era-6/x03": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Hamartia (“sin”)",
+      "start": 449.902,
+      "end": 488.08,
+      "duration": 38.178
+     },
+     "era-6/x04": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Eirēnē (“peace”)",
+      "start": 488.43,
+      "end": 532.92,
+      "duration": 44.49
+     },
+     "era-6/x05": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Alētheia (“truth”)",
+      "start": 533.27,
+      "end": 574.688,
+      "duration": 41.418
+     },
+     "era-6/x06": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Pneuma (“spirit,” “wind”)",
+      "start": 575.038,
+      "end": 643.086,
+      "duration": 68.048
+     },
+     "era-6/x07": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Stauros (“cross”)",
+      "start": 643.436,
+      "end": 693.662,
+      "duration": 50.226
+     },
+     "era-6/x08": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Anastasis (“resurrection”)",
+      "start": 694.012,
+      "end": 758.244,
+      "duration": 64.232
+     },
+     "era-6/x09": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Mathētēs (“disciple”)",
+      "start": 758.594,
+      "end": 826.752,
+      "duration": 68.158
+     },
+     "era-6/x10": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Doxa (“glory”)",
+      "start": 827.102,
+      "end": 873.968,
+      "duration": 46.866
+     },
+     "era-6/x11": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Splanchnizomai (“have compassion”)",
+      "start": 874.318,
+      "end": 923.968,
+      "duration": 49.65
+     },
+     "era-6/x12": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Baptizō (“baptize”)",
+      "start": 924.318,
+      "end": 978.048,
+      "duration": 53.73
+     },
+     "era-6/x13": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Zōē (“life”)",
+      "start": 978.398,
+      "end": 1032.574,
+      "duration": 54.176
+     },
+     "era-6/x14": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Phōs (“light”)",
+      "start": 1032.924,
+      "end": 1083.174,
+      "duration": 50.25
+     },
+     "era-7/x01": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Elpis (“hope”)",
+      "start": 1083.524,
+      "end": 1131.374,
+      "duration": 47.85
+     },
+     "era-7/x02": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Mystērion (“mystery”)",
+      "start": 1131.724,
+      "end": 1194.612,
+      "duration": 62.888
+     },
+     "era-7/x03": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Doulos (“servant,” “slave”)",
+      "start": 1194.962,
+      "end": 1261.306,
+      "duration": 66.344
+     },
+     "era-7/x04": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Huiothesia (“adoption”)",
+      "start": 1261.656,
+      "end": 1325.624,
+      "duration": 63.968
+     },
+     "era-7/x05": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Katallagē (“reconciliation”)",
+      "start": 1325.974,
+      "end": 1392.726,
+      "duration": 66.752
+     },
+     "era-7/x06": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Eleutheria (“freedom”)",
+      "start": 1393.076,
+      "end": 1460.692,
+      "duration": 67.616
+     },
+     "era-7/x07": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Hypomonē (“perseverance,” “endurance”)",
+      "start": 1461.042,
+      "end": 1518.026,
+      "duration": 56.984
+     },
+     "era-7/x08": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Sōtēria (“salvation”)",
+      "start": 1518.376,
+      "end": 1564.954,
+      "duration": 46.578
+     },
+     "era-7/x09": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Dikaiosynē (“righteousness”)",
+      "start": 1565.304,
+      "end": 1626.92,
+      "duration": 61.616
+     },
+     "era-7/x10": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Hagiasmos (“holiness,” “sanctification”)",
+      "start": 1627.27,
+      "end": 1691.694,
+      "duration": 64.424
+     },
+     "era-7/x11": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Chara (“joy”)",
+      "start": 1692.044,
+      "end": 1739.078,
+      "duration": 47.034
+     },
+     "era-8/x01": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Nikaō (“overcome,” “conquer”)",
+      "start": 1739.428,
+      "end": 1799.148,
+      "duration": 59.72
+     },
+     "era-8/x02": {
+      "file": "audio/words-6-jorge.mp3",
+      "title": "Palabra clave: Arnion (“Lamb”)",
+      "start": 1799.498,
+      "end": 1838.036,
+      "duration": 38.538
+     },
+     "era-8/x03": {
+      "file": "audio/words-7-jorge.mp3",
+      "title": "Palabra clave: Thlipsis (“tribulation”)",
+      "start": 0.0,
+      "end": 39.714,
+      "duration": 39.714
+     },
+     "era-8/x04": {
+      "file": "audio/words-7-jorge.mp3",
+      "title": "Palabra clave: Proskyneō (“worship”)",
+      "start": 40.064,
+      "end": 79.01,
+      "duration": 38.946
+     },
+     "era-8/x05": {
+      "file": "audio/words-7-jorge.mp3",
+      "title": "Palabra clave: Sphragis (“seal”)",
+      "start": 79.36,
+      "end": 118.594,
+      "duration": 39.234
+     },
+     "era-8/x06": {
+      "file": "audio/words-7-jorge.mp3",
+      "title": "Palabra clave: Thronos (“throne”)",
+      "start": 118.944,
+      "end": 158.298,
+      "duration": 39.354
      }
     }
    },
@@ -901,6 +1403,14 @@
      "audio/words-4-paloma.mp3": {
       "duration": 1225.128,
       "bytes": 9801216
+     },
+     "audio/words-5-paloma.mp3": {
+      "duration": 1833.024,
+      "bytes": 14664384
+     },
+     "audio/words-6-paloma.mp3": {
+      "duration": 1863.48,
+      "bytes": 14908032
      }
     },
     "segments": {
@@ -1673,6 +2183,496 @@
       "start": 1176.35,
       "end": 1225.068,
       "duration": 48.718
+     },
+     "era-1/x01": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Barak (“bless”)",
+      "start": 0.0,
+      "end": 66.43,
+      "duration": 66.43
+     },
+     "era-1/x02": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Ahav (“love”)",
+      "start": 66.78,
+      "end": 124.09,
+      "duration": 57.31
+     },
+     "era-1/x03": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Yare (“fear,” “be afraid”)",
+      "start": 124.44,
+      "end": 186.776,
+      "duration": 62.336
+     },
+     "era-1/x04": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Tsaddiq (“righteous”)",
+      "start": 187.126,
+      "end": 236.79,
+      "duration": 49.664
+     },
+     "era-1/x05": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Tov (“good”)",
+      "start": 237.14,
+      "end": 285.316,
+      "duration": 48.176
+     },
+     "era-1/x06": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Emet (“faithfulness,” “truth”)",
+      "start": 285.666,
+      "end": 339.17,
+      "duration": 53.504
+     },
+     "era-1/x07": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Avon (“iniquity,” “punishment”)",
+      "start": 339.52,
+      "end": 392.832,
+      "duration": 53.312
+     },
+     "era-1/x08": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Shava (“swear”)",
+      "start": 393.182,
+      "end": 445.966,
+      "duration": 52.784
+     },
+     "era-1/x09": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Shem (“name”)",
+      "start": 446.316,
+      "end": 499.388,
+      "duration": 53.072
+     },
+     "era-2/x01": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Qodesh (“holy,” “holiness”)",
+      "start": 499.738,
+      "end": 546.594,
+      "duration": 46.856
+     },
+     "era-2/x02": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Qadosh (“holy”)",
+      "start": 546.944,
+      "end": 601.888,
+      "duration": 54.944
+     },
+     "era-2/x03": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Mitsvah (“commandment”)",
+      "start": 602.238,
+      "end": 657.014,
+      "duration": 54.776
+     },
+     "era-2/x04": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Kohen (“priest”)",
+      "start": 657.364,
+      "end": 694.654,
+      "duration": 37.29
+     },
+     "era-2/x05": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Dam (“blood”)",
+      "start": 695.004,
+      "end": 737.814,
+      "duration": 42.81
+     },
+     "era-2/x06": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Emunah (“faithfulness,” “faith”)",
+      "start": 738.164,
+      "end": 804.018,
+      "duration": 65.854
+     },
+     "era-2/x07": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Moed (“appointed time,” “feast”)",
+      "start": 804.368,
+      "end": 862.768,
+      "duration": 58.4
+     },
+     "era-3/x01": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Yirah (“fear,” “reverence”)",
+      "start": 863.118,
+      "end": 921.542,
+      "duration": 58.424
+     },
+     "era-3/x02": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Binah (“understanding”)",
+      "start": 921.892,
+      "end": 979.284,
+      "duration": 57.392
+     },
+     "era-3/x03": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Musar (“instruction,” “discipline”)",
+      "start": 979.634,
+      "end": 1040.818,
+      "duration": 61.184
+     },
+     "era-3/x04": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Daat (“knowledge”)",
+      "start": 1041.168,
+      "end": 1077.57,
+      "duration": 36.402
+     },
+     "era-3/x05": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Ashrei (“blessed,” “happy”)",
+      "start": 1077.92,
+      "end": 1133.44,
+      "duration": 55.52
+     },
+     "era-3/x06": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Tehillah (“praise”)",
+      "start": 1133.79,
+      "end": 1187.726,
+      "duration": 53.936
+     },
+     "era-3/x07": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Or (“light”)",
+      "start": 1188.076,
+      "end": 1227.766,
+      "duration": 39.69
+     },
+     "era-3/x08": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Tefillah (“prayer”)",
+      "start": 1228.116,
+      "end": 1267.11,
+      "duration": 38.994
+     },
+     "era-4/x01": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Davar (“word”)",
+      "start": 1267.46,
+      "end": 1313.726,
+      "duration": 46.266
+     },
+     "era-4/x02": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: She’ar (“remnant”)",
+      "start": 1314.076,
+      "end": 1386.122,
+      "duration": 72.046
+     },
+     "era-4/x03": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Tsedeq (“righteousness”)",
+      "start": 1386.472,
+      "end": 1453.704,
+      "duration": 67.232
+     },
+     "era-4/x04": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Chazon (“vision”)",
+      "start": 1454.054,
+      "end": 1515.334,
+      "duration": 61.28
+     },
+     "era-4/x05": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Ratson (“favor”)",
+      "start": 1515.684,
+      "end": 1575.764,
+      "duration": 60.08
+     },
+     "era-4/x06": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Yom YHWH (“Day of the LORD”)",
+      "start": 1576.114,
+      "end": 1633.132,
+      "duration": 57.018
+     },
+     "era-5/x01": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Golah (“exile,” “exiles”)",
+      "start": 1633.482,
+      "end": 1691.018,
+      "duration": 57.536
+     },
+     "era-5/x02": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Amen (“amen,” “so be it”)",
+      "start": 1691.368,
+      "end": 1735.738,
+      "duration": 44.37
+     },
+     "era-5/x03": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Lev (“heart”)",
+      "start": 1736.088,
+      "end": 1782.33,
+      "duration": 46.242
+     },
+     "era-5/x04": {
+      "file": "audio/words-5-paloma.mp3",
+      "title": "Palabra clave: Qol (“voice,” “sound”)",
+      "start": 1782.68,
+      "end": 1832.968,
+      "duration": 50.288
+     },
+     "era-5/x05": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Shaddai (“Almighty”)",
+      "start": 0.0,
+      "end": 46.736,
+      "duration": 46.736
+     },
+     "era-bridge/x01": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Pharisaios (“Pharisee”)",
+      "start": 47.086,
+      "end": 96.654,
+      "duration": 49.568
+     },
+     "era-bridge/x02": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Saddoukaios (“Sadducee”)",
+      "start": 97.004,
+      "end": 141.71,
+      "duration": 44.706
+     },
+     "era-bridge/x03": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Diaspora (“Dispersion”)",
+      "start": 142.06,
+      "end": 199.74,
+      "duration": 57.68
+     },
+     "era-bridge/x04": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Grammateus (“scribe”)",
+      "start": 200.09,
+      "end": 250.33,
+      "duration": 50.24
+     },
+     "era-6/x01": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Tarassō (“trouble,” “stir up”)",
+      "start": 250.68,
+      "end": 336.314,
+      "duration": 85.634
+     },
+     "era-6/x02": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Sōzō (“save”)",
+      "start": 336.664,
+      "end": 380.482,
+      "duration": 43.818
+     },
+     "era-6/x03": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Hamartia (“sin”)",
+      "start": 380.832,
+      "end": 417.714,
+      "duration": 36.882
+     },
+     "era-6/x04": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Eirēnē (“peace”)",
+      "start": 418.064,
+      "end": 460.874,
+      "duration": 42.81
+     },
+     "era-6/x05": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Alētheia (“truth”)",
+      "start": 461.224,
+      "end": 501.226,
+      "duration": 40.002
+     },
+     "era-6/x06": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Pneuma (“spirit,” “wind”)",
+      "start": 501.576,
+      "end": 567.464,
+      "duration": 65.888
+     },
+     "era-6/x07": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Stauros (“cross”)",
+      "start": 567.814,
+      "end": 615.496,
+      "duration": 47.682
+     },
+     "era-6/x08": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Anastasis (“resurrection”)",
+      "start": 615.846,
+      "end": 678.302,
+      "duration": 62.456
+     },
+     "era-6/x09": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Mathētēs (“disciple”)",
+      "start": 678.652,
+      "end": 743.666,
+      "duration": 65.014
+     },
+     "era-6/x10": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Doxa (“glory”)",
+      "start": 744.016,
+      "end": 788.626,
+      "duration": 44.61
+     },
+     "era-6/x11": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Splanchnizomai (“have compassion”)",
+      "start": 788.976,
+      "end": 836.01,
+      "duration": 47.034
+     },
+     "era-6/x12": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Baptizō (“baptize”)",
+      "start": 836.36,
+      "end": 886.922,
+      "duration": 50.562
+     },
+     "era-6/x13": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Zōē (“life”)",
+      "start": 887.272,
+      "end": 938.76,
+      "duration": 51.488
+     },
+     "era-6/x14": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Phōs (“light”)",
+      "start": 939.11,
+      "end": 987.152,
+      "duration": 48.042
+     },
+     "era-7/x01": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Elpis (“hope”)",
+      "start": 987.502,
+      "end": 1032.424,
+      "duration": 44.922
+     },
+     "era-7/x02": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Mystērion (“mystery”)",
+      "start": 1032.774,
+      "end": 1092.758,
+      "duration": 59.984
+     },
+     "era-7/x03": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Doulos (“servant,” “slave”)",
+      "start": 1093.108,
+      "end": 1157.196,
+      "duration": 64.088
+     },
+     "era-7/x04": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Huiothesia (“adoption”)",
+      "start": 1157.546,
+      "end": 1219.162,
+      "duration": 61.616
+     },
+     "era-7/x05": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Katallagē (“reconciliation”)",
+      "start": 1219.512,
+      "end": 1282.76,
+      "duration": 63.248
+     },
+     "era-7/x06": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Eleutheria (“freedom”)",
+      "start": 1283.11,
+      "end": 1348.782,
+      "duration": 65.672
+     },
+     "era-7/x07": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Hypomonē (“perseverance,” “endurance”)",
+      "start": 1349.132,
+      "end": 1404.076,
+      "duration": 54.944
+     },
+     "era-7/x08": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Sōtēria (“salvation”)",
+      "start": 1404.426,
+      "end": 1449.06,
+      "duration": 44.634
+     },
+     "era-7/x09": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Dikaiosynē (“righteousness”)",
+      "start": 1449.41,
+      "end": 1508.506,
+      "duration": 59.096
+     },
+     "era-7/x10": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Hagiasmos (“holiness,” “sanctification”)",
+      "start": 1508.856,
+      "end": 1570.712,
+      "duration": 61.856
+     },
+     "era-7/x11": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Chara (“joy”)",
+      "start": 1571.062,
+      "end": 1616.56,
+      "duration": 45.498
+     },
+     "era-8/x01": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Nikaō (“overcome,” “conquer”)",
+      "start": 1616.91,
+      "end": 1675.526,
+      "duration": 58.616
+     },
+     "era-8/x02": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Arnion (“Lamb”)",
+      "start": 1675.876,
+      "end": 1712.446,
+      "duration": 36.57
+     },
+     "era-8/x03": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Thlipsis (“tribulation”)",
+      "start": 1712.796,
+      "end": 1750.446,
+      "duration": 37.65
+     },
+     "era-8/x04": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Proskyneō (“worship”)",
+      "start": 1750.796,
+      "end": 1787.702,
+      "duration": 36.906
+     },
+     "era-8/x05": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Sphragis (“seal”)",
+      "start": 1788.052,
+      "end": 1825.39,
+      "duration": 37.338
+     },
+     "era-8/x06": {
+      "file": "audio/words-6-paloma.mp3",
+      "title": "Palabra clave: Thronos (“throne”)",
+      "start": 1825.74,
+      "end": 1863.414,
+      "duration": 37.674
      }
     }
    }
