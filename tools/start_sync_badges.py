@@ -37,6 +37,23 @@ T = {
     ],
     'trackBtn': 'Abrir Progreso y logros',
   },
+  'pt': {
+    'h': 'Salve seu progresso e acompanhe sua jornada',
+    'syncH': 'Por que sincronizar seu progresso?',
+    'syncP1': 'Seu progresso de leitura já é salvo automaticamente neste navegador, sem precisar criar uma conta.',
+    'syncP2': 'Adicionar seu e-mail é uma proteção opcional. Ele faz backup do seu progresso e permite continuar de onde você parou no celular, tablet ou computador. Você entra com um link de um toque enviado para o seu e-mail, sem senha para lembrar. Seu e-mail é usado apenas para fazer login e sincronizar seu progresso, a menos que você escolha receber novidades ocasionais.',
+    'syncBtn': 'Sincronizar progresso',
+    'trackH': 'Acompanhe sua jornada: progresso, sequências e conquistas',
+    'trackP': 'A aba <strong>4. Progresso e conquistas</strong> registra seu estudo à medida que você avança:',
+    'items': [
+      '<strong>Sequências de leitura</strong> que contam os dias em que você estuda',
+      '<strong>9 carimbos do Passaporte das Eras</strong>, um para cada seção da jornada',
+      '<strong>14 conquistas de estudo</strong>, cada uma com um cartão para compartilhar',
+      'Um <strong>mapa de calor de 12 semanas</strong> com seus dias recentes de estudo',
+      'Um <strong>Certificado de Conclusão</strong> para imprimir quando terminar todos os blocos de leitura',
+    ],
+    'trackBtn': 'Abrir Progresso e conquistas',
+  },
 }
 
 SYNC_ICON = ('<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'

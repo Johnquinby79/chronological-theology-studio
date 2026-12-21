@@ -221,16 +221,23 @@ JS = r'''<script id="ttsGa4">
 PRIVACY_OLD = {
   'en': '<p class="cp-small">Last updated December 14, 2026. This study is free to use. The site sets no cookies of its own and runs no analytics or advertising scripts. Your reading progress and settings stay in your browser unless you turn on sync.</p>',
   'es': '<p class="cp-small">Última actualización: 14 de diciembre de 2026. Este estudio es de uso gratuito. El sitio no instala cookies propias ni usa scripts de analítica o publicidad. Tu progreso de lectura y tus ajustes se quedan en tu navegador, a menos que actives la sincronización.</p>',
+  'pt': '<p class="cp-small">Última atualização: 14 de dezembro de 2026. Este estudo é gratuito. O site não define cookies próprios nem executa scripts de análise ou publicidade. Seu progresso de leitura e suas configurações ficam no seu navegador, a menos que você ative a sincronização.</p>',
 }
 PRIVACY_NEW = {
   'en': '<p class="cp-small">Last updated December 18, 2026. This study is free to use. The site uses Google Analytics (including Google Signals), which sets analytics cookies, to understand overall readership and aggregated demographics. The site sets no cookies of its own and runs no advertising scripts. Your reading progress and settings stay in your browser unless you turn on sync.</p>',
   'es': '<p class="cp-small">Última actualización: 18 de diciembre de 2026. Este estudio es de uso gratuito. El sitio usa Google Analytics (incluido Google Signals), que instala cookies de analítica, para conocer de forma general cuántas personas lo visitan y datos demográficos agregados. El sitio no instala cookies propias ni usa scripts de publicidad. Tu progreso de lectura y tus ajustes se quedan en tu navegador, a menos que actives la sincronización.</p>',
+  'pt': '<p class="cp-small">Última atualização: 21 de dezembro de 2026. Este estudo é gratuito. O site usa o Google Analytics (incluindo o Google Signals), que define cookies de análise, para compreender o número geral de leitores e dados demográficos agregados. O site não define cookies próprios nem executa scripts de publicidade. Seu progresso de leitura e suas configurações ficam no seu navegador, a menos que você ative a sincronização.</p>',
 }
 
 def apply(s, lang='en', engagement=False):
     assert 'id="ttsGa4"' not in s, 'GA4 already applied'
-    assert s.count(PRIVACY_OLD[lang]) == 1, ('privacy notice', s.count(PRIVACY_OLD[lang]))
-    s = s.replace(PRIVACY_OLD[lang], PRIVACY_NEW[lang], 1)
+    if lang == 'pt' and PRIVACY_OLD['pt'] not in s:
+        import re as _re
+        s, _n = _re.subn(r'<p class="cp-small">[^<]*(?:cookies|publicidade|sincronização)[^<]*</p>', PRIVACY_NEW['pt'], s, count=1)
+        assert _n == 1, ('pt privacy notice', _n)
+    else:
+        assert s.count(PRIVACY_OLD[lang]) == 1, ('privacy notice', s.count(PRIVACY_OLD[lang]))
+        s = s.replace(PRIVACY_OLD[lang], PRIVACY_NEW[lang], 1)
     assert s.count('</body>') == 1
     if engagement:  # dynamic language code (John [t563u]/[t565u]): pt, fr, zh, ... report their own tts_lang
         js = JS.replace('/*__ENG_BEGIN__*/', '').replace('/*__ENG_END__*/', '')

@@ -15,10 +15,13 @@ def _one(s, old, new, what):
     return s.replace(old, new, 1)
 
 def apply(s, lang):
-    assert lang in ('en', 'es')
+    assert lang in ('en', 'es', 'pt')
     assert 'id="ttsEngagementJs"' in s and 'id="engProgress"' in s, 'engagement_w2: Wave 1 (tools/engagement.py) must be applied first'
     css = open(os.path.join(HERE, 'engagement_w2.css'), encoding='utf-8').read()
     js = open(os.path.join(HERE, 'engagement_w2.js'), encoding='utf-8').read()
     s = _one(s, ANCHOR, js + ANCHOR, 'window.ttsEng anchor in the Wave 1 script')
     s = _one(s, '</head>', '<style id="ttsEngagementW2Css">\n' + css + '</style>\n</head>', '</head>')
+    if lang == 'pt':
+        import sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i18n', 'pt'))
+        import pt_engagement; s = pt_engagement.patch_w2(s)
     return s

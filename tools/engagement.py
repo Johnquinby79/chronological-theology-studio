@@ -13,6 +13,8 @@ L = {
            'ss': '5. References &amp; Tools · How to Use', 'h2': 'Progress &amp; Badges'},
     'es': {'tab': '4. Progreso y logros', 'howto': 'Cómo usarlo', 'region': 'Retomar y destacados', 'strip': 'Celebraciones de la comunidad',
            'ss': '5. Referencias y herramientas · Cómo usarlo', 'h2': 'Progreso y logros'},
+    'pt': {'tab': '4. Progresso e conquistas', 'howto': 'Como usar', 'region': 'Retomar e destaques', 'strip': 'Celebrações da comunidade',
+           'ss': '5. Referências e ferramentas · Como usar', 'h2': 'Progresso e conquistas'},
 }
 
 def _one(s, old, new, what):
@@ -90,4 +92,7 @@ def apply(s, lang):
     # 6) styles and script
     s = _one(s, '</head>', '<style id="ttsEngagementCss">\n' + css + '</style>\n</head>', '</head>')
     s = _one(s, '</body>', '<script id="ttsEngagementJs">\n' + js + '</script>\n</body>', '</body>')
+    if lang == 'pt':
+        import sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i18n', 'pt'))
+        import pt_engagement; s = pt_engagement.patch_eng(s)
     return s
