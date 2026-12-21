@@ -3,6 +3,13 @@
 All changes to the Theology Timeline Studio repository (formerly Chronological Theology Studio; the repository keeps its name, `chronological-theology-studio`), newest first. Times are America/Chicago (CST, UTC−6). Commit links point to this repository.
 The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-10 it was https://johnquinby79.github.io/chronological-theology-studio/); the entries below dated before the 10:05 PM CST go-live on 2026-12-09 describe work that was staged at [`/preview/`](https://johnquinby79.github.io/chronological-theology-studio/preview/) first. The pre-go-live page is kept as `archive/v2-index.html`.
 
+## 2026-12-21
+
+### 11:40 AM CST: STAGING Community ticker Hide and Show restore control on /preview/ and /preview/es/
+- tools/strip_restore.py and tools/build_preview.py: added STRIP_RESTORE_LIVE = False (staging only; live index.html and es/index.html untouched). LOCKSCREEN_AUDIO_LIVE stays False.
+- Clicking Hide on the Tab 1 community ticker (#engStrip) now collapses it into a slim bar ("Community highlights hidden" / "Celebraciones de la comunidad ocultas") with a Show / Mostrar button instead of removing it with no way back without closing the tab. Stays collapsed across reloads in the same tab and restores the full rotating ticker immediately when Show is clicked.
+- preview/index.html and preview/es/index.html: rebuilt staging pages and verified 8/8 Playwright checks (EN and ES, desktop and mobile, light and dark mode).
+
 ## 2026-12-20
 
 ### 3:42 PM CST: LIVE RELEASE Removed the "Optional · No account needed to start" line above the Save Your Progress card, live on / and /es/ (John [pt616u])
