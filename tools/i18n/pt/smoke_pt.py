@@ -73,7 +73,7 @@ async def main():
 
     # Check LOCKSCREEN_AUDIO_LIVE untouched
     bp = rd('tools', 'build_preview.py')
-    rec('LOCKSCREEN_AUDIO_LIVE remains False', 'LOCKSCREEN_AUDIO_LIVE = False' in bp)
+    rec('the retired lock-screen audio hook is gone from tools/build_preview.py', 'lockscreen_audio' not in bp)
     rec('PORTUGUESE_LIVE remains False (staging only)', 'PORTUGUESE_LIVE = False' in bp)
     rec('Live /pt/ does not exist', not os.path.exists(os.path.join(REPO, 'pt')))
 

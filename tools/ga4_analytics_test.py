@@ -40,7 +40,7 @@ for lang, d in (('en', ''), ('es', 'es')):
     else:
         rec(lang + ' live HTML has no Measurement ID or GA4 script', MID not in lv and 'ttsGa4' not in lv and 'ttsTrack' not in lv)
     rec(lang + ' live HTML does not carry the lock-screen audio module (ttsLockAudioJs)', 'ttsLockAudioJs' not in lv)
-    rec(lang + ' staging HTML still carries the lock-screen audio module', 'ttsLockAudioJs' in h)
+    rec(lang + ' staging HTML does not carry the retired lock-screen audio module', 'ttsLockAudioJs' not in h)  # retired 2026-12-21, John [pt641u]
     m = re.search(r'<p class="cp-small">(Última actualización|Last updated).*?</p>', h)
     txt = m.group(0)[len('<p class="cp-small">'):-len('</p>')] if m else ''
     rec(lang + ' staging Privacy notice has the updated Google Analytics wording', txt == NOTICE[lang], txt)
@@ -203,7 +203,7 @@ for lang, d in (('en', ''), ('es', 'es')):
         rec(lang + ' live HTML has the four Sync and achievement events and the dynamic tts_lang (GA4_ENGAGEMENT_EVENTS_LIVE = True)', all(n in lv for n in NEW) and DYN in lv)
     else:
         rec(lang + ' live HTML does not have the staging-only Sync and achievement events (GA4_ENGAGEMENT_EVENTS_LIVE = False)', not any(n in lv for n in NEW) and DYN not in lv)
-rec('LOCKSCREEN_AUDIO_LIVE stays False', re.search(r'^LOCKSCREEN_AUDIO_LIVE = False', rd('tools', 'build_preview.py'), re.M) is not None)
+rec('the retired lock-screen audio hook is gone from tools/build_preview.py', 'lockscreen_audio' not in rd('tools', 'build_preview.py'))  # retired 2026-12-21, John [pt641u]
 
 async def new_ctx(b, init=None):
     ctx = await b.new_context(viewport={'width': 1280, 'height': 900}, accept_downloads=True)

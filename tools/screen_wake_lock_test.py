@@ -90,18 +90,16 @@ async def run_lang(b, lang):
     await pg.evaluate("__hide(false)"); await pg.wait_for_timeout(800)
     s = await wl(pg); rec(lang+' page visible again, audio still playing: lock requested again', await bp(pg) and s['held'] == 1, s)
     # lock-screen pause (the live pages have no lock-screen module, so the page pause button is used there)
-    if PROD: await pg.click('.rdr-audio [data-bsb-act="play"]')
-    else: await pg.evaluate("__h.pause && __h.pause()")
+    await pg.click('.rdr-audio [data-bsb-act="play"]')  # page pause button (the lock-screen audio module was retired 2026-12-21)
     await pg.wait_for_timeout(1500)
-    s = await wl(pg); rec(lang+(' page pause button again' if PROD else ' lock-screen pause')+': lock released', not await bp(pg) and s['held'] == 0, s)
+    s = await wl(pg); rec(lang+' page pause button again'+': lock released', not await bp(pg) and s['held'] == 0, s)
     # hidden and paused, then visible: no request
     n2 = s['n']
     await pg.evaluate("__hide(true)"); await pg.wait_for_timeout(300); await pg.evaluate("__hide(false)"); await pg.wait_for_timeout(800)
     s = await wl(pg); rec(lang+' page visible again while paused: no request', s['n'] == n2 and s['held'] == 0, s)
-    if PROD: await pg.click('.rdr-audio [data-bsb-act="play"]')
-    else: await pg.evaluate("__h.play && __h.play()")
+    await pg.click('.rdr-audio [data-bsb-act="play"]')  # page play button (the lock-screen audio module was retired 2026-12-21)
     await pg.wait_for_timeout(2000)
-    s = await wl(pg); rec(lang+(' page play button again' if PROD else ' lock-screen play')+': lock requested again', await bp(pg) and s['held'] == 1, s)
+    s = await wl(pg); rec(lang+' page play button again'+': lock requested again', await bp(pg) and s['held'] == 1, s)
     # automatic next chapter keeps the lock
     await pg.evaluate("BSB.el.currentTime = BSB.el.duration - 1.5"); await pg.wait_for_timeout(5000)
     ch = await pg.evaluate("BSB.ch"); s = await wl(pg)
