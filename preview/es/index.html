@@ -1970,6 +1970,8 @@ img.cn-photo, .photo, .qf-photo { filter: brightness(0.88); }
     </style>
   <link rel="alternate" hreflang="en" href="https://theologytimeline.com/" />
   <link rel="alternate" hreflang="es" href="https://theologytimeline.com/es/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://theologytimeline.com/pt/" />
+  <link rel="alternate" hreflang="pt" href="https://theologytimeline.com/pt/" />
   <link rel="alternate" hreflang="x-default" href="https://theologytimeline.com/" />
 <style id="ttsLangCss">
 .tts-lang-sw { white-space: nowrap; }
@@ -3335,7 +3337,7 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
   </article>
 </noscript>
 
-  <footer class="cp-foot" id="cpFoot"><p>© 2026 John N. Quinby. Original text all rights reserved. · <button type="button" class="cp-link" data-cp-go="cpCredits">Créditos y privacidad</button> · <span class="tts-lang-sw"><a href="../" hreflang="en" lang="en" data-lang-set="en">English</a> · <span aria-current="true">Español</span></span></p></footer>
+  <footer class="cp-foot" id="cpFoot"><p>© 2026 John N. Quinby. Original text all rights reserved. · <button type="button" class="cp-link" data-cp-go="cpCredits">Créditos y privacidad</button> · <span class="tts-lang-sw"><a href="../" hreflang="en" lang="en" data-lang-set="en">English</a> · <span aria-current="true">Español</span> · <a href="../pt/" hreflang="pt-BR" lang="pt-BR" data-lang-set="pt">Português</a></span></p></footer>
 
   <!-- Toast Notification -->
   <div id="toast" role="status" aria-live="polite" aria-atomic="true" class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-4 rounded-xl bg-stone-900 px-4 py-2.5 text-xs font-medium text-white opacity-0 shadow-lg transition-all duration-200"></div>
@@ -25783,8 +25785,8 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
   function stripHidden() { try { return sessionStorage.getItem(HIDE_KEY) === '1'; } catch (e) { return false; } }
   function renderStripCollapsed(el) {
     clearInterval(rotTimer);
-    var hiddenLabel = LANG === 'es' ? 'Celebraciones de la comunidad ocultas' : 'Community highlights hidden';
-    var showLabel = LANG === 'es' ? 'Mostrar' : 'Show';
+    var hiddenLabel = LANG === 'es' ? 'Celebraciones de la comunidad ocultas' : LANG === 'pt' ? 'Destaques da comunidade ocultos' : 'Community highlights hidden';
+    var showLabel = LANG === 'es' ? 'Mostrar' : LANG === 'pt' ? 'Mostrar' : 'Show';
     el.classList.add('eng-strip-collapsed');
     el.innerHTML = '<p class="eng-strip-msg eng-strip-hidden-msg">' + esc(hiddenLabel) + '</p><div class="eng-strip-ctl">' +
       '<button type="button" class="eng-shide eng-sshow" id="engStripShow">' + esc(showLabel) + '</button></div>';
