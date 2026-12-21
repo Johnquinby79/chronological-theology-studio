@@ -5,6 +5,7 @@
     <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theologytimeline.com/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://theologytimeline.com/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://theologytimeline.com/pt/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theologytimeline.com/" />
   </url>
   <url>
@@ -12,6 +13,15 @@
     <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theologytimeline.com/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://theologytimeline.com/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://theologytimeline.com/pt/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theologytimeline.com/" />
+  </url>
+  <url>
+    <loc>https://theologytimeline.com/pt/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theologytimeline.com/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://theologytimeline.com/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://theologytimeline.com/pt/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theologytimeline.com/" />
   </url>
   <url>
@@ -19,6 +29,7 @@
     <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theologytimeline.com/creator/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://theologytimeline.com/es/creator/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://theologytimeline.com/pt/creator/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theologytimeline.com/creator/" />
   </url>
   <url>
@@ -26,6 +37,15 @@
     <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://theologytimeline.com/creator/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://theologytimeline.com/es/creator/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://theologytimeline.com/pt/creator/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theologytimeline.com/creator/" />
+  </url>
+  <url>
+    <loc>https://theologytimeline.com/pt/creator/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theologytimeline.com/creator/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://theologytimeline.com/es/creator/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://theologytimeline.com/pt/creator/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theologytimeline.com/creator/" />
   </url>
 </urlset>
