@@ -5,6 +5,14 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-21
 
+### 2:29 PM CST: STAGING Vocabulary expansion, 70 new Key Word Studies and 60 new Glossary terms on /preview/, /preview/es/ and /preview/pt/ (TB-105)
+- tools/vocab_expand.py, tools/vocab_expand_words.py, tools/vocab_expand_glossary.py and tools/vocab_expand/forms_extra_*.json: added 70 Key Word Studies (109 to 179) across every era and the 400-year bridge, including Tarassō (Strong G5015, “trouble,” “stir up”; John 14:1, John 11:33, Matthew 2:3), which a search for “Tarasso” could not find before, plus Barak, Ahav, Qodesh, Emunah, Tefillah, Sōzō, Splanchnizomai, Huiothesia, Katallagē, Nikaō and others. Added 60 Glossary terms (20 to 80), such as Allegory, Baptism, Eucharist, Justification, Trinity and Typology. Content stays descriptive and notes where traditions differ.
+- tools/build_preview.py: added VOCAB_EXPAND_LIVE = False, so the expansion applies only to staging. It runs on the English page before the Spanish and Brazilian Portuguese pages are built from it, so /preview/, /preview/es/ and /preview/pt/ all get the new entries. Live / and /es/ are unchanged. LOCKSCREEN_AUDIO_LIVE stays False.
+- tools/i18n/es/p2/strings.json: Spanish translations of the new entries, reviewed for natural wording. tools/i18n/pt/p2/strings.json: Brazilian Portuguese translations of the new entries, reviewed and corrected after machine translation.
+- Narration: the new Word Studies have Listen audio in both voices for each staging edition, added as new files without changing the existing word audio: preview/audio/words-5 and words-6 (Brian, Emma), preview/es/audio/words-5 to words-7 (Jorge) and words-5 to words-6 (Paloma), preview/pt/audio/words-5 to words-7 (Antônio) and words-5 to words-6 (Francisca). Each voice now covers all 179 Word Studies.
+- tools/audio_test.py and tools/i18n/es/p3/smoke_es_p3.py: expect 179 Word Studies on staging pages and 109 on live.
+- Checks: search for Tarasso, tarasso, tarassō and ταράσσω finds the Tarassō Word Study on the English, Spanish and Portuguese staging pages. Quoted English verses were checked against the BSB.
+
 ### 2:28 PM CST: LIVE RELEASE GA4 click tracking for the Sound Money, Living Water Amazon link, live on / and /es/ (John approved [pt642u] "Go live on tracking for sound money living water")
 - index.html and es/index.html: rebuilt live with the tts_book_click event staged at 1:39 PM CST. Clicking, middle-clicking or pressing Enter on the "Sound Money, Living Water" Amazon link on the Meet the creator card now records tts_book_click with tts_lang (en or es) in Google Analytics. The diff against the previous live pages is only that 16-line block in each file.
 - tools/ga4_analytics.py and the staging pages are unchanged. LOCKSCREEN_AUDIO_LIVE, PORTUGUESE_LIVE and the other staging-only work stay off live, and no live /pt/ exists.
