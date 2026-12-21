@@ -5,6 +5,9 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-21
 
+### 5:48 PM CST: STAGING Spanish Phase 2 smoke test kept, with creator-card switcher checks that allow more languages (John approved [t657u] "Lets keep it and expand to what you are recommending")
+- tools/i18n/es/p2/smoke_es_p2.py: the two creator-card switcher checks no longer require the switcher to list exactly one link. They now check that the Spanish staging card links to the English card ('../../creator/' in sw) and that the English staging card links to the Spanish card ('../es/creator/' in sw), so they keep passing as Português and later languages (French, Chinese, Indonesian, German, Korean) are added. Local run with --no-form: 124/124, 0 failures. No site HTML or JS changed.
+
 ### 5:37 PM CST: LIVE RELEASE Português link on the English and Spanish creator cards, and older smoke tests updated for the live release (John approved [t653u] "Yes, knock those out")
 - creator/index.html and es/creator/index.html: the footer language switcher now reads English · Español · Português, with Português linking to /pt/creator/, and the head now carries <link rel="alternate" hreflang="pt-BR" href="https://theologytimeline.com/pt/creator/"> beside the existing en, es and x-default links. The staging copies preview/creator/index.html and preview/es/creator/index.html got the same change, pointing at /preview/pt/creator/.
 - tools/i18n/es/creator_es.py (switcher) and tools/seo_geo_es.py (creator hreflang): updated so future builds keep the Português link and the pt-BR hreflang. A rebuild of the live and staging pages changed only these four creator cards.

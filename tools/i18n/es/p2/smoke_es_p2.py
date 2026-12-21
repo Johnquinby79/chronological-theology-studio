@@ -86,7 +86,7 @@ async def run(p, base, width, scheme, shots):
     check(f'{tag} creator card in Spanish', 'conoce al creador' in body.lower() and 'empezar a leer' in body.lower() and 'meet the creator' not in body.lower(), body[:120].replace('\n', ' '))
     check(f'{tag} creator card has no book line / banned money words', not re.search(r'Sound Money|Alternate Dawn|sin anuncios|gratis para siempre|no ads|free forever', await pg.content(), re.I))
     sw = await pg.eval_on_selector_all('.lang-sw a', 'els => els.map(e => e.getAttribute("href"))')
-    check(f'{tag} creator English · Español switcher', sw == ['../../creator/'], sw)
+    check(f'{tag} Spanish creator card switcher links to the English card (other languages allowed)', '../../creator/' in sw, sw)
     cta = await pg.get_attribute('a.btn-start', 'href')
     check(f'{tag} creator CTA -> theologytimeline.com/es/', cta.startswith('https://theologytimeline.com/es/'), cta)
     await pg.click('[data-cc-qr]'); await pg.wait_for_timeout(300)
@@ -101,7 +101,7 @@ async def run(p, base, width, scheme, shots):
     # English staging card links to the Spanish card
     await pg.goto(base + '/preview/creator/'); await pg.wait_for_timeout(500)
     sw = await pg.eval_on_selector_all('.lang-sw a', 'els => els.map(e => e.getAttribute("href"))')
-    check(f'{tag} English staging card switcher -> Español', sw == ['../es/creator/'], sw)
+    check(f'{tag} English staging card switcher links to the Spanish card (other languages allowed)', '../es/creator/' in sw, sw)
     if scheme == 'dark' and shots: pass
     await b.close()
     return href
