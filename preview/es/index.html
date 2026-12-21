@@ -25336,7 +25336,27 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
   function today() { return dstr(new Date()); }
   function dnum(s) { var p = String(s).split('-'); return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5); }
   function fromNum(n) { var d = new Date(n * 864e5); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); }
-  function fmtDate(s, opts) { try { var p = String(s).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(LANG === 'es' ? 'es' : 'en-US', opts || { month: 'short', day: 'numeric', year: 'numeric' }); } catch (e) { return s; } }
+  // Badge unlock values are either a legacy local date (YYYY-MM-DD) or, since 2026-12-21, an exact ISO timestamp (UTC, ending in Z).
+  function badgeTimed(v) { return /^\d{4}-\d{2}-\d{2}T/.test(String(v || '')) && !isNaN(new Date(v).getTime()); }
+  function badgeDay(v) { return badgeTimed(v) ? dstr(new Date(v)) : String(v || '').slice(0, 10); }  // local calendar day of the unlock
+  // newest first: later local day wins; on the same day a timestamp beats a legacy date-only value; two timestamps compare by time; 0 = tie
+  function badgeCmp(a, b) {
+    var da = badgeDay(a), db = badgeDay(b);
+    if (da !== db) return da > db ? 1 : -1;
+    var ta = badgeTimed(a), tb = badgeTimed(b);
+    if (ta && tb) { var xa = new Date(a).getTime(), xb = new Date(b).getTime(); return xa === xb ? 0 : (xa > xb ? 1 : -1); }
+    if (ta !== tb) return ta ? 1 : -1;
+    return 0;
+  }
+  // sync merge: earliest unlock wins; on the same local day keep the timestamp (more precise) over a legacy date-only value
+  function badgeEarlier(x, y) {
+    if (!x) return y; if (!y) return x;
+    var c = badgeCmp(x, y);
+    if (badgeDay(x) !== badgeDay(y)) return c < 0 ? x : y;
+    if (badgeTimed(x) !== badgeTimed(y)) return badgeTimed(x) ? x : y;
+    return c < 0 ? x : y;
+  }
+  function fmtDate(s, opts) { try { var d; if (badgeTimed(s)) d = new Date(s); else { var p = String(s).split('-'); d = new Date(+p[0], +p[1] - 1, +p[2]); } return d.toLocaleDateString(LANG === 'es' ? 'es' : 'en-US', opts || { month: 'short', day: 'numeric', year: 'numeric' }); } catch (e) { return s; } }
   function noDash(t) { return String(t || '').replace(/\s*[\u2013\u2014]\s*/g, '-'); }
   function readJSON(k) { try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
   function sortKeys(o) { if (!o || typeof o !== 'object' || Array.isArray(o)) return o; var out = {}; Object.keys(o).sort().forEach(function (k) { out[k] = sortKeys(o[k]); }); return out; }
@@ -25389,7 +25409,7 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
       o.studyDays[k] = r;
     });
     o.longestStreak = Math.max(a.longestStreak, b.longestStreak);
-    Object.keys(Object.assign({}, a.badges, b.badges)).forEach(function (k) { var x = a.badges[k], y = b.badges[k]; o.badges[k] = x && y ? (x < y ? x : y) : (x || y); });
+    Object.keys(Object.assign({}, a.badges, b.badges)).forEach(function (k) { var x = a.badges[k], y = b.badges[k]; o.badges[k] = x && y ? badgeEarlier(x, y) : (x || y); });
     ['en', 'es'].forEach(function (l) { var x = a.langs[l], y = b.langs[l]; if (x || y) o.langs[l] = x && y ? (x > y ? x : y) : (x || y); });
     o.early = a.early && b.early ? (a.early > b.early ? a.early : b.early) : (a.early || b.early);
     o.word = a.word && b.word ? (a.word < b.word ? a.word : b.word) : (a.word || b.word);
@@ -25530,7 +25550,7 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
   function updateBadges() {
     var f = facts(), s = streakInfo(), e = earned(f, s), fresh = [];
     if (s.longest > E.longestStreak) E.longestStreak = s.longest;
-    BADGES.forEach(function (b) { if (e[b.id] && !E.badges[b.id]) { E.badges[b.id] = today(); fresh.push(b.id); } });
+    BADGES.forEach(function (b) { if (e[b.id] && !E.badges[b.id]) { E.badges[b.id] = new Date(Date.now() + fresh.length).toISOString(); fresh.push(b.id); } });
     if (!silent) {
       fresh.forEach(function (id, i) { setTimeout(function () { toast(id); }, i * 2600); });
       communityEvents(fresh, f, s);
@@ -25613,7 +25633,7 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
       '<button type="button" class="eng-res-all" id="engViewAll">' + esc(T.viewAll) + '</button></div>';
     if (el._sig !== html) { el._sig = html; el.innerHTML = html; }
   }
-  function latestBadge() { var best = null; Object.keys(E.badges).forEach(function (k) { if (!best || E.badges[k] >= E.badges[best]) best = k; }); return best; }
+  function latestBadge() { var best = null; Object.keys(E.badges).forEach(function (k) { if (!best || badgeCmp(E.badges[k], E.badges[best]) >= 0) best = k; }); return best; }
   function statCard(label, val, sub, id) { return '<div class="eng-stat" id="' + id + '"><p class="eng-stat-l">' + esc(label) + '</p><p class="eng-stat-v">' + esc(val) + '</p><p class="eng-stat-s">' + esc(sub) + '</p></div>'; }
   function dayWord(n) { return n + ' ' + (n === 1 ? T.day : T.days); }
   function nudge(s) {
