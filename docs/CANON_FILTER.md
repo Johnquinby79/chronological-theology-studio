@@ -130,3 +130,10 @@ Pacing totals (total chapters; 1-year / 6-month chapters a day): Protestant 1189
 - The full canon-filter build went live: picker, Protestant default, the five fixes of the second round, indigo picker panels, collapsed word-study groups, Begin button below the picker, and canon-aware pacing.
 - Search description (meta, og:description, twitter:description, JSON-LD) now ends "Readers can choose their canon: Protestant, Catholic, Orthodox, Ethiopian." (155 characters; title unchanged).
 - The click tests (gd_all, think_quiz, words, tit, toggle, ui, live_test) now choose Show everything on the live root as well as on staging, because the live root defaults to Protestant; their counts stay comparable.
+
+## Dead Sea Scrolls block (eb-3a) shown only under Show everything (2026-12-22, staging; John approved [t670u] "Do them all")
+- No canon lists the Dead Sea Scrolls as Scripture, so eb-3a is now mapped in `CANON_BLOCK_BOOK` to the book id `dss`, which is in no canon list. `canonHas('dss')` is true only for Show everything.
+- eb-3a is tagged Extra-Canonical (was 400-Yr Context). It is hidden, and left out of tracked readings, the progress bar, era counts, badges, site search, Scripture Search and Study Guide AI, in Protestant, Catholic, Eastern Orthodox and Ethiopian Orthodox. It shows and counts only under Show everything.
+- Tracked readings: Protestant 50 to 49, Catholic 50 to 49, Eastern Orthodox 50 to 49, Ethiopian Orthodox 52 to 51, Show everything 54 (unchanged).
+- The "Your canon" status line now lists "Dead Sea Scrolls" among the hidden readings in the four canon settings. Spanish and Portuguese translations of the three new status sentences are in `tools/i18n/es/dict_p2.json` and `tools/i18n/pt/dict_p2.json`.
+- Saved progress for eb-3a is kept while the block is hidden, as for the other filtered blocks.

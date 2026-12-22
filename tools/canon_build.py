@@ -74,7 +74,8 @@ PACING_JS = r"""    // Pacing guide summary (staging only). Protestant keeps tod
       return txt;
     }
 """
-BLOCK_BOOK = {'e1-2': '1en', 'e1-3': '2en', 'eb-3': '1en', 'e7-5': '3en', 'eb-5': '1mac', 'eb-6': '2mac', 'eb-7': 'wis'}
+BLOCK_BOOK = {'e1-2': '1en', 'e1-3': '2en', 'eb-3': '1en', 'e7-5': '3en', 'eb-5': '1mac', 'eb-6': '2mac', 'eb-7': 'wis', 'eb-3a': 'dss'}
+# eb-3a (Dead Sea Scrolls history) is mapped to 'dss', a book id in no canon list, so it shows and counts only under Show everything (2026-12-22).
 # (The old combined node 'Maccabees & 1 Enoch' is split by apply(): 'Maccabees' is history and always shown; '1 Enoch' is filtered.)
 # Red Threads nodes that report a non-Protestant book (node ref -> book id).
 THREAD_BOOK = {'1 Enoch': '1en', '1 Enoch (300 BCE–1st c. CE)': '1en', '3 Enoch (5th–6th c. CE)': '3en'}
@@ -127,7 +128,7 @@ def _swap_json(s, name, fn, indent=None):
     return s[:a] + json.dumps(obj, ensure_ascii=False, indent=indent) + s[end:]
 
 def _split_eb3(gd):
-    """eb-3 'Second Temple Literature (1 Enoch, Dead Sea Scrolls)' becomes eb-3a (Dead Sea Scrolls history, 400-Yr Context, always shown)
+    """eb-3 'Second Temple Literature (1 Enoch, Dead Sea Scrolls)' becomes eb-3a (Dead Sea Scrolls history, extra-canonical, shown only under Show everything)
     and eb-3 (1 Enoch reading, filtered). Items are moved, not reworded."""
     b = gd['eb-3']; lv = b['levels']
     obs, und = lv['observe']['items'], lv['understand']['items']
@@ -201,7 +202,7 @@ def apply(s):
 
     # eb-3 split in the reading plan; the old block's note stays with the 1 Enoch block; the Dead Sea Scrolls block reuses the existing Red Threads wording
     rep('          { id: "eb-3", ref: "Second Temple Literature (1 Enoch, Dead Sea Scrolls)", canon: "extra-canonical", ch: 0, ',
-        '          { id: "eb-3a", ref: "Dead Sea Scrolls (Second Temple Literature)", canon: "historical-context", ch: 0, note: "Jewish communities debate covenant faithfulness under Greek and Roman rule, awaiting the promised renewal" },\n'
+        '          { id: "eb-3a", ref: "Dead Sea Scrolls (Second Temple Literature)", canon: "extra-canonical", ch: 0, note: "Jewish communities debate covenant faithfulness under Greek and Roman rule, awaiting the promised renewal" },\n'
         '          { id: "eb-3", ref: "1 Enoch (Second Temple Literature)", canon: "extra-canonical", ch: 0, ')
     # Red Threads: the combined node becomes a history node (always shown) and a 1 Enoch node (filtered); the sentence is divided, not rewritten
     rep("          { era: '400-Yr Bridge', ref: 'Maccabees & 1 Enoch', detail: 'Under Greek and Roman domination, Jews debate whether the Messiah will be a warrior king, priest, or heavenly Son of Man.' },",

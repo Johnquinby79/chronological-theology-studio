@@ -22,7 +22,7 @@
       ethiopian: ['1en', 'jub', 'tob', 'jdt', 'addesth', 'wis', 'sir', 'bar', 'lje', 'adddan', '1esd', '4ezra', 'prman', 'ps151', 'meq'],
       all: null
     };
-    const CANON_BOOK_NAMES = { '1en': '1 Enoch', '2en': '2 Enoch', '3en': '3 Enoch', '1mac': '1 Maccabees', '2mac': '2 Maccabees', 'wis': 'Wisdom of Solomon' };
+    const CANON_BOOK_NAMES = { '1en': '1 Enoch', '2en': '2 Enoch', '3en': '3 Enoch', '1mac': '1 Maccabees', '2mac': '2 Maccabees', 'wis': 'Wisdom of Solomon', 'dss': 'Dead Sea Scrolls' };
     var CANON = (function () {
       try { const v = localStorage.getItem(CANON_KEY); if (CANON_OPTIONS.some((o) => o.id === v)) return v; } catch (e) { /* storage blocked */ }
       return 'protestant';
