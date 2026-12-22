@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-22
 
+### 10:22 AM CST: STAGING (3/3) Dead Sea Scrolls block (eb-3a) shown only under Show everything: rebuilt /preview/es/ and /preview/pt/ (John approved [t670u] "Do them all")
+- preview/es/index.html and preview/pt/index.html: rebuilt with the eb-3a rule and the translated status sentences. Same tracked readings as English: 49, 49, 49, 51, 54.
+- preview/llms-full.txt: the staging no-JS summary lists the Dead Sea Scrolls block as Extra-Canonical, shown in Show everything.
+- Checks: headless Chromium on all three staging pages and all five canons, 0 console errors; canon_test passes on desktop and mobile once its old "eb-3a shown in every setting" expectation is updated (tools/canon_test.py itself not changed).
+- Live index.html, es/index.html and pt/index.html unchanged.
+
 ### 10:22 AM CST: STAGING (2/3) Dead Sea Scrolls block (eb-3a) shown only under Show everything: rebuilt /preview/ and Spanish and Portuguese status translations (John approved [t670u] "Do them all")
 - preview/index.html: rebuilt with the eb-3a rule. Tracked readings: Protestant 49, Catholic 49, Eastern Orthodox 49, Ethiopian Orthodox 51, Show everything 54.
 - tools/i18n/es/dict_p2.json and tools/i18n/pt/dict_p2.json: translations of the three new "Your canon" status sentences that list the Dead Sea Scrolls.
