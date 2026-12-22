@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-22
 
+### 10:22 AM CST: STAGING (2/3) Dead Sea Scrolls block (eb-3a) shown only under Show everything: rebuilt /preview/ and Spanish and Portuguese status translations (John approved [t670u] "Do them all")
+- preview/index.html: rebuilt with the eb-3a rule. Tracked readings: Protestant 49, Catholic 49, Eastern Orthodox 49, Ethiopian Orthodox 51, Show everything 54.
+- tools/i18n/es/dict_p2.json and tools/i18n/pt/dict_p2.json: translations of the three new "Your canon" status sentences that list the Dead Sea Scrolls.
+- Live pages unchanged.
+
 ### 10:21 AM CST: STAGING (1/3) Dead Sea Scrolls block (eb-3a) shown only under Show everything: canon filter sources and docs (John approved [t670u] "Do them all")
 - tools/canon_build.py: eb-3a is mapped in CANON_BLOCK_BOOK to the book id `dss`, which is in no canon list, and its tag changes from 400-Yr Context to Extra-Canonical. It is hidden and left out of tracked readings, progress, era counts and badges in Protestant, Catholic, Eastern Orthodox and Ethiopian Orthodox, and shows only under Show everything.
 - tools/canon_ui.js: "Dead Sea Scrolls" added to CANON_BOOK_NAMES, so the "Your canon" status line names it among the hidden readings.

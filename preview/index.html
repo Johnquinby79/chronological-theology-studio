@@ -3284,7 +3284,7 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
       <ul>
         <li>Late Persian &amp; Hellenistic Shift (430–167 BCE) [Historical Context · Outside 66-Book Canon]: Aramaic language, Alexander the Great, Septuagint (LXX) translation.</li>
         <li>Maccabean Revolt &amp; Hasmoneans (167–63 BCE) [Historical Context · Outside 66-Book Canon]: Antiochus IV crisis, Temple rededication (Hanukkah), rise of Pharisees/Sadducees/Essenes.</li>
-        <li>Dead Sea Scrolls (Second Temple Literature) [Historical Context · Outside 66-Book Canon]: Jewish communities debate covenant faithfulness under Greek and Roman rule, awaiting the promised renewal.</li>
+        <li>Dead Sea Scrolls (Second Temple Literature) [Extra-Canonical · Not in Protestant Canon]: Jewish communities debate covenant faithfulness under Greek and Roman rule, awaiting the promised renewal. Shown in: Show everything.</li>
         <li>1 Enoch (Second Temple Literature) [Extra-Canonical · Not in Protestant Canon]: Development of resurrection, Son of Man, and cosmic spiritual warfare imagery. Shown in: Ethiopian Orthodox; Show everything. <a href="https://sacred-texts.com/bib/boe/index.htm">Read 1 Enoch (R. H. Charles 1917 translation, public domain)</a></li>
         <li>Roman Rule &amp; Herod the Great (63–4 BCE) [Historical Context · Outside 66-Book Canon]: Pompey enters Jerusalem; Herod’s Temple expansion; Messianic fever.</li>
         <li>1 Maccabees 1–16 [Deuterocanonical · Catholic &amp; Orthodox Canons · Not in Protestant Canon]: Optional: history of the Maccabean revolt and Hasmonean rule (~175–134 BCE). Shown in: Catholic; Eastern Orthodox; Show everything. <a href="https://www.biblegateway.com/passage/?search=1%20Maccabees%201-16&amp;version=NRSVUE">Read on Bible Gateway (NRSVUE)</a></li>
@@ -3538,7 +3538,7 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
         blocks: [
           { id: "eb-1", ref: "Late Persian & Hellenistic Shift (430–167 BCE)", canon: "historical-context", ch: 0, note: "Aramaic language, Alexander the Great, Septuagint (LXX) translation" },
           { id: "eb-2", ref: "Maccabean Revolt & Hasmoneans (167–63 BCE)", canon: "historical-context", ch: 0, note: "Antiochus IV crisis, Temple rededication (Hanukkah), rise of Pharisees/Sadducees/Essenes" },
-          { id: "eb-3a", ref: "Dead Sea Scrolls (Second Temple Literature)", canon: "historical-context", ch: 0, note: "Jewish communities debate covenant faithfulness under Greek and Roman rule, awaiting the promised renewal" },
+          { id: "eb-3a", ref: "Dead Sea Scrolls (Second Temple Literature)", canon: "extra-canonical", ch: 0, note: "Jewish communities debate covenant faithfulness under Greek and Roman rule, awaiting the promised renewal" },
           { id: "eb-3", ref: "1 Enoch (Second Temple Literature)", canon: "extra-canonical", ch: 0, extUrl: "https://sacred-texts.com/bib/boe/index.htm", extLabel: "Read 1 Enoch (R. H. Charles 1917 translation, public domain)", note: "Development of resurrection, Son of Man, and cosmic spiritual warfare imagery" },
           { id: "eb-4", ref: "Roman Rule & Herod the Great (63–4 BCE)", canon: "historical-context", ch: 0, note: "Pompey enters Jerusalem; Herod’s Temple expansion; Messianic fever" },
           { id: "eb-5", ref: "1 Maccabees 1–16", canon: "deuterocanonical", optional: true, ch: 16, q: "1 Maccabees 1-16", v: "NRSVUE", note: "Optional: history of the Maccabean revolt and Hasmonean rule (~175–134 BCE)" },
@@ -22136,7 +22136,7 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
       e.target.value = '';
     });
 
-    const CANON_BLOCK_BOOK = {"e1-2": "1en", "e1-3": "2en", "eb-3": "1en", "e7-5": "3en", "eb-5": "1mac", "eb-6": "2mac", "eb-7": "wis"};
+    const CANON_BLOCK_BOOK = {"e1-2": "1en", "e1-3": "2en", "eb-3": "1en", "e7-5": "3en", "eb-5": "1mac", "eb-6": "2mac", "eb-7": "wis", "eb-3a": "dss"};
     const CANON_THREAD_BOOK = {"1 Enoch": "1en", "1 Enoch (300 BCE–1st c. CE)": "1en", "3 Enoch (5th–6th c. CE)": "3en"};
     // =========================================================================
     // CANON FILTER (staging only): tools/canon_ui.js, injected by tools/canon_build.py.
@@ -22162,7 +22162,7 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
       ethiopian: ['1en', 'jub', 'tob', 'jdt', 'addesth', 'wis', 'sir', 'bar', 'lje', 'adddan', '1esd', '4ezra', 'prman', 'ps151', 'meq'],
       all: null
     };
-    const CANON_BOOK_NAMES = { '1en': '1 Enoch', '2en': '2 Enoch', '3en': '3 Enoch', '1mac': '1 Maccabees', '2mac': '2 Maccabees', 'wis': 'Wisdom of Solomon' };
+    const CANON_BOOK_NAMES = { '1en': '1 Enoch', '2en': '2 Enoch', '3en': '3 Enoch', '1mac': '1 Maccabees', '2mac': '2 Maccabees', 'wis': 'Wisdom of Solomon', 'dss': 'Dead Sea Scrolls' };
     var CANON = (function () {
       try { const v = localStorage.getItem(CANON_KEY); if (CANON_OPTIONS.some((o) => o.id === v)) return v; } catch (e) { /* storage blocked */ }
       return 'protestant';
