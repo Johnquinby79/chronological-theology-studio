@@ -9,7 +9,7 @@ from playwright.async_api import async_playwright
 URL = sys.argv[1]
 MODES = ['protestant', 'catholic', 'orthodox', 'ethiopian', 'all']
 ALLOWED = {'protestant': set(), 'catholic': {'1mac', '2mac', 'wis'}, 'orthodox': {'1mac', '2mac', 'wis'},
-           'ethiopian': {'1en', 'wis'}, 'all': {'1en', '2en', '3en', '1mac', '2mac', 'wis'}}
+           'ethiopian': {'1en', 'wis'}, 'all': {'1en', '2en', '3en', '1mac', '2mac', 'wis', 'dss'}}
 VIEWPORTS = {'desktop': {'width': 1280, 'height': 900}, 'mobile': {'width': 390, 'height': 844}}
 
 WALK = r"""async () => {
@@ -143,8 +143,7 @@ async def run(b, mode, vpname):
     for ref, bk in thread_map.items():
         chk((ref in lines) == (bk in allowed), f'thread node {ref} visibility wrong')
     chk(r['threads']['countsOk'], 'Connected Milestones count does not match nodes')
-    # always shown, in every setting
-    chk('eb-3a' in vis_ids and 'eb-3a' in set(r['blocks']) and 'eb-3a' in set(r['prompt']), 'Dead Sea Scrolls block (eb-3a) not shown in every setting')
+    # eb-3a (Dead Sea Scrolls, book id 'dss') is checked by the CANON_BLOCK_BOOK loop above: shown only under Show everything (2026-12-22).
     chk(('eb-3' in vis_ids) == ('1en' in allowed), 'eb-3 (1 Enoch) visibility wrong')
     kt = r['kingdomText']
     chk('warrior king or priest' in kt, 'Red Threads history node "Maccabees" missing')

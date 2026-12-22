@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-22
 
+### 10:45 AM CST: LIVE RELEASE (2/2) Dead Sea Scrolls block (eb-3a) shown only under Show everything: canon test updated and llms-full.txt (John approved [t675u] "Push it")
+- tools/canon_test.py: `dss` is allowed only under Show everything, and the old check that eb-3a shows in every setting is removed (the CANON_BLOCK_BOOK loop now checks eb-3a).
+- llms-full.txt: the no-JS summary lists the Dead Sea Scrolls block as Extra-Canonical.
+- Checks: canon_test ALL PASS on the live root and on /preview/, desktop and mobile (49, 49, 49, 51, 54); headless Chromium on live EN, ES and PT across all five canons, 0 console errors.
+
 ### 10:45 AM CST: LIVE RELEASE (1/2) Dead Sea Scrolls block (eb-3a) shown only under Show everything, in English, Spanish and Portuguese (John approved [t675u] "Push it")
 - index.html, es/index.html and pt/index.html: rebuilt live with the eb-3a rule staged earlier today. eb-3a is tagged Extra-Canonical and mapped to the book id `dss`, so it is hidden and left out of tracked readings, progress, era counts and badges in Protestant, Catholic, Eastern Orthodox and Ethiopian Orthodox. It shows and counts only under Show everything.
 - Tracked readings: Protestant 49, Catholic 49, Eastern Orthodox 49, Ethiopian Orthodox 51, Show everything 54.
