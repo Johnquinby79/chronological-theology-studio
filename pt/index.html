@@ -24887,6 +24887,7 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
       pA: function (n) { return n + ' min of audio'; },
       pQ: function (n) { return n + ' quiz answer' + (n === 1 ? '' : 's'); },
       badges: 'Badges', gJourney: 'Journey', gHabits: 'Habits', gTools: 'Study Tools', locked: 'Locked',
+      wsProg: function (w, e) { return w + '/10 words · ' + e + '/3 eras'; },
       unlockedOn: function (d) { return 'Unlocked ' + d; }, badgeHint: 'Tap an unlocked badge to make a share card.',
       toast: function (n) { return '🏅 Badge unlocked: ' + n; }, toastView: 'View',
       shareT: 'Share your milestone', fmtL: 'Landscape 1200x630 (X, Facebook)', fmtS: 'Square 1080x1080', dl: 'Download PNG', close: 'Close', openImg: 'Open image',
@@ -24948,7 +24949,7 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
         'early-bird': ['Early Bird', 'Studied before 8:00 AM.'],
         'audio-listener': ['Audio Listener', 'Listened through a full audio track or 10 minutes of audio.'],
         'quiz-scholar': ['Quiz Scholar', 'Answered 10 Comprehension Check questions.'],
-        'word-seeker': ['Word Seeker', 'Opened the Glossary or Key Word Studies.'],
+        'word-seeker': ['Word Seeker', 'Explored 10 Key Word Studies across 3 or more eras.'],
         'bilingual': ['Bilingual Explorer', 'Studied on both the English and Spanish sites.']
       }
     },
@@ -24966,6 +24967,7 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
       pA: function (n) { return n + ' min de audio'; },
       pQ: function (n) { return n === 1 ? '1 respuesta de repaso' : n + ' respuestas de repaso'; },
       badges: 'Insignias', gJourney: 'Recorrido', gHabits: 'Hábitos', gTools: 'Herramientas de estudio', locked: 'Bloqueada',
+      wsProg: function (w, e) { return w + '/10 palabras · ' + e + '/3 eras'; },
       unlockedOn: function (d) { return 'Desbloqueada el ' + d; }, badgeHint: 'Toca una insignia desbloqueada para crear una tarjeta para compartir.',
       toast: function (n) { return '🏅 Insignia desbloqueada: ' + n; }, toastView: 'Ver',
       shareT: 'Comparte tu logro', fmtL: 'Horizontal 1200x630 (X, Facebook)', fmtS: 'Cuadrada 1080x1080', dl: 'Descargar PNG', close: 'Cerrar', openImg: 'Abrir imagen',
@@ -25025,7 +25027,7 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
         'early-bird': ['Madrugador', 'Estudiaste antes de las 8:00 a. m.'],
         'audio-listener': ['Oyente', 'Escuchaste una pista de audio completa o 10 minutos de audio.'],
         'quiz-scholar': ['Repaso a fondo', 'Respondiste 10 preguntas de la Prueba de comprensión.'],
-        'word-seeker': ['Buscador de palabras', 'Abriste el Glosario o los Estudios de palabras clave.'],
+        'word-seeker': ['Buscador de palabras', 'Exploraste 10 Estudios de palabras clave en 3 o más eras.'],
         'bilingual': ['Explorador bilingüe', 'Estudiaste en el sitio en inglés y en el sitio en español.']
       }
     },
@@ -25043,6 +25045,7 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
       pA: function (n) { return n + ' min de áudio'; },
       pQ: function (n) { return n + ' resposta' + (n === 1 ? '' : 's') + ' no teste'; },
       badges: 'Conquistas', gJourney: 'Jornada', gHabits: 'Hábitos', gTools: 'Ferramentas de estudo', locked: 'Bloqueada',
+      wsProg: function (w, e) { return w + '/10 palavras · ' + e + '/3 eras'; },
       unlockedOn: function (d) { return 'Desbloqueada em ' + d; }, badgeHint: 'Toque em uma conquista desbloqueada para gerar um cartão compartilhável.',
       toast: function (n) { return '🏅 Conquista desbloqueada: ' + n; }, toastView: 'Ver',
       shareT: 'Compartilhe sua conquista', fmtL: 'Paisagem 1200x630 (X, Facebook)', fmtS: 'Quadrado 1080x1080', dl: 'Baixar PNG', close: 'Fechar', openImg: 'Abrir imagem',
@@ -25101,7 +25104,7 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
         'early-bird': ['Madrugador', 'Estudou antes das 8h da manhã.'],
         'audio-listener': ['Ouvinte', 'Ouviu uma faixa completa ou 10 minutos de áudio.'],
         'quiz-scholar': ['Estudioso dos testes', 'Respondeu 10 perguntas da Verificação de Compreensão.'],
-        'word-seeker': ['Explorador de palavras', 'Abriu o Glossário ou os Estudos de Palavras-Chave.'],
+        'word-seeker': ['Explorador de palavras', 'Explorou 10 Estudos de Palavras-Chave em 3 ou mais eras.'],
         'bilingual': ['Explorador multilíngue', 'Estudou em mais de um idioma no Theology Timeline Studio.']
       }
     }
@@ -25172,7 +25175,8 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
 
   // ---------------------------------------------------------------- data
   var isNew = false;
-  function blank() { return { v: 1, studyDays: {}, longestStreak: 0, badges: {}, langs: {}, early: null, audioSec: 0, audioDone: 0, word: null, community_opt_in: false, community_display_name: '', community_t: 0, posted: {} }; }
+  var WS_KEY_RE = /^era-[a-z0-9]{1,12}::[a-z0-9]{1,20}$/;
+  function blank() { return { v: 1, studyDays: {}, longestStreak: 0, badges: {}, langs: {}, early: null, audioSec: 0, audioDone: 0, word: null, wordStudies: {}, community_opt_in: false, community_display_name: '', community_t: 0, posted: {} }; }
   function clean(o) {
     var b = blank(); if (!o || typeof o !== 'object') return b;
     var sd = o.studyDays && typeof o.studyDays === 'object' ? o.studyDays : {};
@@ -25187,6 +25191,9 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
     b.early = typeof o.early === 'string' ? o.early.slice(0, 10) : null;
     b.audioSec = Math.max(0, Math.floor(+o.audioSec || 0)); b.audioDone = Math.max(0, Math.floor(+o.audioDone || 0));
     b.word = typeof o.word === 'string' ? o.word.slice(0, 10) : null;
+    // Word Seeker: explored Key Word Studies, keys "<eraId>::<wordId>"
+    var ws = o.wordStudies && typeof o.wordStudies === 'object' ? o.wordStudies : {}, wn = 0;
+    (Array.isArray(ws) ? ws : Object.keys(ws)).forEach(function (k) { if (typeof k === 'string' && WS_KEY_RE.test(k) && wn < 400) { if (!b.wordStudies[k]) wn++; b.wordStudies[k] = 1; } });
     b.community_opt_in = o.community_opt_in === true;
     b.community_display_name = typeof o.community_display_name === 'string' ? o.community_display_name.slice(0, 24) : '';
     b.community_t = Math.max(0, +o.community_t || 0);
@@ -25217,6 +25224,7 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
     ['en', 'es', 'pt'].forEach(function (l) { var x = a.langs[l], y = b.langs[l]; if (x || y) o.langs[l] = x && y ? (x > y ? x : y) : (x || y); });
     o.early = a.early && b.early ? (a.early > b.early ? a.early : b.early) : (a.early || b.early);
     o.word = a.word && b.word ? (a.word < b.word ? a.word : b.word) : (a.word || b.word);
+    o.wordStudies = Object.assign({}, a.wordStudies, b.wordStudies);
     o.audioSec = Math.max(a.audioSec, b.audioSec); o.audioDone = Math.max(a.audioDone, b.audioDone);
     var c = b.community_t > a.community_t ? b : a;
     o.community_opt_in = c.community_opt_in; o.community_display_name = c.community_display_name || a.community_display_name || b.community_display_name; o.community_t = c.community_t;
@@ -25274,7 +25282,7 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
       'first-chapter': f.anyDone, 'book-complete': f.anyBook, 'first-era': f.anyEra, 'halfway': f.era5, 'creation-revelation': f.allEras,
       'streak-3': s.longest >= 3, 'streak-7': s.longest >= 7, 'streak-30': s.longest >= 30, 'chapters-100': f.chapters >= 100,
       'early-bird': !!E.early, 'audio-listener': E.audioDone > 0 || E.audioSec >= 600, 'quiz-scholar': f.quiz >= 10,
-      'word-seeker': !!E.word, 'bilingual': Object.keys(E.langs).length >= 2
+      'word-seeker': wsCounts().words >= 10 && wsCounts().eras >= 3, 'bilingual': Object.keys(E.langs).length >= 2
     };
   }
 
@@ -25339,15 +25347,55 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
   document.addEventListener('pause', function () { auFlush(); }, true);
   document.addEventListener('ended', function (e) { var el = e.target; auFlush(); if (el && el.duration >= 60) { E.audioDone++; refresh(false); } }, true);
   function auFlush() { clearTimeout(auTimer); auTimer = 0; var s = Math.round(auPend); if (s < 1) return; auPend -= s; E.audioSec += s; record('a', s); }
-  // Word Seeker: the Glossary or Key Word Studies is opened in Tab 5
-  function wordCheck() {
-    var v = document.getElementById('view-glossary');
-    if (!v || v.classList.contains('hidden')) return;
-    var g = document.getElementById('glossaryCard'), w = document.getElementById('wordStudiesCard');
-    if ((g && !g.hidden) || (w && !w.hidden)) { if (!E.word) { E.word = today(); refresh(false); } }
+  // Word Seeker: 10 distinct Key Word Studies across 3 or more eras (each era and the Bridge count as their own era).
+  // A word counts when the reader explores its card: expands "The text says" or "Translation notes", presses its Listen button,
+  // taps it on a Key Word Study card, or opens it from 5. References & Tools > Word Studies or site-wide search.
+  // Simply opening the Glossary or Word Studies list no longer counts. Keys are "<eraId>::<wordId>", so the same word counts once.
+  function wsCounts() {
+    var ks = Object.keys(E.wordStudies || {}), eras = {};
+    ks.forEach(function (k) { eras[k.split('::')[0]] = 1; });
+    return { words: ks.length, eras: Object.keys(eras).length };
   }
-  document.addEventListener('click', function () { setTimeout(wordCheck, 60); }, true);
-  window.addEventListener('hashchange', function () { setTimeout(wordCheck, 120); });
+  function wsValid(eid, wid) {
+    try { var pool = typeof WORDS_BY_ERA !== 'undefined' ? WORDS_BY_ERA[eid] : null; return !!pool && pool.some(function (w) { return w.id === wid; }); } catch (e) { return false; }
+  }
+  function wsRecord(eid, wid) {
+    if (!eid || !wid) return;
+    var k = eid + '::' + wid;
+    if (!WS_KEY_RE.test(k) || !wsValid(eid, wid)) return;
+    if (!E.wordStudies) E.wordStudies = {};
+    if (E.wordStudies[k]) return;
+    E.wordStudies[k] = 1;
+    refresh(false);
+  }
+  function wsCardKey(card) {
+    if (!card) return null;
+    var g = card.querySelector('[data-ws-group]');
+    var m = g && /^ws-g-(era-[a-z0-9]+)-([a-z0-9]+)-\d+$/.exec(g.getAttribute('data-ws-group') || '');
+    if (m) return [m[1], m[2]];
+    var t = card.querySelector('.ws-title'), eid = null;
+    try { eid = typeof wsEra === 'function' ? wsEra() : state.selectedSeminarId; } catch (e) { eid = null; }
+    return t && eid ? [eid, String(t.id).replace(/^ws-t-/, '')] : null;
+  }
+  document.addEventListener('click', function (e) {
+    try {
+      var t = e.target && e.target.closest ? e.target : null; if (!t) return;
+      var card = t.closest('.ws-card'); if (!card) return;
+      if (t.closest('a')) return;  // scripture, compare and report links leave the card
+      var k = wsCardKey(card); if (k) wsRecord(k[0], k[1]);
+    } catch (err) { /* engagement is optional */ }
+  }, true);
+  document.addEventListener('play', function (e) {
+    try {
+      if (typeof AU !== 'undefined' && AU.mode === 'sec' && AU.eraKey === 'words' && typeof AU.blockId === 'string') { var p = AU.blockId.split('/'); wsRecord(p[0], p[1]); }
+    } catch (err) { /* optional */ }
+  }, true);
+  (function () {  // jumps to a word study card: Tab 5 Word Studies index and site-wide search
+    var ss = window.ttsSiteSearch;
+    if (!ss || typeof ss.goWord !== 'function') return;
+    var orig = ss.goWord;
+    ss.goWord = function (eid, wid) { try { wsRecord(eid, wid); } catch (e) { /* optional */ } return orig.apply(this, arguments); };
+  })();
 
   // ---------------------------------------------------------------- badges, toasts, community posts
   var silent = true;
@@ -25481,7 +25529,7 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
         var on = !!E.badges[b.id];
         out += '<button type="button" class="eng-badge' + (on ? ' on' : '') + '" data-eng-badge="' + b.id + '"' + (on ? ' aria-haspopup="dialog"' : ' aria-disabled="true"') + ' aria-label="' + esc(bName(b.id) + '. ' + bDesc(b.id) + ' ' + (on ? T.unlockedOn(fmtDate(E.badges[b.id])) : T.locked)) + '">' +
           badgeSvg(b.id, on, 52) + '<span class="eng-badge-n">' + esc(bName(b.id)) + '</span><span class="eng-badge-d">' + esc(bDesc(b.id)) + '</span>' +
-          '<span class="eng-badge-s">' + esc(on ? T.unlockedOn(fmtDate(E.badges[b.id])) : T.locked) + '</span></button>';
+          '<span class="eng-badge-s">' + esc(on ? T.unlockedOn(fmtDate(E.badges[b.id])) : T.locked + (b.id === 'word-seeker' ? ' · ' + T.wsProg(Math.min(10, wsCounts().words), Math.min(3, wsCounts().eras)) : '')) + '</span></button>';
       });
       out += '</div></div>';
     });

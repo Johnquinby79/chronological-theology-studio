@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-22
 
+### 12:38 PM CST: LIVE RELEASE Word Seeker badge now needs 10 distinct Key Word Studies across 3 or more eras, in English, Spanish and Portuguese (John approved [t681u] "No, I am good with this approach. Push it live")
+- index.html, es/index.html and pt/index.html: rebuilt live with the Word Seeker change staged at 12:23 PM CST. Word Seeker no longer unlocks when the Glossary or Word Studies list is opened in 5. References & Tools. It counts distinct Key Word Studies the reader explores (expanding "The text says" or "Translation notes", pressing Listen, or tapping the card in 3. Seminar Tutor, or opening a word from the Tab 5 Word Studies index or site-wide search) and unlocks at 10 or more distinct words across 3 or more eras, with the Bridge counted as its own era. A badge already earned stays earned, and sync keeps the union of explored words across devices.
+- Locked Word Seeker shows a live counter, for example "Locked · 4/10 words · 2/3 eras" (ES and PT: "Bloqueada · 4/10 palabras · 2/3 eras" and "Bloqueada · 4/10 palavras · 2/3 eras").
+- Descriptions: EN "Explored 10 Key Word Studies across 3 or more eras."; ES "Exploraste 10 Estudios de palabras clave en 3 o más eras."; PT "Explorou 10 Estudos de Palavras-Chave em 3 ou mais eras."
+- No staging banner, no noindex and no /preview/ links on the live pages.
+
 ### 12:23 PM CST: STAGING (2/2) Word Seeker badge now needs 10 distinct Key Word Studies across 3 or more eras: rebuilt /preview/, /preview/es/ and /preview/pt/ (John approved [t679u])
 - preview/index.html, preview/es/index.html and preview/pt/index.html: rebuilt with the new Word Seeker rule and copy from part 1.
 - Checks: headless Chromium on all three staging pages, 0 console errors and 0 page errors. Opening only the Glossary or the Word Studies list in Tab 5 does not unlock it; 9 distinct words across 3 eras and 10 distinct words in only 2 eras stay locked with the live counter; the 10th distinct word in a 3rd era (a Bridge word opened from Tab 5 Word Studies) unlocks it, shows the badge toast and shows it as earned on 4. Progress & Badges; opening the same word again does not count twice; a badge earned under the old rule stays earned; the old single-open flag alone does not unlock it; sync merge keeps the union of explored words.
