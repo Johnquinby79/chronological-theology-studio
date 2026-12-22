@@ -16,6 +16,7 @@ PT_ENG_T = """    },
       pA: function (n) { return n + ' min de áudio'; },
       pQ: function (n) { return n + ' resposta' + (n === 1 ? '' : 's') + ' no teste'; },
       badges: 'Conquistas', gJourney: 'Jornada', gHabits: 'Hábitos', gTools: 'Ferramentas de estudo', locked: 'Bloqueada',
+      wsProg: function (w, e) { return w + '/10 palavras · ' + e + '/3 eras'; },
       unlockedOn: function (d) { return 'Desbloqueada em ' + d; }, badgeHint: 'Toque em uma conquista desbloqueada para gerar um cartão compartilhável.',
       toast: function (n) { return '🏅 Conquista desbloqueada: ' + n; }, toastView: 'Ver',
       shareT: 'Compartilhe sua conquista', fmtL: 'Paisagem 1200x630 (X, Facebook)', fmtS: 'Quadrado 1080x1080', dl: 'Baixar PNG', close: 'Fechar', openImg: 'Abrir imagem',
@@ -74,7 +75,7 @@ PT_ENG_T = """    },
         'early-bird': ['Madrugador', 'Estudou antes das 8h da manhã.'],
         'audio-listener': ['Ouvinte', 'Ouviu uma faixa completa ou 10 minutos de áudio.'],
         'quiz-scholar': ['Estudioso dos testes', 'Respondeu 10 perguntas da Verificação de Compreensão.'],
-        'word-seeker': ['Explorador de palavras', 'Abriu o Glossário ou os Estudos de Palavras-Chave.'],
+        'word-seeker': ['Explorador de palavras', 'Explorou 10 Estudos de Palavras-Chave em 3 ou mais eras.'],
         'bilingual': ['Explorador multilíngue', 'Estudou em mais de um idioma no Theology Timeline Studio.']
       }
     }

@@ -5,6 +5,18 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-22
 
+### 12:23 PM CST: STAGING (2/2) Word Seeker badge now needs 10 distinct Key Word Studies across 3 or more eras: rebuilt /preview/, /preview/es/ and /preview/pt/ (John approved [t679u])
+- preview/index.html, preview/es/index.html and preview/pt/index.html: rebuilt with the new Word Seeker rule and copy from part 1.
+- Checks: headless Chromium on all three staging pages, 0 console errors and 0 page errors. Opening only the Glossary or the Word Studies list in Tab 5 does not unlock it; 9 distinct words across 3 eras and 10 distinct words in only 2 eras stay locked with the live counter; the 10th distinct word in a 3rd era (a Bridge word opened from Tab 5 Word Studies) unlocks it, shows the badge toast and shows it as earned on 4. Progress & Badges; opening the same word again does not count twice; a badge earned under the old rule stays earned; the old single-open flag alone does not unlock it; sync merge keeps the union of explored words.
+- Live index.html, es/index.html and pt/index.html unchanged.
+
+### 12:23 PM CST: STAGING (1/2) Word Seeker badge now needs 10 distinct Key Word Studies across 3 or more eras: engagement sources (John approved [t679u])
+- tools/engagement/engagement.js: Word Seeker no longer unlocks when the Glossary or Word Studies list is opened in 5. References & Tools. It now counts distinct Key Word Studies the reader explores: expanding "The text says" or "Translation notes", pressing Listen, or tapping the card in 3. Seminar Tutor, or opening a word from the Tab 5 Word Studies index or site-wide search. Each word is stored once as "<eraId>::<wordId>" in the new E.wordStudies map (saved in localStorage tts-engagement-v1), and the Bridge counts as its own era. The badge unlocks at 10 or more distinct words across 3 or more eras. A badge already earned stays earned. Sync merge keeps the union of both devices' words.
+- Locked Word Seeker shows a live counter under the badge, for example "Locked · 4/10 words · 2/3 eras".
+- New descriptions: EN "Explored 10 Key Word Studies across 3 or more eras."; ES "Exploraste 10 Estudios de palabras clave en 3 o más eras."
+- tools/i18n/pt/pt_engagement.py: PT "Explorou 10 Estudos de Palavras-Chave em 3 ou mais eras." and the Portuguese counter "4/10 palavras · 2/3 eras".
+- The rebuilt staging pages follow in part 2.
+
 ### 10:45 AM CST: LIVE RELEASE (2/2) Dead Sea Scrolls block (eb-3a) shown only under Show everything: canon test updated and llms-full.txt (John approved [t675u] "Push it")
 - tools/canon_test.py: `dss` is allowed only under Show everything, and the old check that eb-3a shows in every setting is removed (the CANON_BLOCK_BOOK loop now checks eb-3a).
 - llms-full.txt: the no-JS summary lists the Dead Sea Scrolls block as Extra-Canonical.
