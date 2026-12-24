@@ -47,6 +47,7 @@ async def run_browser(port):
             await pg.goto(url, wait_until='domcontentloaded')
             await pg.wait_for_timeout(1000)
 
+            mf = await pg.evaluate("() => !!document.getElementById('mfJs')")  # mobile first-screen update (staging, 2026-12-24): Sync card retitled as an optional backup
             # A1-A6: Start Here order, hero link, Sync card title, Community link, Step 5 copy
             start_info = await pg.evaluate("""() => {
                 const kids = [...document.getElementById('view-start').children].map(c => c.id);
@@ -67,9 +68,15 @@ async def run_browser(port):
             ok(start_info['kids'].index('fnHero') < start_info['kids'].index('ssbSection'), f'{lang} A2 #ssbSection after #fnHero')
             expected_hero = 'Save your progress across devices' if lang == 'en' else 'Guarda tu progreso en todos tus dispositivos'
             ok(start_info['heroLink'] == expected_hero, f'{lang} A1 heroLink={start_info["heroLink"]!r}')
-            ok(('badges safe' in start_info['syncH4'].lower()) if lang == 'en' else ('insignias' in start_info['syncH4'].lower()), f'{lang} A3 syncH4={start_info["syncH4"]!r}')
+            if mf:
+                ok(('optional' in start_info['syncH4'].lower()) if lang == 'en' else ('opcional' in start_info['syncH4'].lower()), f'{lang} A3 syncH4 framed as optional backup={start_info["syncH4"]!r}')
+            else:
+                ok(('badges safe' in start_info['syncH4'].lower()) if lang == 'en' else ('insignias' in start_info['syncH4'].lower()), f'{lang} A3 syncH4={start_info["syncH4"]!r}')
             ok(start_info['hasCommBtn'], f'{lang} A4 Community link on Start Here')
-            ok(('above on this tab' in start_info['step5']) if lang == 'en' else ('arriba en esta pestaña' in start_info['step5']), f'{lang} A6 step5 directional copy')
+            if mf:  # the Sync card now follows the progress card, so the step points to the section before it on this tab
+                ok(('in the section above on this tab' in start_info['step5']) if lang == 'en' else ('en la sección anterior de esta pestaña' in start_info['step5']), f'{lang} A6 step5 directional copy (mobile first)={start_info["step5"]!r}')
+            else:
+                ok(('above on this tab' in start_info['step5']) if lang == 'en' else ('arriba en esta pestaña' in start_info['step5']), f'{lang} A6 step5 directional copy')
             ok(not start_info['overflow'], f'{lang} 390px no horizontal overflow')
 
             # A4 click -> jumps to Tab 4 #engCommunity, and B3 order (#engCommunity directly below Badges, above Certificate)
@@ -84,7 +91,9 @@ async def run_browser(port):
             }""")
             ok(tab4['active'] == 'true', f'{lang} A4 jumped to Tab 4')
             adaptive = await pg.evaluate("() => !!document.getElementById('ttsTab4AdaptiveJs')")
-            if adaptive:
+            if mf:  # progress and badges come before the Community card, which asks for Sync
+                ok(tab4['idxBadges'] >= 0 and tab4['idxComm'] == tab4['idxBadges'] + 1 and tab4['idxCert'] == tab4['idxComm'] + 1, f'{lang} mobile first: Community card directly below Badges, above Certificate: {tab4}')
+            elif adaptive:
                 ok(tab4['idxComm'] == 1 and tab4['idxBadges'] < tab4['idxCert'], f'{lang} adaptive: unenrolled Community card is first after the Tab 4 intro: {tab4}')
             else:
                 ok(tab4['idxBadges'] >= 0 and tab4['idxComm'] == tab4['idxBadges'] + 1 and tab4['idxCert'] == tab4['idxComm'] + 1, f'{lang} B3 Tab 4 order: {tab4}')
@@ -197,7 +206,10 @@ async def run_browser(port):
                 await pg.reload(wait_until='domcontentloaded'); await pg.wait_for_timeout(1500)
                 await pg.click('#tab-progress'); await pg.wait_for_timeout(1300)
                 o1 = await pg.evaluate(order_js)
-                ok(o1[0] == 'intro' and o1[1] == 'engCommunity', f'{lang} adaptive: unenrolled Community card at top of Tab 4: {o1}')
+                if mf:
+                    ok(o1.index('engCommunity') == o1.index('badges') + 1, f'{lang} mobile first: unenrolled Community card below Badges: {o1}')
+                else:
+                    ok(o1[0] == 'intro' and o1[1] == 'engCommunity', f'{lang} adaptive: unenrolled Community card at top of Tab 4: {o1}')
                 await pg.evaluate("() => { localStorage.setItem('sb-ymfiguujvopxzylttafd-auth-token', '{}'); window.CTS_SYNC_SIGNED_IN = true; }")
                 await pg.check('#engCommOpt'); await pg.fill('#engCommName', 'Jos\u00e9 Mar\u00eda'); await pg.click('#engCommSave')
                 await pg.wait_for_timeout(300)
@@ -207,7 +219,10 @@ async def run_browser(port):
                 await pg.uncheck('#engCommOpt'); await pg.click('#engCommSave')
                 await pg.wait_for_timeout(200)
                 o3 = await pg.evaluate(order_js)
-                ok(o3[1] == 'engCommunity', f'{lang} adaptive: turning sharing off moves the card back to the top: {o3}')
+                if mf:
+                    ok(o3.index('engCommunity') == o3.index('badges') + 1, f'{lang} mobile first: turning sharing off keeps the Community card below Badges: {o3}')
+                else:
+                    ok(o3[1] == 'engCommunity', f'{lang} adaptive: turning sharing off moves the card back to the top: {o3}')
 
             # Compact Tab 4 header (staging only): 390x844 at scroll Y = 0, unenrolled, Community card starts high and its Save CTA is on screen
             if await pg.evaluate("() => !!document.getElementById('ttsTab4CompactJs')"):
@@ -221,10 +236,15 @@ async def run_browser(port):
                     return { y: window.scrollY, top: Math.round(cb.top), bottom: Math.round(cb.bottom), saveTop: Math.round(sb.top), saveBottom: Math.round(sb.bottom),
                              topPos: c.classList.contains('sn-comm-top'), slim: intro.classList.contains('sn-slim'), stats: !!document.getElementById('snStatsCard') }; }""")
                 print(f'{lang} compact Tab 4 at 390x844 scroll Y={m["y"]}: #engCommunity top {m["top"]}px, bottom {m["bottom"]}px, Save {m["saveTop"]}-{m["saveBottom"]}px')
-                ok(m['y'] == 0 and m['slim'] and m['stats'] and m['topPos'], f'{lang} compact: slim intro, stats card moved out, Community card in top position: {m}')
-                limit = 420 if lang == 'en' else 520
-                ok(m['top'] < limit, f'{lang} compact: #engCommunity starts well above the fold at scroll Y=0 (top {m["top"]}px < {limit}px): {m}')
-                ok(m['saveTop'] > 0 and m['saveBottom'] <= 844, f'{lang} compact: Community Save CTA visible within 844px: {m}')
+                if mf:
+                    ok(m['y'] == 0 and m['slim'] and m['stats'] and not m['topPos'], f'{lang} compact: slim intro, stats card moved out, Community card below the progress cards: {m}')
+                    st = await pg2.evaluate("() => Math.round(document.getElementById('snStatsCard').getBoundingClientRect().top)")
+                    ok(st < 844, f'{lang} mobile first: streak stats start above the fold at scroll Y=0 (top {st}px)')
+                else:
+                    ok(m['y'] == 0 and m['slim'] and m['stats'] and m['topPos'], f'{lang} compact: slim intro, stats card moved out, Community card in top position: {m}')
+                    limit = 420 if lang == 'en' else 520
+                    ok(m['top'] < limit, f'{lang} compact: #engCommunity starts well above the fold at scroll Y=0 (top {m["top"]}px < {limit}px): {m}')
+                    ok(m['saveTop'] > 0 and m['saveBottom'] <= 844, f'{lang} compact: Community Save CTA visible within 844px: {m}')
                 await ctx2.close()
                 await pg.evaluate("() => localStorage.removeItem('sb-ymfiguujvopxzylttafd-auth-token')")
             await ctx.close()

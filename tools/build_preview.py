@@ -1096,6 +1096,18 @@ if (STRIP_RESTORE_LIVE or not LIVE) and not os.environ.get('TTS_NO_STRIP_RESTORE
         s_es = strip_restore.apply(s_es, 'es')
     if PORTUGUESE:
         s_pt = strip_restore.apply(s_pt, 'pt')
+# ---- Mobile first-screen optimization (2026-12-24, John approved staging it on /preview/ for his review): on phones, one primary
+# "Start Era 1" button beside the existing Listen pill right under the welcome heading; progress and badges shown before Sync on Start Here and
+# Tab 4; Sync framed as an optional cross-device backup; Sync dialog note and tap targets on phones. tools/mobile_first.py.
+# MOBILE_FIRST_LIVE = False: staging only (/preview/, /preview/es/ and /preview/pt/); a --live build is unchanged. TTS_NO_MOBILE_FIRST=1: staging without it.
+MOBILE_FIRST_LIVE = False
+if (MOBILE_FIRST_LIVE or not LIVE) and not os.environ.get('TTS_NO_MOBILE_FIRST'):
+    import mobile_first
+    s = mobile_first.apply(s, 'en')
+    if SPANISH:
+        s_es = mobile_first.apply(s_es, 'es')
+    if PORTUGUESE:
+        s_pt = mobile_first.apply(s_pt, 'pt')
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))
