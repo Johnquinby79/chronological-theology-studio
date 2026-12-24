@@ -1100,7 +1100,7 @@ if (STRIP_RESTORE_LIVE or not LIVE) and not os.environ.get('TTS_NO_STRIP_RESTORE
 # "Start Era 1" button beside the existing Listen pill right under the welcome heading; progress and badges shown before Sync on Start Here and
 # Tab 4; Sync framed as an optional cross-device backup; Sync dialog note and tap targets on phones. tools/mobile_first.py.
 # MOBILE_FIRST_LIVE = False: staging only (/preview/, /preview/es/ and /preview/pt/); a --live build is unchanged. TTS_NO_MOBILE_FIRST=1: staging without it.
-MOBILE_FIRST_LIVE = False
+MOBILE_FIRST_LIVE = True
 if (MOBILE_FIRST_LIVE or not LIVE) and not os.environ.get('TTS_NO_MOBILE_FIRST'):
     import mobile_first
     s = mobile_first.apply(s, 'en')
