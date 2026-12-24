@@ -3090,7 +3090,7 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
 </section>
 <section id="cpPrivacy" class="cp-privacy" aria-labelledby="cpPrivacyH">
 <h2 id="cpPrivacyH">Privacy</h2>
-<p class="cp-small">Last updated December 18, 2026. This study is free to use. The site uses Google Analytics (including Google Signals), which sets analytics cookies, to understand overall readership and aggregated demographics. The site sets no cookies of its own and runs no advertising scripts. Your reading progress and settings stay in your browser unless you turn on sync.</p>
+<p class="cp-small">Last updated December 24, 2026. This study is free to use. The site uses Google Analytics (including Google Signals), which sets analytics cookies, to understand overall readership and aggregated demographics. The site also uses Meta Pixel for measurement. The site sets no cookies of its own. Your reading progress and settings stay in your browser unless you turn on sync.</p>
 <ul>
 <li><strong>Sync (optional).</strong> If you sign in, your email address, your saved progress (completed readings, quiz answers, reader position, canon and audio choices) and your yes/no choice about occasional updates are stored with Supabase, our hosted database. We use them to email you a sign-in link, sync your progress and, only if you ticked the box, send occasional updates. We never sell or share them. Your personal Groq key, if you add one, is never synced. To have your sync record deleted, ask through the Report a possible error form.</li>
 <li><strong>Feedback form.</strong> <em>Report a possible error</em> opens a Google Form. It collects what you type and, if you choose, an email address, which is used only to reply to you. Google’s privacy policy applies to the form.</li>
@@ -26402,10 +26402,94 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
   var loc = window.location;
   var debug = /[?&]ga_debug=1(&|$)/.test(loc.search);
   var stagingLike = loc.pathname.indexOf('/preview') === 0 || loc.hostname === 'localhost' || loc.hostname === '127.0.0.1';
-  var active = !stagingLike || debug;
+  // ---- Device-only internal filter (TB-127, 2026-12-24)
+  var INTERNAL_KEY = 'tts_internal';
+  var INTERNAL_EMAILS = ['johnquinby79@gmail.com', 'rebeccaquinby83@gmail.com', 'ourteam@jrkrholdingsllc.com'];
+  var SB_AUTH_KEY = 'sb-ymfiguujvopxzylttafd-auth-token';
+  function lsGetI(k) { try { return window.localStorage.getItem(k); } catch (x) { return null; } }
+  function lsSetI(k, v) { try { window.localStorage.setItem(k, v); } catch (x) { /* storage blocked */ } }
+  function lsDelI(k) { try { window.localStorage.removeItem(k); } catch (x) { /* storage blocked */ } }
+  function b64urlJson(part) {
+    try {
+      var b = String(part).replace(/-/g, '+').replace(/_/g, '/');
+      while (b.length % 4) b += '=';
+      var bin = window.atob(b), pct = '';
+      for (var i = 0; i < bin.length; i++) pct += '%' + ('0' + bin.charCodeAt(i).toString(16)).slice(-2);
+      return JSON.parse(decodeURIComponent(pct));
+    } catch (x) { return null; }
+  }
+  function signedInEmail() {
+    // 1) saved Supabase sync session in this browser
+    try {
+      var raw = lsGetI(SB_AUTH_KEY);
+      if (raw) {
+        if (raw.indexOf('base64-') === 0) { var d = b64urlJson(raw.slice(7)); raw = d ? JSON.stringify(d) : ''; }
+        var o = raw ? JSON.parse(raw) : null;
+        if (o && o.currentSession) o = o.currentSession;
+        var em = o && ((o.user && o.user.email) || '');
+        if (em) return String(em).toLowerCase();
+      }
+    } catch (x) { /* unreadable session */ }
+    // 2) returning from an email link or Google sign-in: #access_token=... (read before supabase-js clears it)
+    var m = /(?:^|[#&])access_token=([^&]+)/.exec(loc.hash || '');
+    if (m) {
+      var p = b64urlJson(decodeURIComponent(m[1]).split('.')[1]);
+      if (p && p.email) return String(p.email).toLowerCase();
+    }
+    return '';
+  }
+  var iq = /[?&]internal=([01])(?:&|$)/.exec(loc.search);
+  if (iq) { if (iq[1] === '1') lsSetI(INTERNAL_KEY, '1'); else lsDelI(INTERNAL_KEY); }
+  function internalByEmail() { var em = signedInEmail(); return !!em && INTERNAL_EMAILS.indexOf(em) >= 0; }
+  if (internalByEmail()) lsSetI(INTERNAL_KEY, '1');
+  var internal = lsGetI(INTERNAL_KEY) === '1';
+  window.__ttsInternal = internal;
+
+  var active = (!stagingLike || debug) && !internal;
   window.__ttsGaEvents = window.__ttsGaEvents || [];
   window.__ttsGaActive = active;
   window.__ttsGaId = MID;
+
+  // ---- Meta Pixel (TB-127, 2026-12-24). META_PIXEL_ID is the only place the Pixel ID is set.
+  var META_PIXEL_ID = '1707567577408535';
+  var pixelConfigured = /^\d{5,20}$/.test(META_PIXEL_ID);
+  var pixelActive = pixelConfigured && active;
+  window.__ttsPixelId = META_PIXEL_ID;
+  window.__ttsPixelActive = pixelActive;
+  window.__ttsPixelEvents = window.__ttsPixelEvents || [];
+  var PIXEL_EVENTS = { tts_chapter_open: 'TTSChapterOpen', tts_audio_play: 'TTSAudioPlay', tts_sync_complete: 'TTSSyncComplete' };
+  if (pixelActive) {
+    if (!window.fbq) {
+      var n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!window._fbq) window._fbq = n;
+      n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+      var f = document.createElement('script');
+      f.async = true;
+      f.src = 'https://connect.facebook.net/en_US/fbevents.js';
+      (document.head || document.documentElement).appendChild(f);
+    }
+    window.fbq('init', META_PIXEL_ID);
+    window.fbq('track', 'PageView');
+  }
+  function pixelMirror(eventName, params) {
+    var name = PIXEL_EVENTS[eventName];
+    if (!name || !pixelConfigured || internal) return;
+    window.__ttsPixelEvents.push({ event: name, from: eventName, sent: pixelActive, ts: Date.now() });
+    if (pixelActive && typeof window.fbq === 'function') {
+      var d = { tts_lang: LANG };
+      if (params && params.tts_chapter) d.tts_chapter = params.tts_chapter;
+      window.fbq('trackCustom', name, d);
+    }
+  }
+  // A sign-in that finishes on this page (6-digit code, or the session saved after the link back): mark the device from the next load on.
+  setInterval(function () {
+    try {
+      if (!internal && internalByEmail()) {
+        lsSetI(INTERNAL_KEY, '1'); internal = true; window.__ttsInternal = true;
+        active = false; window.__ttsGaActive = false; pixelActive = false; window.__ttsPixelActive = false;  // stop sending for the rest of this page view
+      }
+    } catch (x) { /* ignore */ }
+  }, 1000);
   if (active) {
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -26423,6 +26507,7 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
     params = params || {};
     window.__ttsGaEvents.push({ event: eventName, params: params, ts: Date.now() });
     if (window.__ttsGaEvents.length > 200) window.__ttsGaEvents.splice(0, window.__ttsGaEvents.length - 200);
+    try { pixelMirror(eventName, params); } catch (x) { /* analytics never breaks the page */ }
     if (active && typeof window.gtag === 'function') {
       var p = {}, k;
       for (k in params) if (Object.prototype.hasOwnProperty.call(params, k)) p[k] = params[k];
