@@ -27,8 +27,8 @@ def rd(*p): return open(os.path.join(REPO, *p), encoding='utf-8').read()
 GA4_LIVE = re.search(r'^GA4_ANALYTICS_LIVE = (True|False)', rd('tools', 'build_preview.py'), re.M).group(1) == 'True'
 
 NOTICE = {
-  'en': 'Last updated December 18, 2026. This study is free to use. The site uses Google Analytics (including Google Signals), which sets analytics cookies, to understand overall readership and aggregated demographics. The site sets no cookies of its own and runs no advertising scripts. Your reading progress and settings stay in your browser unless you turn on sync.',
-  'es': 'Última actualización: 18 de diciembre de 2026. Este estudio es de uso gratuito. El sitio usa Google Analytics (incluido Google Signals), que instala cookies de analítica, para conocer de forma general cuántas personas lo visitan y datos demográficos agregados. El sitio no instala cookies propias ni usa scripts de publicidad. Tu progreso de lectura y tus ajustes se quedan en tu navegador, a menos que actives la sincronización.',
+  'en': 'Last updated December 24, 2026. This study is free to use. The site uses Google Analytics (including Google Signals), which sets analytics cookies, to understand overall readership and aggregated demographics. The site also uses Meta Pixel for measurement. The site sets no cookies of its own. Your reading progress and settings stay in your browser unless you turn on sync.',
+  'es': 'Última actualización: 24 de diciembre de 2026. Este estudio es de uso gratuito. El sitio usa Google Analytics (incluido Google Signals), que instala cookies de analítica, para conocer de forma general cuántas personas lo visitan y datos demográficos agregados. El sitio también usa el Meta Pixel para medición. El sitio no instala cookies propias. Tu progreso de lectura y tus ajustes se quedan en tu navegador, a menos que actives la sincronización.',
 }
 
 for lang, d in (('en', ''), ('es', 'es')):
