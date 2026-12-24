@@ -3,6 +3,20 @@
 All changes to the Theology Timeline Studio repository (formerly Chronological Theology Studio; the repository keeps its name, `chronological-theology-studio`), newest first. Times are America/Chicago (CST, UTC−6). Commit links point to this repository.
 The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-10 it was https://johnquinby79.github.io/chronological-theology-studio/); the entries below dated before the 10:05 PM CST go-live on 2026-12-09 describe work that was staged at [`/preview/`](https://johnquinby79.github.io/chronological-theology-studio/preview/) first. The pre-go-live page is kept as `archive/v2-index.html`.
 
+## 2026-12-24
+
+### 9:13 AM CST: LIVE RELEASE Meta Pixel and device-only internal filter, live on /, /es/ and /pt/ (John authorized [t701u] "U can push the meta pixel and device filter separately without my review")
+- index.html, es/index.html and pt/index.html: rebuilt live from the staging build. The Meta Pixel (ID 1707567577408535) loads and sends PageView wherever GA4 is active, and tts_chapter_open, tts_audio_play and tts_sync_complete are mirrored to the Meta custom events TTSChapterOpen, TTSAudioPlay and TTSSyncComplete.
+- Device-only internal filter: localStorage tts_internal=1 marks one device as internal. ?internal=1 sets it and ?internal=0 clears it. It is set automatically when the browser holds a sync sign-in for johnquinby79@gmail.com, rebeccaquinby83@gmail.com or ourteam@jrkrholdingsllc.com. On an internal device neither GA4 nor the Meta Pixel loads or sends. No city, region or IP is used, so San Antonio visitors stay counted.
+- Privacy note updated in English, Spanish and Portuguese to mention the Meta Pixel for measurement (December 24, 2026).
+- tools/ga4_analytics_test.py: expected Privacy note wording updated for English and Spanish (175/175 passed locally).
+- The /words/ and /eras/ SEO pages carry no analytics and are unchanged.
+- The mobile first-screen update is not part of this release.
+
+### 9:12 AM CST: STAGING Meta Pixel and device-only internal filter on /preview/, /preview/es/ and /preview/pt/
+- tools/ga4_analytics.py: Meta Pixel and device-only internal filter as described in the live entry above, with Pixel ID 1707567577408535.
+- preview/index.html, preview/es/index.html and preview/pt/index.html: rebuilt. Local Playwright check on desktop (1280x800) and mobile (390x844): 78/78 passed.
+
 ## 2026-12-22
 
 ### 12:38 PM CST: LIVE RELEASE Word Seeker badge now needs 10 distinct Key Word Studies across 3 or more eras, in English, Spanish and Portuguese (John approved [t681u] "No, I am good with this approach. Push it live")

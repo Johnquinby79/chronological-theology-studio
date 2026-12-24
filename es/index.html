@@ -3056,7 +3056,7 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
 </section>
 <section id="cpPrivacy" class="cp-privacy" aria-labelledby="cpPrivacyH">
 <h2 id="cpPrivacyH">Privacidad</h2>
-<p class="cp-small">Última actualización: 18 de diciembre de 2026. Este estudio es de uso gratuito. El sitio usa Google Analytics (incluido Google Signals), que instala cookies de analítica, para conocer de forma general cuántas personas lo visitan y datos demográficos agregados. El sitio no instala cookies propias ni usa scripts de publicidad. Tu progreso de lectura y tus ajustes se quedan en tu navegador, a menos que actives la sincronización.</p>
+<p class="cp-small">Última actualización: 24 de diciembre de 2026. Este estudio es de uso gratuito. El sitio usa Google Analytics (incluido Google Signals), que instala cookies de analítica, para conocer de forma general cuántas personas lo visitan y datos demográficos agregados. El sitio también usa el Meta Pixel para medición. El sitio no instala cookies propias. Tu progreso de lectura y tus ajustes se quedan en tu navegador, a menos que actives la sincronización.</p>
 <ul>
 <li><strong>Sincronización (opcional).</strong> Si inicias sesión, tu correo electrónico, tu progreso guardado (lecturas completadas, respuestas de las pruebas, posición del lector, canon y opciones de audio) y tu respuesta sí/no sobre novedades ocasionales se guardan en Supabase, nuestra base de datos alojada. Los usamos para enviarte el enlace o el código de inicio de sesión, sincronizar tu progreso y, solo si marcaste la casilla, enviarte novedades ocasionales. Nunca los vendemos ni los compartimos. Tu clave personal de Groq, si agregas una, nunca se sincroniza. Para que borremos tu registro de sincronización, pídelo con el formulario Reportar un posible error.</li>
 <li><strong>Formulario de comentarios.</strong> <em>Reportar un posible error</em> abre un formulario de Google. Recoge lo que escribes y, si quieres, un correo electrónico, que solo se usa para responderte. Al formulario se le aplica la política de privacidad de Google.</li>
@@ -26504,10 +26504,94 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
   var loc = window.location;
   var debug = /[?&]ga_debug=1(&|$)/.test(loc.search);
   var stagingLike = loc.pathname.indexOf('/preview') === 0 || loc.hostname === 'localhost' || loc.hostname === '127.0.0.1';
-  var active = !stagingLike || debug;
+  // ---- Device-only internal filter (TB-127, 2026-12-24)
+  var INTERNAL_KEY = 'tts_internal';
+  var INTERNAL_EMAILS = ['johnquinby79@gmail.com', 'rebeccaquinby83@gmail.com', 'ourteam@jrkrholdingsllc.com'];
+  var SB_AUTH_KEY = 'sb-ymfiguujvopxzylttafd-auth-token';
+  function lsGetI(k) { try { return window.localStorage.getItem(k); } catch (x) { return null; } }
+  function lsSetI(k, v) { try { window.localStorage.setItem(k, v); } catch (x) { /* storage blocked */ } }
+  function lsDelI(k) { try { window.localStorage.removeItem(k); } catch (x) { /* storage blocked */ } }
+  function b64urlJson(part) {
+    try {
+      var b = String(part).replace(/-/g, '+').replace(/_/g, '/');
+      while (b.length % 4) b += '=';
+      var bin = window.atob(b), pct = '';
+      for (var i = 0; i < bin.length; i++) pct += '%' + ('0' + bin.charCodeAt(i).toString(16)).slice(-2);
+      return JSON.parse(decodeURIComponent(pct));
+    } catch (x) { return null; }
+  }
+  function signedInEmail() {
+    // 1) saved Supabase sync session in this browser
+    try {
+      var raw = lsGetI(SB_AUTH_KEY);
+      if (raw) {
+        if (raw.indexOf('base64-') === 0) { var d = b64urlJson(raw.slice(7)); raw = d ? JSON.stringify(d) : ''; }
+        var o = raw ? JSON.parse(raw) : null;
+        if (o && o.currentSession) o = o.currentSession;
+        var em = o && ((o.user && o.user.email) || '');
+        if (em) return String(em).toLowerCase();
+      }
+    } catch (x) { /* unreadable session */ }
+    // 2) returning from an email link or Google sign-in: #access_token=... (read before supabase-js clears it)
+    var m = /(?:^|[#&])access_token=([^&]+)/.exec(loc.hash || '');
+    if (m) {
+      var p = b64urlJson(decodeURIComponent(m[1]).split('.')[1]);
+      if (p && p.email) return String(p.email).toLowerCase();
+    }
+    return '';
+  }
+  var iq = /[?&]internal=([01])(?:&|$)/.exec(loc.search);
+  if (iq) { if (iq[1] === '1') lsSetI(INTERNAL_KEY, '1'); else lsDelI(INTERNAL_KEY); }
+  function internalByEmail() { var em = signedInEmail(); return !!em && INTERNAL_EMAILS.indexOf(em) >= 0; }
+  if (internalByEmail()) lsSetI(INTERNAL_KEY, '1');
+  var internal = lsGetI(INTERNAL_KEY) === '1';
+  window.__ttsInternal = internal;
+
+  var active = (!stagingLike || debug) && !internal;
   window.__ttsGaEvents = window.__ttsGaEvents || [];
   window.__ttsGaActive = active;
   window.__ttsGaId = MID;
+
+  // ---- Meta Pixel (TB-127, 2026-12-24). META_PIXEL_ID is the only place the Pixel ID is set.
+  var META_PIXEL_ID = '1707567577408535';
+  var pixelConfigured = /^\d{5,20}$/.test(META_PIXEL_ID);
+  var pixelActive = pixelConfigured && active;
+  window.__ttsPixelId = META_PIXEL_ID;
+  window.__ttsPixelActive = pixelActive;
+  window.__ttsPixelEvents = window.__ttsPixelEvents || [];
+  var PIXEL_EVENTS = { tts_chapter_open: 'TTSChapterOpen', tts_audio_play: 'TTSAudioPlay', tts_sync_complete: 'TTSSyncComplete' };
+  if (pixelActive) {
+    if (!window.fbq) {
+      var n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!window._fbq) window._fbq = n;
+      n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+      var f = document.createElement('script');
+      f.async = true;
+      f.src = 'https://connect.facebook.net/en_US/fbevents.js';
+      (document.head || document.documentElement).appendChild(f);
+    }
+    window.fbq('init', META_PIXEL_ID);
+    window.fbq('track', 'PageView');
+  }
+  function pixelMirror(eventName, params) {
+    var name = PIXEL_EVENTS[eventName];
+    if (!name || !pixelConfigured || internal) return;
+    window.__ttsPixelEvents.push({ event: name, from: eventName, sent: pixelActive, ts: Date.now() });
+    if (pixelActive && typeof window.fbq === 'function') {
+      var d = { tts_lang: LANG };
+      if (params && params.tts_chapter) d.tts_chapter = params.tts_chapter;
+      window.fbq('trackCustom', name, d);
+    }
+  }
+  // A sign-in that finishes on this page (6-digit code, or the session saved after the link back): mark the device from the next load on.
+  setInterval(function () {
+    try {
+      if (!internal && internalByEmail()) {
+        lsSetI(INTERNAL_KEY, '1'); internal = true; window.__ttsInternal = true;
+        active = false; window.__ttsGaActive = false; pixelActive = false; window.__ttsPixelActive = false;  // stop sending for the rest of this page view
+      }
+    } catch (x) { /* ignore */ }
+  }, 1000);
   if (active) {
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -26525,6 +26609,7 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
     params = params || {};
     window.__ttsGaEvents.push({ event: eventName, params: params, ts: Date.now() });
     if (window.__ttsGaEvents.length > 200) window.__ttsGaEvents.splice(0, window.__ttsGaEvents.length - 200);
+    try { pixelMirror(eventName, params); } catch (x) { /* analytics never breaks the page */ }
     if (active && typeof window.gtag === 'function') {
       var p = {}, k;
       for (k in params) if (Object.prototype.hasOwnProperty.call(params, k)) p[k] = params[k];
