@@ -27136,7 +27136,10 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
     if (!root || !comm || comm.parentNode !== root) return;
     var first = root.firstElementChild;
     if (!first || first === comm) return;
-    if (enrolled()) {
+    // Mobile first-screen update (2026-12-24): Tab 4 keeps streaks, rhythm, heatmap, Era Passport and Badges before the Community card
+    // for readers who have not joined, so the Community card stays directly below Badges for everyone. Without this, this script moved it
+    // to the top every second while the mobile-first script moved it back below Badges, and Tab 4 flipped between the two orders.
+    if (enrolled() || document.getElementById('mfJs')) {
       var badges = document.getElementById('engBadges'), bc = badges && badges.closest('.eng-card');
       if (bc && bc.parentNode === root && bc.nextElementSibling !== comm) root.insertBefore(comm, bc.nextElementSibling);
       comm.classList.remove('sn-comm-top');

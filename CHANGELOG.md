@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-25
 
+### 9:28 PM CST: LIVE RELEASE Tab 4 scroll jump on phones fixed, live on /, /es/ and /pt/ (John approved [t719u] "Push it live")
+- index.html, es/index.html and pt/index.html: rebuilt live from the staging build approved on /preview/. On Tab 4 (Progress & Badges), the Community celebrations card now stays directly below Badges instead of being moved to the top every second by the older adaptive Tab 4 script and back below Badges by the mobile first-screen update. On phones, where the tab bar stays pinned, the content under it no longer swaps between the certificate card and the Community card while scrolling.
+- The live changes match the staged preview changes line for line in all three languages, apart from the staging title, noindex tag and staging banner. The Meta Pixel (ID 1707567577408535) and the device-only internal filter (tts_internal) stay in place. No staging banner, noindex or /preview/ links on the live pages.
+
 ### 9:19 PM CST: STAGING Tab 4 scroll jump on phones fixed on /preview/, /preview/es/ and /preview/pt/, for John's review (not live)
 - Cause: on Tab 4 (Progress & Badges), two scripts kept moving the Community celebrations card. The older adaptive Tab 4 script moved it to the top of Tab 4 every second for readers who have not joined community celebrations, and the mobile first-screen update (live since 2026-12-24) moved it back to directly below Badges every 1.5 seconds. On a phone, where the tab bar stays pinned at the top, the content under it kept swapping between the certificate card and the Community card, and the page height changed by about 100 px each time, so the scroll looked like it was expanding and collapsing by itself.
 - tools/sync_nudges.py: when the mobile first-screen update is on the page, the adaptive Tab 4 script now keeps the Community card directly below Badges for everyone, so the two scripts agree and the card no longer moves. Pages without the mobile first-screen update keep the older adaptive behavior.
