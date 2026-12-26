@@ -3,6 +3,15 @@
 All changes to the Theology Timeline Studio repository (formerly Chronological Theology Studio; the repository keeps its name, `chronological-theology-studio`), newest first. Times are America/Chicago (CST, UTC−6). Commit links point to this repository.
 The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-10 it was https://johnquinby79.github.io/chronological-theology-studio/); the entries below dated before the 10:05 PM CST go-live on 2026-12-09 describe work that was staged at [`/preview/`](https://johnquinby79.github.io/chronological-theology-studio/preview/) first. The pre-go-live page is kept as `archive/v2-index.html`.
 
+## 2026-12-25
+
+### 9:19 PM CST: STAGING Tab 4 scroll jump on phones fixed on /preview/, /preview/es/ and /preview/pt/, for John's review (not live)
+- Cause: on Tab 4 (Progress & Badges), two scripts kept moving the Community celebrations card. The older adaptive Tab 4 script moved it to the top of Tab 4 every second for readers who have not joined community celebrations, and the mobile first-screen update (live since 2026-12-24) moved it back to directly below Badges every 1.5 seconds. On a phone, where the tab bar stays pinned at the top, the content under it kept swapping between the certificate card and the Community card, and the page height changed by about 100 px each time, so the scroll looked like it was expanding and collapsing by itself.
+- tools/sync_nudges.py: when the mobile first-screen update is on the page, the adaptive Tab 4 script now keeps the Community card directly below Badges for everyone, so the two scripts agree and the card no longer moves. Pages without the mobile first-screen update keep the older adaptive behavior.
+- preview/index.html, preview/es/index.html and preview/pt/index.html: rebuilt.
+- Local checks: Playwright on a Galaxy S22 viewport (360x780, Samsung Internet user agent) for English, Spanish and Portuguese, and an iPhone viewport (390x844) for English, in light and dark mode, scrolling Tab 4 down and up and pausing mid-page and at the bottom: 36/36 passed, with the Community card staying below Badges, zero order flips, stable page height and no scroll jumps. Start Here stayed stable too. tools/sync_nudges_test.py 68/68 passed; tools/ga4_analytics_test.py 175/175 passed.
+- Live index.html, es/index.html and pt/index.html are unchanged.
+
 ## 2026-12-24
 
 ### 10:31 AM CST: LIVE RELEASE Mobile first-screen update, live on /, /es/ and /pt/ (John approved [t702u] "this looks great, go live")
