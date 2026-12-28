@@ -15,6 +15,8 @@ L = {
            'ss': '5. Referencias y herramientas · Cómo usarlo', 'h2': 'Progreso y logros'},
     'pt': {'tab': '4. Progresso e conquistas', 'howto': 'Como usar', 'region': 'Retomar e destaques', 'strip': 'Celebrações da comunidade',
            'ss': '5. Referências e ferramentas · Como usar', 'h2': 'Progresso e conquistas'},
+    'fr': {'tab': '4. Progrès et badges', 'howto': 'Mode d’emploi', 'region': 'Reprendre et faits marquants', 'strip': 'Célébrations de la communauté',
+           'ss': '5. Références et outils · Mode d’emploi', 'h2': 'Progrès et badges'},
 }
 
 def _one(s, old, new, what):
@@ -95,4 +97,7 @@ def apply(s, lang):
     if lang == 'pt':
         import sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i18n', 'pt'))
         import pt_engagement; s = pt_engagement.patch_eng(s)
+    elif lang == 'fr':
+        import sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i18n', 'fr'))
+        import fr_engagement; s = fr_engagement.patch_eng(s)
     return s

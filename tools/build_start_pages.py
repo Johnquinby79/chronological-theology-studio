@@ -93,8 +93,31 @@ T = {
         'staging': 'PRÉVIA DE TESTE: página inicial /start, ainda não publicada',
         'skip': 'Pular para o conteúdo',
     },
+    'fr': {
+        'html_lang': 'fr', 'hreflang': 'fr', 'locale': 'fr_FR', 'prefix': 'fr/',
+        'title': 'Commencer ici : Lire la Bible dans l’ordre chronologique | Theology Timeline Studio',
+        'desc': 'Commencez Theology Timeline Studio : lisez la Bible dans l’ordre chronologique, gratuitement, avec narration audio et notes d’étude.',
+        'tagline': 'Étude biblique chronologique gratuite',
+        'kicker': 'Bienvenue',
+        'h1': 'Commencer ici',
+        'lead': 'Lisez la Bible dans l’ordre chronologique, gratuitement, avec narration audio et notes d’étude.',
+        'primary': 'Ouvrir l’étude',
+        'primary_note': 'Ouvre l’étude principale, où vous pouvez choisir votre canon et commencer à lire.',
+        'more': 'Autres façons de commencer',
+        'day1': 'Commencer au jour 1 (Genèse)',
+        'day1_note': 'Ouvre l’étude. Les nouveaux lecteurs commencent avec la Genèse dans la période 1.',
+        'timeline': 'Explorer la chronologie',
+        'timeline_note': 'Les neuf périodes de l’histoire biblique, de la Création à l’Apocalypse.',
+        'words': 'Voir les études de mots',
+        'words_note': 'Explorez les mots bibliques en hébreu, araméen et grec.',
+        'language': 'Langue',
+        'footer': 'Theology Timeline Studio est gratuit.',
+        'staging': 'APERÇU DE TEST : page d’accueil /start, pas encore publiée',
+        'skip': 'Aller au contenu',
+    },
 }
 LANG_SWITCH = [('en', 'English'), ('es', 'Español'), ('pt', 'Português')]
+LANG_SWITCH_STAGING = LANG_SWITCH + [('fr', 'Français')]
 
 EXTRA_CSS = '''
 .start-wrap{max-width:40rem;margin:0 auto}
@@ -158,10 +181,10 @@ def build(lang, staging):
         timeline = seo.rel(here, seo.page_parts(lang, 'eras')) + q + '&utm_content=timeline'
         words = seo.rel(here, seo.page_parts(lang, 'words')) + q + '&utm_content=word_studies'
     canon = SITE + '/' + t['prefix'] + 'start/'
-    alts = ['<link rel="alternate" hreflang="' + T[lg]['hreflang'] + '" href="' + SITE + '/' + T[lg]['prefix'] + 'start/" />' for lg in LANGS]
+    alts = ['<link rel="alternate" hreflang="' + T[lg]['hreflang'] + '" href="' + SITE + '/' + T[lg]['prefix'] + 'start/" />' for lg in ((LANGS + ['fr']) if staging else LANGS)]
     alts.append('<link rel="alternate" hreflang="x-default" href="' + SITE + '/start/" />')
     sw = []
-    for lg, name in LANG_SWITCH:
+    for lg, name in (LANG_SWITCH_STAGING if staging else LANG_SWITCH):
         if lg == lang:
             sw.append('<span aria-current="true" lang="' + T[lg]['html_lang'] + '">' + name + '</span>')
         else:
@@ -243,7 +266,7 @@ def main():
     for a in args:
         if a.startswith('--out='):
             root = os.path.abspath(a[6:])
-    for lg in LANGS:
+    for lg in ((LANGS + ['fr']) if staging else LANGS):
         p = os.path.join(root, *start_parts(lg))
         os.makedirs(os.path.dirname(p), exist_ok=True)
         text = build(lg, staging)

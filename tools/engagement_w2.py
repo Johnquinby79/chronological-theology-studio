@@ -15,7 +15,7 @@ def _one(s, old, new, what):
     return s.replace(old, new, 1)
 
 def apply(s, lang):
-    assert lang in ('en', 'es', 'pt')
+    assert lang in ('en', 'es', 'pt', 'fr')
     assert 'id="ttsEngagementJs"' in s and 'id="engProgress"' in s, 'engagement_w2: Wave 1 (tools/engagement.py) must be applied first'
     css = open(os.path.join(HERE, 'engagement_w2.css'), encoding='utf-8').read()
     js = open(os.path.join(HERE, 'engagement_w2.js'), encoding='utf-8').read()
@@ -24,4 +24,7 @@ def apply(s, lang):
     if lang == 'pt':
         import sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i18n', 'pt'))
         import pt_engagement; s = pt_engagement.patch_w2(s)
+    elif lang == 'fr':
+        import sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i18n', 'fr'))
+        import fr_engagement; s = fr_engagement.patch_w2(s)
     return s
