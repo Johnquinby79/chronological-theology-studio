@@ -1,0 +1,265 @@
+{
+ "note": "French exact source replacements in render code and Tab 5 tables.",
+ "items": [
+  {
+   "en": "const TI_FRAMING = 'These questions are for reflection. Many have no single agreed answer; the guides show what Scripture says, where it’s silent, and how traditions have read it, so you can think it through yourself.';",
+   "fr": "const TI_FRAMING = 'Ces questions sont destinées à la réflexion. Beaucoup n’ont pas une seule réponse unanime ; les guides montrent ce que dit l’Écriture, où elle garde le silence et comment les traditions l’ont lue, afin que vous puissiez y réfléchir par vous-même.';",
+   "n": 1
+  },
+  {
+   "en": "</strong> a short check with one answer per question that can be checked against the Scripture cited. It does not grade interpretations. You see two questions at a time.</p>",
+   "fr": "</strong> une courte vérification avec une réponse par question, vérifiable dans l’Écriture citée. Elle ne note pas les interprétations. Vous voyez deux questions à la fois.</p>",
+   "n": 1
+  },
+  {
+   "en": "</strong> a pre-written, reviewed guided discussion for this reading. It works on any device and offline once the page loads, and it never generates new answers. Every statement points back to the Scripture it comes from.</div>",
+   "fr": "</strong> une discussion guidée rédigée et vérifiée à l’avance pour cette lecture. Elle fonctionne sur tout appareil et hors ligne une fois la page chargée, sans générer de nouvelles réponses. Chaque affirmation renvoie à l’Écriture dont elle provient.</div>",
+   "n": 1
+  },
+  {
+   "en": "Every statement was checked against open Bible texts and, for tradition statements, that tradition’s own official sources. See the <a",
+   "fr": "Chaque affirmation a été vérifiée sur des textes bibliques ouverts et, pour les traditions, sur les sources officielles de chaque tradition. Voir les <a",
+   "n": 1
+  },
+  {
+   "en": ">verification logs<span class=\"sr-only\"> (opens in a new tab)</span></a> (one per era). Statements about books outside the Protestant canon are labeled <strong>Deuterocanonical</strong> or <strong>Extra-Canonical</strong>; deuterocanonical references open in the NRSVUE on Bible Gateway, since Bible Gateway’s NLT does not include those books.</p>",
+   "fr": ">journaux de vérification<span class=\"sr-only\"> (ouvre dans un nouvel onglet)</span></a> (un par période). Les affirmations portant sur des livres hors du canon protestant sont indiquées comme <strong>Deutérocanoniques</strong> ou <strong>Extra-canoniques</strong> ; les références deutérocanoniques s’ouvrent dans la NRSVUE sur Bible Gateway, car la LSG sur Bible Gateway n’inclut pas ces livres.</p>",
+   "n": 0
+  },
+  {
+   "en": "<span class=\"gd-badge gd-b-tn\">Translation note</span><span class=\"gd-badge gd-b-trad\">Tradition</span><span class=\"gd-badge gd-b-bg\">Historical background</span><span class=\"gd-badge gd-b-q\">Question</span>",
+   "fr": "<span class=\"gd-badge gd-b-tn\">Note de traduction</span><span class=\"gd-badge gd-b-trad\">Tradition</span><span class=\"gd-badge gd-b-bg\">Contexte historique</span><span class=\"gd-badge gd-b-q\">Question</span>",
+   "n": 1
+  },
+  {
+   "en": ">How Different Traditions Read This Era</h4>",
+   "fr": ">Comment différentes traditions lisent cette période</h4>",
+   "n": 1
+  },
+  {
+   "en": ">Questions to Wrestle With</h4>",
+   "fr": ">Questions de réflexion</h4>",
+   "n": 1
+  },
+  {
+   "en": ">Key Word Studies</h4>",
+   "fr": ">Études de mots clés</h4>",
+   "n": 1
+  },
+  {
+   "en": "const what = `Words where the ${langs} shows something the English can hide. Each one is checked against Scripture, a Strong’s entry, and the ${langs} text.`;",
+   "fr": "const langsFr = langs.replace('Aramaic', 'l’araméen').replace('Hebrew', 'l’hébreu').replace('Greek', 'le grec').replace(' and ', ' et '); const what = `Des mots où ${langsFr} révèle une nuance que la traduction peut masquer. Chaque étude est vérifiée avec l’Écriture, une entrée Strong et le texte original.`;",
+   "n": 1
+  },
+  {
+   "en": "' You see two at a time.'",
+   "fr": "' Vous en voyez deux à la fois.'",
+   "n": 1
+  },
+  {
+   "en": "<p class=\"ws-end\">These are all the word studies for this section.</p>",
+   "fr": "<p class=\"ws-end\">Voici toutes les études de mots de cette section.</p>",
+   "n": 1
+  },
+  {
+   "en": "'<p class=\"gd-hint\">Each statement below is one tradition’s reading, checked against that tradition’s own official or primary source. Listing is not ranking.</p>'",
+   "fr": "'<p class=\"gd-hint\">Chaque affirmation ci-dessous reflète la lecture d’une tradition, vérifiée dans la source officielle ou primaire de cette tradition. L’ordre de présentation n’est pas un classement.</p>'",
+   "n": 1
+  },
+  {
+   "en": "${chosen === q.ok ? 'Correct.' : 'Not quite.'}",
+   "fr": "${chosen === q.ok ? 'Exact !' : 'Pas tout à fait.'}",
+   "n": 1
+  },
+  {
+   "en": "(j === pool[i].ok ? 'Correct. ' : 'Not quite. ')",
+   "fr": "(j === pool[i].ok ? 'Exact ! ' : 'Pas tout à fait. ')",
+   "n": 1
+  },
+  {
+   "en": "'<span class=\"qp-tag\"> (correct answer)</span>'",
+   "fr": "'<span class=\"qp-tag\"> (bonne réponse)</span>'",
+   "n": 1
+  },
+  {
+   "en": "'<span class=\"qp-tag\"> (your answer)</span>'",
+   "fr": "'<span class=\"qp-tag\"> (votre réponse)</span>'",
+   "n": 1
+  },
+  {
+   "en": "aria-label=\"Answer explanation\"",
+   "fr": "aria-label=\"Explication de la réponse\"",
+   "n": 1
+  },
+  {
+   "en": "${it.t === 'q' ? 'Read: ' : 'Scripture: '}",
+   "fr": "${it.t === 'q' ? 'Lire : ' : 'Écriture : '}",
+   "n": 1
+  },
+  {
+   "en": "c.textContent = total + ' Key Word Studies';",
+   "fr": "c.textContent = total + ' études de mots clés';",
+   "n": 1
+  },
+  {
+   "en": ">Word Studies <span class=\"nc-ws-count\"",
+   "fr": ">Études de mots <span class=\"nc-ws-count\"",
+   "n": 1
+  },
+  {
+   "en": "<span class=\"nc-ws-open\" aria-hidden=\"true\">Open →</span>",
+   "fr": "<span class=\"nc-ws-open\" aria-hidden=\"true\">Ouvrir →</span>",
+   "n": 1
+  },
+  {
+   "en": "<span class=\"ss-open\" aria-hidden=\"true\">Open →</span>",
+   "fr": "<span class=\"ss-open\" aria-hidden=\"true\">Ouvrir →</span>",
+   "n": 1
+  },
+  {
+   "en": "<p class=\"scr-try\">Try: '",
+   "fr": "<p class=\"scr-try\">Essayez : '",
+   "n": 1
+  },
+  {
+   "en": "The Bible dates reigns relative to one another (“in the third year of Asa…”), not in BCE years. Chronologists anchor them to Assyrian and Babylonian records, but they reckon differently: some kingdoms counted a king’s first partial year as year one (non-accession reckoning) while others did not (accession reckoning), and some reigns overlapped as co-regencies (for example Uzziah and Jotham). Edwin Thiele’s widely used system dates the division of the kingdom to about 931/930 BCE; W. F. Albright’s to about 922 BCE, with other scholars in between. The dates here follow a Thiele-style reckoning and are approximate; overlapping dates usually reflect co-regencies. Israel falls to Assyria in 722 BCE and Jerusalem to Babylon in 586 BCE. Placement of a few prophets (Obadiah, Joel, Nahum) is debated.",
+   "fr": "La Bible date les règnes les uns par rapport aux autres (« la troisième année d’Asa… »), et non en années av. n. è. Les chronologistes les ancrent dans les archives assyriennes et babyloniennes, mais calculent différemment : certains royaumes comptaient la première année partielle d’un roi comme l’an un (système sans année d’accession) tandis que d’autres non (système avec année d’accession), et certains règnes se chevauchaient en corégences (par exemple Ozias et Jotham). Le système largement utilisé d’Edwin Thiele situe la division du royaume vers 931/930 av. n. è. ; celui de W. F. Albright vers 922 av. n. è., avec d’autres spécialistes entre les deux. Les dates ici suivent un calcul de type Thiele et sont approximatives ; les dates qui se chevauchent reflètent généralement des corégences. Israël tombe devant l’Assyrie en 722 av. n. è. et Jérusalem devant Babylone en 586 av. n. è. La datation de quelques prophètes (Abdias, Joël, Nahum) reste débattue.",
+   "n": 1
+  },
+  {
+   "en": ">Jeremiah 52:21 — Temple pillars<span class=\"sr-only\">",
+   "fr": ">Jérémie 52:21 : colonnes du temple<span class=\"sr-only\">",
+   "n": 0
+  },
+  {
+   "en": ">Genesis 6:15 — Noah’s ark: 300 × 50 × 30 cubits<span class=\"sr-only\">",
+   "fr": ">Genèse 6:15 : l’arche de Noé, 300 × 50 × 30 coudées<span class=\"sr-only\">",
+   "n": 0
+  },
+  {
+   "en": ">Ezekiel 40:5 — Ezekiel’s measuring rod<span class=\"sr-only\">",
+   "fr": ">Ézéchiel 40:5 : la canne à mesurer d’Ézéchiel<span class=\"sr-only\">",
+   "n": 0
+  },
+  {
+   "en": ">Luke 24:13 — Emmaus: 60 stadia<span class=\"sr-only\">",
+   "fr": ">Luc 24:13 : Emmaüs, 60 stades<span class=\"sr-only\">",
+   "n": 0
+  },
+  {
+   "en": ">John 6:19 — Rowing 25–30 stadia<span class=\"sr-only\">",
+   "fr": ">Jean 6:19 : ramer sur 25–30 stades<span class=\"sr-only\">",
+   "n": 0
+  },
+  {
+   "en": ">Leviticus 14:10 — Olive oil offering<span class=\"sr-only\">",
+   "fr": ">Lévitique 14:10 : offrande d’huile d’olive<span class=\"sr-only\">",
+   "n": 0
+  },
+  {
+   "en": ">Exodus 16:16 — Daily manna per person<span class=\"sr-only\">",
+   "fr": ">Exode 16:16 : manne quotidienne par personne<span class=\"sr-only\">",
+   "n": 0
+  },
+  {
+   "en": ">Ruth 2:17 — Ruth’s barley<span class=\"sr-only\">",
+   "fr": ">Ruth 2:17 : l’orge de Ruth<span class=\"sr-only\">",
+   "n": 0
+  },
+  {
+   "en": ">Ezekiel 45:11 — Ephah equals bath<span class=\"sr-only\">",
+   "fr": ">Ézéchiel 45:11 : l’épha égale le bath<span class=\"sr-only\">",
+   "n": 0
+  },
+  {
+   "en": ">1 Kings 7:26 — Bronze Sea<span class=\"sr-only\">",
+   "fr": ">1 Rois 7:26 : la Mer d’airain<span class=\"sr-only\">",
+   "n": 0
+  },
+  {
+   "en": ">Isaiah 5:10 — A poor vineyard’s yield<span class=\"sr-only\">",
+   "fr": ">Ésaïe 5:10 : faible rendement d’une vigne<span class=\"sr-only\">",
+   "n": 0
+  },
+  {
+   "en": ">Exodus 38:26 — Half–shekel census tax<span class=\"sr-only\">",
+   "fr": ">Exode 38:26 : impôt du demi-sicle au recensement<span class=\"sr-only\">",
+   "n": 0
+  },
+  {
+   "en": ">Genesis 24:22 — Rebekah’s gold ring<span class=\"sr-only\">",
+   "fr": ">Genèse 24:22 : l’anneau d’or de Rébecca<span class=\"sr-only\">",
+   "n": 0
+  },
+  {
+   "en": ">Genesis 23:16 — Abraham buys a field<span class=\"sr-only\">",
+   "fr": ">Genèse 23:16 : Abraham achète un champ<span class=\"sr-only\">",
+   "n": 0
+  },
+  {
+   "en": ">2 Samuel 14:26 — Absalom’s hair<span class=\"sr-only\">",
+   "fr": ">2 Samuel 14:26 : la chevelure d’Absalom<span class=\"sr-only\">",
+   "n": 0
+  },
+  {
+   "en": "' [Extra-Canonical]'",
+   "fr": "' [Extra-canonique]'",
+   "n": 1
+  },
+  {
+   "en": "' [Deuterocanonical]'",
+   "fr": "' [Deutérocanonique]'",
+   "n": 1
+  },
+  {
+   "en": "historical-context' ? ' [Historical Background]'",
+   "fr": "historical-context' ? ' [Contexte historique]'",
+   "n": 1
+  },
+  {
+   "en": "historical-context' ? ' [400-Yr Historical Context]'",
+   "fr": "historical-context' ? ' [Contexte historique de 400 ans]'",
+   "n": 0
+  },
+  {
+   "en": ">Go Deeper · Built-in Guided Seminar</p>",
+   "fr": ">Approfondir · Séminaire guidé intégré</p>",
+   "n": 1
+  },
+  {
+   "en": ">Protestant Canon (66 Books):</span>",
+   "fr": ">Canon protestant (66 livres) :</span>",
+   "n": 1
+  },
+  {
+   "en": ">Extra-Canonical / Outside 66-Book Canon:</span>",
+   "fr": ">Extra-canonique / hors du canon de 66 livres :</span>",
+   "n": 1
+  },
+  {
+   "en": "const canonTag = b.canon === 'extra-canonical' ? 'Extra-Canonical' : b.canon === 'deuterocanonical' ? 'Deuterocanonical' : null;",
+   "fr": "const canonTag = b.canon === 'extra-canonical' ? 'Extra-canonique' : b.canon === 'deuterocanonical' ? 'Deutérocanonique' : null;",
+   "n": 1
+  },
+  {
+   "en": "' [Deuterocanonical · Not in Protestant Canon]'",
+   "fr": "' [Deutérocanonique · Hors du canon protestant]'",
+   "n": 1
+  },
+  {
+   "en": "' (Deuterocanonical)'",
+   "fr": "' (deutérocanonique)'",
+   "n": 1
+  },
+  {
+   "en": "' (Extra-canonical)'",
+   "fr": "' (extra-canonique)'",
+   "n": 1
+  },
+  {
+   "en": "' [Extra-Canonical · Not in Protestant Canon]'",
+   "fr": "' [Extra-canonique · Hors du canon protestant]'",
+   "n": 1
+  }
+ ]
+}
