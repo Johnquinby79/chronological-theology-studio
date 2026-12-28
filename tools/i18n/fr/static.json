@@ -1,0 +1,711 @@
+[
+ {
+  "en": "Staging copy: changes are tried here before they go to the live site. It is not indexed and may be ahead of, or different from, the live page at <a href=\"https://theologytimeline.com/\" target=\"_blank\" rel=\"noopener\">theologytimeline.com<span class=\"sr-only\"> (opens in a new tab)</span></a>. <a href=\"https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform\" target=\"_blank\" rel=\"noopener\">Report a possible error<span class=\"sr-only\"> (opens in a new tab)</span></a>",
+  "fr": "Copie de test : les modifications sont essayées ici avant d’être mises en ligne. Elle n’est pas indexée et peut être en avance ou différente de la page en direct sur <a href=\"https://theologytimeline.com/\" target=\"_blank\" rel=\"noopener\">theologytimeline.com<span class=\"sr-only\"> (s’ouvre dans un nouvel onglet)</span></a>. <a href=\"https://docs.google.com/forms/d/e/1FAIpQLSdhiGi_LgRE845c-CO46hCugIkzW2-B2Y6Km1ARLroY1qgUfA/viewform\" target=\"_blank\" rel=\"noopener\">Signaler une éventuelle erreur<span class=\"sr-only\"> (s’ouvre dans un nouvel onglet)</span></a>",
+  "staging_only": true
+ },
+ {
+  "en": "Chronological Bible Study · Creation to Revelation · Choose Your Canon",
+  "fr": "Étude biblique chronologique · De la Création à la Révélation · Choisissez votre canon"
+ },
+ {
+  "en": "\n          Start Here\n        ",
+  "fr": "Commencez ici"
+ },
+ {
+  "en": "\n          1. Timeline &amp; Reading Plan\n        ",
+  "fr": "1. Chronologie &amp; Plan de lecture"
+ },
+ {
+  "en": "\n          2. Themes Across Scripture\n        ",
+  "fr": "2. Thèmes à travers les Écritures"
+ },
+ {
+  "en": "\n          3. Seminar Tutor\n        ",
+  "fr": "3. Tuteur de séminaire"
+ },
+ {
+  "en": "\n          4. How to Use\n        ",
+  "fr": "4. Comment l’utiliser"
+ },
+ {
+  "en": "\n          5. References &amp; Tools\n        ",
+  "fr": "5. Références &amp; Outils"
+ },
+ {
+  "en": "Welcome to Theology Timeline Studio",
+  "fr": "Bienvenue sur Theology Timeline Studio"
+ },
+ {
+  "en": "This free, non-denominational companion helps you read and understand the Bible in chronological order. Printed Bibles group books by type rather than by date, so it can be hard to see how history, prophecy, poetry, and letters fit together. Here, Scripture is arranged in story order across nine historical eras, from Genesis to Revelation.",
+  "fr": "Ce compagnon gratuit et non confessionnel vous aide à lire et à comprendre la Bible dans l’ordre chronologique. Les Bibles imprimées regroupent les livres par type plutôt que par date, ce qui rend parfois difficile de voir comment l’histoire, la prophétie, la poésie et les lettres s’articulent. Ici, les Écritures sont disposées selon l’ordre narratif à travers neuf ères historiques, de la Genèse à l’Apocalypse."
+ },
+ {
+  "en": "Along the way, you will find a Timeline and Reading Plan with historical background, Scripture reading on this page, Scripture Search, and audio narration; Red Threads that trace five major biblical themes; a Seminar Tutor with Key Word Studies in Hebrew, Aramaic, and Greek, balanced perspectives from different Christian traditions, practice checks, and a Scripture-grounded Study Guide AI; plus References and Tools and optional Sync. To get started, choose your canon below, then select Begin with Era 1.",
+  "fr": "En cours de route, vous trouverez une Chronologie et un Plan de lecture avec contexte historique, lecture des Écritures sur cette page, recherche biblique et narration audio ; des Fils rouges qui retracent cinq grands thèmes bibliques ; un Tuteur de séminaire avec études de mots-clés en hébreu, araméen et grec, des perspectives équilibrées des différentes traditions chrétiennes, des vérifications pratiques et un guide d’étude assisté par IA fondé sur les Écritures ; ainsi que Références et Outils et la synchronisation optionnelle. Pour commencer, choisissez votre canon ci‑dessous, puis sélectionnez Commencer avec l’Ère 1."
+ },
+ {
+  "en": "Start Here · For First-Time Readers",
+  "fr": "Commencez ici · Pour les nouveaux lecteurs"
+ },
+ {
+  "en": "Read the Bible in the order it happened",
+  "fr": "Lire la Bible dans l’ordre où les événements se sont produits"
+ },
+ {
+  "en": "Follow the whole story of Scripture, Creation to Revelation, with history, tools and study helps beside every reading.",
+  "fr": "Suivez toute l’histoire des Écritures, de la Création à la Révélation, avec l’histoire, les outils et l’aide à l’étude à chaque lecture."
+ },
+ {
+  "en": "<strong>What’s a canon?</strong> It’s the list of books a church tradition accepts as Scripture. Protestant Bibles have 66 books, while Catholic, Eastern Orthodox and Ethiopian Orthodox Bibles include additional books. Your choice sets which of these readings appear in your plan, and you can change it anytime without losing your progress.",
+  "fr": "<strong>Qu’est‑ce qu’un canon ?</strong> C’est la liste des livres qu’une tradition ecclésiale accepte comme Écriture. Les Bibles protestantes comptent 66 livres, tandis que les Bibles catholiques, orthodoxes orientales et orthodoxes éthiopiennes comprennent des livres supplémentaires. Votre choix détermine quels textes apparaissent dans votre plan, et vous pouvez le modifier à tout moment sans perdre votre progression."
+ },
+ {
+  "en": "Choose your canon, then begin.",
+  "fr": "Choisissez votre canon, puis commencez."
+ },
+ {
+  "en": "Begin with Era 1 →",
+  "fr": "Commencer avec l’Ère 1 →"
+ },
+ {
+  "en": "<span class=\"fn-drawer-t\">A Beginner’s Primer to the Bible in Chronological Order</span>",
+  "fr": "<span class=\"fn-drawer-t\">Un guide d’initiation à la Bible dans l’ordre chronologique</span>"
+ },
+ {
+  "en": "What the Bible is",
+  "fr": "Ce qu’est la Bible"
+ },
+ {
+  "en": "The Bible is a library, not a single book: dozens of writings by many authors, composed over more than a thousand years in Hebrew, Aramaic, and Greek. Protestant Bibles contain 66 books (39 Old Testament, 27 New Testament); Catholic Bibles contain 73, and Orthodox Bibles a few more. The Jewish Bible (Tanakh) has the same books as the Protestant Old Testament, arranged differently. The books found in Catholic and Orthodox Bibles but not in Protestant ones are called deuterocanonical; Protestants often call them the Apocrypha. Readers who want a chronological Catholic Bible reading plan, or the Bible with the Apocrypha in chronological order, can choose <strong>Catholic</strong> under <strong>Your canon</strong> below. That setting shows the optional deuterocanonical readings (1–2 Maccabees and Wisdom of Solomon) in their place on the 400-Year Bridge, each tagged Deuterocanonical.",
+  "fr": "La Bible est une bibliothèque, pas un seul livre : des dizaines d’écrits de nombreux auteurs, composés sur plus d’un millénaire en hébreu, araméen et grec. Les Bibles protestantes contiennent 66 livres (39 Ancien Testament, 27 Nouveau Testament) ; les Bibles catholiques en contiennent 73, et les Bibles orthodoxes quelques de plus. La Bible juive (Tanakh) possède les mêmes livres que l’Ancien Testament protestant, mais disposés différemment. Les livres présents dans les Bibles catholiques et orthodoxes mais absents des Bibles protestantes sont appelés deuterocanonique ; les protestants les désignent souvent comme l’Apocryphe. Les lecteurs qui souhaitent un plan de lecture chronologique catholique, ou la Bible avec l’Apocryphe dans l’ordre chronologique, peuvent choisir <strong>Catholique</strong> sous <strong>Votre canon</strong> ci‑dessous. Ce réglage affiche les lectures deuterocanonique (1–2 Maccabées et Sagesse de Salomon) à leur place sur le Pont de 400 ans, chacune étiquetée Deuterocanonique."
+ },
+ {
+  "en": "How it is organized",
+  "fr": "Comment c’est organisé"
+ },
+ {
+  "en": "Printed Bibles group books by type, not by date: Law (Genesis–Deuteronomy), History, Poetry &amp; Wisdom, and Prophets; then the Gospels, Acts, the Letters, and Revelation. That is why prophets like Amos appear long after the history books that describe their era. This studio puts them back in story order, so you can follow a chronological Bible reading plan and read the Bible in chronological order.",
+  "fr": "Les Bibles imprimées regroupent les livres par type, pas par date : Loi (Genèse–Deutéronome), Histoire, Poésie &amp; Sagesse, et Prophètes ; puis les Évangiles, les Actes, les Lettres et l’Apocalypse. C’est pourquoi des prophètes comme Amos apparaissent longtemps après les livres d’histoire qui décrivent leur époque. Ce studio les replace dans l’ordre narratif, afin que vous puissiez suivre un plan de lecture biblique chronologique et lire la Bible dans l’ordre chronologique."
+ },
+ {
+  "en": "Reading a reference",
+  "fr": "Lire une référence"
+ },
+ {
+  "en": "“John 3:16” means the book of John, chapter 3, verse 16. “Genesis 1–11” means chapters 1 through 11. Dates use BCE/CE (the same years as BC/AD). Many dates are approximate, and scholars disagree on some—for example, the Exodus is dated about 1446 or about 1260 BCE, so both appear on the timeline.",
+  "fr": "« Jean 3 :16 » signifie le livre de Jean, chapitre 3, verset 16. « Genèse 1–11 » signifie les chapitres 1 à 11. Les dates utilisent av. n. è./n. è. (les mêmes années que av. J.-C./apr. J.-C.). De nombreuses dates sont approximatives, et les spécialistes ne sont pas toujours d’accord sur certaines ; par exemple, l’Exode est daté autour de 1446 ou autour de 1260 av. n. è., si bien que les deux apparaissent sur la chronologie."
+ },
+ {
+  "en": "How to use this studio",
+  "fr": "Comment utiliser ce studio"
+ },
+ {
+  "en": "Pick a pace below (1-year or 6-month), or go at your own speed.",
+  "fr": "Choisissez un rythme ci‑dessous (1 an ou 6 mois), ou avancez à votre propre vitesse."
+ },
+ {
+  "en": "Open <strong>1. Timeline &amp; Reading Plan</strong>, choose an era, and read its backdrop before you read the Bible text.",
+  "fr": "Ouvrez <strong>1. Chronologie &amp; Plan de lecture</strong>, choisissez une ère et lisez son contexte avant de lire le texte biblique."
+ },
+ {
+  "en": "Tap <strong>Read here</strong> on a reading block to read it on this page (or use the Bible Gateway NLT link underneath), then mark it <strong>Reading now</strong> or <strong>Done</strong>.",
+  "fr": "Appuyez sur <strong>Lire ici</strong> dans un bloc de lecture pour le lire sur cette page (ou utilisez le lien NLT de Bible Gateway ci‑dessous), puis marquez-le <strong>En cours de lecture</strong> ou <strong>Terminé</strong>."
+ },
+ {
+  "en": "Use <strong>2. Themes Across Scripture</strong> and <strong>3. Seminar Tutor</strong> to see the big themes and how different Christian traditions read each era.",
+  "fr": "Utilisez <strong>2. Thèmes à travers les Écritures</strong> et <strong>3. Tuteur de séminaire</strong> pour voir les grands thèmes et comment les différentes traditions chrétiennes lisent chaque ère."
+ },
+ {
+  "en": "Your progress saves in this browser. Use <strong>Sync progress</strong> in the Tab 1 progress box to keep it across devices, or export an offline backup.",
+  "fr": "Votre progression est enregistrée dans ce navigateur. Utilisez <strong>Synchroniser la progression</strong> dans la boîte de progression de l’onglet 1 pour la conserver sur plusieurs appareils, ou exportez une sauvegarde hors ligne."
+ },
+ {
+  "en": "Pacing Guide",
+  "fr": "Guide de rythme"
+ },
+ {
+  "en": "Day ranges spread chapters evenly; some chapters are much longer than others, so treat these as rough targets. Missing a day is fine—pick up where you left off.",
+  "fr": "Les plages de jours répartissent les chapitres de façon égale ; certains chapitres sont beaucoup plus longs que d’autres, donc considérez ces repères comme approximatifs. Manquer un jour ne pose pas problème , reprenez là où vous vous étiez arrêté."
+ },
+ {
+  "en": "Ready to start?",
+  "fr": "Prêt à commencer ?"
+ },
+ {
+  "en": "Change canon <span aria-hidden=\"true\">↑</span>",
+  "fr": "Changer de canon <span aria-hidden=\"true\">↑</span>"
+ },
+ {
+  "en": "Pace-Free Chronological Study",
+  "fr": "Étude chronologique à rythme libre"
+ },
+ {
+  "en": "Your Complete Journey Through Redemptive History: The Interactive Bible Timeline",
+  "fr": "Votre parcours complet à travers l’histoire rédemptrice : la Chronologie interactive de la Bible"
+ },
+ {
+  "en": "\n            Explore all eight eras from Genesis to Revelation—plus the <span class=\"font-semibold text-purple-800\">400-Year Intertestamental Bridge</span>—with historical context, story-order vs. writing-order notes, and self-paced tracking.\n          ",
+  "fr": "Explorez les huit ères, de la Genèse à l’Apocalypse, ainsi que le <span class=\"font-semibold text-purple-800\">Pont intertestamentaire de 400 ans</span>, avec contexte historique, notes ordre narratif vs. ordre d’écriture, et suivi à votre rythme."
+ },
+ {
+  "en": "\n            <span id=\"progressLabel\">Tracked Reading Blocks Done</span>\n            <span id=\"progressStatsText\" class=\"fn-prog-stats\">0 / 0 (0%)</span>\n          ",
+  "fr": "<span id=\"progressLabel\">Blocs de lecture suivis Terminés</span>\n            <span id=\"progressStatsText\" class=\"fn-prog-stats\">0 / 0 (0 %)</span>"
+ },
+ {
+  "en": "Use the status buttons on each reading block: Not started · Reading now · Done.",
+  "fr": "Utilisez les boutons d’état sur chaque bloc de lecture : Non commencé · En cours de lecture · Terminé."
+ },
+ {
+  "en": "Sync progress<span class=\"cts-sync-dot\" aria-hidden=\"true\"></span>",
+  "fr": "Synchroniser la progression<span class=\"cts-sync-dot\" aria-hidden=\"true\"></span>"
+ },
+ {
+  "en": "Backup / Reset <span aria-hidden=\"true\">▾</span>",
+  "fr": "Sauvegarde / Réinitialiser <span aria-hidden=\"true\">▾</span>"
+ },
+ {
+  "en": "Export progress (file)",
+  "fr": "Exporter la progression (fichier)"
+ },
+ {
+  "en": "Copy progress code",
+  "fr": "Copier le code de progression"
+ },
+ {
+  "en": "Import progress",
+  "fr": "Importer la progression"
+ },
+ {
+  "en": "Reset",
+  "fr": "Réinitialiser"
+ },
+ {
+  "en": "<strong>Reset all reading progress and quiz answers?</strong> This can’t be undone. Export a backup first if you might want it back.",
+  "fr": "<strong>Réinitialiser toute la progression de lecture et les réponses aux quiz ?</strong> Cette action est irréversible. Exportez d’abord une sauvegarde si vous pensez vouloir la récupérer."
+ },
+ {
+  "en": "Yes, reset everything",
+  "fr": "Oui, réinitialiser tout"
+ },
+ {
+  "en": "Cancel",
+  "fr": "Annuler"
+ },
+ {
+  "en": "Your progress code (copy and keep it somewhere safe):",
+  "fr": "Votre code de progression (copiez‑le et conservez‑le en lieu sûr) :"
+ },
+ {
+  "en": "Paste a progress code or the contents of a progress file:",
+  "fr": "Collez un code de progression ou le contenu d’un fichier de progression :"
+ },
+ {
+  "en": "Restore from code",
+  "fr": "Restaurer depuis le code"
+ },
+ {
+  "en": "or upload a file: <input id=\"importFile\" type=\"file\" accept=\".json,application/json,text/plain\" class=\"a11y-fit text-xs\" />",
+  "fr": "ou télécharger un fichier : <input id=\"importFile\" type=\"file\" accept=\".json,application/json,text/plain\" class=\"a11y-fit text-xs\" />"
+ },
+ {
+  "en": "<strong>Find any verse, chapter or word</strong> in the 66 books, plus 1–2 Maccabees, Wisdom of Solomon, and 1–2 Enoch. It searches your canon setting (<span id=\"scrBarCanon\">Protestant</span>) first; switch to All canons inside.<span class=\"scr-kbd-wrap\"> Shortcut: <kbd class=\"scr-kbd\">Ctrl</kbd> + <kbd class=\"scr-kbd\">K</kbd></span>",
+  "fr": "<strong>Trouvez un verset, un chapitre ou un mot</strong> dans les 66 livres, plus 1–2 Maccabées, la Sagesse de Salomon et 1–2 Hénoc. Il recherche d’abord votre réglage de canon (<span id=\"scrBarCanon\">Protestant</span>); passez à Tous les canons dans les paramètres."
+ },
+ {
+  "en": "\n          <span class=\"text-xs font-semibold uppercase tracking-wider text-stone-500\">Chronological Rail (Era 1 through Era 8)</span>\n          <span class=\"text-xs text-stone-500\">Includes the 400-Year Second Temple Bridge</span>\n        ",
+  "fr": "<span class=\"text-xs font-semibold uppercase tracking-wider text-stone-500\">Rail chronologique (Époque 1 à Époque 8)</span>\n          <span class=\"text-xs text-stone-500\">Comprend le pont de 400 ans du Second Temple</span>"
+ },
+ {
+  "en": "Biblical Theology &amp; Intertextuality",
+  "fr": "Théologie biblique &amp; intertextualité"
+ },
+ {
+  "en": "Trace the Themes Across Scripture, From Genesis to Revelation",
+  "fr": "Suivez les thèmes à travers l’Écriture, de Genèse à Apocalypse"
+ },
+ {
+  "en": "\n          Rather than reading Scripture as disconnected chapters, select a major theological thread below to watch how it develops across every historical era—including through the 400-Year Intertestamental Bridge.\n        ",
+  "fr": "Plutôt que de lire l’Écriture comme des chapitres isolés, choisissez un fil théologique majeur ci‑dessous pour voir comment il se développe à travers chaque époque historique, y compris le pont intertestamentaire de 400 ans."
+ },
+ {
+  "en": "Full-Canon · All Nine Phases",
+  "fr": "Canon complet · Toutes les neuf phases"
+ },
+ {
+  "en": "Seminar Tutor",
+  "fr": "Tutoriel de séminaire"
+ },
+ {
+  "en": "\n              Select any of the nine chronological phases below to explore its historical setting, compare non-denominational theological traditions, inspect original Hebrew/Greek word nuances, and test your understanding with Socratic seminar questions.\n            ",
+  "fr": "Sélectionnez l’une des neuf phases chronologiques ci‑dessous pour explorer son cadre historique, comparer les traditions théologiques non‑déterminées, examiner les nuances de mots hébreux/grècs originaux et tester votre compréhension avec des questions de séminaire socratique."
+ },
+ {
+  "en": "Study Guide AI · Ask a Bible Question",
+  "fr": "Guide d’étude IA · Posez une question biblique"
+ },
+ {
+  "en": "Ask About Any Era, Passage or Word",
+  "fr": "Posez une question sur n’importe quelle époque, passage ou mot"
+ },
+ {
+  "en": "<strong>How it works:</strong> <span class=\"sai-t\">1</span> <strong>Instant answers</strong> come from this site’s own pre-written, verified content: free, unlimited, and they follow your canon setting. <span class=\"sai-t\">2</span> The <strong>live Study Guide AI</strong> writes a new, Scripture-grounded answer (a few free questions a day); always check it against the verses it cites. <span class=\"sai-t\">3</span> <strong>Take it further</strong> in another AI assistant.",
+  "fr": "<strong>Comment ça fonctionne :</strong> <span class=\"sai-t\">1</span> <strong>Réponses instantanées</strong> proviennent du contenu pré‑écrit, vérifié et gratuit de ce site : illimité, et ils suivent votre réglage de canon. <span class=\"sai-t\">2</span> Le <strong>Guide d’étude IA en direct</strong> rédige une réponse nouvelle, fondée sur l’Écriture (quelques questions gratuites par jour) ; vérifiez toujours avec les versets cités. <span class=\"sai-t\">3</span> <strong>Poussez plus loin</strong> avec un autre assistant IA."
+ },
+ {
+  "en": "Era",
+  "fr": "Époque"
+ },
+ {
+  "en": "Reading Block",
+  "fr": "Bloc de lecture"
+ },
+ {
+  "en": "Protestant (66 books)",
+  "fr": "Protestant (66 livres)"
+ },
+ {
+  "en": "Your question",
+  "fr": "Votre question"
+ },
+ {
+  "en": "Mashiach",
+  "fr": "Mashiach"
+ },
+ {
+  "en": "Covenant",
+  "fr": "Alliance"
+ },
+ {
+  "en": "Deuterocanonical",
+  "fr": "Deutérocanonique"
+ },
+ {
+  "en": "Creation",
+  "fr": "Création"
+ },
+ {
+  "en": "Themes Across Scripture",
+  "fr": "Thèmes à travers l’Écriture"
+ },
+ {
+  "en": "Find on this site",
+  "fr": "Rechercher sur ce site"
+ },
+ {
+  "en": "Ask the Study Guide AI",
+  "fr": "Demandez au Guide d’étude IA"
+ },
+ {
+  "en": "<strong>AI-generated, check against Scripture.</strong> Live answers can be wrong. Quotes are from the public-domain BSB (66 books) and WEB (deuterocanon); NLT and NRSVUE open as Bible Gateway links.",
+  "fr": "<strong>Généré par IA, vérifiez avec l’Écriture.</strong> Les réponses en direct peuvent être erronées. Les citations proviennent du BSB (66 livres) et du WEB (deutérocanonique) en domaine public ; NLT et NRSVUE s’ouvrent comme liens Bible Gateway."
+ },
+ {
+  "en": "Take it further · unlimited",
+  "fr": "Poussez plus loin · illimité"
+ },
+ {
+  "en": "Opens your question, with this reading’s context and the study’s ground rules, in an assistant you already use. The conversation happens there, so this site can’t check its answers.",
+  "fr": "Ouvre votre question, avec le contexte de cette lecture et les règles de base de l’étude, dans un assistant que vous utilisez déjà. La conversation se déroule là‑dessus, donc ce site ne peut pas vérifier ses réponses."
+ },
+ {
+  "en": "\n            <a id=\"saiGrok\" href=\"https://grok.com/\" target=\"_blank\" rel=\"noopener\">Ask Grok ↗<span class=\"sr-only\"> (opens in a new tab)</span></a><a id=\"saiChatGPT\" href=\"https://chatgpt.com/\" target=\"_blank\" rel=\"noopener\">Ask ChatGPT ↗<span class=\"sr-only\"> (opens in a new tab)</span></a><a id=\"saiClaude\" href=\"https://claude.ai/new\" target=\"_blank\" rel=\"noopener\">Ask Claude ↗<span class=\"sr-only\"> (opens in a new tab)</span></a>\n          ",
+  "fr": "<a id=\"saiGrok\" href=\"https://grok.com/\" target=\"_blank\" rel=\"noopener\">Ask Grok ↗<span class=\"sr-only\"> (ouvre dans un nouvel onglet)</span></a><a id=\"saiChatGPT\" href=\"https://chatgpt.com/\" target=\"_blank\" rel=\"noopener\">Ask ChatGPT ↗<span class=\"sr-only\"> (ouvre dans un nouvel onglet)</span></a><a id=\"saiClaude\" href=\"https://claude.ai/new\" target=\"_blank\" rel=\"noopener\">Ask Claude ↗<span class=\"sr-only\"> (ouvre dans un nouvel onglet)</span></a>"
+ },
+ {
+  "en": "Or copy a full seminar prompt for this reading block",
+  "fr": "Ou copiez un prompt complet de séminaire pour ce bloc de lecture"
+ },
+ {
+  "en": "Seminar Focus",
+  "fr": "Focus du séminaire"
+ },
+ {
+  "en": "Full Seminar",
+  "fr": "Séminaire complet"
+ },
+ {
+  "en": "Socratic Q&amp;A",
+  "fr": "Q&A socratique"
+ },
+ {
+  "en": "Compare Traditions",
+  "fr": "Comparer les traditions"
+ },
+ {
+  "en": "Original-Language Words",
+  "fr": "Mots en langue originale"
+ },
+ {
+  "en": "Your prompt (you can edit it before copying)",
+  "fr": "Votre prompt (vous pouvez le modifier avant de copier)"
+ },
+ {
+  "en": "Bring your own free Groq API key",
+  "fr": "Apportez votre propre clé API Groq gratuite"
+ },
+ {
+  "en": "With your own free key from <a href=\"https://console.groq.com/keys\" target=\"_blank\" rel=\"noopener\">console.groq.com/keys<span class=\"sr-only\"> (opens in a new tab)</span></a>, live questions are not limited by the site’s daily allowance. <strong>Privacy:</strong> the key is saved only in this browser (localStorage). It is sent with each question to the site’s relay, which passes it to Groq for that one answer and never stores or logs it. Clear it any time.",
+  "fr": "Avec votre propre clé API gratuite depuis <a href=\"https://console.groq.com/keys\" target=\"_blank\" rel=\"noopener\">console.groq.com/keys<span class=\"sr-only\"> (ouvre dans un nouvel onglet)</span></a>, les questions en direct ne sont pas limitées par l’allocation quotidienne du site. <strong>Confidentialité :</strong> la clé est enregistrée uniquement dans ce navigateur (localStorage). Elle est envoyée avec chaque question au relais du site, qui la transmet à Groq pour cette seule réponse et ne la stocke jamais. Effacez‑la à tout moment."
+ },
+ {
+  "en": "Groq API key",
+  "fr": "Clé API Groq"
+ },
+ {
+  "en": "Save key",
+  "fr": "Enregistrer la clé"
+ },
+ {
+  "en": "Clear Key",
+  "fr": "Effacer la clé"
+ },
+ {
+  "en": "Orientation &amp; Study Workflow",
+  "fr": "Orientation &amp; flux d’étude"
+ },
+ {
+  "en": "How to Use &amp; Navigate the Theology Timeline Studio",
+  "fr": "Comment utiliser &amp; naviguer dans le Theology Timeline Studio"
+ },
+ {
+  "en": "\n          This studio is designed for a self-directed reader working through the 66-book Protestant canon (NLT) chronologically, alongside 1–3 Enoch and optional deuterocanonical background readings. New to the Bible? Open the <strong>Start Here</strong> tab first. Everything is organized from <strong class=\"text-stone-900\">beginning to end</strong> with no fixed calendar deadlines—so you can set your own pace, track your progress, and investigate historical context and competing theological interpretations without a single denomination steering your conclusions.\n        ",
+  "fr": "Ce studio est conçu pour un lecteur autonome travaillant à travers le canon protestant de 66 livres (NLT) chronologiquement, avec 1–3 Hénoc et des lectures de fond optionnelles de deutérocanonique. Nouveau dans la Bible ? Ouvrez d’abord l’onglet <strong>Start Here</strong>. Tout est organisé du <strong class=\"text-stone-900\">début à la fin</strong> sans dates de calendrier fixes, vous pouvez donc fixer votre propre rythme, suivre vos progrès et explorer le contexte historique ainsi que les interprétations théologiques concurrentes sans qu’une seule dénomination ne dirige vos conclusions."
+ },
+ {
+  "en": "Timeline &amp; Reading Plan",
+  "fr": "Chronologie &amp; plan de lecture"
+ },
+ {
+  "en": "\n              Your chronological home base. Scroll the top rail to pick any of the eight biblical eras—or the purple <strong class=\"text-purple-800\">400-Yr Bridge</strong> between Malachi and the Gospels.\n            ",
+  "fr": "Votre base chronologique. Faites défiler la barre supérieure pour choisir l’une des huit époques bibliques, ou le pont <strong class=\"text-purple-800\">400 ans</strong> entre Malachie et les Évangiles."
+ },
+ {
+  "en": "• Check the <strong>Historical Backdrop</strong> before opening your Bible.",
+  "fr": "• Vérifiez le <strong>Contexte historique</strong> avant d’ouvrir votre Bible."
+ },
+ {
+  "en": "• Read the amber <strong>What You Might Miss</strong> box for chronology and genre tips.",
+  "fr": "• Lisez la boîte amber <strong>Ce que vous pourriez manquer</strong> pour des conseils de chronologie et de genre."
+ },
+ {
+  "en": "• Use the status buttons on each reading block: <em>Not started · Reading now · Done</em>.",
+  "fr": "• Utilisez les boutons d’état sur chaque bloc de lecture : <em>Pas commencé · En cours · Terminé</em>."
+ },
+ {
+  "en": "• Tap <strong>Read here</strong> on a block to read it on this page; the Bible Gateway (NLT) link sits underneath it.",
+  "fr": "• Appuyez sur <strong>Lire ici</strong> sur un bloc pour le lire sur cette page ; le lien Bible Gateway (NLT) se trouve en dessous."
+ },
+ {
+  "en": "\n            Open Timeline &amp; Plan →\n          ",
+  "fr": "Ouvrir Chronologie &amp; Plan →"
+ },
+ {
+  "en": "\n              Your \"zoom-out\" lens for seeing how centuries of Scripture interconnect into one unfolding story instead of isolated chapters.\n            ",
+  "fr": "Votre lentille « zoom‑out » pour voir comment des siècles d’Écriture se connectent en une histoire en cours plutôt que des chapitres isolés."
+ },
+ {
+  "en": "• Choose one of five unifying threads: <em>Covenants, Sacred Space, Kingdom, Exile &amp; Return, or Apocalyptic/Enoch</em>.",
+  "fr": "• Choisissez l’un des cinq fils unificateurs : <em>Alliances, Espace sacré, Royaume, Exil &amp; Retour, ou Apocalyptique/Enoch</em>."
+ },
+ {
+  "en": "• Follow the vertical milestone chain from Genesis through the 400-Year Bridge to Revelation.",
+  "fr": "• Suivez la chaîne de jalons verticaux de Genèse à travers le pont de 400 ans jusqu’à Apocalypse."
+ },
+ {
+  "en": "• Read the dark <strong>Intertextual Hyperlink Spotlight</strong> to spot deliberate echoes across eras.",
+  "fr": "• Lisez le <strong>Spotlight Hyperlien intertextuel sombre</strong> pour repérer les échos délibérés à travers les époques."
+ },
+ {
+  "en": "\n            Explore the Themes →\n          ",
+  "fr": "Explorer les thèmes →"
+ },
+ {
+  "en": "\n              Your interactive study lab covering all nine chronological phases—built to simulate a non-denominational seminary seminar at your own pace.\n            ",
+  "fr": "Votre laboratoire d’étude interactif couvrant les neuf phases chronologiques, conçu pour simuler un séminaire seminaire non‑déterminé à votre propre rythme."
+ },
+ {
+  "en": "• Switch between <strong>Tradition Tabs</strong> to compare lenses (the traditions shown vary by era—e.g., Orthodox, Catholic, Reformed, Wesleyan, Jewish, and historical readings).",
+  "fr": "• Passez d’un onglet <strong>Tradition</strong> à l’autre pour comparer les perspectives (les traditions affichées varient par époque, par ex. orthodoxe, catholique, réformée, wésleyenne, juive et lectures historiques)."
+ },
+ {
+  "en": "• Check <strong>Key Word Studies</strong> to see Hebrew/Greek concepts smoothed over in the NLT.",
+  "fr": "• Vérifiez les <strong>Études de mots clés</strong> pour voir les concepts hébreux/grècs simplifiés dans le NLT."
+ },
+ {
+  "en": "• Ask the <strong>Study Guide AI</strong> a question, open <strong>Go Deeper</strong> on a reading for a guided seminar, and take each era’s <strong>Comprehension Check</strong>.",
+  "fr": "• Posez une question au <strong>Guide d’étude IA</strong>, ouvrez <strong>Go Deeper</strong> sur une lecture pour un séminaire guidé, et faites chaque <strong>Vérification de compréhension</strong> de l’époque."
+ },
+ {
+  "en": "• Use the <strong>Live Prompt Builder</strong> at the bottom to launch a deep-dive chat on any reading block.",
+  "fr": "• Utilisez le <strong>Constructeur de prompt en direct</strong> en bas pour lancer une discussion approfondie sur n’importe quel bloc de lecture."
+ },
+ {
+  "en": "\n            Launch Seminar Tutor →\n          ",
+  "fr": "Lancer le tutoriel de séminaire →"
+ },
+ {
+  "en": "References &amp; Tools",
+  "fr": "Références &amp; outils"
+ },
+ {
+  "en": "Your lookup desk alongside Tabs 1–4: <strong>Scripture Search</strong> across every canon (also on the Search Scripture button in Tab 1), the <strong>Glossary</strong>, <strong>Maps &amp; Places</strong>, a <strong>Kings &amp; Prophets</strong> chart (Eras 3–5, with approximate dates, Scripture’s evaluation of each reign, and the prophets of the day), and <strong>Weights, Measures &amp; Money</strong> with a quick converter. Era cards in Tab 1 link straight to it, and its quick-ask chips open the Study Guide AI in Tab 3.",
+  "fr": "Votre bureau de consultation, aux côtés des onglets 1 à 4 : la <strong>Recherche dans les Écritures</strong> à travers tous les canons (également accessible via le bouton « Rechercher dans les Écritures » de l'onglet 1), le <strong>Glossaire</strong>, les <strong>Cartes et Lieux</strong>, un tableau des <strong>Rois et Prophètes</strong> (ères 3 à 5, avec dates approximatives, l'évaluation de chaque règne par les Écritures, et les prophètes de l'époque), ainsi que les <strong>Poids, Mesures et Monnaie</strong> avec un convertisseur rapide. Les cartes d'ère de l'onglet 1 y mènent directement, et ses puces de questions rapides ouvrent l'IA du Guide d'étude dans l'onglet 3."
+ },
+ {
+  "en": "Scripture Search →",
+  "fr": "Recherche dans les Écritures →"
+ },
+ {
+  "en": "Kings &amp; Prophets chart →",
+  "fr": "Tableau des Rois et Prophètes →"
+ },
+ {
+  "en": "Weights, Measures &amp; Money →",
+  "fr": "Poids, Mesures et Monnaie →"
+ },
+ {
+  "en": "Glossary →",
+  "fr": "Glossaire →"
+ },
+ {
+  "en": "Word Studies →",
+  "fr": "Études de mots →"
+ },
+ {
+  "en": "Recommended Workflow",
+  "fr": "Flux de travail recommandé"
+ },
+ {
+  "en": "A Repeatable 4-Step Routine for Every Study Session",
+  "fr": "Une routine en 4 étapes réutilisable pour chaque session d'étude"
+ },
+ {
+  "en": "Anchor the Era",
+  "fr": "Ancrer l'ère"
+ },
+ {
+  "en": "In <strong>Tab 1</strong>, click the era you are studying, mark your current reading block as <em>Reading Now</em>, and scan the ruling empires and historical backdrop.",
+  "fr": "Dans l'<strong>onglet 1</strong>, cliquez sur l'ère que vous étudiez, marquez votre bloc de lecture actuel comme <em>Lecture en cours</em>, et parcourez les empires dominants et le contexte historique."
+ },
+ {
+  "en": "Read Your Block",
+  "fr": "Lire votre bloc"
+ },
+ {
+  "en": "Tap <strong>Read here</strong> to read the passage on this page (the Bible Gateway NLT link is an option underneath). Read for narrative momentum. Keep a notebook nearby to jot down surprising details, repeated phrases, or historical questions.",
+  "fr": "Appuyez sur <strong>Lire ici</strong> pour lire le passage sur cette page (le lien Bible Gateway NLT est une option en dessous). Lisez pour saisir l'élan narratif. Gardez un carnet à portée de main pour noter les détails surprenants, les phrases répétées ou les questions historiques."
+ },
+ {
+  "en": "Trace &amp; Compare",
+  "fr": "Suivre et comparer"
+ },
+ {
+  "en": "Open <strong>Tab 2</strong> to see how your passage connects to wider Red Threads, then open <strong>Tab 3</strong> to compare how different traditions read that era.",
+  "fr": "Ouvrez l'<strong>onglet 2</strong> pour voir comment votre passage se connecte aux Fils rouges plus larges, puis ouvrez l'<strong>onglet 3</strong> pour comparer la manière dont différentes traditions lisent cette ère."
+ },
+ {
+  "en": "Test &amp; Discuss Live",
+  "fr": "Tester et discuter en direct"
+ },
+ {
+  "en": "Take the era's comprehension check, reflect on the Socratic prompts, walk a reading through the built-in <strong>Go Deeper</strong> guided seminar, or copy a <strong>Live Seminar Prompt</strong> into any AI chat assistant you already use.",
+  "fr": "Passez le test de compréhension de l'ère, réfléchissez aux questions socratiques, suivez une lecture à travers le séminaire guidé intégré <strong>Approfondir</strong>, ou copiez un <strong>Invite de séminaire en direct</strong> dans n'importe quel assistant IA que vous utilisez déjà."
+ },
+ {
+  "en": "Color-Coded Canon Notation",
+  "fr": "Notation du canon par code couleur"
+ },
+ {
+  "en": "\n            Throughout the Timeline, Red Threads, and Seminar Tutor, books in the <strong>66-book Protestant Canon (NLT)</strong> carry an emerald <em>Protestant Canon</em> tag on neutral cards. Extra-canonical works in your plan—<strong>1 Enoch, 2 Enoch, and 3 Enoch</strong>—are highlighted on <strong>fuchsia-bordered cards</strong> labeled <em>Extra-Canonical · Not in Protestant Canon</em>. Optional bridge readings (1–2 Maccabees, Wisdom of Solomon) are on <strong>orange cards</strong> labeled <em>Deuterocanonical</em>: they are Scripture in Catholic and Orthodox Bibles but not in Protestant ones, and they are not counted in your progress.\n          ",
+  "fr": "Dans toute la Chronologie, les Fils rouges et le Tuteur de séminaire, les livres du <strong>Canon protestant de 66 livres (NLT)</strong> portent une étiquette <em>Canon protestant</em> émeraude sur des cartes neutres. Les œuvres extra-canoniques de votre plan, <strong>1 Hénoch, 2 Hénoch et 3 Hénoch</strong>, sont mises en évidence sur des <strong>cartes à bordure fuchsia</strong> étiquetées <em>Extra-canonique · Non dans le canon protestant</em>. Les lectures de pont facultatives (1 et 2 Maccabées, Sagesse de Salomon) sont sur des <strong>cartes orange</strong> étiquetées <em>Deutérocanonique</em> : ce sont des Écritures dans les Bibles catholiques et orthodoxes, mais pas dans les protestantes, et elles ne sont pas comptées dans votre progression."
+ },
+ {
+  "en": "Why the 400-Year Bridge Is Included",
+  "fr": "Pourquoi le pont de 400 ans est inclus"
+ },
+ {
+  "en": "\n            Standard Protestant reading plans jump straight from Malachi (~430 BCE) to the Gospels (~4 BCE). Those centuries are the intertestamental period, sometimes called the “400 years of silence.” The purple <strong>400-Yr Bridge</strong> card on the timeline—and its dedicated Seminar Module—fills in Alexander the Great, the Greek Septuagint (LXX), the Maccabean Revolt, the rise of Pharisees and Sadducees, and Roman occupation so the New Testament makes immediate historical sense.\n          ",
+  "fr": "Les plans de lecture protestants standards passent directement de Malachie (vers 430 av. n. è.) aux Évangiles (vers 4 av. n. è.). Ces siècles correspondent à la période intertestamentaire, parfois appelée les « 400 ans de silence ». La carte violette <strong>Pont des 400 ans</strong> sur la chronologie, ainsi que son module de séminaire dédié, comblent ce vide en traitant Alexandre le Grand, la Septante grecque (LXX), la révolte des Maccabées, l'émergence des pharisiens et des sadducéens, et l'occupation romaine, afin que le Nouveau Testament prenne immédiatement un sens historique."
+ },
+ {
+  "en": "How Tracking &amp; the Top Badge Work",
+  "fr": "Fonctionnement du suivi et du badge supérieur"
+ },
+ {
+  "en": "\n            The amber pill at the top shows the block you marked <strong>Reading now</strong>, or otherwise your next unfinished block. Click it to jump straight to that block in Tab 1. When the page is opened directly, progress saves in your browser; inside an embedded frame such as Google Sites it is usually cleared on reload. To keep your progress across devices, use <strong>Sync progress</strong> in Tab 1 (a one-click email sign-in link, no password), and use <strong>Export progress</strong> and <strong>Import progress</strong> for an offline backup. <span id=\"guideStorageText\"></span> <strong>Reset</strong> asks for confirmation before clearing anything.\n          ",
+  "fr": "La pastille ambre en haut de page indique le bloc marqué <strong>Lecture en cours</strong>, ou à défaut votre prochain bloc inachevé. Cliquez dessus pour accéder directement à ce bloc dans l'onglet 1. Lorsque la page est ouverte directement, la progression est enregistrée dans votre navigateur ; à l'intérieur d'un cadre intégré tel que Google Sites, elle est généralement effacée au rechargement. Pour conserver votre progression sur plusieurs appareils, utilisez <strong>Synchroniser la progression</strong> dans l'onglet 1 (un lien de connexion par e-mail en un clic, sans mot de passe), et utilisez <strong>Exporter la progression</strong> et <strong>Importer la progression</strong> pour une sauvegarde hors ligne. <span id=\"guideStorageText\"></span> <strong>Réinitialiser</strong> demande une confirmation avant d'effacer quoi que ce soit."
+ },
+ {
+  "en": "References &amp; Tools · Look Things Up as You Read",
+  "fr": "Références et outils · Consultez pendant votre lecture"
+ },
+ {
+  "en": "\n          Your study desk: Scripture search across every canon, plain-language definitions, free map and place resources, a Kings &amp; Prophets chart for Eras 3–5, and biblical weights, measures and money with modern equivalents. Keep this tab handy while you work through the eras, then return to your reading.\n        ",
+  "fr": "Votre bureau d'étude : recherche biblique à travers tous les canons, définitions en langage clair, ressources gratuites sur les cartes et les lieux, un tableau des Rois et des Prophètes pour les ères 3 à 5, et les poids, mesures et monnaies bibliques avec leurs équivalents modernes. Gardez cet onglet à portée de main pendant que vous travaillez sur les ères, puis revenez à votre lecture."
+ },
+ {
+  "en": "Scripture Search",
+  "fr": "Recherche biblique"
+ },
+ {
+  "en": "Glossary",
+  "fr": "Glossaire"
+ },
+ {
+  "en": "Word Studies",
+  "fr": "Études de mots"
+ },
+ {
+  "en": "Maps &amp; Places",
+  "fr": "Cartes et lieux"
+ },
+ {
+  "en": "Kings &amp; Prophets",
+  "fr": "Rois et Prophètes"
+ },
+ {
+  "en": "Weights, Measures &amp; Money",
+  "fr": "Poids, mesures et monnaie"
+ },
+ {
+  "en": "Back to 1. Timeline &amp; Reading Plan →",
+  "fr": "Retour à 1. Chronologie et plan de lecture →"
+ },
+ {
+  "en": "Scripture Search · Every Canon",
+  "fr": "Recherche biblique · Tous les canons"
+ },
+ {
+  "en": "Search Scripture",
+  "fr": "Rechercher dans les Écritures"
+ },
+ {
+  "en": "Look up a verse or chapter, or search words and phrases across the 66 books, plus 1–2 Maccabees, Wisdom of Solomon, and 1–2 Enoch in this studio. Results start with your canon setting; Read here opens the text in the reader, and Timeline jumps to its reading block.",
+  "fr": "Recherchez un verset ou un chapitre, ou cherchez des mots et des expressions à travers les 66 livres, ainsi que 1–2 Maccabées, la Sagesse de Salomon et 1–2 Hénoch dans cet atelier. Les résultats commencent par votre réglage de canon ; « Lire ici » ouvre le texte dans le lecteur, et « Chronologie » accède à son bloc de lecture."
+ },
+ {
+  "en": "Kings &amp; Prophets →",
+  "fr": "Rois et Prophètes →"
+ },
+ {
+  "en": "Free outside resources (open in a new tab):",
+  "fr": "Ressources externes gratuites (s'ouvrent dans un nouvel onglet) :"
+ },
+ {
+  "en": "Credits &amp; Licenses",
+  "fr": "Crédits et licences"
+ },
+ {
+  "en": "Theology Timeline Studio is a free, non-commercial Bible study. This is where each outside text, sound and tool comes from. Everything else is original work.",
+  "fr": "Theology Timeline Studio est une étude biblique gratuite et non commerciale. C'est ici que sont indiquées les sources de chaque texte, son et outil externe. Tout le reste est un travail original."
+ },
+ {
+  "en": "<strong>© 2026 John N. Quinby. Original text all rights reserved.</strong> Third-party material below keeps its own license.",
+  "fr": "<strong>© 2026 John N. Quinby. Texte original, tous droits réservés.</strong> Les matériaux tiers ci-dessous conservent leur propre licence."
+ },
+ {
+  "en": "Scripture",
+  "fr": "Écritures"
+ },
+ {
+  "en": "<strong>Berean Standard Bible (BSB)</strong>, the 66 books in the in-site reader and in quotations. Public domain. The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, unfoldingWord, Bible Aquifer, OpenBible.com, and the Berean Bible Translation Committee. This text of God’s Word has been dedicated to the public domain. Source: <a href=\"https://berean.bible/terms.htm\" target=\"_blank\" rel=\"noopener\">berean.bible/terms.htm<span class=\"sr-only\"> (opens in a new tab)</span></a>.",
+  "fr": "<strong>Bible Berean Standard (BSB)</strong>, les 66 livres dans le lecteur interne et dans les citations. Domaine public. La Sainte Bible, Berean Standard Bible, BSB est produite en coopération avec Bible Hub, Discovery Bible, unfoldingWord, Bible Aquifer, OpenBible.com, et le Comité de traduction de la Bible Berean. Ce texte de la Parole de Dieu a été dédié au domaine public. Source : <a href=\"https://berean.bible/terms.htm\" target=\"_blank\" rel=\"noopener\">berean.bible/terms.htm<span class=\"sr-only\"> (ouvre dans un nouvel onglet)</span></a>."
+ },
+ {
+  "en": "<strong>World English Bible (WEB)</strong>, 1–2 Maccabees and Wisdom of Solomon (deuterocanonical). Public domain, unmodified text from <a href=\"https://ebible.org/eng-web/copyright.htm\" target=\"_blank\" rel=\"noopener\">eBible.org<span class=\"sr-only\"> (opens in a new tab)</span></a>. “World English Bible” is a trademark of eBible.org.",
+  "fr": "<strong>Bible World English (WEB)</strong>, 1–2 Maccabées et la Sagesse de Salomon (deutérocanonique). Domaine public, texte non modifié de <a href=\"https://ebible.org/eng-web/copyright.htm\" target=\"_blank\" rel=\"noopener\">eBible.org<span class=\"sr-only\"> (ouvre dans un nouvel onglet)</span></a>. \"World English Bible\" est une marque déposée de eBible.org."
+ },
+ {
+  "en": "<strong>1 Enoch</strong> (extra-canonical): R. H. Charles, <em>The Book of Enoch</em> (SPCK, 1917). <strong>2 Enoch</strong> (extra-canonical): W. R. Morfill, edited by R. H. Charles, <em>The Book of the Secrets of Enoch</em> (1896), as reprinted in R. H. Platt, <em>The Forgotten Books of Eden</em> (1926). Public domain; text from <a href=\"https://sacred-texts.com/\" target=\"_blank\" rel=\"noopener\">sacred-texts.com<span class=\"sr-only\"> (opens in a new tab)</span></a>.",
+  "fr": "<strong>1 Enoch</strong> (extra-canonique) : R. H. Charles, <em>The Book of Enoch</em> (SPCK, 1917). <strong>2 Enoch</strong> (extra-canonique) : W. R. Morfill, édité par R. H. Charles, <em>The Book of the Secrets of Enoch</em> (1896), réimprimé dans R. H. Platt, <em>The Forgotten Books of Eden</em> (1926). Domaine public ; texte provenant de <a href=\"https://sacred-texts.com/\" target=\"_blank\" rel=\"noopener\">sacred-texts.com<span class=\"sr-only\"> (ouvre dans un nouvel onglet)</span></a>."
+ },
+ {
+  "en": "<strong>New Living Translation (NLT).</strong> Short NLT phrases appear in translation notes and in the Study Guide, always marked NLT. Full NLT readings open on Bible Gateway.",
+  "fr": "<strong>New Living Translation (NLT).</strong> Les phrases courtes NLT apparaissent dans les notes de traduction et dans le Guide d’étude, toujours marquées NLT. Les lectures complètes NLT s’ouvrent sur Bible Gateway."
+ },
+ {
+  "en": "Scripture quotations marked (NLT) are taken from the Holy Bible, New Living Translation, copyright © 1996, 2004, 2015 by Tyndale House Ministries. Used by permission. All rights reserved.",
+  "fr": "Les citations bibliques marquées (NLT) proviennent de la Sainte Bible, New Living Translation, copyright © 1996, 2004, 2015 par Tyndale House Ministries. Utilisées avec permission. Tous droits réservés."
+ },
+ {
+  "en": "<strong>New Revised Standard Version Updated Edition (NRSVUE).</strong> No NRSVUE text is reproduced here; deuterocanonical links open it on Bible Gateway. Bible Gateway is run by HarperCollins Christian Publishing, and this studio is not affiliated with it, Tyndale or the National Council of Churches.",
+  "fr": "<strong>New Revised Standard Version Updated Edition (NRSVUE).</strong> Aucun texte NRSVUE n’est reproduit ici ; les liens deutérocanonique ouvrent sur Bible Gateway. Bible Gateway est exploité par HarperCollins Christian Publishing, et ce studio n’est pas affilié à HarperCollins, Tyndale ou au National Council of Churches."
+ },
+ {
+  "en": "Church, Jewish and historical sources",
+  "fr": "Sources ecclésiastiques, juives et historiques"
+ },
+ {
+  "en": "<strong>Catechism of the Catholic Church</strong>: brief excerpts, each cited by paragraph.",
+  "fr": "<strong>Catechism of the Catholic Church</strong> : extraits courts, chacun cité par paragraphe."
+ },
+ {
+  "en": "<strong>The Orthodox Faith</strong> by Fr. Thomas Hopko (Orthodox Church in America, <a href=\"https://www.oca.org/orthodoxy/the-orthodox-faith\" target=\"_blank\" rel=\"noopener\">oca.org<span class=\"sr-only\"> (opens in a new tab)</span></a>): short quotations of ten words or fewer and paraphrases, each cited to its page. © Orthodox Church in America, all rights reserved.",
+  "fr": "<strong>The Orthodox Faith</strong> de Fr. Thomas Hopko (Église orthodoxe d’Amérique, <a href=\"https://www.oca.org/orthodoxy/the-orthodox-faith\" target=\"_blank\" rel=\"noopener\">oca.org<span class=\"sr-only\"> (ouvre dans un nouvel onglet)</span></a>) : citations courtes de dix mots ou moins et paraphrases, chacune citée à sa page. © Orthodox Church in America, tous droits réservés."
+ },
+ {
+  "en": "English versions used (56 quoted passages)",
+  "fr": "Versions anglaises utilisées (56 passages cités)"
+ },
+ {
+  "en": "Audio",
+  "fr": "Audio"
+ },
+ {
+  "en": "<strong>Bible chapter audio</strong>: the Berean Standard Bible read by Jordan Gilbert, Barry Hays and Bob Souer, streamed from <a href=\"https://openbible.com/audio/\" target=\"_blank\" rel=\"noopener\">openbible.com<span class=\"sr-only\"> (opens in a new tab)</span></a>. Public domain.",
+  "fr": "<strong>Bible chapter audio</strong> : la Berean Standard Bible lue par Jordan Gilbert, Barry Hays et Bob Souer, diffusée depuis <a href=\"https://openbible.com/audio/\" target=\"_blank\" rel=\"noopener\">openbible.com<span class=\"sr-only\"> (ouvre dans un nouvel onglet)</span></a>. Domaine public."
+ },
+ {
+  "en": "<strong>Study narration</strong> (era lessons, key words, Red Threads, tradition views): computer-generated Microsoft neural voices (Brian and Emma), made with the open-source edge-tts tool. These are not human recordings. Microsoft has not published separate license terms for audio made this way, so it is used only in this free, non-commercial study.",
+  "fr": "<strong>Study narration</strong> (leçons d’époque, mots clés, Red Threads, vues traditionnelles) : voix neurales Microsoft générées par ordinateur (Brian et Emma), créées avec l’outil open-source edge-tts. Il ne s’agit pas d’enregistrements humains. Microsoft n’a pas publié de conditions de licence séparées pour l’audio ainsi produit, il est donc utilisé uniquement dans cette étude gratuite et non commerciale."
+ },
+ {
+  "en": "Fonts, code and icons",
+  "fr": "Polices, code et icônes"
+ },
+ {
+  "en": "<strong>supabase-js</strong> v2.49.4, MIT License, Copyright © 2020 Supabase (loaded from jsDelivr, used for optional sync).",
+  "fr": "<strong>supabase-js</strong> v2.49.4, licence MIT, Copyright © 2020 Supabase (chargé depuis jsDelivr, utilisé pour la synchronisation optionnelle)."
+ },
+ {
+  "en": "<strong>Heroicons</strong> v1 (the open-book icon), MIT License, Copyright © 2020 Refactoring UI Inc.",
+  "fr": "<strong>Heroicons</strong> v1 (l’icône du livre ouvert), licence MIT, Copyright © 2020 Refactoring UI Inc."
+ },
+ {
+  "en": "MIT License text (Tailwind CSS, supabase-js, Heroicons)",
+  "fr": "Texte de licence MIT (Tailwind CSS, supabase-js, Heroicons)"
+ },
+ {
+  "en": "Think something here is used wrongly? Use the <strong>Report a possible error</strong> link at the top of the page and say what and where.",
+  "fr": "Vous pensez qu’une partie est utilisée incorrectement ? Utilisez le lien <strong>Report a possible error</strong> en haut de la page et indiquez ce qui et où."
+ },
+ {
+  "en": "Privacy",
+  "fr": "Confidentialité"
+ },
+ {
+  "en": "Last updated December 14, 2026. This study is free to use. The site sets no cookies of its own and runs no analytics or advertising scripts. Your reading progress and settings stay in your browser unless you turn on sync.",
+  "fr": "Dernière mise à jour le 14 décembre 2026. Cette étude est libre d’utilisation. Le site ne définit pas ses propres cookies et n’exécute pas de scripts d’analyse ou de publicité. Votre progression de lecture et vos paramètres restent dans votre navigateur à moins que vous n’activiez la synchronisation."
+ },
+ {
+  "en": "<strong>Sync (optional).</strong> If you sign in, your email address, your saved progress (completed readings, quiz answers, reader position, canon and audio choices) and your yes/no choice about occasional updates are stored with Supabase, our hosted database. We use them to email you a sign-in link, sync your progress and, only if you ticked the box, send occasional updates. We never sell or share them. Your personal Groq key, if you add one, is never synced. To have your sync record deleted, ask through the Report a possible error form.",
+  "fr": "<strong>Sync (optionnel).</strong> Si vous vous connectez, votre adresse e‑mail, votre progression enregistrée (lectures terminées, réponses aux quiz, position de lecture, choix de canon et d’audio) et votre choix oui/non concernant les mises à jour occasionnelles sont stockés avec Supabase, notre base de données hébergée. Nous les utilisons pour vous envoyer un lien de connexion, synchroniser votre progression et, uniquement si vous avez coché la case, envoyer des mises à jour occasionnelles. Nous ne les vendons jamais ni ne les partageons. Votre clé Groq personnelle, si vous en ajoutez une, n’est jamais synchronisée. Pour supprimer votre enregistrement de synchronisation, demandez via le formulaire Report a possible error."
+ },
+ {
+  "en": "<strong>Feedback form.</strong> <em>Report a possible error</em> opens a Google Form. It collects what you type and, if you choose, an email address, which is used only to reply to you. Google’s privacy policy applies to the form.",
+  "fr": "<strong>Formulaire de retour.</strong> <em>Report a possible error</em> ouvre un Google Form. Il collecte ce que vous tapez et, si vous choisissez, une adresse e‑mail, qui est utilisée uniquement pour vous répondre. La politique de confidentialité de Google s’applique au formulaire."
+ },
+ {
+  "en": "<strong>Study Guide AI.</strong> When you ask the live AI a question, the question you type, your canon setting, the era or reading you have open and a few short excerpts from this site are sent through this site’s relay on Vercel to Groq, an AI provider, which writes the answer. Please do not type personal details. If you use your own Groq key, it is sent only with that question and is not stored or logged. The relay limits daily questions using a salted, hashed form of your IP address, kept in memory only. Questions and answers may be saved in a private log, without your IP address or email, so we can review answer quality. Logging may be switched on or off over time. Answers are AI-generated and can be wrong, so check them against Scripture.",
+  "fr": "<strong>Study Guide AI.</strong> Lorsque vous posez une question à l’IA en direct, la question que vous tapez, votre réglage de canon, l’époque ou la lecture que vous avez ouverte et quelques courts extraits de ce site sont envoyés via le relais de ce site sur Vercel à Groq, un fournisseur d’IA, qui rédige la réponse. Veuillez ne pas saisir de détails personnels. Si vous utilisez votre propre clé Groq, elle n’est envoyée qu’avec cette question et n’est pas stockée ni enregistrée. Le relais limite les questions quotidiennes en utilisant une forme salée et hachée de votre adresse IP, conservée uniquement en mémoire. Les questions et réponses peuvent être enregistrées dans un journal privé, sans votre adresse IP ou votre e‑mail, afin que nous puissions examiner la qualité des réponses. Le journal peut être activé ou désactivé au fil du temps. Les réponses sont générées par IA et peuvent être erronées, vérifiez-les par rapport à la Parole."
+ },
+ {
+  "en": "<strong>Google Fonts and other services.</strong> Your browser requests fonts from Google, the sync library from jsDelivr, and chapter audio from openbible.com, so those services see your IP address and browser details. The site is hosted on GitHub Pages and the AI relay on Vercel, which may keep standard server logs. If you open the studio inside our Google Site, Google’s own cookies and policies apply to that page.",
+  "fr": "<strong>Google Fonts et autres services.</strong> Votre navigateur demande des polices à Google, la bibliothèque de synchronisation à jsDelivr, et l’audio de chapitre à openbible.com, ces services voyant ainsi votre adresse IP et les détails de votre navigateur. Le site est hébergé sur GitHub Pages et le relais IA sur Vercel, qui peuvent conserver des journaux serveur standard. Si vous ouvrez le studio dans notre Google Site, les cookies et politiques propres à Google s’appliquent à cette page."
+ },
+ {
+  "en": "Credits &amp; Privacy",
+  "fr": "Crédits &amp; Confidentialité"
+ }
+]

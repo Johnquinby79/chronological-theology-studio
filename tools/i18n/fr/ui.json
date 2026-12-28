@@ -1,0 +1,57 @@
+[
+ {
+  "en": "body.promptV = 2;",
+  "fr": "body.promptV = 2; body.lang = 'fr';",
+  "n": 1
+ },
+ {
+  "en": "'I am studying the Bible with Theology Timeline Studio (theologytimeline.com), a free, non-denominational, chronological study site.',",
+  "fr": "'J\\'étudie la Bible avec Theology Timeline Studio (theologytimeline.com/fr/), un site d\\'étude biblique chronologique, gratuit et non confessionnel.',",
+  "n": 1
+ },
+ {
+  "en": "'Context: canon setting ' + c.canon + (c.era ? '; era ' + c.era : '') + (c.block ? '; reading block ' + c.block : '') + '.",
+  "fr": "'Contexte : canon ' + c.canon + (c.era ? ' ; période ' + c.era : '') + (c.block ? ' ; bloc de lecture ' + c.block : '') + '.",
+  "n": 1
+ },
+ {
+  "en": "'My question: ' + (q || '(type your question here)'),",
+  "fr": "'Ma question : ' + (q || '(écrivez votre question ici)'),",
+  "n": 1
+ },
+ {
+  "en": "'Please answer as a careful Bible tutor: Scripture first; cite book, chapter and verse; when you quote, quote only the Berean Standard Bible (BSB) for the 66 books and the World English Bible (WEB) for deuterocanonical books, keep quotes short, name the translation, and treat NLT and NRSVUE as links only (never quote them); label deuterocanonical and extra-canonical texts clearly; separate what the text says, what it implies, and what a tradition teaches; describe Protestant, Catholic, Eastern Orthodox and Ethiopian Orthodox views fairly without ranking them; say plainly when the text is silent; never invent quotations; keep it concise and in plain language.'",
+  "fr": "'Veuillez répondre en français naturel et clair comme un tuteur biblique attentif : commencez par l\\'Écriture ; citez le livre, le chapitre et le verset avec les noms des livres en français (en référence externe, Louis Segond 1910 pour les 66 livres et la NRSVUE pour les livres deutérocanoniques) ; lorsque vous citez le texte, utilisez uniquement la Bible Louis Segond 1910 (LSG, domaine public) pour les 66 livres et La Sainte Bible Libre pour le monde (SBL, domaine public) pour les livres deutérocanoniques, avec des citations brèves en nommant la traduction ; identifiez clairement les textes deutérocanoniques et extra-canoniques ; distinguez ce que le texte dit, ce qu\\'il implique et ce qu\\'une tradition enseigne ; présentez de façon équilibrée les perspectives protestante, catholique, orthodoxe orientale et orthodoxe éthiopienne sans les hiérarchiser ; indiquez simplement quand le texte reste silencieux ; n\\'inventez jamais de citations ; restez concis et accessible.'",
+  "n": 1
+ },
+ {
+  "en": "      return [\n        `Please lead a seminar-style Bible study with me on ${ref}",
+  "fr": "      return [\n        'Répondez en français naturel (je lis l\\'édition française du site) et utilisez les noms des livres bibliques en français. Citez livre, chapitre et verset avec des références à la Bible Louis Segond 1910 (LSG, 66 livres) ou à la NRSVUE (livres deutérocanoniques) ; pour les citations textuelles, utilisez uniquement la Bible Louis Segond 1910 (LSG, domaine public) ou La Sainte Bible Libre pour le monde (SBL, domaine public) pour les deutérocanoniques, en indiquant (LSG) ou (SBL) après chaque citation.',\n        `Please lead a seminar-style Bible study with me on ${ref}",
+  "n": 1
+ },
+ {
+  "en": "const ver = bg ? ((bg.url.match(/version=([A-Z]+)/) || [])[1] || 'NLT') : 'NLT';",
+  "fr": "const ver = bg ? ((bg.url.match(/version=([A-Z0-9-]+)/) || [])[1] || 'LSG') : 'LSG';",
+  "n": 1
+ },
+ {
+  "en": "const bgA = bg ? ` Prefer ${ver}? <a href=\"${bg.url}\" target=\"_blank\" rel=\"noopener noreferrer\">Open on Bible Gateway ↗<span class=\"sr-only\"> (opens in a new tab)</span></a>` : '';",
+  "fr": "const bgA = bg ? ` Vous préférez ${ver} ? <a href=\"${bg.url}\" target=\"_blank\" rel=\"noopener noreferrer\">Ouvrir sur Bible Gateway ↗<span class=\"sr-only\"> (ouvre dans un nouvel onglet)</span></a>` : '';",
+  "n": 1
+ },
+ {
+  "en": "if (book.tr === 'BSB') return `Reading in the public-domain Berean Standard Bible (BSB) for fast, in-site study (WEB is used for deuterocanonical books).${bgA}`;",
+  "fr": "if (book.tr === 'LSG') return `Vous lisez ${readerEsc(book.book)} dans la Bible Louis Segond 1910 (LSG, domaine public) pour une étude rapide sur cette page.${bgA}`;\n      if (book.tr === 'SBL') return `Vous lisez ${readerEsc(book.book)} dans La Sainte Bible Libre pour le monde (SBL, domaine public) pour une étude sur cette page.${bgA}`;\n      if (book.tr === 'BSB') return `Reading in the public-domain Berean Standard Bible (BSB) for fast, in-site study (WEB is used for deuterocanonical books).${bgA}`;",
+  "n": 1
+ },
+ {
+  "en": "if (book.tr === 'WEB') return `Reading ${readerEsc(book.book)} in the public-domain World English Bible (WEB), ecumenical edition, for in-site study.${bgA}`;",
+  "fr": "if (book.tr === 'WEB') return `Vous lisez ${readerEsc(book.book)} en anglais dans la World English Bible (WEB, édition œcuménique, domaine public).${bgA}`;",
+  "n": 1
+ },
+ {
+  "en": "return `Reading ${readerEsc(book.book)} in the public-domain ${readerEsc(book.meta.translationName)}. Not on Bible Gateway (NLT)${ext ? `; <a href=\"${ext.url}\" target=\"_blank\" rel=\"noopener noreferrer\">open the source page ↗<span class=\"sr-only\"> (opens in a new tab)</span></a>` : ''}.`;",
+  "fr": "return `Vous lisez ${readerEsc(book.book)} en anglais, dans la traduction du domaine public ${readerEsc(book.meta.translationName)} (aucune traduction française libre de droits n'est disponible pour ce texte). Absent sur Bible Gateway${ext ? ` ; <a href=\"${ext.url}\" target=\"_blank\" rel=\"noopener noreferrer\">ouvrir la page source ↗<span class=\"sr-only\"> (ouvre dans un nouvel onglet)</span></a>` : ''}.`;",
+  "n": 1
+ }
+]
