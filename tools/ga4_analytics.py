@@ -331,19 +331,21 @@ PRIVACY_OLD = {
   'en': '<p class="cp-small">Last updated December 14, 2026. This study is free to use. The site sets no cookies of its own and runs no analytics or advertising scripts. Your reading progress and settings stay in your browser unless you turn on sync.</p>',
   'es': '<p class="cp-small">Última actualización: 14 de diciembre de 2026. Este estudio es de uso gratuito. El sitio no instala cookies propias ni usa scripts de analítica o publicidad. Tu progreso de lectura y tus ajustes se quedan en tu navegador, a menos que actives la sincronización.</p>',
   'pt': '<p class="cp-small">Última atualização: 14 de dezembro de 2026. Este estudo é gratuito. O site não define cookies próprios nem executa scripts de análise ou publicidade. Seu progresso de leitura e suas configurações ficam no seu navegador, a menos que você ative a sincronização.</p>',
+  'fr': '<p class="cp-small">Dernière mise à jour : 14 décembre 2026. Cette étude est gratuite. Le site ne dépose aucun cookie propre et n’exécute aucun script d’analyse ni de publicité. Votre progression de lecture et vos réglages restent dans votre navigateur, sauf si vous activez la synchronisation.</p>',
 }
 PRIVACY_NEW = {
   'en': '<p class="cp-small">Last updated December 24, 2026. This study is free to use. The site uses Google Analytics (including Google Signals), which sets analytics cookies, to understand overall readership and aggregated demographics. The site also uses Meta Pixel for measurement. The site sets no cookies of its own. Your reading progress and settings stay in your browser unless you turn on sync.</p>',
   'es': '<p class="cp-small">Última actualización: 24 de diciembre de 2026. Este estudio es de uso gratuito. El sitio usa Google Analytics (incluido Google Signals), que instala cookies de analítica, para conocer de forma general cuántas personas lo visitan y datos demográficos agregados. El sitio también usa el Meta Pixel para medición. El sitio no instala cookies propias. Tu progreso de lectura y tus ajustes se quedan en tu navegador, a menos que actives la sincronización.</p>',
   'pt': '<p class="cp-small">Última atualização: 24 de dezembro de 2026. Este estudo é gratuito. O site usa o Google Analytics (incluindo o Google Signals), que define cookies de análise, para compreender o número geral de leitores e dados demográficos agregados. O site também usa o Meta Pixel para medição. O site não define cookies próprios. Seu progresso de leitura e suas configurações ficam no seu navegador, a menos que você ative a sincronização.</p>',
+  'fr': '<p class="cp-small">Dernière mise à jour : 24 décembre 2026. Cette étude est gratuite. Le site utilise Google Analytics (y compris Google Signals), qui dépose des cookies d’analyse, pour comprendre la fréquentation globale et des données démographiques agrégées. Le site utilise également Meta Pixel pour la mesure. Le site ne dépose aucun cookie propre. Votre progression de lecture et vos réglages restent dans votre navigateur, sauf si vous activez la synchronisation.</p>',
 }
 
 def apply(s, lang='en', engagement=False):
     assert 'id="ttsGa4"' not in s, 'GA4 already applied'
-    if lang == 'pt' and PRIVACY_OLD['pt'] not in s:
+    if lang in ('pt', 'fr') and PRIVACY_OLD[lang] not in s:
         import re as _re
-        s, _n = _re.subn(r'<p class="cp-small">[^<]*(?:cookies|publicidade|sincronização)[^<]*</p>', PRIVACY_NEW['pt'], s, count=1)
-        assert _n == 1, ('pt privacy notice', _n)
+        s, _n = _re.subn(r'<p class="cp-small">[^<]*(?:cookies|publicidade|sincronização|publicité|synchronisation)[^<]*</p>', PRIVACY_NEW[lang], s, count=1)
+        assert _n == 1, (lang + ' privacy notice', _n)
     else:
         assert s.count(PRIVACY_OLD[lang]) == 1, ('privacy notice', s.count(PRIVACY_OLD[lang]))
         s = s.replace(PRIVACY_OLD[lang], PRIVACY_NEW[lang], 1)

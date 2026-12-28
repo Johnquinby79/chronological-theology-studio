@@ -29,6 +29,7 @@ GA4_LIVE = re.search(r'^GA4_ANALYTICS_LIVE = (True|False)', rd('tools', 'build_p
 NOTICE = {
   'en': 'Last updated December 24, 2026. This study is free to use. The site uses Google Analytics (including Google Signals), which sets analytics cookies, to understand overall readership and aggregated demographics. The site also uses Meta Pixel for measurement. The site sets no cookies of its own. Your reading progress and settings stay in your browser unless you turn on sync.',
   'es': 'Última actualización: 24 de diciembre de 2026. Este estudio es de uso gratuito. El sitio usa Google Analytics (incluido Google Signals), que instala cookies de analítica, para conocer de forma general cuántas personas lo visitan y datos demográficos agregados. El sitio también usa el Meta Pixel para medición. El sitio no instala cookies propias. Tu progreso de lectura y tus ajustes se quedan en tu navegador, a menos que actives la sincronización.',
+  'fr': 'Dernière mise à jour : 24 décembre 2026. Cette étude est gratuite. Le site utilise Google Analytics (y compris Google Signals), qui dépose des cookies d’analyse, pour comprendre la fréquentation globale et des données démographiques agrégées. Le site utilise également Meta Pixel pour la mesure. Le site ne dépose aucun cookie propre. Votre progression de lecture et vos réglages restent dans votre navigateur, sauf si vous activez la synchronisation.',
 }
 
 for lang, d in (('en', ''), ('es', 'es')):
@@ -446,6 +447,10 @@ async def main():
             await book_flow(b, lang, path)
         if os.path.exists(os.path.join(REPO, 'preview', 'pt', 'index.html')):
             await book_flow(b, 'pt', '/preview/pt/')
+        if os.path.exists(os.path.join(REPO, 'preview', 'fr', 'index.html')):
+            h_fr = rd('preview', 'fr', 'index.html')
+            rec('fr staging HTML has Measurement ID, lang=fr, and French Privacy notice', MID in h_fr and '<html lang="fr"' in h_fr and NOTICE['fr'] in h_fr)
+            await book_flow(b, 'fr', '/preview/fr/')
         if GA4_LIVE:
             for lang, path in (('en', '/'), ('es', '/es/')):
                 await flow(b, lang, path, live=True)
