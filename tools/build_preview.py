@@ -956,6 +956,11 @@ SPANISH_P4 = SPANISH_P3 and (SPANISH_P4_LIVE or not LIVE) and not os.environ.get
 PORTUGUESE_LIVE = True  # live release 2026-12-21
 PORTUGUESE = (PORTUGUESE_LIVE or not LIVE) and not os.environ.get('TTS_NO_PORTUGUESE')
 WRITE_PT = PORTUGUESE and not any(a.startswith('--out=') for a in sys.argv[1:])
+# ---- French (Week 2 language rollout, 2026-12-28): staging only until FRENCH_LIVE = True.
+# Builds preview/fr/index.html and preview/fr/creator/ from the finished English page; a --live build is completely unchanged.
+FRENCH_LIVE = False
+FRENCH = (FRENCH_LIVE or not LIVE) and not os.environ.get('TTS_NO_FRENCH')
+WRITE_FR = FRENCH and not any(a.startswith('--out=') for a in sys.argv[1:])
 # ---- Vocabulary expansion (TB-105, 2026-12-21, "Monday Expand Site Vocabulary and Word Studies"): 70 new verified Key Word Studies
 # (tools/vocab_expand_words.py, forms in tools/vocab_expand/) added to the end of each era's pool, and 60 new Glossary terms
 # (tools/vocab_expand_glossary.py), with Spanish translations in the Spanish catalogs. Applied to the English page before the Brazilian
@@ -978,6 +983,11 @@ if PORTUGUESE:
 PORTUGUESE_P4_LIVE = True  # live release 2026-12-21
 PORTUGUESE_P4 = PORTUGUESE and (PORTUGUESE_P4_LIVE or not LIVE) and not os.environ.get('TTS_NO_PORTUGUESE_P4')
 # Portuguese Phase 4 is applied further down, on the finished Portuguese page just before it is written.
+if FRENCH:
+    import french
+    s_fr = french.build_fr(s, LIVE, p2=True)
+    if os.path.exists(os.path.join(REPO, 'fr' if LIVE else os.path.join('preview', 'fr'), 'audio', 'manifest.json')):
+        import french_p3; s_fr = french_p3.apply(s_fr, LIVE)
 if SPANISH:
     import spanish
     s_es = spanish.build_es(s, LIVE, p2=SPANISH_P2)
@@ -988,6 +998,8 @@ if SPANISH:
     s = spanish.english_additions(s, LIVE)
 if PORTUGUESE and SPANISH:
     s, s_es = portuguese.add_pt_to_en_es(s, s_es)
+if FRENCH:
+    s, s_es, s_pt = french.add_fr_to_en_es_pt(s, s_es if SPANISH else None, s_pt if PORTUGUESE else None)
 # ---- Engagement & Achievements, Wave 1 (2026-12-17, John [t487u]-[t493u] "This is awesome, lets do it"): streaks with a 1-day grace window, 12-week heatmap,
 # 14 badges with share cards, the Tab 1 Resume & Highlights bar, the opt-in community celebration strip (Supabase, zero PII) and the new Tab 4
 # "4. Progress & Badges" (How to Use moves into Tab 5). tools/engagement.py + tools/engagement/ (engagement.js, engagement.css, community_milestones.sql).
@@ -1001,6 +1013,8 @@ if (ENGAGEMENT_LIVE or not LIVE) and not os.environ.get('TTS_NO_ENGAGEMENT'):
         s_es = engagement.apply(s_es, 'es')
     if PORTUGUESE:
         s_pt = engagement.apply(s_pt, 'pt')
+    if FRENCH:
+        s_fr = engagement.apply(s_fr, 'fr')
 # ---- Engagement & Achievements, Wave 2 (2026-12-17, John [t504u]-[t506u] "Add this fix to phase 2" / "Yes, start building"): the Weekly Rhythm
 # goal ring (3 / 5 / 7 days a week), the 9 Era Passport stamps, the printable Completion Certificate, and the fixed bottom button of Tab 4 that
 # returns to the lesson the reader is on. tools/engagement_w2.py + tools/engagement/ (engagement_w2.js, engagement_w2.css), applied after Wave 1.
@@ -1014,6 +1028,8 @@ if (ENGAGEMENT_W2_LIVE or not LIVE) and (ENGAGEMENT_LIVE or not LIVE) and not os
         s_es = engagement_w2.apply(s_es, 'es')
     if PORTUGUESE:
         s_pt = engagement_w2.apply(s_pt, 'pt')
+    if FRENCH:
+        s_fr = engagement_w2.apply(s_fr, 'fr')
 # ---- Keep the screen awake while audio plays (2026-12-18, John [pt530u] "The other option is to stop the screen from sleeping if thats an option."):
 # a Screen Wake Lock is requested while the reader chapter audio or the narration is playing, released on pause / end / close, and requested again
 # when the page becomes visible if audio is still playing. tools/screen_wake_lock.py.
@@ -1026,6 +1042,8 @@ if (SCREEN_WAKE_LOCK_LIVE or not LIVE) and not os.environ.get('TTS_NO_SCREEN_WAK
         s_es = screen_wake_lock.apply(s_es, 'es')
     if PORTUGUESE:
         s_pt = screen_wake_lock.apply(s_pt, 'pt')
+    if FRENCH:
+        s_fr = screen_wake_lock.apply(s_fr, 'fr')
 # ---- Start Here sync and badges section (2026-12-18, John [pt540u] "Yes, draft this up"): a short section on the Start Here tab, right above
 # "Ready to start?", explaining optional email sync and previewing the Progress & Badges tab, with buttons that open the Sync dialog and Tab 4. tools/start_sync_badges.py.
 # START_SYNC_BADGES_LIVE = False: staging only (/preview/ and /preview/es/); a --live build is unchanged. TTS_NO_START_SYNC_BADGES=1: staging without it.
@@ -1037,6 +1055,8 @@ if (START_SYNC_BADGES_LIVE or not LIVE) and not os.environ.get('TTS_NO_START_SYN
         s_es = start_sync_badges.apply(s_es, 'es')
     if PORTUGUESE:
         s_pt = start_sync_badges.apply(s_pt, 'pt')
+    if FRENCH:
+        s_fr = start_sync_badges.apply(s_fr, 'fr')
 # ---- Google Analytics 4 (2026-12-18, John [t543u] "lets go with the Google recommendation and start that build"): the GA4 tag (G-57PV7EMGG4)
 # with lightweight custom events (tab, canon, reader chapter, chapter audio, Sync dialog, Study Guide AI question count) and a Privacy notice
 # that mentions Google Analytics. The tag does not load on /preview*, localhost or 127.0.0.1 unless the URL has ?ga_debug=1. tools/ga4_analytics.py.
@@ -1053,6 +1073,8 @@ if (GA4_ANALYTICS_LIVE or not LIVE) and not os.environ.get('TTS_NO_GA4_ANALYTICS
         s_es = ga4_analytics.apply(s_es, 'es', engagement=_eng)
     if PORTUGUESE:
         s_pt = ga4_analytics.apply(s_pt, 'pt', engagement=_eng)
+    if FRENCH:
+        s_fr = ga4_analytics.apply(s_fr, 'fr', engagement=_eng)
 # ---- Audio auto-complete (2026-12-18, John [t545u] "When listening to the audio and a chapter is complete, it automatically progresses to the next chapter but the one that was just completed does not get checked off"):
 # when the reader chapter audio reaches its natural end, the finished chapter is checked off the same way swipe left or "Complete & Next" checks it,
 # then the audio moves on as before. tools/audio_autocomplete.py.
@@ -1065,6 +1087,8 @@ if (AUDIO_AUTOCOMPLETE_LIVE or not LIVE) and not os.environ.get('TTS_NO_AUDIO_AU
         s_es = audio_autocomplete.apply(s_es, 'es')
     if PORTUGUESE:
         s_pt = audio_autocomplete.apply(s_pt, 'pt')
+    if FRENCH:
+        s_fr = audio_autocomplete.apply(s_fr, 'fr')
 # ---- Sync & Community accolades nudges (2026-12-19, John [pt579u] "Yes, do all of these, but ensure that all content around the positioning of these changes matches the updates"):
 # B1 otherDialogOpen() visibility fix, A1-A6 Start Here layout & directional copy, B2-B4 Community entry points & accented display names,
 # post-Sync optional display-name step inside #ctsSyncIn (with GA4 tts_community_opt_in), and gentle in-moment nudges with 7-day cooldown. tools/sync_nudges.py.
@@ -1085,6 +1109,8 @@ if (SYNC_NUDGES_LIVE or not LIVE) and not os.environ.get('TTS_NO_SYNC_NUDGES'):
         s_es = sync_nudges.apply(s_es, 'es', adaptive_tab4=_adaptive, compact_tab4=_compact)
     if PORTUGUESE:
         s_pt = sync_nudges.apply(s_pt, 'pt', adaptive_tab4=_adaptive, compact_tab4=_compact)
+    if FRENCH:
+        s_fr = sync_nudges.apply(s_fr, 'fr', adaptive_tab4=_adaptive, compact_tab4=_compact)
 # ---- Community ticker Hide / Show restore control (2026-12-21): staging only until STRIP_RESTORE_LIVE = True.
 # Replaces hard-hiding #engStrip with a slim collapsed bar containing a Show button so readers can restore the ticker
 # without closing the tab. A --live build is completely unchanged until approved.
@@ -1096,6 +1122,8 @@ if (STRIP_RESTORE_LIVE or not LIVE) and not os.environ.get('TTS_NO_STRIP_RESTORE
         s_es = strip_restore.apply(s_es, 'es')
     if PORTUGUESE:
         s_pt = strip_restore.apply(s_pt, 'pt')
+    if FRENCH:
+        s_fr = strip_restore.apply(s_fr, 'fr')
 # ---- Mobile first-screen optimization (2026-12-24, John approved staging it on /preview/ for his review): on phones, one primary
 # "Start Era 1" button beside the existing Listen pill right under the welcome heading; progress and badges shown before Sync on Start Here and
 # Tab 4; Sync framed as an optional cross-device backup; Sync dialog note and tap targets on phones. tools/mobile_first.py.
@@ -1108,6 +1136,8 @@ if (MOBILE_FIRST_LIVE or not LIVE) and not os.environ.get('TTS_NO_MOBILE_FIRST')
         s_es = mobile_first.apply(s_es, 'es')
     if PORTUGUESE:
         s_pt = mobile_first.apply(s_pt, 'pt')
+    if FRENCH:
+        s_fr = mobile_first.apply(s_fr, 'fr')
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('wrote', OUT, len(s))
@@ -1123,6 +1153,11 @@ if WRITE_PT:
     os.makedirs(os.path.dirname(PT_OUT), exist_ok=True)
     open(PT_OUT, 'w', encoding='utf-8').write(s_pt)
     print('wrote', PT_OUT, len(s_pt))
+if WRITE_FR:
+    FR_OUT = os.path.join(os.path.dirname(OUT), 'fr', 'index.html')
+    os.makedirs(os.path.dirname(FR_OUT), exist_ok=True)
+    open(FR_OUT, 'w', encoding='utf-8').write(s_fr)
+    print('wrote', FR_OUT, len(s_fr))
 if DARK_THEME and not any(a.startswith('--out=') for a in sys.argv[1:]):  # the creator page is written above by creator_share
     dark_theme.apply_creator(os.path.join(os.path.dirname(OUT), 'creator', 'index.html'))
 if SPANISH_P2 and WRITE_ES and CREATOR_SHARE:  # the Spanish contact card, made from the finished English card (tools/i18n/es/creator_es.py)
@@ -1136,6 +1171,11 @@ if WRITE_PT and CREATOR_SHARE:
     _cdir = os.path.join(os.path.dirname(OUT), 'creator')
     _cen = open(os.path.join(_cdir, 'index.html'), encoding='utf-8').read()
     print('wrote', creator_pt.write(_cen, open(os.path.join(_cdir, 'manifest.webmanifest'), encoding='utf-8').read(), LIVE))
+if WRITE_FR and CREATOR_SHARE:
+    sys.path.insert(0, os.path.join(TOOLS, 'i18n', 'fr')); import creator_fr
+    _cdir = os.path.join(os.path.dirname(OUT), 'creator')
+    _cen = open(os.path.join(_cdir, 'index.html'), encoding='utf-8').read()
+    print('wrote', creator_fr.write(_cen, open(os.path.join(_cdir, 'manifest.webmanifest'), encoding='utf-8').read(), LIVE))
 # ---- Spanish SEO + GEO (2026-12-16, John approved [t474u] "You can fix the SEO and GEO issues and push it without my review"):
 # Spanish JSON-LD, Credits, expanded Spanish <noscript>, Spanish header labels, og-image-es.png and og:locale:alternate, creator hreflang,
 # and the Spanish edition section in llms.txt / llms-full.txt (tools/seo_geo_es.py). Runs last so every build keeps them.
