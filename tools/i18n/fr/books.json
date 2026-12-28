@@ -1,0 +1,580 @@
+{
+ "note": "French book names for READER_INDEX, search aliases, and Bible Gateway (LSG / NRSVUE) queries.",
+ "names": {
+  "genesis": "Genèse",
+  "exodus": "Exode",
+  "leviticus": "Lévitique",
+  "numbers": "Nombres",
+  "deuteronomy": "Deutéronome",
+  "joshua": "Josué",
+  "judges": "Juges",
+  "ruth": "Ruth",
+  "1-samuel": "1 Samuel",
+  "2-samuel": "2 Samuel",
+  "1-kings": "1 Rois",
+  "2-kings": "2 Rois",
+  "1-chronicles": "1 Chroniques",
+  "2-chronicles": "2 Chroniques",
+  "ezra": "Esdras",
+  "nehemiah": "Néhémie",
+  "esther": "Esther",
+  "job": "Job",
+  "psalms": "Psaumes",
+  "proverbs": "Proverbes",
+  "ecclesiastes": "Ecclésiaste",
+  "song-of-songs": "Cantique des Cantiques",
+  "isaiah": "Ésaïe",
+  "jeremiah": "Jérémie",
+  "lamentations": "Lamentations",
+  "ezekiel": "Ézéchiel",
+  "daniel": "Daniel",
+  "hosea": "Osée",
+  "joel": "Joël",
+  "amos": "Amos",
+  "obadiah": "Abdias",
+  "jonah": "Jonas",
+  "micah": "Michée",
+  "nahum": "Nahum",
+  "habakkuk": "Habacuc",
+  "zephaniah": "Sophonie",
+  "haggai": "Aggée",
+  "zechariah": "Zacharie",
+  "malachi": "Malachie",
+  "matthew": "Matthieu",
+  "mark": "Marc",
+  "luke": "Luc",
+  "john": "Jean",
+  "acts": "Actes",
+  "romans": "Romains",
+  "1-corinthians": "1 Corinthiens",
+  "2-corinthians": "2 Corinthiens",
+  "galatians": "Galates",
+  "ephesians": "Éphésiens",
+  "philippians": "Philippiens",
+  "colossians": "Colossiens",
+  "1-thessalonians": "1 Thessaloniciens",
+  "2-thessalonians": "2 Thessaloniciens",
+  "1-timothy": "1 Timothée",
+  "2-timothy": "2 Timothée",
+  "titus": "Tite",
+  "philemon": "Philémon",
+  "hebrews": "Hébreux",
+  "james": "Jacques",
+  "1-peter": "1 Pierre",
+  "2-peter": "2 Pierre",
+  "1-john": "1 Jean",
+  "2-john": "2 Jean",
+  "3-john": "3 Jean",
+  "jude": "Jude",
+  "revelation": "Apocalypse",
+  "1-maccabees": "1 Maccabées",
+  "2-maccabees": "2 Maccabées",
+  "wisdom-of-solomon": "Sagesse",
+  "1-enoch": "1 Hénoch",
+  "2-enoch": "2 Hénoch"
+ },
+ "aliases": {
+  "genesis": [
+   "genèse",
+   "genese",
+   "gn",
+   "gen"
+  ],
+  "exodus": [
+   "exode",
+   "ex"
+  ],
+  "leviticus": [
+   "lévitique",
+   "levitique",
+   "lv",
+   "lev"
+  ],
+  "numbers": [
+   "nombres",
+   "nb",
+   "nom"
+  ],
+  "deuteronomy": [
+   "deutéronome",
+   "deuteronome",
+   "dt",
+   "deut"
+  ],
+  "joshua": [
+   "josué",
+   "josue",
+   "jos"
+  ],
+  "judges": [
+   "juges",
+   "jg",
+   "jug"
+  ],
+  "ruth": [
+   "ruth",
+   "rt"
+  ],
+  "1-samuel": [
+   "1 samuel",
+   "1sam",
+   "1 s",
+   "1 sm"
+  ],
+  "2-samuel": [
+   "2 samuel",
+   "2sam",
+   "2 s",
+   "2 sm"
+  ],
+  "1-kings": [
+   "1 rois",
+   "1r",
+   "1 ro"
+  ],
+  "2-kings": [
+   "2 rois",
+   "2r",
+   "2 ro"
+  ],
+  "1-chronicles": [
+   "1 chroniques",
+   "1 chr",
+   "1 ch"
+  ],
+  "2-chronicles": [
+   "2 chroniques",
+   "2 chr",
+   "2 ch"
+  ],
+  "ezra": [
+   "esdras",
+   "esd"
+  ],
+  "nehemiah": [
+   "néhémie",
+   "nehemie",
+   "néh",
+   "neh"
+  ],
+  "esther": [
+   "esther",
+   "est"
+  ],
+  "job": [
+   "job",
+   "jb"
+  ],
+  "psalms": [
+   "psaumes",
+   "psaume",
+   "ps"
+  ],
+  "proverbs": [
+   "proverbes",
+   "pr",
+   "prov"
+  ],
+  "ecclesiastes": [
+   "ecclésiaste",
+   "ecclesiaste",
+   "ec",
+   "qo",
+   "qohélet"
+  ],
+  "song-of-songs": [
+   "cantique des cantiques",
+   "cantique",
+   "ct",
+   "cant"
+  ],
+  "isaiah": [
+   "ésaïe",
+   "esaie",
+   "isaïe",
+   "isaie",
+   "és",
+   "es",
+   "is"
+  ],
+  "jeremiah": [
+   "jérémie",
+   "jeremie",
+   "jr",
+   "jér",
+   "jer"
+  ],
+  "lamentations": [
+   "lamentations",
+   "lm",
+   "lam"
+  ],
+  "ezekiel": [
+   "ézéchiel",
+   "ezechiel",
+   "éz",
+   "ez"
+  ],
+  "daniel": [
+   "daniel",
+   "dn",
+   "dan"
+  ],
+  "hosea": [
+   "osée",
+   "osee",
+   "os"
+  ],
+  "joel": [
+   "joël",
+   "joel",
+   "jl"
+  ],
+  "amos": [
+   "amos",
+   "am"
+  ],
+  "obadiah": [
+   "abdias",
+   "ab",
+   "abd"
+  ],
+  "jonah": [
+   "jonas",
+   "jon"
+  ],
+  "micah": [
+   "michée",
+   "michee",
+   "mi",
+   "mic"
+  ],
+  "nahum": [
+   "nahum",
+   "na",
+   "nah"
+  ],
+  "habakkuk": [
+   "habacuc",
+   "habaquq",
+   "ha",
+   "hab"
+  ],
+  "zephaniah": [
+   "sophonie",
+   "so",
+   "soph"
+  ],
+  "haggai": [
+   "aggée",
+   "aggee",
+   "ag"
+  ],
+  "zechariah": [
+   "zacharie",
+   "za",
+   "zach"
+  ],
+  "malachi": [
+   "malachie",
+   "ml",
+   "mal"
+  ],
+  "matthew": [
+   "matthieu",
+   "mt",
+   "mat"
+  ],
+  "mark": [
+   "marc",
+   "mc"
+  ],
+  "luke": [
+   "luc",
+   "lc"
+  ],
+  "john": [
+   "jean",
+   "jn"
+  ],
+  "acts": [
+   "actes",
+   "actes des apôtres",
+   "ac",
+   "act"
+  ],
+  "romans": [
+   "romains",
+   "rm",
+   "rom"
+  ],
+  "1-corinthians": [
+   "1 corinthiens",
+   "1 cor",
+   "1 co"
+  ],
+  "2-corinthians": [
+   "2 corinthiens",
+   "2 cor",
+   "2 co"
+  ],
+  "galatians": [
+   "galates",
+   "ga",
+   "gal"
+  ],
+  "ephesians": [
+   "éphésiens",
+   "ephesiens",
+   "ép",
+   "ep",
+   "eph"
+  ],
+  "philippians": [
+   "philippiens",
+   "ph",
+   "phil"
+  ],
+  "colossians": [
+   "colossiens",
+   "col"
+  ],
+  "1-thessalonians": [
+   "1 thessaloniciens",
+   "1 th",
+   "1 thess"
+  ],
+  "2-thessalonians": [
+   "2 thessaloniciens",
+   "2 th",
+   "2 thess"
+  ],
+  "1-timothy": [
+   "1 timothée",
+   "1 timothee",
+   "1 tm",
+   "1 tim"
+  ],
+  "2-timothy": [
+   "2 timothée",
+   "2 timothee",
+   "2 tm",
+   "2 tim"
+  ],
+  "titus": [
+   "tite",
+   "tt"
+  ],
+  "philemon": [
+   "philémon",
+   "philemon",
+   "phm"
+  ],
+  "hebrews": [
+   "hébreux",
+   "hebreux",
+   "hé",
+   "he",
+   "heb"
+  ],
+  "james": [
+   "jacques",
+   "jc",
+   "jac"
+  ],
+  "1-peter": [
+   "1 pierre",
+   "1 p",
+   "1 pi"
+  ],
+  "2-peter": [
+   "2 pierre",
+   "2 p",
+   "2 pi"
+  ],
+  "1-john": [
+   "1 jean",
+   "1 jn"
+  ],
+  "2-john": [
+   "2 jean",
+   "2 jn"
+  ],
+  "3-john": [
+   "3 jean",
+   "3 jn"
+  ],
+  "jude": [
+   "jude",
+   "jd"
+  ],
+  "revelation": [
+   "apocalypse",
+   "ap",
+   "apoc"
+  ],
+  "tobit": [
+   "tobie",
+   "tob"
+  ],
+  "judith": [
+   "judith",
+   "jdt"
+  ],
+  "esther-greek": [
+   "esther grec",
+   "esther (grec)"
+  ],
+  "1-maccabees": [
+   "1 maccabées",
+   "1 maccabees",
+   "1 mac",
+   "1 m"
+  ],
+  "2-maccabees": [
+   "2 maccabées",
+   "2 maccabees",
+   "2 mac",
+   "2 m"
+  ],
+  "3-maccabees": [
+   "3 maccabées",
+   "3 maccabees",
+   "3 mac"
+  ],
+  "4-maccabees": [
+   "4 maccabées",
+   "4 maccabees",
+   "4 mac"
+  ],
+  "wisdom-of-solomon": [
+   "sagesse",
+   "sagesse de salomon",
+   "sg",
+   "sag"
+  ],
+  "sirach": [
+   "siracide",
+   "ecclésiastique",
+   "ecclesiastique",
+   "si",
+   "sir"
+  ],
+  "baruch": [
+   "baruch",
+   "ba",
+   "bar"
+  ],
+  "daniel-greek": [
+   "daniel grec",
+   "daniel (grec)"
+  ],
+  "1-esdras": [
+   "1 esdras"
+  ],
+  "prayer-of-manasseh": [
+   "prière de manassé",
+   "priere de manasse"
+  ],
+  "psalm-151": [
+   "psaume 151"
+  ],
+  "1-enoch": [
+   "1 hénoch",
+   "1 henoch",
+   "1 énoch",
+   "1 enoch"
+  ],
+  "2-enoch": [
+   "2 hénoch",
+   "2 henoch",
+   "2 énoch",
+   "2 enoch"
+  ]
+ },
+ "bg": {
+  "Genesis": "Genèse",
+  "Exodus": "Exode",
+  "Leviticus": "Lévitique",
+  "Numbers": "Nombres",
+  "Deuteronomy": "Deutéronome",
+  "Joshua": "Josué",
+  "Judges": "Juges",
+  "Ruth": "Ruth",
+  "1 Samuel": "1 Samuel",
+  "2 Samuel": "2 Samuel",
+  "1 Kings": "1 Rois",
+  "2 Kings": "2 Rois",
+  "1 Chronicles": "1 Chroniques",
+  "2 Chronicles": "2 Chroniques",
+  "Ezra": "Esdras",
+  "Nehemiah": "Néhémie",
+  "Esther": "Esther",
+  "Job": "Job",
+  "Psalms": "Psaumes",
+  "Psalm": "Psaume",
+  "Proverbs": "Proverbes",
+  "Ecclesiastes": "Ecclésiaste",
+  "Song of Songs": "Cantique des Cantiques",
+  "Song of Solomon": "Cantique des Cantiques",
+  "Isaiah": "Ésaïe",
+  "Jeremiah": "Jérémie",
+  "Lamentations": "Lamentations",
+  "Ezekiel": "Ézéchiel",
+  "Daniel": "Daniel",
+  "Hosea": "Osée",
+  "Joel": "Joël",
+  "Amos": "Amos",
+  "Obadiah": "Abdias",
+  "Jonah": "Jonas",
+  "Micah": "Michée",
+  "Nahum": "Nahum",
+  "Habakkuk": "Habacuc",
+  "Zephaniah": "Sophonie",
+  "Haggai": "Aggée",
+  "Zechariah": "Zacharie",
+  "Malachi": "Malachie",
+  "Matthew": "Matthieu",
+  "Mark": "Marc",
+  "Luke": "Luc",
+  "John": "Jean",
+  "Acts": "Actes",
+  "Romans": "Romains",
+  "1 Corinthians": "1 Corinthiens",
+  "2 Corinthians": "2 Corinthiens",
+  "Galatians": "Galates",
+  "Ephesians": "Éphésiens",
+  "Philippians": "Philippiens",
+  "Colossians": "Colossiens",
+  "1 Thessalonians": "1 Thessaloniciens",
+  "2 Thessalonians": "2 Thessaloniciens",
+  "1 Timothy": "1 Timothée",
+  "2 Timothy": "2 Timothée",
+  "Titus": "Tite",
+  "Philemon": "Philémon",
+  "Hebrews": "Hébreux",
+  "James": "Jacques",
+  "1 Peter": "1 Pierre",
+  "2 Peter": "2 Pierre",
+  "1 John": "1 Jean",
+  "2 John": "2 Jean",
+  "3 John": "3 Jean",
+  "Jude": "Jude",
+  "Revelation": "Apocalypse",
+  "1 Maccabees": "1 Maccabées",
+  "2 Maccabees": "2 Maccabées",
+  "3 Maccabees": "3 Maccabées",
+  "4 Maccabees": "4 Maccabées",
+  "Wisdom of Solomon": "Sagesse",
+  "Wisdom": "Sagesse",
+  "Sirach": "Siracide (Ecclésiastique)",
+  "Tobit": "Tobie",
+  "Judith": "Judith",
+  "Baruch": "Baruch",
+  "1 Esdras": "1 Esdras",
+  "Prayer of Manasseh": "Prière de Manassé",
+  "Psalm 151": "Psaume 151",
+  "1 Enoch": "1 Hénoch",
+  "2 Enoch": "2 Hénoch"
+ }
+}
