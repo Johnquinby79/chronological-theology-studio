@@ -54,6 +54,24 @@ T = {
     ],
     'trackBtn': 'Abrir Progresso e conquistas',
   },
+  'fr': {
+    'h': 'Enregistrez votre progression et suivez votre parcours',
+    'syncH': 'Pourquoi synchroniser votre progression ?',
+    'syncP1': 'Votre progression de lecture est déjà enregistrée automatiquement dans ce navigateur, sans créer de compte.',
+    'syncP2': 'Ajouter votre adresse e-mail est une sauvegarde facultative. Elle protège votre progression et vous permet de reprendre là où vous vous êtes arrêté sur téléphone, tablette ou ordinateur. Vous vous connectez avec un lien en un clic envoyé par e-mail, sans mot de passe à retenir. Votre e-mail sert uniquement à vous connecter et à synchroniser votre progression, sauf si vous choisissez de recevoir des nouvelles occasionnelles.',
+    'syncBtn': 'Synchroniser le progrès',
+    'trackH': 'Suivez votre parcours : progrès, séries et badges',
+    'trackP': 'L’onglet <strong>4. Progrès et badges</strong> enregistre votre étude au fil de votre lecture :',
+    'items': [
+      '<strong>Des séries de lecture</strong> qui comptent vos jours d’étude (avec 1 jour de repos pour qu’une journée manquée ne brise pas votre série)',
+      '<strong>Un rythme hebdomadaire</strong> (3, 5 ou 7 jours par semaine) qui se remplit à mesure que vous étudiez',
+      '<strong>14 badges</strong> pour vos étapes de lecture, vos études de mots clés, l’audio et les quiz, avec des cartes à partager',
+      '<strong>Un passeport des périodes</strong> avec un tampon pour chacune des 9 périodes chronologiques',
+      '<strong>Une carte des 12 dernières semaines</strong> montrant vos jours d’étude récents',
+      '<strong>Un certificat d’achèvement</strong> imprimable lorsque vous terminez tous les blocs de lecture',
+    ],
+    'trackBtn': 'Ouvrir Progrès et badges',
+  },
 }
 
 SYNC_ICON = ('<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'

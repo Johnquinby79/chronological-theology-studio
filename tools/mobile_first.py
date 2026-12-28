@@ -62,6 +62,21 @@ T = {
     'syncLink': 'Salve seu progresso em todos os dispositivos',
     'modal': 'Opcional. Seu progresso já está salvo neste dispositivo. A sincronização é apenas um backup para ler em mais de um dispositivo.',
   },
+  'fr': {
+    'start': 'Commencer la période 1', 'cont': 'Continuer', 'done': 'Revoir la Chronologie',
+    'ariaStart': 'Commencer la période 1 : lire Genèse 1-11 ici', 'ariaCont': 'Continuer la lecture ici',
+    'saved': 'Votre progression s’enregistre sur cet appareil pendant votre lecture. Aucun compte requis.',
+    'sumNew': 'Votre parcours commence à la période 1. Votre progression et vos badges s’enregistrent sur cet appareil au fil de votre lecture, sans créer de compte.',
+    'blocks': 'blocs de lecture terminés', 'streak': 'jour de série', 'streaks': 'jours de série', 'badgesW': 'badges obtenus', 'badge1': 'badge obtenu',
+    'sumSaved': 'Enregistré sur cet appareil.',
+    'syncH': 'Facultatif : sauvegarde sur tous vos appareils',
+    'syncP1': 'Votre progression et vos badges sont déjà enregistrés sur cet appareil, sans créer de compte.',
+    'syncP2': 'Si vous lisez sur plusieurs appareils, la synchronisation conserve une sauvegarde facultative liée à votre e-mail, pour reprendre là où vous vous êtes arrêté sur téléphone, tablette ou ordinateur. Vous vous connectez avec un lien en un clic ou avec Google, sans mot de passe à retenir. Votre e-mail sert uniquement à vous connecter et à synchroniser votre progression, sauf si vous choisissez de recevoir des nouvelles occasionnelles.',
+    'how': 'Votre progression est enregistrée dans ce navigateur. Pour la conserver sur tous vos appareils, utilisez l’option <strong>Synchroniser le progrès</strong> dans l’onglet 1, ou <strong>{sync}</strong> dans la section précédente de cet onglet, ou exportez une sauvegarde hors ligne.',
+    'howOld': r'<li>Votre progression est enregistrée dans ce navigateur\. Utilisez <strong>Enregistrez votre progression sur tous vos appareils</strong> ci-dessus dans cet onglet.*?</li>',
+    'syncLink': 'Enregistrez votre progression sur tous vos appareils',
+    'modal': 'Facultatif. Votre progression est déjà enregistrée sur cet appareil. La synchronisation est seulement une sauvegarde pour lire sur plusieurs appareils.',
+  },
 }
 
 CSS = '''<style id="mfCss">

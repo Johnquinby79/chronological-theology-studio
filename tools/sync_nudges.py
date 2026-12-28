@@ -319,6 +319,15 @@ COMPACT_CSS = '<style id="ttsTab4CompactCss">\n  #engProgress > .eng-card.sn-sli
 COMPACT_JS = '<script id="ttsTab4CompactJs">\n// Compact Tab 4 header (2026-12-19, staging only until TAB4_COMPACT_LIVE = True).\n// The Tab 4 intro card becomes a compact title plus one short subtitle line. Its streak stats, nudge and study-day note move into\n// their own card (#snStatsCard) placed right after it, so the Community celebrations card can sit high on a phone screen.\n(function ttsTab4Compact() {\n  \'use strict\';\n  var LANG = (document.documentElement.getAttribute(\'lang\') || \'en\').slice(0, 2) === \'es\' ? \'es\' : \'en\';\n  var SUB = LANG === \'es\' ? \'Rachas, insignias y tu ritmo de estudio\' : \'Streaks, badges, and your study rhythm\';\n  function compact() {\n    var root = document.getElementById(\'engProgress\'); if (!root) return;\n    var intro = root.firstElementChild; if (!intro || !intro.classList.contains(\'eng-card\') || intro.id) return;\n    var stats = document.getElementById(\'engStats\'); if (!stats) return;\n    if (!document.getElementById(\'snStatsCard\')) {\n      var card = document.createElement(\'div\'); card.className = \'eng-card\'; card.id = \'snStatsCard\';\n      var nudge = document.getElementById(\'engNudge\'), def = intro.querySelector(\'.eng-def\');\n      intro.insertAdjacentElement(\'afterend\', card);\n      card.appendChild(stats);\n      if (nudge) card.appendChild(nudge);\n      if (def) card.appendChild(def);\n    }\n    if (!intro.classList.contains(\'sn-slim\')) {\n      intro.classList.add(\'sn-slim\');\n      var h2 = intro.querySelector(\'.eng-h2\');\n      if (h2 && !intro.querySelector(\'.sn-slim-sub\')) { var p = document.createElement(\'p\'); p.className = \'sn-slim-sub\'; p.textContent = SUB; h2.insertAdjacentElement(\'afterend\', p); }\n    }\n  }\n  function start() { compact(); setInterval(compact, 1000); }\n  if (document.readyState === \'loading\') document.addEventListener(\'DOMContentLoaded\', start); else start();\n  window.ttsTab4Compact = { compact: compact };\n})();\n</script>\n'
 
 
+SSB_CARD_FR = """          <div class="ssb-card" id="ssbSyncCard">
+            <h3>Enregistrez votre progression sur tous vos appareils</h3>
+            <p>Votre progression de lecture est déjà enregistrée dans ce navigateur, sans compte requis.</p>
+            <p>Ajoutez votre e-mail ou connectez-vous avec Google pour retrouver vos lectures et badges sur téléphone, tablette et ordinateur. Connexion en un clic, sans mot de passe. Votre e-mail sert uniquement à la synchronisation, sauf si vous choisissez de recevoir des nouvelles occasionnelles.</p>
+            <div class="ssb-actions"><button type="button" id="ssbSyncBtn" class="ssb-btn ssb-btn-sync">Synchroniser le progrès</button></div>
+          </div>"""
+
+COMM_NOTE_FR = '            <p class="ssb-comm-note">Rejoignez aussi les <strong>Célébrations de la communauté</strong> (facultatif) : choisissez un nom affiché dans l’onglet 4 pour partager vos étapes sur la Chronologie.</p>\n'
+
 SSB_CARD_PT = (
     '          <div class="ssb-card" id="ssbSyncCard">\n'
     '            <h4><span class="ssb-ic" aria-hidden="true">&#128260;</span>Salve seu progresso em todos os dispositivos</h4>\n'
@@ -372,6 +381,13 @@ def apply(s, lang='en', adaptive_tab4=False, compact_tab4=False):
             "b.appendChild(document.createTextNode(on ? 'Progresso sincronizado' : 'Salve seu progresso em todos os dispositivos'));",
             'A1 hero link PT'
         )
+    elif lang == 'fr':
+        s = _rep(
+            s,
+            "b.appendChild(document.createTextNode(on ? 'Progress synced' : 'Returning reader? Sync your progress'));",
+            "b.appendChild(document.createTextNode(on ? 'Progrès synchronisé' : 'Enregistrez votre progression sur tous vos appareils'));",
+            'A1 hero link FR'
+        )
     else:
         s = _rep(
             s,
@@ -392,11 +408,11 @@ def apply(s, lang='en', adaptive_tab4=False, compact_tab4=False):
     # ---- A3: Retitle & tighten #ssbSyncCard
     m_card = re.search(r'          <div class="ssb-card" id="ssbSyncCard">[\s\S]*?</div>\n          </div>', s)
     assert m_card, 'A3 #ssbSyncCard not found'
-    s = s[:m_card.start()] + (SSB_CARD_ES if lang == 'es' else SSB_CARD_PT if lang == 'pt' else SSB_CARD_EN) + s[m_card.end():]
+    s = s[:m_card.start()] + (SSB_CARD_ES if lang == 'es' else SSB_CARD_PT if lang == 'pt' else SSB_CARD_FR if lang == 'fr' else SSB_CARD_EN) + s[m_card.end():]
 
     # ---- A4: Add Community celebrations line + link on #ssbTrackCard
     track_btn = '            <div class="ssb-actions"><button type="button" id="ssbProgressBtn"'
-    s = _rep(s, track_btn, (COMM_NOTE_ES if lang == 'es' else COMM_NOTE_PT if lang == 'pt' else COMM_NOTE_EN) + track_btn, 'A4 comm note')
+    s = _rep(s, track_btn, (COMM_NOTE_ES if lang == 'es' else COMM_NOTE_PT if lang == 'pt' else COMM_NOTE_FR if lang == 'fr' else COMM_NOTE_EN) + track_btn, 'A4 comm note')
 
     # ---- A6: Update Step 5 of "How to use this studio" to match A1 & new layout above
     if lang == 'es':
@@ -410,6 +426,12 @@ def apply(s, lang='en', adaptive_tab4=False, compact_tab4=False):
         s, _n6 = re.subn(
             r'<li>[^<]*(?:progresso|navegador)[^<]*<strong>[^<]*</strong>[^<]*</li>',
             '<li>Seu progresso fica salvo neste navegador. Use <strong>Salve seu progresso em todos os dispositivos</strong> acima nesta aba, ou <strong>Sincronizar progresso</strong> na aba 1, para manter suas leituras e conquistas sincronizadas em todos os dispositivos, ou exporte um backup.</li>',
+            s, count=1
+        )
+    elif lang == 'fr':
+        s, _n6 = re.subn(
+            r'<li>[^<]*(?:progression|navigateur)[^<]*<strong>[^<]*</strong>[^<]*</li>',
+            '<li>Votre progression est enregistrée dans ce navigateur. Utilisez <strong>Enregistrez votre progression sur tous vos appareils</strong> ci-dessus dans cet onglet, ou <strong>Synchroniser le progrès</strong> dans l’onglet 1, pour garder vos lectures et badges synchronisés sur tous vos appareils, ou exportez une sauvegarde hors ligne.</li>',
             s, count=1
         )
     else:
@@ -505,4 +527,7 @@ def apply(s, lang='en', adaptive_tab4=False, compact_tab4=False):
     if lang == 'pt':
         import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i18n', 'pt'))
         import pt_engagement; s = pt_engagement.patch_sn(s)
+    elif lang == 'fr':
+        import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i18n', 'fr'))
+        import fr_engagement; s = fr_engagement.patch_sn(s)
     return s

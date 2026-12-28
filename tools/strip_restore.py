@@ -43,8 +43,8 @@ OLD_INIT = """  function stripHidden() { try { return sessionStorage.getItem(HID
 NEW_INIT = """  function stripHidden() { try { return sessionStorage.getItem(HIDE_KEY) === '1'; } catch (e) { return false; } }
   function renderStripCollapsed(el) {
     clearInterval(rotTimer);
-    var hiddenLabel = LANG === 'es' ? 'Celebraciones de la comunidad ocultas' : LANG === 'pt' ? 'Destaques da comunidade ocultos' : 'Community highlights hidden';
-    var showLabel = LANG === 'es' ? 'Mostrar' : LANG === 'pt' ? 'Mostrar' : 'Show';
+    var hiddenLabel = LANG === 'es' ? 'Celebraciones de la comunidad ocultas' : LANG === 'pt' ? 'Destaques da comunidade ocultos' : LANG === 'fr' ? 'Célébrations de la communauté masquées' : 'Community highlights hidden';
+    var showLabel = LANG === 'es' ? 'Mostrar' : LANG === 'pt' ? 'Mostrar' : LANG === 'fr' ? 'Afficher' : 'Show';
     el.classList.add('eng-strip-collapsed');
     el.innerHTML = '<p class="eng-strip-msg eng-strip-hidden-msg">' + esc(hiddenLabel) + '</p><div class="eng-strip-ctl">' +
       '<button type="button" class="eng-shide eng-sshow" id="engStripShow">' + esc(showLabel) + '</button></div>';
@@ -95,7 +95,7 @@ def _one(s, old, new, what):
     return s.replace(old, new, 1)
 
 def apply(s, lang):
-    assert lang in ('en', 'es', 'pt')
+    assert lang in ('en', 'es', 'pt', 'fr')
     assert 'id="ttsEngagementJs"' in s, 'strip_restore: Engagement Wave 1 must be applied first'
     s = _one(s, OLD_INIT, NEW_INIT, 'initStrip block in ttsEngagementJs')
     s = _one(s, '</head>', CSS + '</head>', '</head> for ttsStripRestoreCss')
