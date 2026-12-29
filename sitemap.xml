@@ -6,6 +6,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://theologytimeline.com/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://theologytimeline.com/es/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://theologytimeline.com/pt/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://theologytimeline.com/fr/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theologytimeline.com/" />
   </url>
   <url>
@@ -14,6 +15,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://theologytimeline.com/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://theologytimeline.com/es/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://theologytimeline.com/pt/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://theologytimeline.com/fr/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theologytimeline.com/" />
   </url>
   <url>
@@ -22,6 +24,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://theologytimeline.com/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://theologytimeline.com/es/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://theologytimeline.com/pt/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://theologytimeline.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theologytimeline.com/" />
+  </url>
+  <url>
+    <loc>https://theologytimeline.com/fr/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theologytimeline.com/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://theologytimeline.com/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://theologytimeline.com/pt/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://theologytimeline.com/fr/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theologytimeline.com/" />
   </url>
   <url>
@@ -30,6 +42,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://theologytimeline.com/creator/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://theologytimeline.com/es/creator/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://theologytimeline.com/pt/creator/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://theologytimeline.com/fr/creator/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theologytimeline.com/creator/" />
   </url>
   <url>
@@ -38,6 +51,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://theologytimeline.com/creator/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://theologytimeline.com/es/creator/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://theologytimeline.com/pt/creator/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://theologytimeline.com/fr/creator/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theologytimeline.com/creator/" />
   </url>
   <url>
@@ -46,6 +60,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://theologytimeline.com/creator/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://theologytimeline.com/es/creator/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://theologytimeline.com/pt/creator/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://theologytimeline.com/fr/creator/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://theologytimeline.com/creator/" />
+  </url>
+  <url>
+    <loc>https://theologytimeline.com/fr/creator/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://theologytimeline.com/creator/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://theologytimeline.com/es/creator/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://theologytimeline.com/pt/creator/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://theologytimeline.com/fr/creator/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://theologytimeline.com/creator/" />
   </url>
   <url>

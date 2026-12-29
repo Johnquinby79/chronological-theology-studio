@@ -83,8 +83,8 @@ async def main():
 
     # Staging-only guard checks
     bp = rd('tools', 'build_preview.py')
-    rec('FRENCH_LIVE = False (staging only)', re.search(r'^FRENCH_LIVE = False\b', bp, re.M) is not None)
-    rec('No live /fr/index.html written', not os.path.exists(os.path.join(REPO, 'fr', 'index.html')))
+    rec('FRENCH_LIVE = True (live release 2026-12-28)', re.search(r'^FRENCH_LIVE = True\b', bp, re.M) is not None)
+    rec('Live /fr/ exists (live release 2026-12-28)', os.path.exists(os.path.join(REPO, 'fr', 'index.html')))
 
     # Playwright browser smoke test
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=REPO)
@@ -151,6 +151,29 @@ async def main():
                 ga_st['active'] is True and len(reqs2) >= 1 and any(e[2].get('tts_lang') == 'fr' for e in tab_ev),
                 (ga_st['active'], len(reqs2), tab_ev[:2]))
             rec('No uncaught page errors on /preview/fr/', not errs, errs[:3])
+
+            # Live /fr/ answers HTTP 200 and renders (GA4 requests blocked)
+            ctx3 = await b.new_context(viewport={'width': 1280, 'height': 900})
+            pg3 = await ctx3.new_page(); errs3 = []
+            async def route3(r):
+                u = r.request.url
+                if 'googletagmanager.com' in u or 'google-analytics.com' in u or 'fbevents.js' in u:
+                    await r.abort()
+                elif 'supabase.co' in u and r.request.method != 'GET':
+                    await r.abort()
+                else:
+                    await r.continue_()
+            await pg3.route('**/*', route3)
+            pg3.on('pageerror', lambda e: errs3.append(str(e)))
+            lvh = rd('fr', 'index.html')
+            resp = await pg3.goto(f'http://127.0.0.1:{port}/fr/index.html', wait_until='domcontentloaded')
+            await pg3.wait_for_timeout(1200)
+            li = await pg3.evaluate("() => ({ lang: document.documentElement.lang, canon: (document.querySelector('link[rel=canonical]') || {}).href, bodyLen: document.body.innerText.length, noindex: !!document.querySelector('meta[name=robots][content*=noindex]'), ga: window.__ttsGaActive, sub: (document.querySelector('.fn-scr-sub') || {}).textContent || '' })")
+            rec('Live /fr/ returns HTTP 200 with lang=fr, canonical /fr/, no noindex, GA4 G-57PV7EMGG4 present (localhost keeps GA4 off)',
+                resp is not None and resp.status == 200 and li['lang'] == 'fr' and li['canon'] == 'https://theologytimeline.com/fr/' and not li['noindex'] and li['ga'] is False and 'G-57PV7EMGG4' in lvh and li['bodyLen'] > 2500,
+                (resp.status if resp else None, li))
+            rec('Live /fr/ search sub-label is French', 'verset, chapitre ou mot' in li['sub'] and 'Maccabées' in li['sub'], li['sub'])
+            rec('No uncaught page errors on live /fr/', not errs3, errs3[:3])
             await b.close()
     finally:
         srv.shutdown()
