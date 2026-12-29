@@ -23,7 +23,7 @@ sys.path.insert(0, TOOLS)
 import build_seo_pages as seo  # CSS, logo and URL helpers shared with the static study pages
 
 SITE = seo.SITE
-LANGS = ['en', 'es', 'pt']
+LANGS = ['en', 'es', 'pt', 'fr']  # French live 2026-12-28, John approved [t730u]
 UTM = 'utm_source=shortlink&utm_medium=start_page&utm_campaign=start_'
 
 T = {
@@ -116,8 +116,8 @@ T = {
         'skip': 'Aller au contenu',
     },
 }
-LANG_SWITCH = [('en', 'English'), ('es', 'Español'), ('pt', 'Português')]
-LANG_SWITCH_STAGING = LANG_SWITCH + [('fr', 'Français')]
+LANG_SWITCH = [('en', 'English'), ('es', 'Español'), ('pt', 'Português'), ('fr', 'Français')]
+LANG_SWITCH_STAGING = LANG_SWITCH  # French is in LANG_SWITCH since the 2026-12-28 live release
 
 EXTRA_CSS = '''
 .start-wrap{max-width:40rem;margin:0 auto}
@@ -177,11 +177,14 @@ def build(lang, staging):
     if staging:  # the static era and word pages are not on /preview/, so stay inside the preview study app
         timeline = home + q + '&utm_content=timeline'
         words = words_app
+    elif lang == 'fr':  # French has no static era or word pages yet, so link into the French study app
+        timeline = home + q + '&utm_content=timeline'
+        words = words_app
     else:
         timeline = seo.rel(here, seo.page_parts(lang, 'eras')) + q + '&utm_content=timeline'
         words = seo.rel(here, seo.page_parts(lang, 'words')) + q + '&utm_content=word_studies'
     canon = SITE + '/' + t['prefix'] + 'start/'
-    alts = ['<link rel="alternate" hreflang="' + T[lg]['hreflang'] + '" href="' + SITE + '/' + T[lg]['prefix'] + 'start/" />' for lg in ((LANGS + ['fr']) if staging else LANGS)]
+    alts = ['<link rel="alternate" hreflang="' + T[lg]['hreflang'] + '" href="' + SITE + '/' + T[lg]['prefix'] + 'start/" />' for lg in LANGS]
     alts.append('<link rel="alternate" hreflang="x-default" href="' + SITE + '/start/" />')
     sw = []
     for lg, name in (LANG_SWITCH_STAGING if staging else LANG_SWITCH):
@@ -266,7 +269,7 @@ def main():
     for a in args:
         if a.startswith('--out='):
             root = os.path.abspath(a[6:])
-    for lg in ((LANGS + ['fr']) if staging else LANGS):
+    for lg in LANGS:
         p = os.path.join(root, *start_parts(lg))
         os.makedirs(os.path.dirname(p), exist_ok=True)
         text = build(lg, staging)

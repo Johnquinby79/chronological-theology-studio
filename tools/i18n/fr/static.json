@@ -678,7 +678,7 @@
  },
  {
   "en": "Think something here is used wrongly? Use the <strong>Report a possible error</strong> link at the top of the page and say what and where.",
-  "fr": "Vous pensez qu’une partie est utilisée incorrectement ? Utilisez le lien <strong>Report a possible error</strong> en haut de la page et indiquez ce qui et où."
+  "fr": "Vous pensez qu’une partie est utilisée incorrectement ? Utilisez le lien <strong>Signaler une erreur possible</strong> en haut de la page et indiquez ce qui et où."
  },
  {
   "en": "Privacy",
@@ -690,11 +690,11 @@
  },
  {
   "en": "<strong>Sync (optional).</strong> If you sign in, your email address, your saved progress (completed readings, quiz answers, reader position, canon and audio choices) and your yes/no choice about occasional updates are stored with Supabase, our hosted database. We use them to email you a sign-in link, sync your progress and, only if you ticked the box, send occasional updates. We never sell or share them. Your personal Groq key, if you add one, is never synced. To have your sync record deleted, ask through the Report a possible error form.",
-  "fr": "<strong>Sync (optionnel).</strong> Si vous vous connectez, votre adresse e‑mail, votre progression enregistrée (lectures terminées, réponses aux quiz, position de lecture, choix de canon et d’audio) et votre choix oui/non concernant les mises à jour occasionnelles sont stockés avec Supabase, notre base de données hébergée. Nous les utilisons pour vous envoyer un lien de connexion, synchroniser votre progression et, uniquement si vous avez coché la case, envoyer des mises à jour occasionnelles. Nous ne les vendons jamais ni ne les partageons. Votre clé Groq personnelle, si vous en ajoutez une, n’est jamais synchronisée. Pour supprimer votre enregistrement de synchronisation, demandez via le formulaire Report a possible error."
+  "fr": "<strong>Sync (optionnel).</strong> Si vous vous connectez, votre adresse e‑mail, votre progression enregistrée (lectures terminées, réponses aux quiz, position de lecture, choix de canon et d’audio) et votre choix oui/non concernant les mises à jour occasionnelles sont stockés avec Supabase, notre base de données hébergée. Nous les utilisons pour vous envoyer un lien de connexion, synchroniser votre progression et, uniquement si vous avez coché la case, envoyer des mises à jour occasionnelles. Nous ne les vendons jamais ni ne les partageons. Votre clé Groq personnelle, si vous en ajoutez une, n’est jamais synchronisée. Pour supprimer votre enregistrement de synchronisation, demandez via le formulaire Signaler une erreur possible."
  },
  {
   "en": "<strong>Feedback form.</strong> <em>Report a possible error</em> opens a Google Form. It collects what you type and, if you choose, an email address, which is used only to reply to you. Google’s privacy policy applies to the form.",
-  "fr": "<strong>Formulaire de retour.</strong> <em>Report a possible error</em> ouvre un Google Form. Il collecte ce que vous tapez et, si vous choisissez, une adresse e‑mail, qui est utilisée uniquement pour vous répondre. La politique de confidentialité de Google s’applique au formulaire."
+  "fr": "<strong>Formulaire de retour.</strong> <em>Signaler une erreur possible</em> ouvre un Google Form. Il collecte ce que vous tapez et, si vous choisissez, une adresse e‑mail, qui est utilisée uniquement pour vous répondre. La politique de confidentialité de Google s’applique au formulaire."
  },
  {
   "en": "<strong>Study Guide AI.</strong> When you ask the live AI a question, the question you type, your canon setting, the era or reading you have open and a few short excerpts from this site are sent through this site’s relay on Vercel to Groq, an AI provider, which writes the answer. Please do not type personal details. If you use your own Groq key, it is sent only with that question and is not stored or logged. The relay limits daily questions using a salted, hashed form of your IP address, kept in memory only. Questions and answers may be saved in a private log, without your IP address or email, so we can review answer quality. Logging may be switched on or off over time. Answers are AI-generated and can be wrong, so check them against Scripture.",

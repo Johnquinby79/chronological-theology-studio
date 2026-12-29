@@ -958,7 +958,7 @@ PORTUGUESE = (PORTUGUESE_LIVE or not LIVE) and not os.environ.get('TTS_NO_PORTUG
 WRITE_PT = PORTUGUESE and not any(a.startswith('--out=') for a in sys.argv[1:])
 # ---- French (Week 2 language rollout, 2026-12-28): staging only until FRENCH_LIVE = True.
 # Builds preview/fr/index.html and preview/fr/creator/ from the finished English page; a --live build is completely unchanged.
-FRENCH_LIVE = False
+FRENCH_LIVE = True  # live release 2026-12-28, John approved [t730u]
 FRENCH = (FRENCH_LIVE or not LIVE) and not os.environ.get('TTS_NO_FRENCH')
 WRITE_FR = FRENCH and not any(a.startswith('--out=') for a in sys.argv[1:])
 # ---- Vocabulary expansion (TB-105, 2026-12-21, "Monday Expand Site Vocabulary and Word Studies"): 70 new verified Key Word Studies
