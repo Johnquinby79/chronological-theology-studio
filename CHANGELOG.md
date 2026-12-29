@@ -5,6 +5,14 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-28
 
+### 6:52 PM CST: LIVE RELEASE French edition live on /fr/, /fr/creator/ and /fr/start/ (John approved [t730u] "Ok, push live")
+- Week 2 of the language rollout goes live. tools/build_preview.py FRENCH_LIVE = True, and tools/build_start_pages.py lists French in the live LANGS and language switcher. The live French /start page links its Timeline and Word Studies entries into the French study app, because French has no static era or word pages yet.
+- Two small English leftovers on the French pages are now French: the search sub-label reads "verset, chapitre ou mot (66 livres + Maccabées, Sagesse, Hénoch)", and the Credits & Privacy paragraphs name the feedback link "Signaler une erreur possible" instead of "Report a possible error".
+- fr/index.html, fr/creator/ (card, QR and link-preview image) and fr/start/index.html: the live French pages, matching the approved preview pages apart from the staging title, noindex tag and staging banner. fr/audio/ has the 40 Henri and Denise narration tracks plus manifest.json, and fr/scripture/ has the 10 French scripture bundles. study-ai/qa-bank-fr.json was already in place.
+- index.html, es/index.html and pt/index.html, plus start/index.html, es/start/index.html and pt/start/index.html: Français added to the language switcher, with hreflang="fr" links. sitemap.xml lists /fr/ and /fr/creator/ (578 URLs).
+- tools/i18n/fr/smoke_fr.py now checks the live /fr/ page instead of expecting French to stay on staging.
+- Verification: tools/i18n/fr/smoke_fr.py 0 failures, tools/ga4_analytics_test.py 184/184 passed, Portuguese smoke test 0 failures, tools/seo_geo_test.py 77/77 passed. Existing English, Spanish and Portuguese scripture JSON and audio are unchanged.
+
 ### 11:40 AM CST: STAGING French edition on /preview/fr/, /preview/fr/creator/ and /preview/fr/start/, for John's review (not live)
 - Week 2 of the language rollout (staged only; FRENCH_LIVE = False, no live /fr/ files written and no live pages changed).
 - tools/french.py, tools/french_p2.py, tools/french_p3.py, tools/audio_build_fr.py and tools/i18n/fr/: full French localization of the UI, all 9 eras, reading plan, Go Deeper, 179 Key Word Studies, Glossary, References & Tools, Progress & Badges, Start Here, Credits & Privacy (localized Google Analytics, Google Signals and Meta Pixel notice), creator card, /start landing page and Study Guide AI QA bank (preview/study-ai/qa-bank-fr.json, study-ai/qa-bank-fr.json).
