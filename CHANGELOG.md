@@ -5,6 +5,9 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-31
 
+### 11:31:44 AM CST: LIVE RELEASE Approved search titles and descriptions (3/8) (John approved 2026-12-31 11:30 AM CST "Push titles live and fix the sitemap.")
+- Approved search titles, descriptions and matching social tags applied only to: es/words/ebenezer/index.html, es/words/hephzibah-and-beulah/index.html, es/words/navi-prophet/index.html.
+
 ### 11:31:44 AM CST: LIVE RELEASE Approved search titles and descriptions (2/8) (John approved 2026-12-31 11:30 AM CST "Push titles live and fix the sitemap.")
 - Approved search titles, descriptions and matching social tags applied only to: eras/the-end/index.html, es/index.html, es/words/daat-knowledge/index.html.
 
