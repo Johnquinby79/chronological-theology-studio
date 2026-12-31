@@ -1181,3 +1181,13 @@ if WRITE_FR and CREATOR_SHARE:
 # and the Spanish edition section in llms.txt / llms-full.txt (tools/seo_geo_es.py). Runs last so every build keeps them.
 import seo_geo_es
 seo_geo_es.apply_build(os.path.dirname(OUT), LIVE, WRITE_ES)
+
+# ---- Search titles and descriptions (2026-12-31): staging only until search_snippets.SEARCH_SNIPPETS_LIVE = True.
+import search_snippets
+_snippet_paths = []
+if WRITE_ES: _snippet_paths.append('/es/')
+if WRITE_PT: _snippet_paths.append('/pt/')
+if WRITE_FR:
+    _snippet_paths.append('/fr/')
+    if CREATOR_SHARE: _snippet_paths.append('/fr/creator/')
+search_snippets.apply_main(os.path.dirname(OUT), LIVE, _snippet_paths)

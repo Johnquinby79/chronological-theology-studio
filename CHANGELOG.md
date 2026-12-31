@@ -3,6 +3,11 @@
 All changes to the Theology Timeline Studio repository (formerly Chronological Theology Studio; the repository keeps its name, `chronological-theology-studio`), newest first. Times are America/Chicago (CST, UTC−6). Commit links point to this repository.
 The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-10 it was https://johnquinby79.github.io/chronological-theology-studio/); the entries below dated before the 10:05 PM CST go-live on 2026-12-09 describe work that was staged at [`/preview/`](https://johnquinby79.github.io/chronological-theology-studio/preview/) first. The pre-go-live page is kept as `archive/v2-index.html`.
 
+## 2026-12-31
+
+### 11:23:24 AM CST: STAGING Search titles and descriptions (1/4), for John's review (not live): French home page and shared search metadata
+- New search titles and descriptions for 22 pages in English, Spanish, Brazilian Portuguese and French. Staged only; tools/search_snippets.py SEARCH_SNIPPETS_LIVE = False, so live builds keep the current metadata. preview/fr/index.html rebuilt.
+
 ## 2026-12-28
 
 ### 6:52 PM CST: LIVE RELEASE French edition live on /fr/, /fr/creator/ and /fr/start/ (John approved [t730u] "Ok, push live")
