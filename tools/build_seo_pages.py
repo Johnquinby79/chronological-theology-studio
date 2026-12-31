@@ -419,6 +419,13 @@ def hreflangs(kind, slug=None):
 
 
 def shell(ctx, lang, kind, slug, title, desc, crumbs, body, collection=False):
+    page = _shell(ctx, lang, kind, slug, title, desc, crumbs, body, collection)
+    import search_snippets
+    path = '/' + '/'.join(page_parts(lang, kind, slug)[:-1]) + '/'
+    return search_snippets.apply(page, path, not ctx.staging)
+
+
+def _shell(ctx, lang, kind, slug, title, desc, crumbs, body, collection=False):
     t = T[lang]
     canon = live_url(lang, kind, slug)
     here = page_parts(lang, kind, slug)
@@ -891,6 +898,12 @@ def write(path, text):
 
 def main():
     args = sys.argv[1:]
+    if '--snippets-review' in args:
+        if '--live' in args:
+            raise SystemExit('--snippets-review is a staging-only build')
+        import search_snippets
+        search_snippets.write_review()
+        return
     staging = '--live' not in args
     source_root = REPO if '--source=live' in args else os.path.join(REPO, 'preview')
     ctx = Ctx(staging)
@@ -917,6 +930,12 @@ def main():
     print('Wrote %d pages to %s (%d word studies x %d languages, %d eras x %d languages, plus index pages)' % (
         len(manifest), os.path.relpath(ctx.out_root, REPO) or '.', len(m.words), len(LANGS), len(ERA_ORDER), len(LANGS)))
     print('Sitemap preview: %s with %d existing + %d new = %d URLs' % (os.path.relpath(sm, REPO), n_exist, n_new, n_exist + n_new))
+    if staging and all(os.path.exists(os.path.join(REPO, 'preview', *p)) for p in
+                       [['es', 'index.html'], ['pt', 'index.html'], ['fr', 'index.html'],
+                        ['fr', 'start', 'index.html'], ['fr', 'creator', 'index.html']]):
+        import search_snippets
+        # The review page always reads the staging study pages, independent of --source.
+        search_snippets.write_review()
 
 
 if __name__ == '__main__':

@@ -200,7 +200,7 @@ def build(lang, staging):
         return ('<li><a href="' + esc(href) + '" data-start-link="' + target + '"><span class="t">' + esc(t[key]) + '</span>'
                 '<span class="d">' + esc(t[key + '_note']) + '</span></a></li>')
 
-    return '''<!DOCTYPE html>
+    page = '''<!DOCTYPE html>
 <html lang="''' + t['html_lang'] + '''">
 <head>
   <meta charset="UTF-8" />
@@ -260,6 +260,8 @@ def build(lang, staging):
 </body>
 </html>
 '''
+    import search_snippets
+    return search_snippets.apply(page, '/' + '/'.join(here[:-1]) + '/', not staging)
 
 
 def main():
