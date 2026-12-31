@@ -5,6 +5,9 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-31
 
+### 11:23:24 AM CST: STAGING Search titles and descriptions (4/4), for John's review (not live): Review page comparing current and proposed search results
+- preview/search-titles/index.html compares current and proposed titles and descriptions for all 22 pages. Noindex. No live pages, sitemap.xml, scripture JSON or audio changed.
+
 ### 11:23:24 AM CST: STAGING Search titles and descriptions (3/4), for John's review (not live): French Start Here page and static study page builder
 - tools/build_start_pages.py and preview/fr/start/index.html updated for French Start Here. tools/build_seo_pages.py applies the proposed metadata to 17 static word and era pages on staging builds.
 
