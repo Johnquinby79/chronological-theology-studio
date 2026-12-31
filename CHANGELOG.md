@@ -5,6 +5,9 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-31
 
+### 11:31:44 AM CST: LIVE RELEASE Approved search titles and descriptions (5/8) (John approved 2026-12-31 11:30 AM CST "Push titles live and fix the sitemap.")
+- Approved search titles, descriptions and matching social tags applied only to: fr/start/index.html, pt/index.html, pt/words/eikhah-how/index.html.
+
 ### 11:31:44 AM CST: LIVE RELEASE Approved search titles and descriptions (4/8) (John approved 2026-12-31 11:30 AM CST "Push titles live and fix the sitemap.")
 - Approved search titles, descriptions and matching social tags applied only to: es/words/shaddai-almighty/index.html, fr/creator/index.html, fr/index.html.
 
