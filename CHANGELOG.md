@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-31
 
+### 11:31:44 AM CST: LIVE RELEASE Approved search titles and descriptions and Start Here sitemap entries (1/8) (John approved 2026-12-31 11:30 AM CST "Push titles live and fix the sitemap.")
+- tools/search_snippets.py: SEARCH_SNIPPETS_LIVE = True.
+- sitemap.xml: added /start/, /es/start/, /pt/start/ and /fr/start/ with language alternates (582 URLs).
+- Approved search titles, descriptions and matching social tags applied only to: eras/life-of-jesus/index.html.
+
 ### 11:23:24 AM CST: STAGING Search titles and descriptions (4/4), for John's review (not live): Review page comparing current and proposed search results
 - preview/search-titles/index.html compares current and proposed titles and descriptions for all 22 pages. Noindex. No live pages, sitemap.xml, scripture JSON or audio changed.
 

@@ -1,11 +1,11 @@
 # Proposed search titles and descriptions (2026-12-31), based on Google Search Console data for Dec 3-30, 2026.
-# SEARCH_SNIPPETS_LIVE = False: staging only. Set True only after John approves, then rebuild with --live.
+# SEARCH_SNIPPETS_LIVE = True: live release approved by John 2026-12-31 11:30 AM CST.
 import html
 import json
 import os
 import re
 
-SEARCH_SNIPPETS_LIVE = False
+SEARCH_SNIPPETS_LIVE = True
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(TOOLS)
 
