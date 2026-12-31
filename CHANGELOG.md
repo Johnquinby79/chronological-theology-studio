@@ -5,6 +5,9 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2026-12-31
 
+### 11:23:24 AM CST: STAGING Search titles and descriptions (2/4), for John's review (not live): Spanish and Portuguese home pages and French creator page
+- preview/es/index.html, preview/pt/index.html and preview/fr/creator/index.html rebuilt with the proposed titles, descriptions and matching social tags.
+
 ### 11:23:24 AM CST: STAGING Search titles and descriptions (1/4), for John's review (not live): French home page and shared search metadata
 - New search titles and descriptions for 22 pages in English, Spanish, Brazilian Portuguese and French. Staged only; tools/search_snippets.py SEARCH_SNIPPETS_LIVE = False, so live builds keep the current metadata. preview/fr/index.html rebuilt.
 
