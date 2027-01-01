@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2027-01-01
 
+### 8:46:57 AM CST: STAGING Collapsible translation note and 15-second rewind (2/2): Spanish, Portuguese and French previews
+- Rebuilt preview/es/index.html, preview/pt/index.html and preview/fr/index.html with the collapsible translation note and the Back 15 seconds button, with localized labels.
+- Live pages and scripture and audio files are unchanged.
+
+
 ### 8:46:57 AM CST: STAGING Collapsible translation note and 15-second rewind (1/2): Reader controls and English preview
 - Added tools/reader_controls.py and READER_CONTROLS_LIVE = False in tools/build_preview.py (staging only).
 - Rebuilt preview/index.html: the translation chip is an accessible button that expands and collapses the translation note. The note starts collapsed, and the reader choice is saved in localStorage.
