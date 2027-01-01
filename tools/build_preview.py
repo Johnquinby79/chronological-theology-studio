@@ -1195,7 +1195,7 @@ search_snippets.apply_main(os.path.dirname(OUT), LIVE, _snippet_paths)
 # ---- Collapsible translation note and 15-second rewind (2027-01-01, John [t748u]).
 # READER_CONTROLS_LIVE = False: staging only in English, Spanish, Portuguese and French. A --live build is unchanged.
 # Runs on the finished pages so every edition keeps its existing translation and audio code.
-READER_CONTROLS_LIVE = False
+READER_CONTROLS_LIVE = True  # live release 2027-01-01 8:56 AM CST, John approved [pt750u] "Looks good, push it"
 if (READER_CONTROLS_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER_CONTROLS'):
     import reader_controls
     _rc_langs = []

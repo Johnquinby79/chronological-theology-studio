@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2027-01-01
 
+### 8:57:40 AM CST: LIVE RELEASE Collapsible translation note and 15-second rewind (1/2): flag and English live page (John approved 2027-01-01 8:56 AM CST "Looks good, push it.")
+- tools/build_preview.py: READER_CONTROLS_LIVE = True.
+- Built live index.html with the collapsible translation note and the Back 15 seconds button, exactly as staged.
+
+
 ### 8:46:57 AM CST: STAGING Collapsible translation note and 15-second rewind (2/2): Spanish, Portuguese and French previews
 - Rebuilt preview/es/index.html, preview/pt/index.html and preview/fr/index.html with the collapsible translation note and the Back 15 seconds button, with localized labels.
 - Live pages and scripture and audio files are unchanged.
