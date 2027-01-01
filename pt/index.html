@@ -2396,6 +2396,19 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
   }
   html.tts-dark #startWelcome.mf-on > #mfSaved { color: #88f3da; }
 </style>
+<style id="ttsReaderControlsCss">
+.rdr-panel button.rdr-note-toggle { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.4rem; max-width: 100%; margin: 0; padding: 0.2rem 0.5rem; border: 1px solid #8a8178; font-family: inherit; font-size: 0.72rem; font-weight: 700; line-height: 1.3; text-align: left; cursor: pointer; }
+.rdr-panel button.rdr-note-toggle:hover { border-color: #F7931A; }
+.rdr-note-action { display: inline-flex; align-items: center; gap: 0.2rem; color: #ffc879; white-space: nowrap; }
+.rdr-note-action svg { width: 0.85rem; height: 0.85rem; flex: none; transition: transform 0.15s ease; }
+.rdr-note-toggle[aria-expanded="true"] .rdr-note-action svg { transform: rotate(180deg); }
+.rdr-panel .rdr-expect[hidden] { display: none !important; }
+.rdr-panel button.rdr-note-toggle:focus-visible, .tts-au-rewind:focus-visible { outline: 3px solid #F7931A; outline-offset: 2px; }
+.tts-au-rewind { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 1.75rem; min-height: 1.75rem; box-sizing: border-box; padding: 0; border-radius: 9999px; border: 1px solid #57534e; color: #f5f5f4; background: transparent; cursor: pointer; }
+.tts-au-rewind:hover { border-color: #F7931A; }
+.tts-au-rewind svg { width: 1.45rem; height: 1.45rem; }
+@media (prefers-reduced-motion: reduce) { .rdr-note-action svg { transition: none; } }
+</style>
 </head>
 <body class="min-h-screen antialiased selection:bg-amber-100 selection:text-amber-900">
   <a href="#mainContent" class="a11y-skip">Skip to main content</a>
@@ -4625,8 +4638,8 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
                 <button type="button" class="rdr-x" data-rdr-close aria-label="Close reader">×</button>
               </div>
             </div>
-            <div class="rdr-meta"><span class="rdr-badge rdr-badge-tr">Loading…</span>${canonTag ? `<span class="rdr-badge rdr-badge-canon">[${canonTag}]</span>` : ''}</div>
-            <p class="rdr-expect"></p>
+            <div class="rdr-meta"><button type="button" class="rdr-badge rdr-badge-tr rdr-note-toggle" aria-expanded="false" aria-controls="rdr-translation-note">Loading…</button>${canonTag ? `<span class="rdr-badge rdr-badge-canon">[${canonTag}]</span>` : ''}</div>
+            <p class="rdr-expect" id="rdr-translation-note" hidden></p>
             ${passages.length > 1 ? `<nav class="rdr-books" aria-label="Passages in this reading">${passages.map((p, i) => `<button type="button" class="rdr-book" data-rdr-p="${i}" aria-current="false">${readerEsc(p.label)}</button>`).join('')}</nav>` : ''}
             <nav class="rdr-pills" aria-label="Jump to chapter"></nav>
             <div class="rdr-audio" hidden></div>
@@ -4643,6 +4656,7 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
         </div>`;
       document.body.appendChild(wrap);
       reader.el = wrap;
+      window.__readerControlsPaint(wrap, true);
       document.documentElement.classList.add('rdr-lock');
       readerSetFont(readerFontIdx());
       wrap.querySelector('.rdr-body').addEventListener('scroll', readerOnScroll, { passive: true });
@@ -4666,6 +4680,7 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
         tr.textContent = book.tr === 'BSB' ? 'Berean Standard Bible (BSB) · Public domain'
           : book.tr === 'WEB' ? 'World English Bible (WEB) · Public domain' : `${book.tr} · Public domain`;
         wrap.querySelector('.rdr-expect').innerHTML = readerTranslationLine(book, b, p);
+        window.__readerControlsPaint(wrap, false);
         wrap.querySelector('.rdr-pills').innerHTML = chs.map((c) => `<button type="button" class="rdr-pill" data-rdr-ch="${c}">${p.psalms ? 'Ps' : 'Ch'} ${c}</button>`).join('');
         const notes = [book.textNote, book.canonNote].filter(Boolean).map((t) => `<p>${readerEsc(t)}</p>`).join('');
         body.innerHTML = chs.map((c) => readerChapterHtml(book, c)).join('') +
@@ -4869,7 +4884,7 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
         '<button type="button" class="tts-au-play" data-au-act="era" aria-label="Reproduzir a lição da era">' + AU_PLAY_SVG + '</button>' +
         '<div class="tts-au-mid"><div class="tts-au-row"><span class="tts-au-label">Ouvir a lição da era</span><span class="tts-au-time">0:00 / –:––</span></div>' +
         '<input type="range" class="tts-au-seek" min="0" max="1000" value="0" step="1" aria-label="Posição na lição da era"></div>' +
-        '<div class="tts-au-ctrls"><button type="button" class="tts-au-speed" aria-label="' + auSpeedLabel(auPrefs().speed) + ' (velocidade de reprodução)">' + auSpeedLabel(auPrefs().speed) + '</button>' + auVoiceHtml() + '</div></div>';
+        '<div class="tts-au-ctrls"><button type="button" class="tts-au-rewind" data-au-rewind aria-label="Voltar 15 segundos" title="Voltar 15 segundos"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5A11 11 0 1 1 5 20"/><path d="M5.5 5.5v7h7"/><text x="16.5" y="20.5" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" font-weight="700" font-family="Arial, sans-serif">15</text></svg></button><button type="button" class="tts-au-speed" aria-label="' + auSpeedLabel(auPrefs().speed) + ' (velocidade de reprodução)">' + auSpeedLabel(auPrefs().speed) + '</button>' + auVoiceHtml() + '</div></div>';
     }
     function audioListenHtml(b) {
       return '<button type="button" class="tts-au-listen" data-au-block="' + b.id + '" aria-label="Ouvir o guia de ' + readerEsc(b.ref) + '">' + AU_SPK_SVG + '<span>Ouvir</span></button>';
@@ -4884,7 +4899,7 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
         m.innerHTML = '<button type="button" class="tts-au-play" data-au-act="mini" aria-label="Reproduzir">' + AU_PLAY_SVG + '</button>' +
           '<div class="tts-au-mid"><div class="tts-au-row"><span class="tts-au-label tts-au-mini-title"></span><span class="tts-au-time">0:00 / 0:00</span></div>' +
           '<input type="range" class="tts-au-seek" min="0" max="1000" value="0" step="1" aria-label="Posição no guia de leitura"></div>' +
-          '<div class="tts-au-ctrls"><button type="button" class="tts-au-speed" aria-label="1× (velocidade de reprodução)"></button><span class="tts-au-vslot"></span>' +
+          '<div class="tts-au-ctrls"><button type="button" class="tts-au-rewind" data-au-rewind aria-label="Voltar 15 segundos" title="Voltar 15 segundos"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5A11 11 0 1 1 5 20"/><path d="M5.5 5.5v7h7"/><text x="16.5" y="20.5" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" font-weight="700" font-family="Arial, sans-serif">15</text></svg></button><button type="button" class="tts-au-speed" aria-label="1× (velocidade de reprodução)"></button><span class="tts-au-vslot"></span>' +
           '<button type="button" class="tts-au-close" aria-label="Fechar o reprodutor de áudio">×</button></div>';
         document.body.appendChild(m);
       }
@@ -5032,7 +5047,7 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
         '<button type="button" class="tts-au-play" data-bsb-act="play" aria-label="Reproduzir o áudio do capítulo">' + AU_PLAY_SVG + '</button>' +
         '<div class="tts-au-mid"><div class="tts-au-row"><span class="tts-au-label rdr-au-ch"></span><span class="tts-au-time">0:00 / –:––</span></div>' +
         '<input type="range" class="tts-au-seek" min="0" max="1000" value="0" step="1" aria-label="Posição no áudio do capítulo"></div>' +
-        '<div class="tts-au-ctrls"><button type="button" class="tts-au-speed" data-bsb-act="speed" aria-label="' + auSpeedLabel(auPrefs().speed) + ' (velocidade de reprodução)">' + auSpeedLabel(auPrefs().speed) + '</button>' +
+        '<div class="tts-au-ctrls"><button type="button" class="tts-au-rewind" data-au-rewind aria-label="Voltar 15 segundos" title="Voltar 15 segundos"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5A11 11 0 1 1 5 20"/><path d="M5.5 5.5v7h7"/><text x="16.5" y="20.5" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" font-weight="700" font-family="Arial, sans-serif">15</text></svg></button><button type="button" class="tts-au-speed" data-bsb-act="speed" aria-label="' + auSpeedLabel(auPrefs().speed) + ' (velocidade de reprodução)">' + auSpeedLabel(auPrefs().speed) + '</button>' +
         (false ? '<select class="rdr-au-nar" aria-label="Narrator">' + BSB_NARRATORS.map((n) => '<option value="' + n.id + '"' + (n.id === nar ? ' selected' : '') + '>' + n.name + '</option>').join('') + '</select>' : '') + '</div></div>' +
         '<p class="rdr-au-credit">Áudio: Bíblia Portuguesa Mundial (BPM), português do Brasil · <a href="https://publicdomainaudiobibles.com/PORBSL.html" target="_blank" rel="noopener">PublicDomainAudioBibles.com</a> / <a href="https://archive.org/details/biblia-portugues-do-brazilonline-mp3" target="_blank" rel="noopener">Internet Archive</a> · Domínio público' + (PT4_MAP[p.slug] && PT4_MAP[p.slug][2] === 'BLIVRE' ? ' Nos 66 livros, o leitor mostra a Bíblia Livre, então algumas palavras podem soar diferentes.' : '') + '</p>';
       box.hidden = false;
@@ -5062,6 +5077,87 @@ html.dark .eng-sshow:hover, html.dark .eng-sshow:focus-visible { border-color: #
     });
     document.addEventListener('input', (e) => { const s = e.target; if (s.classList && s.classList.contains('tts-au-seek') && s.closest('.rdr-audio') && BSB.el && isFinite(BSB.el.duration)) { BSB.el.currentTime = +s.value / 1000 * BSB.el.duration; bsbRefresh(); } });
     document.addEventListener('change', (e) => { const s = e.target; if (s.classList && s.classList.contains('rdr-au-nar') && BSB.slug) { const playing = BSB.el && !BSB.el.paused; const pos = BSB.el ? BSB.el.currentTime : 0; auSave({ narrator: s.value }); bsbLoad(BSB.ch, playing); } });
+
+    // ---- Collapsible translation note and 15-second rewind (tools/reader_controls.py)
+    (function () {
+      const L = {"show": "Ver nota", "hide": "Ocultar nota", "back": "Voltar 15 segundos"};
+      const KEY = 'tts-reader-translation-note-v1';
+      let expanded = false, memoryOnly = false;
+      try { expanded = localStorage.getItem(KEY) === 'expanded'; } catch (e) { memoryOnly = true; }
+
+      function load() {
+        if (!memoryOnly) {
+          try { expanded = localStorage.getItem(KEY) === 'expanded'; } catch (e) { memoryOnly = true; }
+        }
+      }
+      function paint(wrap) {
+        if (!wrap) return;
+        const tr = wrap.querySelector('.rdr-badge-tr'), note = wrap.querySelector('.rdr-expect');
+        if (!tr || !note) return;
+        if (!tr.querySelector('.rdr-note-label')) {
+          const label = document.createElement('span'); label.className = 'rdr-note-label';
+          while (tr.firstChild) label.appendChild(tr.firstChild);
+          tr.appendChild(label);
+          const action = document.createElement('span'); action.className = 'rdr-note-action';
+          const text = document.createElement('span'); text.className = 'rdr-note-action-text';
+          action.appendChild(text);
+          action.insertAdjacentHTML('beforeend', '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>');
+          tr.appendChild(action);
+        }
+        note.hidden = !expanded;
+        tr.setAttribute('aria-expanded', String(expanded));
+        tr.setAttribute('aria-controls', note.id);
+        tr.querySelector('.rdr-note-action-text').textContent = expanded ? L.hide : L.show;
+      }
+      window.__readerControlsPaint = function (wrap, opening) {
+        if (opening) load();
+        paint(wrap);
+      };
+      document.addEventListener('click', (e) => {
+        const t = e.target && e.target.closest ? e.target : null;
+        if (!t) return;
+        const toggle = t.closest('.rdr-overlay button.rdr-note-toggle');
+        if (toggle) {
+          expanded = toggle.getAttribute('aria-expanded') !== 'true';
+          try { localStorage.setItem(KEY, expanded ? 'expanded' : 'collapsed'); memoryOnly = false; }
+          catch (err) { memoryOnly = true; }
+          paint(toggle.closest('.rdr-overlay'));
+          return;
+        }
+        const back = t.closest('[data-au-rewind]');
+        if (!back) return;
+        const chapter = back.closest('.rdr-audio');
+        if (chapter) {
+          const a = BSB.el;
+          if (!a || !BSB.slug || a.readyState < 1) return;
+          const now = Number.isFinite(a.currentTime) ? a.currentTime : 0;
+          const target = Math.max(0, now - 15);
+          a.currentTime = target;
+          if (typeof ES4 !== 'undefined' && !ES4.fb) ES4.pos = target;
+          if (typeof PT4 !== 'undefined' && !PT4.fb) PT4.pos = target;
+          bsbRefresh();
+          return;
+        }
+        const scope = back.closest('.tts-au-bar, .tts-au-mini');
+        if (!scope || !AU.seg || !AU.el || AU.el.readyState < 1) return;
+        if (scope.classList.contains('tts-au-bar')) {
+          const k = auEraKey(scope.dataset.auEra);
+          if (!(AU.mode === 'era' && AU.eraKey === k)) return;
+        }
+        const now = auPos();
+        const target = Math.max(0, (Number.isFinite(now) ? now : 0) - 15);
+        AU.atEnd = false;
+        AU.el.currentTime = Math.max(0, auToRaw(target), AU.seg.start);
+        auRefresh();
+      });
+      window.addEventListener('storage', (e) => {
+        if (e.key === KEY || e.key === null) {
+          expanded = e.newValue === 'expanded';
+          if (reader.el) paint(reader.el);
+        }
+      });
+    })();
+
     function renderEraDetail() {
       const era = ERAS.find((e) => e.id === state.selectedEraId) || ERAS[0];
       const colors = ACCENT_MAP[era.accent] || ACCENT_MAP.slate;
