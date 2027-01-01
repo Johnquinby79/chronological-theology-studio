@@ -1191,3 +1191,15 @@ if WRITE_FR:
     _snippet_paths.append('/fr/')
     if CREATOR_SHARE: _snippet_paths.append('/fr/creator/')
 search_snippets.apply_main(os.path.dirname(OUT), LIVE, _snippet_paths)
+
+# ---- Collapsible translation note and 15-second rewind (2027-01-01, John [t748u]).
+# READER_CONTROLS_LIVE = False: staging only in English, Spanish, Portuguese and French. A --live build is unchanged.
+# Runs on the finished pages so every edition keeps its existing translation and audio code.
+READER_CONTROLS_LIVE = False
+if (READER_CONTROLS_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER_CONTROLS'):
+    import reader_controls
+    _rc_langs = []
+    if WRITE_ES: _rc_langs.append('es')
+    if WRITE_PT: _rc_langs.append('pt')
+    if WRITE_FR: _rc_langs.append('fr')
+    reader_controls.apply_build(OUT, _rc_langs)

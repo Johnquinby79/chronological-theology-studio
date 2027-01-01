@@ -3,6 +3,13 @@
 All changes to the Theology Timeline Studio repository (formerly Chronological Theology Studio; the repository keeps its name, `chronological-theology-studio`), newest first. Times are America/Chicago (CST, UTC−6). Commit links point to this repository.
 The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-10 it was https://johnquinby79.github.io/chronological-theology-studio/); the entries below dated before the 10:05 PM CST go-live on 2026-12-09 describe work that was staged at [`/preview/`](https://johnquinby79.github.io/chronological-theology-studio/preview/) first. The pre-go-live page is kept as `archive/v2-index.html`.
 
+## 2027-01-01
+
+### 8:46:57 AM CST: STAGING Collapsible translation note and 15-second rewind (1/2): Reader controls and English preview
+- Added tools/reader_controls.py and READER_CONTROLS_LIVE = False in tools/build_preview.py (staging only).
+- Rebuilt preview/index.html: the translation chip is an accessible button that expands and collapses the translation note. The note starts collapsed, and the reader choice is saved in localStorage.
+- Added a localized Back 15 seconds button immediately before the speed control in chapter audio and narration players. Live pages are unchanged.
+
 ## 2026-12-31
 
 ### 11:31:44 AM CST: LIVE RELEASE Approved search titles and descriptions (8/8) (John approved 2026-12-31 11:30 AM CST "Push titles live and fix the sitemap.")
