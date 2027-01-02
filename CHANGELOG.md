@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2027-01-01
 
+### 10:02:01 PM CST: STAGING Badge share invitation after earning a badge (2/2): Spanish, Portuguese and French previews
+- Rebuilt preview/es/index.html, preview/pt/index.html and preview/fr/index.html with the badge share invitation, with localized copy.
+- Live pages and scripture and audio files are unchanged.
+
+
 ### 10:02:01 PM CST: STAGING Badge share invitation after earning a badge (1/2): invitation module and English preview
 - Added tools/community_invite.py and COMMUNITY_INVITE_LIVE = False in tools/build_preview.py (staging only).
 - Rebuilt preview/index.html: after a reader earns a badge, and only if they have not opted in to Community celebrations, a small non-blocking card slides in with the badge toast. It offers "Share my milestones", which opens the Community celebrations sharing setting with the display name field focused, plus "No thanks" and a close button. It never turns sharing on by itself.
