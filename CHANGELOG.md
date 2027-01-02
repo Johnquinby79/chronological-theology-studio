@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2027-01-01
 
+### 10:48:13 PM CST: LIVE RELEASE Badge share invitation (1/2): flag and English live page (John approved 2027-01-01 10:38 PM CST "Skip older card for 7 days, then push live.")
+- tools/build_preview.py: COMMUNITY_INVITE_LIVE = True.
+- Added the badge share invitation to live index.html, exactly as staged, including the second chance after one decline of either kind and stopping after two declines.
+- The older Tab 1 Sync rhythm card is skipped for 7 days after the invitation is shown.
+
+
 ### 10:42:33 PM CST: STAGING Skip older Sync rhythm card for 7 days after badge invitation (2/2): Spanish, Portuguese and French previews
 - Rebuilt preview/es/index.html, preview/pt/index.html and preview/fr/index.html to skip the older Tab 1 Sync rhythm card for 7 days after the badge invitation was shown.
 

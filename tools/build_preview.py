@@ -1206,7 +1206,7 @@ if (READER_CONTROLS_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER_CONT
 
 # ---- Badge share invitation (2027-01-01, John [pt755u] "Yes").
 # COMMUNITY_INVITE_LIVE = False: staging only (/preview/) in English, Spanish, Portuguese and French. A --live build is unchanged.
-COMMUNITY_INVITE_LIVE = False
+COMMUNITY_INVITE_LIVE = True  # live release 2027-01-01, John approved 10:38 PM CST "Skip older card for 7 days, then push live."
 if (COMMUNITY_INVITE_LIVE or not LIVE) and not os.environ.get('TTS_NO_COMMUNITY_INVITE'):
     import community_invite
     _ci_langs = []
