@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2027-01-01
 
+### 11:21:26 PM CST: STAGING Three-day wait and combined limit for community sharing asks (2/2): Spanish, Portuguese and French previews
+- Rebuilt preview/es/index.html, preview/pt/index.html and preview/fr/index.html with the three-day wait for the older community badge card and the combined limit of three community declines.
+- Live pages are unchanged.
+
+
 ### 11:21:26 PM CST: STAGING Three-day wait and combined limit for community sharing asks (1/2): limits module and English preview
 - Added tools/community_ask_limits.py and COMMUNITY_ASK_LIMITS_LIVE = False (staging only).
 - The older community badge card is not shown within 3 days of the badge invitation being shown.
