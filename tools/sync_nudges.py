@@ -511,7 +511,7 @@ def apply(s, lang='en', adaptive_tab4=False, compact_tab4=False):
     s = _rep(
         s,
         "window.ttsEng = { data: function () { return JSON.parse(JSON.stringify(E)); }, streak: streakInfo, facts: facts, refresh: function () { refresh(true); }, merge: merge, items: function () { return items.slice(); } };",
-        "window.ttsEng = { data: function () { return JSON.parse(JSON.stringify(E)); }, streak: streakInfo, facts: facts, refresh: function () { refresh(true); }, merge: merge, items: function () { return items.slice(); }, badgeName: bName, setCommunity: function (raw) { var v = validName(raw); if (!v.ok) return v; E.community_opt_in = true; E.community_display_name = v.name; E.community_t = Date.now(); save(); var opt = document.getElementById('engCommOpt'), nm = document.getElementById('engCommName'); if (opt) opt.checked = true; if (nm) nm.value = v.name; commPreview(); commAcct(); rebuildStrip(); return v; } };",
+        "window.ttsEng = { data: function () { return JSON.parse(JSON.stringify(E)); }, streak: streakInfo, facts: facts, refresh: function () { refresh(true); }, merge: merge, items: function () { return items.slice(); }, badgeName: bName, setCommunity: function (raw) { var v = validName(raw); if (!v.ok) return v; reconcileTabs(); E.community_opt_in = true; E.community_display_name = v.name; E.community_t = Date.now(); save(); var opt = document.getElementById('engCommOpt'), nm = document.getElementById('engCommName'); if (opt) opt.checked = true; if (nm) nm.value = v.name; commPreview(); commAcct(); rebuildStrip(); return v; } };",
         'P2 ttsEng.setCommunity'
     )
 

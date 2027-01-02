@@ -17,8 +17,8 @@
       tab: '4. Progress & Badges', kicker: 'Your Study Rhythm · Streaks & Badges', h2: 'Progress & Badges',
       intro: 'Your streak, study days and badges are saved in this browser and sync across your devices when you use Sync progress. There is no pressure and no race: every chapter counts.',
       sCur: 'Current streak', sLong: 'Longest streak', sTotal: 'Total study days', sBuf: 'Rest day buffer',
-      sCurSub: 'Study days in a row', sLongSub: 'Your best run so far', sTotalSub: 'Days with any study', sBufVal: '1 day',
-      sBufSub: '1-day grace window: missing 1 day won\'t break your streak. Missing 2 days in a row starts a fresh one.',
+      sCurSub: 'Study days in a row. You can take one rest day every 7 days without losing your streak.', sLongSub: 'Your best run so far', sTotalSub: 'Days with any study', sBufVal: '1 day',
+      sBufSub: 'One rest day every 7 days: missing 1 day won\'t break your streak if you have not used a rest day in the previous 7 days. A second missed day within those 7 days, or missing 2 days in a row, starts a fresh streak.', restNow: 'Available now', restNext: function (d) { return 'Next available ' + d; },
       day: 'day', days: 'days',
       def: 'A study day counts when you mark a chapter or reading block done, listen to 2 or more minutes of chapter audio, or answer a Comprehension Check question.',
       heat: 'Last 12 weeks', less: 'Less', more: 'More', none: 'no study yet', tapHint: 'Tap or hover a day to see what you studied.',
@@ -97,8 +97,8 @@
       tab: '4. Progreso y logros', kicker: 'Tu ritmo de estudio · Rachas e insignias', h2: 'Progreso y logros',
       intro: 'Tu racha, tus días de estudio y tus insignias se guardan en este navegador y se sincronizan entre tus dispositivos cuando usas Sincronizar progreso. No hay presión ni competencia: cada capítulo cuenta.',
       sCur: 'Racha actual', sLong: 'Racha más larga', sTotal: 'Días de estudio en total', sBuf: 'Día de descanso',
-      sCurSub: 'Días de estudio seguidos', sLongSub: 'Tu mejor racha hasta ahora', sTotalSub: 'Días con algo de estudio', sBufVal: '1 día',
-      sBufSub: 'Margen de 1 día: si faltas un día, tu racha no se rompe. Si faltas 2 días seguidos, empieza una nueva.',
+      sCurSub: 'Días de estudio seguidos. Puedes tomar un día de descanso cada 7 días sin perder tu racha.', sLongSub: 'Tu mejor racha hasta ahora', sTotalSub: 'Días con algo de estudio', sBufVal: '1 día',
+      sBufSub: 'Un día de descanso cada 7 días: si faltas un día, tu racha no se rompe si no has usado un día de descanso en los 7 días anteriores. Si faltas otro día dentro de esos 7 días, o faltas 2 días seguidos, empieza una nueva.', restNow: 'Disponible ahora', restNext: function (d) { return 'Próximo: ' + d; },
       day: 'día', days: 'días',
       def: 'Un día cuenta como día de estudio cuando marcas como leído un capítulo o un bloque de lectura, escuchas 2 minutos o más del audio de un capítulo, o respondes una pregunta de la Prueba de comprensión.',
       heat: 'Últimas 12 semanas', less: 'Menos', more: 'Más', none: 'sin estudio todavía', tapHint: 'Toca o pasa el cursor sobre un día para ver lo que estudiaste.',
@@ -266,11 +266,42 @@
   function load() { var r = readJSON(KEY); if (!r) isNew = true; return clean(r); }
   var E = load();
   var lastSaved = JSON.stringify(sortKeys(E));
+  function storedRaw() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  var lastSeenRaw = storedRaw();
+  function reconcileTabs() {
+    var raw = storedRaw();
+    if (raw === lastSeenRaw) return;
+    lastSeenRaw = raw;
+    if (!raw) return;
+    var stored; try { stored = JSON.parse(raw); } catch (e) { return; }
+    if (!stored || typeof stored !== 'object') return;
+    var base = clean(JSON.parse(lastSaved));
+    stored = clean(stored);
+    var merged = merge(stored, E);
+    // Keep this tab's unsaved increments and everything saved by other tabs.
+    var days = {};
+    Object.keys(Object.assign({}, base.studyDays, E.studyDays, stored.studyDays)).forEach(function (k) {
+      var x = base.studyDays[k] || {}, y = E.studyDays[k] || {}, z = stored.studyDays[k] || {}, r = {};
+      ['b', 'c', 'a', 'q'].forEach(function (f) {
+        var v = Math.min(100000, (+z[f] || 0) + Math.max(0, (+y[f] || 0) - (+x[f] || 0)));
+        if (v) r[f] = v;
+      });
+      days[k] = r;
+    });
+    merged.studyDays = days;
+    ['audioSec', 'audioDone'].forEach(function (f) { merged[f] = (stored[f] || 0) + Math.max(0, (E[f] || 0) - (base[f] || 0)); });
+    E = merged;
+    lastSaved = JSON.stringify(sortKeys(stored));
+  }
+  window.addEventListener('storage', function (e) {
+    if (e.key === KEY && e.newValue !== null) { reconcileTabs(); refresh(false); }
+  });
   function save() {
+    reconcileTabs();
     var j = JSON.stringify(sortKeys(E));
     if (j === lastSaved) return;
     lastSaved = j;
-    try { localStorage.setItem(KEY, j); } catch (e) { /* storage blocked: this visit only */ }
+    try { localStorage.setItem(KEY, j); lastSeenRaw = j; } catch (e) { /* storage blocked: this visit only */ }
   }
   // cross-device merge (called by the Sync code): union study days, max longest streak, earliest badge dates, newest community choice
   function merge(a, b) {
@@ -295,20 +326,45 @@
     return sortKeys(o);
   }
   window.ttsEngMerge = merge;
-  window.ttsEngRefresh = function () { E = load(); lastSaved = JSON.stringify(sortKeys(E)); refresh(true); rebuildStrip(); };
+  window.ttsEngRefresh = function () { E = load(); lastSaved = JSON.stringify(sortKeys(E)); lastSeenRaw = storedRaw(); refresh(true); rebuildStrip(); };
 
   // ---------------------------------------------------------------- streaks
   function isActive(r) { return !!r && ((r.b || 0) > 0 || (r.c || 0) > 0 || (r.q || 0) > 0 || (r.a || 0) >= 120); }
   function activeNums() { return Object.keys(E.studyDays).filter(function (k) { return isActive(E.studyDays[k]); }).map(dnum).sort(function (x, y) { return x - y; }); }
   function streakInfo() {
     var nums = activeNums(), t = dnum(today()), longest = 0, run = 0, prev = null, cur = 0;
-    nums.forEach(function (n) { run = (prev !== null && n - prev <= 2) ? run + 1 : 1; prev = n; if (run > longest) longest = run; });
+    var rests = [], runRests = [];
+    nums.forEach(function (n) {
+      if (prev === null) { run = 1; runRests = []; }
+      else if (n - prev === 1) { run += 1; }
+      else if (n - prev === 2) {
+        var rest = prev + 1, ok = true;
+        for (var i = 0; i < runRests.length; i++) if (rest - runRests[i] < 7) ok = false;
+        if (ok) { run += 1; runRests.push(rest); }
+        else { run = 1; runRests = []; }
+      } else { run = 1; runRests = []; }
+      prev = n;
+      if (run > longest) longest = run;
+    });
+    rests = runRests;
     var last = nums.length ? nums[nums.length - 1] : null;
-    if (last !== null && t - last <= 2) cur = run;
-    var before = null; for (var i = nums.length - 1; i >= 0; i--) { if (nums[i] < t) { before = nums[i]; break; } }
+    var graceUsed = false;
+    if (last !== null && t - last <= 1) cur = run;
+    else if (last !== null && t - last === 2) {
+      var missed = last + 1, allowed = true;
+      for (var j = 0; j < rests.length; j++) if (missed - rests[j] < 7) allowed = false;
+      if (allowed) { cur = run; graceUsed = true; }
+    }
+    var before = null; for (var k = nums.length - 1; k >= 0; k--) { if (nums[k] < t) { before = nums[k]; break; } }
     var todayOn = last === t;
-    var gapBack = before !== null && t - before >= 3;  // missed 2+ days before today
-    return { cur: cur, longest: Math.max(longest, E.longestStreak), total: nums.length, todayOn: todayOn, last: last, t: t, gapBack: gapBack, graceUsed: !todayOn && last !== null && t - last === 2 };
+    var gapBack = before !== null && t - before >= 3;
+    if (cur === 0 && last !== null && t - last === 2) gapBack = true;
+    var used = rests.slice();
+    if (graceUsed && last !== null) used.push(last + 1);
+    var nextRest = t;
+    if (cur > 0 && used.length) nextRest = used[used.length - 1] + 7;
+    var restReady = nextRest <= t;
+    return { cur: cur, longest: Math.max(longest, E.longestStreak), total: nums.length, todayOn: todayOn, last: last, t: t, gapBack: gapBack, graceUsed: graceUsed, nextRest: nextRest, restReady: restReady };
   }
 
   // ---------------------------------------------------------------- progress facts (computed from the real reading state, so badges never drift)
@@ -350,8 +406,9 @@
   }
 
   // ---------------------------------------------------------------- activity
-  function record(field, n) {
-    var d = today(), r = E.studyDays[d] || {};
+  function record(field, n, day) {
+    reconcileTabs();
+    var d = day || today(), r = E.studyDays[d] || {};
     var was = isActive(r);
     r[field] = (r[field] || 0) + n; E.studyDays[d] = r;
     if (isActive(r)) {
@@ -387,7 +444,7 @@
       var watch = this === window.localStorage && (k === READER_KEY || k === STATE_KEY), prev = null;
       if (watch) { try { prev = this.getItem(k); } catch (e) { prev = null; } }
       var r = origSet.apply(this, arguments);
-      if (watch && prev !== String(v)) { try { onStore(k, prev, String(v)); } catch (e) { /* optional */ } }
+      if (watch && prev !== String(v) && !window.ttsSyncApplying) { try { onStore(k, prev, String(v)); } catch (e) { /* optional */ } }
       return r;
     };
   } catch (e) { /* very old browser */ }
@@ -399,17 +456,24 @@
     if (qb > qa && qb - qa <= 2) record('q', qb - qa);
   }
   // chapter audio: 2+ minutes of listening in a day counts; a finished track (1 min or longer) unlocks Audio Listener
-  var auLast = new WeakMap(), auPend = 0, auTimer = 0;
+  var auLast = new WeakMap(), auDays = {}, auTimer = 0;
   document.addEventListener('timeupdate', function (e) {
     var el = e.target; if (!el || !('currentTime' in el)) return;
     var ct = el.currentTime, l = auLast.get(el); auLast.set(el, ct);
     if (l === undefined || el.paused) return;
-    var dt = ct - l; if (dt > 0 && dt <= 1.6) { auPend += dt / (el.playbackRate || 1); if (!auTimer) auTimer = setTimeout(auFlush, 10000); }
+    var dt = ct - l; if (dt > 0 && dt <= 1.6) { var ad = today(); auDays[ad] = (auDays[ad] || 0) + dt / (el.playbackRate || 1); if (!auTimer) auTimer = setTimeout(auFlush, 10000); }
   }, true);
   document.addEventListener('seeking', function (e) { if (e.target && 'currentTime' in e.target) auLast.set(e.target, e.target.currentTime); }, true);
   document.addEventListener('pause', function () { auFlush(); }, true);
-  document.addEventListener('ended', function (e) { var el = e.target; auFlush(); if (el && el.duration >= 60) { E.audioDone++; refresh(false); } }, true);
-  function auFlush() { clearTimeout(auTimer); auTimer = 0; var s = Math.round(auPend); if (s < 1) return; auPend -= s; E.audioSec += s; record('a', s); }
+  document.addEventListener('ended', function (e) { var el = e.target; auFlush(); reconcileTabs(); if (el && el.duration >= 60) { E.audioDone++; refresh(false); } }, true);
+  function auFlush() {
+    clearTimeout(auTimer); auTimer = 0;
+    Object.keys(auDays).forEach(function (day) {
+      var s = Math.round(auDays[day]); if (s < 1) return;
+      auDays[day] -= s; if (Math.abs(auDays[day]) < 0.000001) delete auDays[day];
+      reconcileTabs(); E.audioSec += s; record('a', s, day);
+    });
+  }
   // Word Seeker: 10 distinct Key Word Studies across 3 or more eras (each era and the Bridge count as their own era).
   // A word counts when the reader explores its card: expands "The text says" or "Translation notes", presses its Listen button,
   // taps it on a Key Word Study card, or opens it from 5. References & Tools > Word Studies or site-wide search.
@@ -481,12 +545,17 @@
     pendingBlock = null;
     if (user && lastEraDone) Object.keys(f.eraDone).forEach(function (k) { if (f.eraDone[k] && !lastEraDone[k] && now > bulkUntil) q.push(['era', k, null]); });
     if (s.todayOn && STREAK_MARKS.indexOf(s.cur) >= 0) q.push(['streak', 'streak', s.cur]);
+    else if (fresh.some(function (id) { return /^streak-/.test(id); })) {
+      var crossed = STREAK_MARKS.filter(function (m) { return m <= s.cur; }).pop();
+      if (crossed) q.push(['streak', 'streak', crossed]);
+    }
     fresh.forEach(function (id) { if (!/^streak-|^first-chapter$|^first-era$/.test(id)) q.push(['badge', id, null]); });
     lastEraDone = f.eraDone;
     q.forEach(function (m) { post(m[0], m[1], m[2]); });
   }
   var postsThisVisit = 0;
   function post(type, key, value) {
+    reconcileTabs();
     if (!E.community_opt_in || !validName(E.community_display_name).ok) return;
     var pk = type + ':' + key + (value ? ':' + value : '');
     if (E.posted[pk] && (type !== 'streak' || dnum(today()) - dnum(E.posted[pk]) < 60)) return;
@@ -621,7 +690,7 @@
     }
     var st = document.getElementById('engStats');
     var stats = statCard(T.sCur, dayWord(s.cur), T.sCurSub, 'engStatCur') + statCard(T.sLong, dayWord(s.longest), T.sLongSub, 'engStatLong') +
-      statCard(T.sTotal, String(s.total), T.sTotalSub, 'engStatTotal') + statCard(T.sBuf, T.sBufVal, T.sBufSub, 'engStatBuf');
+      statCard(T.sTotal, String(s.total), T.sTotalSub, 'engStatTotal') + statCard(T.sBuf, s.restReady ? (T.restNow || T.sBufVal) : (T.restNext ? T.restNext(fmtDate(fromNum(s.nextRest), { month: 'short', day: 'numeric' })) : T.sBufVal), T.sBufSub, 'engStatBuf');
     if (st._sig !== stats) { st._sig = stats; st.innerHTML = stats; }
     document.getElementById('engNudge').textContent = nudge(s);
     var hm = heatmap(), h = document.getElementById('engHeat'); if (h._sig !== hm) { h._sig = hm; h.innerHTML = hm; }
@@ -649,6 +718,7 @@
     if (a._sig !== html) { a._sig = html; a.innerHTML = html; }
   }
   function commSave() {
+    reconcileTabs();
     var opt = document.getElementById('engCommOpt'), nm = document.getElementById('engCommName'), msg = document.getElementById('engCommMsg');
     var on = opt.checked, v = validName(nm.value);
     if (on && !v.ok) { msg.textContent = v.msg; msg.className = 'eng-msg err'; nm.setAttribute('aria-invalid', 'true'); nm.focus(); return; }
@@ -879,6 +949,7 @@
   var refreshQueued = false;
   function refresh(now) {
     if (!now) { if (refreshQueued) return; refreshQueued = true; setTimeout(function () { refreshQueued = false; refresh(true); }, 30); return; }
+    reconcileTabs();
     var r = updateBadges();
     save();
     renderResume(r.s);
@@ -891,6 +962,7 @@
   } catch (e) { /* ignore */ }
 
   function init() {
+    reconcileTabs();
     var r = updateBadges();  // silent first pass: badges already earned before this feature are recorded without toasts
     lastEraDone = r.f.eraDone; silent = false;
     if (isNew) save();

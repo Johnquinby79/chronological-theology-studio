@@ -89,7 +89,7 @@
       function same(a, b) { var x = Object.assign({}, a, { t: null }), y = Object.assign({}, b, { t: null }); return JSON.stringify(x) === JSON.stringify(y); }
       function applyPayload(m) {
         var y = window.scrollY, changed = false;
-        applying = true;
+        applying = true; window.ttsSyncApplying = true;
         try {
           var before = localPayload();
           if (JSON.stringify(m.reader) !== JSON.stringify(before.reader)) { rawSet(K.reader, JSON.stringify(m.reader)); changed = true; }
@@ -104,7 +104,7 @@
           if (m.canon && typeof CANON !== 'undefined' && m.canon !== CANON && typeof canonSet === 'function') { canonSet(m.canon); changed = true; }
           else if (stateChanged && typeof renderAll === 'function') renderAll();
           var mm = meta(); mm.t = m.t; saveMeta(mm);
-        } finally { applying = false; }
+        } finally { applying = false; window.ttsSyncApplying = false; }
         if (changed) { window.scrollTo(0, y); if (typeof showToast === 'function') showToast('Progress synced from your other devices.'); }
         return changed;
       }
