@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2027-01-01
 
+### 11:50 PM CST: LIVE RELEASE Streak fixes and one rest day every 7 days (1/3): flag and English live page (John approved 2027-01-01 11:33 PM CST "Stage and push live after checks." and 11:34 PM CST "Allow a rest day only once every 7 days and ensure this is communicated.")
+- tools/build_preview.py: STREAK_FIX_LIVE = True.
+- Applied the staged streak fixes to live index.html: Sync no longer records copied quiz answers as a new study day, a stale tab keeps another tab's study days, audio heard before midnight stays on that day, and a streak milestone reached by Sync is announced.
+- A missed day keeps the streak only if no other rest day was used in the previous 7 days. Longest streak and earned badges are not reduced.
+- Updated the English streak label and rest-day explanation, and shows whether a rest day is available now or the date of the next one.
+
 ### 11:46 PM CST: STAGING Streak fixes and one rest day every 7 days (2/2): Spanish, Portuguese and French previews
 - Applied the same streak fixes and the one-rest-day-every-7-days rule to preview/es/index.html, preview/pt/index.html and preview/fr/index.html.
 - Updated the streak explanation and label in Spanish, Portuguese and French, and the French help note about rest days.

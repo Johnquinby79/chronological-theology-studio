@@ -1228,7 +1228,7 @@ if COMMUNITY_ASK_LIMITS_LIVE or not LIVE:
 
 # ---- Streak fixes and one rest day every 7 days (2027-01-01).
 # STREAK_FIX_LIVE = False: staging only (/preview/) in English, Spanish, Portuguese and French. A --live build keeps the current live behavior.
-STREAK_FIX_LIVE = False  # staging only until the live release
+STREAK_FIX_LIVE = True  # live release 2027-01-01, John approved staging and live after checks, and one rest day every 7 days
 if STREAK_FIX_LIVE or not LIVE:
     import streak_fix
     _sf_langs = []
