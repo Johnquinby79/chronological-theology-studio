@@ -5,6 +5,13 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2027-01-01
 
+### 10:42:33 PM CST: STAGING Skip older Sync rhythm card for 7 days after badge invitation (1/2): invitation module and English preview
+- John approved 2027-01-01 10:38 PM CST: "Skip older card for 7 days, then push live."
+- Store the time the badge invitation is shown in localStorage (tts-community-invite-shown-at).
+- The older Tab 1 Sync rhythm card is skipped if the badge invitation was shown in the last 7 days. Nothing else about that card changes, and the badge toast and its Sync link are unchanged.
+- Rebuilt preview/index.html. COMMUNITY_INVITE_LIVE remains False.
+
+
 ### 10:22:21 PM CST: STAGING Badge share invitation second chance after any first decline (2/2): Spanish, Portuguese and French previews
 - Rebuilt preview/es/index.html, preview/pt/index.html and preview/fr/index.html with the same two-decline rule for the badge share invitation.
 - Live pages are unchanged.

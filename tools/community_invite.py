@@ -124,6 +124,7 @@ JS = r"""<script id="ttsCommunityInviteJs">
     sy.textContent = L.sync; sy.hidden = signedIn();
     returnFocus = document.activeElement;
     card.hidden = false;
+    try { localStorage.setItem('tts-community-invite-shown-at', String(Date.now())); } catch (e) { /* storage blocked */ }
     place();
     clearInterval(posTimer); posTimer = setInterval(place, 400);
     track('tts_community_invite_shown', id);
@@ -198,6 +199,15 @@ JS = r"""<script id="ttsCommunityInviteJs">
 def apply(s, lang):
     assert 'ttsCommunityInviteJs' not in s, ('community_invite', lang, 'already applied')
     assert s.count('</head>') == 1 and s.count('</body>') == 1, ('community_invite', lang, 'markers')
+    # Skip the older Tab 1 Sync rhythm card for 7 days after the badge invitation was shown.
+    old = """    var eligible = !signedIn() && !busy() && canShow('tab1Inline') && (c.done >= 2"""
+    assert s.count(old) == 1, ('community_invite', lang, 'Tab 1 Sync card', s.count(old))
+    new = """    var inviteShownAt = 0;
+    try { inviteShownAt = +localStorage.getItem('tts-community-invite-shown-at') || 0; } catch (e) { /* storage blocked */ }
+    var recentInvite = inviteShownAt > 0 && Date.now() - inviteShownAt < 7 * 86400000;
+    var eligible = !recentInvite && !signedIn() && !busy() && canShow('tab1Inline') && (c.done >= 2"""
+    s = s.replace(old, new)
+
     s = s.replace('</head>', CSS + '</head>')
     s = s.replace('</body>', JS.replace('__LABELS__', json.dumps(LABELS[lang], ensure_ascii=False)) + '</body>')
     return s
