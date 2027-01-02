@@ -1214,3 +1214,14 @@ if (COMMUNITY_INVITE_LIVE or not LIVE) and not os.environ.get('TTS_NO_COMMUNITY_
     if WRITE_PT: _ci_langs.append('pt')
     if WRITE_FR: _ci_langs.append('fr')
     community_invite.apply_build(OUT, _ci_langs)
+
+# ---- Coordinate community sharing asks (2027-01-01, John [pt762u]): 3-day wait for the older community badge card, stop after 3 declines.
+# COMMUNITY_ASK_LIMITS_LIVE = False: staging only (/preview/). A --live build keeps the current live behavior.
+COMMUNITY_ASK_LIMITS_LIVE = False
+if COMMUNITY_ASK_LIMITS_LIVE or not LIVE:
+    import community_ask_limits
+    _cal_langs = []
+    if WRITE_ES: _cal_langs.append('es')
+    if WRITE_PT: _cal_langs.append('pt')
+    if WRITE_FR: _cal_langs.append('fr')
+    community_ask_limits.apply_build(OUT, _cal_langs)

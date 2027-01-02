@@ -5,6 +5,13 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2027-01-01
 
+### 11:21:26 PM CST: STAGING Three-day wait and combined limit for community sharing asks (1/2): limits module and English preview
+- Added tools/community_ask_limits.py and COMMUNITY_ASK_LIMITS_LIVE = False (staging only).
+- The older community badge card is not shown within 3 days of the badge invitation being shown.
+- After 3 declines in total across the badge invitation and the older community badge card, community sharing asks stop permanently. The badge invitation keeps its own limit of 2 declines, and the older card keeps its own dismissal rules.
+- The Sync rhythm and welcome-back card's 7-day skip and the badge toast are unchanged. Rebuilt preview/index.html; live pages are unchanged.
+
+
 ### 10:48:13 PM CST: LIVE RELEASE Badge share invitation (2/2): Spanish, Portuguese and French live pages (John approved 2027-01-01 10:38 PM CST "Skip older card for 7 days, then push live.")
 - Added the badge share invitation, the two-decline rule and the seven-day skip of the older Tab 1 Sync rhythm card to live es/index.html, pt/index.html and fr/index.html, exactly as staged.
 
