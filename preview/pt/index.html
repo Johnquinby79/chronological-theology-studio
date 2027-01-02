@@ -26961,7 +26961,10 @@ html.tts-dark .tts-cinv-no { background: #201d1b; border-color: #57534e; color: 
     var strip = document.getElementById('engStrip'); if (!strip || !strip.parentNode) return;
     var el = document.getElementById('snTab1Card');
     var c = progressCounts();
-    var eligible = !signedIn() && !busy() && canShow('tab1Inline') && (c.done >= 2 || (c.visits >= 2 && (c.done >= 1 || c.reading >= 1 || c.days >= 1)));
+    var inviteShownAt = 0;
+    try { inviteShownAt = +localStorage.getItem('tts-community-invite-shown-at') || 0; } catch (e) { /* storage blocked */ }
+    var recentInvite = inviteShownAt > 0 && Date.now() - inviteShownAt < 7 * 86400000;
+    var eligible = !recentInvite && !signedIn() && !busy() && canShow('tab1Inline') && (c.done >= 2 || (c.visits >= 2 && (c.done >= 1 || c.reading >= 1 || c.days >= 1)));
     if (!eligible) { if (el) el.hidden = true; return; }
     var text = c.visits >= 2 ? T.retCard : T.rhythm;
     if (!el) {
@@ -27368,6 +27371,7 @@ html.tts-dark .tts-cinv-no { background: #201d1b; border-color: #57534e; color: 
     sy.textContent = L.sync; sy.hidden = signedIn();
     returnFocus = document.activeElement;
     card.hidden = false;
+    try { localStorage.setItem('tts-community-invite-shown-at', String(Date.now())); } catch (e) { /* storage blocked */ }
     place();
     clearInterval(posTimer); posTimer = setInterval(place, 400);
     track('tts_community_invite_shown', id);

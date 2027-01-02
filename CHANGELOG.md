@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2027-01-01
 
+### 10:42:33 PM CST: STAGING Skip older Sync rhythm card for 7 days after badge invitation (2/2): Spanish, Portuguese and French previews
+- Rebuilt preview/es/index.html, preview/pt/index.html and preview/fr/index.html to skip the older Tab 1 Sync rhythm card for 7 days after the badge invitation was shown.
+
+
 ### 10:42:33 PM CST: STAGING Skip older Sync rhythm card for 7 days after badge invitation (1/2): invitation module and English preview
 - John approved 2027-01-01 10:38 PM CST: "Skip older card for 7 days, then push live."
 - Store the time the badge invitation is shown in localStorage (tts-community-invite-shown-at).
