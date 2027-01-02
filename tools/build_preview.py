@@ -1225,3 +1225,14 @@ if COMMUNITY_ASK_LIMITS_LIVE or not LIVE:
     if WRITE_PT: _cal_langs.append('pt')
     if WRITE_FR: _cal_langs.append('fr')
     community_ask_limits.apply_build(OUT, _cal_langs)
+
+# ---- Streak fixes and one rest day every 7 days (2027-01-01).
+# STREAK_FIX_LIVE = False: staging only (/preview/) in English, Spanish, Portuguese and French. A --live build keeps the current live behavior.
+STREAK_FIX_LIVE = False  # staging only until the live release
+if STREAK_FIX_LIVE or not LIVE:
+    import streak_fix
+    _sf_langs = []
+    if WRITE_ES: _sf_langs.append('es')
+    if WRITE_PT: _sf_langs.append('pt')
+    if WRITE_FR: _sf_langs.append('fr')
+    streak_fix.apply_build(OUT, _sf_langs)
