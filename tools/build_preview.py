@@ -1217,7 +1217,7 @@ if (COMMUNITY_INVITE_LIVE or not LIVE) and not os.environ.get('TTS_NO_COMMUNITY_
 
 # ---- Coordinate community sharing asks (2027-01-01, John [pt762u]): 3-day wait for the older community badge card, stop after 3 declines.
 # COMMUNITY_ASK_LIMITS_LIVE = False: staging only (/preview/). A --live build keeps the current live behavior.
-COMMUNITY_ASK_LIMITS_LIVE = False
+COMMUNITY_ASK_LIMITS_LIVE = True  # live release 2027-01-01, John approved 11:33 PM CST "Yes, push them live."
 if COMMUNITY_ASK_LIMITS_LIVE or not LIVE:
     import community_ask_limits
     _cal_langs = []
