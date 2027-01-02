@@ -5,6 +5,11 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2027-01-01
 
+### 11:46 PM CST: STAGING Streak fixes and one rest day every 7 days (2/2): Spanish, Portuguese and French previews
+- Applied the same streak fixes and the one-rest-day-every-7-days rule to preview/es/index.html, preview/pt/index.html and preview/fr/index.html.
+- Updated the streak explanation and label in Spanish, Portuguese and French, and the French help note about rest days.
+- Live pages are unchanged.
+
 ### 11:45 PM CST: STAGING Streak fixes and one rest day every 7 days (1/2): streak module and English preview
 - Added tools/streak_fix.py and STREAK_FIX_LIVE = False (staging only).
 - Sync no longer records quiz answers copied from another device as a study day on the day they arrive.
