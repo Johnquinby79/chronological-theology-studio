@@ -27463,13 +27463,13 @@ html.tts-dark .tts-cinv-no { background: #201d1b; border-color: #57534e; color: 
   function state() {
     var s = readJson(KEY);
     if (!s || typeof s !== 'object') s = {};
-    return { shown: (s.shown && typeof s.shown === 'object') ? s.shown : {}, dismissals: +s.dismissals || 0, noThanks: s.noThanks === true };
+    return { shown: (s.shown && typeof s.shown === 'object') ? s.shown : {}, dismissals: (+s.dismissals || 0) + (s.noThanks === true ? 1 : 0) };  // an earlier "No thanks" counts as one decline
   }
   function saveState(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* storage blocked */ } }
   function eng() { var e = readJson(ENG_KEY); return e && typeof e === 'object' ? e : {}; }
   function optedIn() { return eng().community_opt_in === true; }
   function earned() { var b = eng().badges || {}, out = []; BADGES.forEach(function (id) { if (typeof b[id] === 'string') out.push(id); }); return out; }
-  function stopped(s) { return s.noThanks || s.dismissals >= 2; }
+  function stopped(s) { return s.dismissals >= 2; }
   function track(name, badge) { try { if (typeof window.ttsTrack === 'function') window.ttsTrack(name, { tts_badge: badge, tts_lang: LANG }); } catch (e) { /* analytics never breaks the page */ } }
   function badgeName(id) { try { var n = window.ttsEng && window.ttsEng.badgeName && window.ttsEng.badgeName(id); return n && n !== id ? n : ''; } catch (e) { return ''; } }
   function visible() { return !!card && !card.hidden; }
@@ -27532,7 +27532,7 @@ html.tts-dark .tts-cinv-no { background: #201d1b; border-color: #57534e; color: 
   function dismiss(kind) {
     if (!visible()) return;
     var s = state(), id = current;
-    if (kind === 'no') s.noThanks = true; else s.dismissals += 1;
+    s.dismissals += 1;  // "No thanks", close and Escape each count as one decline; stop after two
     saveState(s);
     hide();
     track('tts_community_invite_dismiss', id);
