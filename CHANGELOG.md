@@ -5,6 +5,12 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2027-01-01
 
+### 10:22:21 PM CST: STAGING Badge share invitation second chance after any first decline (1/2): invitation module and English preview
+- "No thanks" and the close button (or Escape) now each count as one decline. After one decline, the invitation comes back with the reader's next new badge.
+- The invitation stops for good after two declines of either kind, in any combination. It still never appears for readers who have opted in.
+- A "No thanks" saved under the earlier rule counts as one decline. Rebuilt preview/index.html. COMMUNITY_INVITE_LIVE remains False and live pages are unchanged.
+
+
 ### 10:02:01 PM CST: STAGING Badge share invitation after earning a badge (2/2): Spanish, Portuguese and French previews
 - Rebuilt preview/es/index.html, preview/pt/index.html and preview/fr/index.html with the badge share invitation, with localized copy.
 - Live pages and scripture and audio files are unchanged.
