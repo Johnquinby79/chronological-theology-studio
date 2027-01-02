@@ -63,7 +63,7 @@ T = {
     'trackH': 'Suivez votre parcours : progrès, séries et badges',
     'trackP': 'L’onglet <strong>4. Progrès et badges</strong> enregistre votre étude au fil de votre lecture :',
     'items': [
-      '<strong>Des séries de lecture</strong> qui comptent vos jours d’étude (avec 1 jour de repos pour qu’une journée manquée ne brise pas votre série)',
+      '<strong>Des séries de lecture</strong> qui comptent vos jours d’étude (avec 1 jour de repos tous les 7 jours, pour qu’une journée manquée ne brise pas votre série)',
       '<strong>Un rythme hebdomadaire</strong> (3, 5 ou 7 jours par semaine) qui se remplit à mesure que vous étudiez',
       '<strong>14 badges</strong> pour vos étapes de lecture, vos études de mots clés, l’audio et les quiz, avec des cartes à partager',
       '<strong>Un passeport des périodes</strong> avec un tampon pour chacune des 9 périodes chronologiques',
