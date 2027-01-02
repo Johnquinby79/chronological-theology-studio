@@ -25812,10 +25812,17 @@ html.tts-dark .tts-cinv-no { background: #201d1b; border-color: #57534e; color: 
     out = real.map(function (t) { return { t: t }; });  // 1 or more real milestones show right away
     if (pulse) out.push({ t: pulse });
     if (real.length < 3) out.push({ t: T.encourage });  // keeps the strip warm until 3 real milestones exist
-    if (!E.community_opt_in) out.push({ t: (window.CTS_SYNC_SIGNED_IN === true ? (LANG === 'es' ? '🥳 Elige un nombre visible para unirte a las celebraciones.' : LANG === 'fr' ? '🥳 Choisissez un nom affiché pour rejoindre les célébrations.' : '🥳 Choose a display name to join the celebrations.') : T.invite), btn: T.inviteBtn });  // sharing nudge stays until this viewer opts in
+    var communityStripCapped = false;
+    try {
+      var ciState = JSON.parse(localStorage.getItem('tts-community-invite-v1') || 'null') || {};
+      var ciOld = JSON.parse(localStorage.getItem('tts-nudge-dismiss-v1') || 'null') || {};
+      communityStripCapped = (+ciState.dismissals || 0) + (ciState.noThanks === true ? 1 : 0) + (ciOld.badgeComm ? (+ciOld.badgeComm.count || 0) : 0) >= 3;
+    } catch (e) { /* storage blocked */ }
+    if (!E.community_opt_in && !communityStripCapped) out.push({ t: (window.CTS_SYNC_SIGNED_IN === true ? (LANG === 'es' ? '🥳 Elige un nombre visible para unirte a las celebraciones.' : LANG === 'fr' ? '🥳 Choisissez un nom affiché pour rejoindre les célébrations.' : '🥳 Choose a display name to join the celebrations.') : T.invite), btn: T.inviteBtn });  // sharing nudge stays until this viewer opts in
     if (!out.length) out.push({ t: T.encourage });
     return out;
   }
+  window.ttsCommunityRefreshStrip = function () { rebuildStrip(); };
   function rebuildStrip() {
     if (!stripReady || !document.getElementById('engStripMsg')) return;
     items = buildItems(commData || {}); if (idx >= items.length) idx = 0; show(idx); restart();
@@ -26920,12 +26927,28 @@ html.tts-dark .tts-cinv-no { background: #201d1b; border-color: #57534e; color: 
   }
 
   var pendingBadgeName = '';
+  // Community sharing asks stop for good after 3 declines across the new invitation and the older community badge card.
+  function communityAskCapped() {
+    try {
+      var a = JSON.parse(localStorage.getItem('tts-community-invite-v1') || 'null') || {};
+      var d = JSON.parse(localStorage.getItem('tts-nudge-dismiss-v1') || 'null') || {};
+      var invite = (+a.dismissals || 0) + (a.noThanks === true ? 1 : 0);
+      var older = d.badgeComm && typeof d.badgeComm === 'object' ? (+d.badgeComm.count || 0) : 0;
+      return invite + older >= 3;
+    } catch (e) { return false; }
+  }
+  function recentCommunityInvite() {
+    try {
+      var at = +localStorage.getItem('tts-community-invite-shown-at') || 0;
+      return at > 0 && Date.now() - at < 3 * 86400000;
+    } catch (e) { return false; }
+  }
   function renderBadgeCard() {
     var strip = document.getElementById('engStrip'); if (!strip || !strip.parentNode) return;
     var el = document.getElementById('snBadgeCard');
     var e = eng();
     var optIn = e.community_opt_in === true;
-    var show = !!pendingBadgeName && !optIn && !busy() && canShow('badgeComm');
+    var show = !!pendingBadgeName && !optIn && !busy() && canShow('badgeComm') && !recentCommunityInvite() && !communityAskCapped();
     if (!show) { if (el) el.hidden = true; return; }
     var isSigned = signedIn();
     if (!el) {
@@ -26946,7 +26969,7 @@ html.tts-dark .tts-cinv-no { background: #201d1b; border-color: #57534e; color: 
     var panel = document.getElementById('ctsSyncIn'); if (!panel) return;
     var box = document.getElementById('snPostSyncBox');
     var e = eng();
-    var show = signedIn() && e.community_opt_in !== true && canShow('postSyncSkip');
+    var show = signedIn() && e.community_opt_in !== true && canShow('postSyncSkip') && !communityAskCapped();
     if (!show) { if (box) box.hidden = true; return; }
     if (!box) {
       box = document.createElement('div'); box.id = 'snPostSyncBox'; box.className = 'sn-postsync';
@@ -27264,7 +27287,17 @@ html.tts-dark .tts-cinv-no { background: #201d1b; border-color: #57534e; color: 
   function eng() { var e = readJson(ENG_KEY); return e && typeof e === 'object' ? e : {}; }
   function optedIn() { return eng().community_opt_in === true; }
   function earned() { var b = eng().badges || {}, out = []; BADGES.forEach(function (id) { if (typeof b[id] === 'string') out.push(id); }); return out; }
-  function stopped(s) { return s.dismissals >= 2; }
+  // Community sharing asks stop for good after 3 declines across the new invitation and the older community badge card.
+  function communityAskCapped() {
+    try {
+      var a = JSON.parse(localStorage.getItem('tts-community-invite-v1') || 'null') || {};
+      var d = JSON.parse(localStorage.getItem('tts-nudge-dismiss-v1') || 'null') || {};
+      var invite = (+a.dismissals || 0) + (a.noThanks === true ? 1 : 0);
+      var older = d.badgeComm && typeof d.badgeComm === 'object' ? (+d.badgeComm.count || 0) : 0;
+      return invite + older >= 3;
+    } catch (e) { return false; }
+  }
+  function stopped(s) { return s.dismissals >= 2 || communityAskCapped(); }
   function track(name, badge) { try { if (typeof window.ttsTrack === 'function') window.ttsTrack(name, { tts_badge: badge, tts_lang: LANG }); } catch (e) { /* analytics never breaks the page */ } }
   function badgeName(id) { try { var n = window.ttsEng && window.ttsEng.badgeName && window.ttsEng.badgeName(id); return n && n !== id ? n : ''; } catch (e) { return ''; } }
   function visible() { return !!card && !card.hidden; }
@@ -27359,7 +27392,7 @@ html.tts-dark .tts-cinv-no { background: #201d1b; border-color: #57534e; color: 
     var now = earned();
     if (known === null) { known = now; return; }
     var fresh = now.filter(function (id) { return known.indexOf(id) < 0; });
-    if (!fresh.length) { if (visible() && optedIn()) hide(); return; }
+    if (!fresh.length) { if (visible() && (optedIn() || communityAskCapped())) hide(); return; }
     known = known.concat(fresh);
     var s = state();
     if (optedIn() || stopped(s)) return;
@@ -27380,6 +27413,28 @@ html.tts-dark .tts-cinv-no { background: #201d1b; border-color: #57534e; color: 
   function start() { known = earned(); setInterval(check, 700); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   window.ttsCommunityInvite = { state: state, check: check };
+})();
+</script>
+<script id="ttsCommunityAskLimitsJs">
+(function () {
+  'use strict';
+  function refresh() {
+    setTimeout(function () {
+      try {
+        if (typeof window.ttsCommunityRefreshStrip === 'function') window.ttsCommunityRefreshStrip();
+        if (window.ttsSyncNudges && typeof window.ttsSyncNudges.render === 'function') window.ttsSyncNudges.render();
+        if (window.ttsCommunityInvite && typeof window.ttsCommunityInvite.check === 'function') window.ttsCommunityInvite.check();
+      } catch (e) { /* ignore */ }
+    }, 0);
+  }
+  window.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target : null;
+    if (t && t.closest('#ttsCommunityInvite [data-cinv="no"], #ttsCommunityInvite [data-cinv="close"], [data-sn-dismiss="badgeComm"]')) refresh();
+  });
+  window.addEventListener('keydown', function (e) {
+    var c = document.getElementById('ttsCommunityInvite');
+    if (e.key === 'Escape' && c && !c.hidden) refresh();
+  }, true);
 })();
 </script>
 </body>

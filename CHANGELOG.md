@@ -5,6 +5,10 @@ The live page is `index.html` at https://theologytimeline.com/ (before 2026-12-1
 
 ## 2027-01-01
 
+### 11:34:06 PM CST: LIVE RELEASE Three-day wait and combined limit for community sharing asks (2/2): Spanish, Portuguese and French live pages (John approved 2027-01-01 11:33 PM CST "Yes, push them live.")
+- Applied the staged community sharing rules to live es/index.html, pt/index.html and fr/index.html, exactly as staged.
+
+
 ### 11:34:05 PM CST: LIVE RELEASE Three-day wait and combined limit for community sharing asks (1/2): flag and English live page (John approved 2027-01-01 11:33 PM CST "Yes, push them live.")
 - tools/build_preview.py: COMMUNITY_ASK_LIMITS_LIVE = True.
 - Applied the staged community sharing rules to live index.html: the older community badge card waits 3 days after the badge invitation, and community sharing asks stop after 3 declines in total.
