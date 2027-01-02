@@ -1203,3 +1203,14 @@ if (READER_CONTROLS_LIVE or not LIVE) and not os.environ.get('TTS_NO_READER_CONT
     if WRITE_PT: _rc_langs.append('pt')
     if WRITE_FR: _rc_langs.append('fr')
     reader_controls.apply_build(OUT, _rc_langs)
+
+# ---- Badge share invitation (2027-01-01, John [pt755u] "Yes").
+# COMMUNITY_INVITE_LIVE = False: staging only (/preview/) in English, Spanish, Portuguese and French. A --live build is unchanged.
+COMMUNITY_INVITE_LIVE = False
+if (COMMUNITY_INVITE_LIVE or not LIVE) and not os.environ.get('TTS_NO_COMMUNITY_INVITE'):
+    import community_invite
+    _ci_langs = []
+    if WRITE_ES: _ci_langs.append('es')
+    if WRITE_PT: _ci_langs.append('pt')
+    if WRITE_FR: _ci_langs.append('fr')
+    community_invite.apply_build(OUT, _ci_langs)
